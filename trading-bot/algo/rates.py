@@ -12,7 +12,8 @@ import pandas as pd
 # RBI policy repo rate (% p.a.), effective dates. Hand-compiled: the 2014-15, 2019-20 and 2025 entries were cross-checked
 # against a published history during Phase 2; the others come from memory and MUST be treated as ESTIMATED.
 REPO_HISTORY = [
-    ("2010-01-01", 4.75), ("2010-03-19", 5.00), ("2010-04-20", 5.25), ("2010-07-02", 5.50), ("2010-07-27", 5.75),
+    ("2008-08-30", 9.00), ("2008-10-20", 8.00), ("2008-11-03", 7.50), ("2008-12-08", 6.50), ("2009-01-05", 5.50), ("2009-03-05", 5.00),
+    ("2009-04-21", 4.75), ("2010-01-01", 4.75), ("2010-03-19", 5.00), ("2010-04-20", 5.25), ("2010-07-02", 5.50), ("2010-07-27", 5.75),
     ("2010-09-16", 6.00), ("2010-11-02", 6.25), ("2011-01-25", 6.50), ("2011-03-17", 6.75), ("2011-05-03", 7.25),
     ("2011-06-16", 7.50), ("2011-07-26", 8.00), ("2011-09-16", 8.25), ("2011-10-25", 8.50), ("2012-04-17", 8.00),
     ("2013-01-29", 7.75), ("2013-03-19", 7.50), ("2013-05-03", 7.25), ("2013-09-20", 7.50), ("2013-10-29", 7.75),
@@ -28,7 +29,9 @@ OVERNIGHT_COST_ALLOWANCE = 0.40     # % p.a. below repo: overnight lending sits 
 
 def repo_series(dates: pd.DatetimeIndex) -> pd.Series:
     s = pd.Series({pd.Timestamp(d): r for d, r in REPO_HISTORY}).sort_index()
-    return s.reindex(s.index.union(dates)).ffill().reindex(dates)
+    out = s.reindex(s.index.union(dates)).ffill().reindex(dates)
+    margin = out.index >= s.index[0] - pd.Timedelta(days=365)
+    return out.where(~(margin & out.isna()), s.iloc[0])   # at most ONE year before the table starts use its first value; older dates stay unknown
 
 
 def daily_from_yield(annual_pct: pd.Series) -> pd.Series:
@@ -41,7 +44,21 @@ def returns_from_tri(tri: pd.Series, dates: pd.DatetimeIndex) -> pd.Series:
     return lvl.pct_change().fillna(0.0)
 
 
-def load_cash_returns(dates: pd.DatetimeIndex, manifest=None, fetch_cash=None, constant: float = 0.06):
+def valid_cash_proxy(px: pd.Series, dates: pd.DatetimeIndex) -> bool:
+    """A liquid/overnight ETF's adjusted price must look like cash: steady positive drift, no jumps, nearly full coverage."""
+    if px is None or len(px) < 100:
+        return False
+    lvl = px.reindex(px.index.union(dates)).ffill().reindex(dates)
+    cover = px.reindex(dates).notna().mean()
+    r = lvl.pct_change().dropna()
+    if len(r) < 100 or cover < 0.97:
+        return False
+    ann = (1 + r).prod() ** (252 / len(r)) - 1
+    return bool(0.03 <= ann <= 0.09 and r.abs().max() < 0.01)
+
+
+def load_cash_returns(dates: pd.DatetimeIndex, manifest=None, fetch_cash=None, constant: float = 0.06, fetch_proxy=None,
+                      proxy_tickers=("LIQUIDBEES.NS",)):
     """Returns (daily cash return Series aligned to `dates`, status string)."""
     if fetch_cash is not None:
         try:
@@ -63,6 +80,17 @@ def load_cash_returns(dates: pd.DatetimeIndex, manifest=None, fetch_cash=None, c
                              note=f"covers {cover:.0%} of trading days" + (f"; {int(pre.sum())} earlier days use the repo-rate estimate" if pre.any() else ""),
                              series=tri)
             return ret, status
+    for tk in (proxy_tickers if fetch_proxy is not None else ()):
+        try:
+            px = fetch_proxy(tk)
+        except Exception:
+            px = None
+        if px is not None and valid_cash_proxy(px, dates):
+            lvl = px.reindex(px.index.union(dates)).ffill().reindex(dates)
+            if manifest is not None:
+                manifest.add("cash returns (overnight rate)", "UNCONFIRMED", f"{tk} adjusted price (liquid-ETF proxy via Yahoo)",
+                             note="official overnight-rate index could not be downloaded; the ETF tracks it less a small fee", series=px)
+            return lvl.pct_change().fillna(0.0), "UNCONFIRMED"
     repo = repo_series(dates)
     if repo.notna().all():
         ret = daily_from_yield(repo - OVERNIGHT_COST_ALLOWANCE)

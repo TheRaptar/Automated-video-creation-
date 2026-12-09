@@ -199,7 +199,7 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           YT_PRIVACY: public
-          MAX_UPLOADS_PER_DAY: "10"
+          MAX_UPLOADS_PER_DAY: "5"   # YouTube API quota allows ~6 uploads/day (1,600 units each); 7 schedules x "10" meant the last uploads failed silently
         run: |
           python upload_youtube.py
 

@@ -36,6 +36,9 @@ def main():
     sess = nse.make_session()
     end, start = date.today(), date.today() - timedelta(days=150)
 
+    diag = nse.diagnose(sess)
+    for label, d in diag.items():
+        rec(f"TRI endpoint diagnostics ({label})", False, f"HTTP {d['status']}; content-type {d['content_type']}; response starts: {d['text']}")
     for nm in ("NIFTY 50", "NIFTY 200", "NIFTY 500"):
         df = nse.fetch_tri(nm, start, end, sess)
         rec(f"Total return index: {nm}", not df.empty,
@@ -71,7 +74,8 @@ def main():
                     found, unmatched = parse_monthly_zip(content)
                     with zipfile.ZipFile(io.BytesIO(content)) as z:
                         names = z.namelist()
-                    rec(f"Monthly index archive {mon} {y}", True, f"{url}: {len(content):,} bytes, {len(names)} files; parsed {{{', '.join(f'{k}: {len(v)} symbols' for k, v in found.items())}}}; unmatched: {unmatched[:12]}", files=names[:40])
+                    tab = [n for n in names if n.lower().endswith(('.csv', '.xls', '.xlsx'))]
+                    rec(f"Monthly index archive {mon} {y}", True, f"{url}: {len(content):,} bytes, {len(names)} files ({len(tab)} CSV/Excel, rest PDF/other); parsed {{{', '.join(f'{k}: {len(v)} symbols' for k, v in found.items())}}}; CSV/Excel files: {tab[:30]}", files=names)
                 except Exception as e:
                     rec(f"Monthly index archive {mon} {y}", False, f"{url}: downloaded {len(content):,} bytes but could not parse ({type(e).__name__}: {e})")
                 got = True
@@ -92,6 +96,17 @@ def main():
     else:
         rec("Inclusion/exclusion log", False, f"not downloadable (status {status})")
 
+    try:
+        import yfinance as yf
+        probes_y = ["NIFTYBEES.NS", "LIQUIDBEES.NS", "JUNIORBEES.NS", "MONIFTY500.NS", "^NSEI", "^CRSLDX", "^CNX200", "^CNX100", "^NSEBANK"]
+        found = []
+        for tk in probes_y:
+            h = yf.Ticker(tk).history(period="max", auto_adjust=True)
+            found.append((tk, len(h), str(h.index.min().date()) if len(h) else "", str(h.index.max().date()) if len(h) else ""))
+            time.sleep(0.4)
+        rec("Yahoo: index and ETF proxies (ticker, rows, first, last)", any(n for _, n, _, _ in found), "; ".join(f"{t}: {n} rows {a}..{b}" for t, n, a, b in found))
+    except Exception as e:
+        rec("Yahoo proxy probe", False, f"{type(e).__name__}: {e}")
     try:
         import yfinance as yf
         names = ["HDFC", "YESBANK", "ZEEL", "VEDL", "IOC", "GAIL", "BHEL", "UPL", "RCOM", "DHFL", "LAKSHVILAS", "JPASSOCIAT",

@@ -56,7 +56,38 @@ def _chunks(start, end, days: int = 330):
         s = c + pd.Timedelta(days=1)
 
 
+def _warm(session):
+    """Visit the page that normally sets the cookies the JSON endpoints expect (best effort)."""
+    if getattr(session, "_warmed", False):
+        return
+    try:
+        session.get(BASE + "/reports/historical-data", headers={"User-Agent": HEADERS["User-Agent"]}, timeout=30)
+    except Exception:
+        pass
+    try:
+        session._warmed = True
+    except Exception:
+        pass
+
+
+def diagnose(session=None, name: str = "NIFTY 50") -> dict:
+    """What does the TRI endpoint actually answer? (status, content type, first 300 characters)"""
+    session = session or make_session()
+    _warm(session)
+    end = date.today()
+    cinfo = {"name": name, "startDate": _fmt(end - timedelta(days=30)), "endDate": _fmt(end), "indexName": name}
+    out = {}
+    for label, body in (("json_style", {"cinfo": json.dumps(cinfo)}), ("python_style", {"cinfo": str(cinfo)})):
+        try:
+            r = session.post(BASE + TRI_PATH, json=body, headers=HEADERS, timeout=60)
+            out[label] = {"status": r.status_code, "content_type": r.headers.get("content-type", ""), "text": r.text[:300].replace("\n", " ")}
+        except Exception as e:
+            out[label] = {"status": type(e).__name__, "content_type": "", "text": str(e)[:300]}
+    return out
+
+
 def _post_rows(session, path: str, name: str, s, e, retries: int = 3) -> list:
+    _warm(session)
     cinfo = {"name": name, "startDate": _fmt(s), "endDate": _fmt(e), "indexName": name}
     for attempt in range(retries):
         for body in ({"cinfo": json.dumps(cinfo)}, {"cinfo": str(cinfo)}):      # double-quoted JSON, then python-style

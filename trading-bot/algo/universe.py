@@ -31,8 +31,12 @@ def parse_constituent_csv(df: pd.DataFrame) -> set:
     return {norm_symbol(x) for x in df[col].dropna()}
 
 
+MONTH_SUFFIX = re.compile(r"(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)(19|20)\d{2}$")
+
+
 def index_key_from_filename(name: str):
     stem = re.sub(r"[^a-z0-9]", "", name.lower().rsplit("/", 1)[-1].rsplit(".", 1)[0])
+    stem = MONTH_SUFFIX.sub("", stem)                       # real archive names look like cnx200_Apr2013.csv
     m = re.match(r"^(?:ind)?(?:nifty|cnx)(50|200|500)(?:list)?$", stem)
     if m:
         return f"nifty{m.group(1)}"
@@ -49,8 +53,8 @@ def parse_monthly_zip(content: bytes):
             if n.endswith("/"):
                 continue
             key = index_key_from_filename(n)
-            if key is None:
-                unmatched.append(n)
+            if key is None or not n.lower().endswith((".csv", ".xls", ".xlsx")):
+                unmatched.append(n)                          # PDFs and other indices are listed, not parsed
                 continue
             raw = z.read(n)
             try:
@@ -59,6 +63,21 @@ def parse_monthly_zip(content: bytes):
             except Exception:
                 unmatched.append(n)
     return found, unmatched
+
+
+def snapshot_frames_from_zip(content: bytes, key: str) -> list:
+    """[(file name, DataFrame)] for the CSV/Excel files in a monthly archive that belong to index `key`."""
+    out = []
+    with zipfile.ZipFile(io.BytesIO(content)) as z:
+        for n in z.namelist():
+            if n.endswith("/") or not n.lower().endswith((".csv", ".xls", ".xlsx")) or index_key_from_filename(n) != key:
+                continue
+            raw = z.read(n)
+            try:
+                out.append((n, pd.read_excel(io.BytesIO(raw)) if n.lower().endswith(("xls", "xlsx")) else pd.read_csv(io.BytesIO(raw))))
+            except Exception:
+                pass
+    return out
 
 
 def parse_incl_excl(df: pd.DataFrame, index_key: str | None = None) -> pd.DataFrame:

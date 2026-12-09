@@ -74,3 +74,44 @@ def test_manual_override_is_respected_and_logged():
     d = df.index[500].strftime("%Y-%m-%d")
     issues, scores, _ = audit_frames({"A": df, "B": clean_frame(1)}, overrides={"A": {"allow_dates": [d], "note": "verified demerger"}})
     assert issues["overridden"].any() and scores.set_index("symbol").loc["A", "class"] == "CLEAN"
+
+
+def crash_frame(day, level, vol_mult, decay=True, seed=0):
+    df = clean_frame(seed)
+    i = df.index.get_loc(df.index[day])
+    exact = level * df["close"].iloc[i - 1] / df["close"].iloc[i]          # make the one-day price ratio EXACTLY `level`
+    df.loc[df.index[i]:, ["open", "high", "low", "close"]] *= exact
+    v = df["volume"].to_numpy().copy()
+    if decay:                                      # a crash: volume spikes for a few days, then returns to normal
+        for k in range(8):
+            v[i + k] *= 1 + (vol_mult - 1) * (0.5 ** k)
+    else:                                          # a split: volume stays higher for good
+        v[i:] *= vol_mult
+    df["volume"] = v
+    return df
+
+
+def test_genuine_crash_with_transient_volume_spike_is_not_a_split():
+    c = checks(df=crash_frame(500, 0.72, 5.0, decay=True))
+    assert "extreme_move" in c and "possible_unadjusted_split_or_bonus" not in c
+
+
+def test_exact_split_fraction_with_persistent_volume_is_still_caught():
+    assert "possible_unadjusted_split_or_bonus" in checks(df=crash_frame(500, 0.2, 5.0, decay=False))
+
+
+def test_market_wide_crash_day_is_low_severity_not_excluded():
+    df = crash_frame(500, 0.74, 3.0, decay=True)                      # close to a 3:4 fraction on purpose
+    bench = pd.Series(0.0, index=IDX); bench.iloc[500] = -0.13
+    c = {r["check"] for r in audit_symbol("X", df, IDX, None, bench)}
+    assert "market_wide_move" in c and "possible_unadjusted_split_or_bonus" not in c
+    issues, scores, _ = audit_frames({"A": df, "B": clean_frame(1)}, benchmark=100 * (1 + bench).cumprod())
+    assert scores.set_index("symbol").loc["A", "class"] == "CLEAN"
+
+
+def test_demerger_like_drop_goes_to_review_and_known_actions_are_downgraded():
+    df = clean_frame(); df.loc[df.index[600]:, ["open", "high", "low", "close"]] *= 0.6
+    _, scores, _ = audit_frames({"A": df, "B": clean_frame(1)})
+    assert scores.set_index("symbol").loc["A", "class"] == "REVIEW"
+    issues, scores2, _ = audit_frames({"A": df, "B": clean_frame(1)}, known_actions={"A": {df.index[600]}})
+    assert "known_corporate_action" in set(issues.check) and scores2.set_index("symbol").loc["A", "class"] == "CLEAN"

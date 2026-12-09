@@ -10,7 +10,7 @@ import numpy as np
 import pandas as pd
 
 T = dict(big_move=0.25, huge_move=0.40, stale_run=5, zero_vol_share=0.02, gap_days=5, big_gap=20,
-         ohlc_tol=1e-6, vol_jump=1.5, end_gap_days=10, min_corr=0.15)
+         ohlc_tol=1e-6, vol_jump=1.5, end_gap_days=10, min_corr=0.15, split_tol=0.03, persist_days=60, market_move=0.06)
 SPLIT_RATIOS = [1 / 2, 1 / 3, 1 / 4, 1 / 5, 1 / 10, 1 / 20, 2 / 3, 3 / 4, 4 / 5]        # price after k:1 splits / bonuses
 EXCLUDE_CHECKS = {"index_order_or_duplicates", "non_positive_price", "possible_unadjusted_split_or_bonus",
                   "unadjusted_split", "large_gap"}
@@ -20,14 +20,15 @@ def _row(sym, date, check, sev, detail):
     return {"symbol": sym, "date": None if date is None else pd.Timestamp(date), "check": check, "severity": sev, "detail": detail}
 
 
-def _looks_like_split(ratio: float) -> bool:
+def _looks_like_split(ratio: float, tol: float = T["split_tol"]) -> bool:
+    """Is the one-day price ratio close to an exact split/bonus fraction (1/2, 1/5, 1/10, 2/3 ...)?"""
     if not np.isfinite(ratio) or ratio <= 0:
         return False
-    return any(abs(ratio - r) / r < 0.06 for r in SPLIT_RATIOS) or any(abs(1 / ratio - k) / k < 0.06 for k in (2, 3, 4, 5, 10, 20))
+    return any(abs(ratio - r) / r < tol for r in SPLIT_RATIOS) or any(abs(1 / ratio - k) / k < tol for k in (2, 3, 4, 5, 10, 20))
 
 
 def audit_symbol(sym: str, df: pd.DataFrame, calendar: pd.DatetimeIndex, splits: pd.Series | None = None,
-                 bench_ret: pd.Series | None = None) -> list:
+                 bench_ret: pd.Series | None = None, known: set | None = None) -> list:
     out = []
     if not df.index.is_monotonic_increasing or df.index.has_duplicates:
         out.append(_row(sym, None, "index_order_or_duplicates", "HIGH", "dates are unsorted or duplicated"))
@@ -55,17 +56,24 @@ def audit_symbol(sym: str, df: pd.DataFrame, calendar: pd.DatetimeIndex, splits:
     big = ret.abs() > T["big_move"]
     for dt in d.index[big.fillna(False)]:
         i = d.index.get_loc(dt)
-        before, after = v.iloc[max(0, i - 20):i].median(), v.iloc[i:i + 20].median()
+        n = T["persist_days"]
+        before, after = v.iloc[max(0, i - n):i].median(), v.iloc[i:i + n].median()
+        have_after = len(v.iloc[i:i + n]) >= n // 2
         vr = after / before if before and before > 0 and np.isfinite(after) else np.nan
+        mkt = bench_ret.get(dt, np.nan) if bench_ret is not None else np.nan
         rec_split = splits is not None and len(splits) and (abs((splits.index - dt).days) <= 3).any()
-        if rec_split:
+        if known and dt in known:
+            out.append(_row(sym, dt, "known_corporate_action", "LOW", f"move {ret[dt]:+.0%} on a date listed in data/known_corporate_actions.csv (handled by continuity adjustment)"))
+        elif rec_split:
             out.append(_row(sym, dt, "unadjusted_split", "HIGH", f"price moved {ret[dt]:+.0%} on a recorded split date: prices look UNADJUSTED"))
-        elif _looks_like_split(ratio[dt]) and np.isfinite(vr) and vr >= T["vol_jump"]:
+        elif np.isfinite(mkt) and abs(mkt) >= T["market_move"] and np.sign(mkt) == np.sign(ret[dt]) and abs(ret[dt]) <= 3 * abs(mkt) + 0.05:
+            out.append(_row(sym, dt, "market_wide_move", "LOW", f"stock {ret[dt]:+.0%} while the index moved {mkt:+.0%}: a market-wide event, not bad data"))
+        elif _looks_like_split(ratio[dt]) and have_after and np.isfinite(vr) and vr >= T["vol_jump"]:
             out.append(_row(sym, dt, "possible_unadjusted_split_or_bonus", "HIGH",
-                            f"price ratio {ratio[dt]:.3f} with volume x{vr:.1f}: typical of an unadjusted split/bonus"))
+                            f"price ratio {ratio[dt]:.3f} is an exact split fraction AND volume stays x{vr:.1f} for {n} days afterwards"))
         else:
             sev = "HIGH" if abs(ret[dt]) > T["huge_move"] else "MEDIUM"
-            out.append(_row(sym, dt, "extreme_move", sev, f"one-day move {ret[dt]:+.0%} (volume ratio {vr:.1f}): genuine event, demerger or bad data - review"))
+            out.append(_row(sym, dt, "extreme_move", sev, f"one-day move {ret[dt]:+.0%} (volume ratio {vr:.1f}): genuine event, demerger or bad data - REVIEW, not excluded"))
 
     active = v.notna()
     zero_share = float((v.fillna(0) == 0).sum() / max(1, active.sum()))
@@ -100,14 +108,15 @@ def audit_symbol(sym: str, df: pd.DataFrame, calendar: pd.DatetimeIndex, splits:
     return out
 
 
-def audit_frames(frames: dict, splits: dict | None = None, benchmark: pd.Series | None = None, overrides: dict | None = None):
+def audit_frames(frames: dict, splits: dict | None = None, benchmark: pd.Series | None = None, overrides: dict | None = None,
+                 known_actions: dict | None = None):
     """Returns (issues DataFrame, per-symbol scores DataFrame, dataset summary dict)."""
     cal_counts = pd.concat([f.index.to_series() for f in frames.values()]).value_counts()
     calendar = pd.DatetimeIndex(sorted(cal_counts[cal_counts >= max(2, 0.5 * len(frames))].index))
     bret = benchmark.pct_change() if benchmark is not None else None
     rows = []
     for sym, df in frames.items():
-        rows += audit_symbol(sym, df, calendar, (splits or {}).get(sym), bret)
+        rows += audit_symbol(sym, df, calendar, (splits or {}).get(sym), bret, (known_actions or {}).get(sym))
     issues = pd.DataFrame(rows, columns=["symbol", "date", "check", "severity", "detail"])
     allow = {(s, pd.Timestamp(d)) for s, spec in (overrides or {}).items() for d in spec.get("allow_dates", [])}
     if allow and not issues.empty:

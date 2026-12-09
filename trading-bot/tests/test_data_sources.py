@@ -129,3 +129,34 @@ def test_manifest_roundtrip_and_status_rules(tmp_path):
     assert json.loads((tmp_path / "m.json").read_text())["a"]["rows"] == 2
     assert m.status("zzz") == "UNAVAILABLE" and not m.all_verified(["a", "b"]) and m.all_verified(["a"])
     assert "ESTIMATED" in m.to_markdown()
+
+
+def test_continuity_adjustment_removes_the_artificial_move_and_keeps_later_prices():
+    from algo.data import apply_continuity
+    idx = pd.bdate_range("2025-09-01", periods=60)
+    close = np.r_[np.full(30, 100.0), np.full(30, 60.0)]
+    f = pd.DataFrame({"open": close, "high": close * 1.01, "low": close * 0.99, "close": close, "volume": 1e6}, index=idx)
+    out, applied = apply_continuity({"TMPV": f}, pd.DataFrame({"symbol": ["TMPV"], "date": [idx[30]], "type": ["demerger"], "note": [""]}))
+    r = out["TMPV"]["close"].pct_change()
+    assert abs(r.iloc[30]) < 1e-12 and out["TMPV"]["close"].iloc[-1] == 60.0 and out["TMPV"]["close"].iloc[0] == 60.0 and applied[0][0] == "TMPV"
+
+
+def test_cash_proxy_is_used_only_if_it_behaves_like_cash_and_early_dates_are_covered():
+    dates = pd.bdate_range("2009-06-01", "2026-06-30")                  # starts BEFORE 2010: the bug from the real run
+    etf = pd.Series(1000 * (1.055) ** (np.arange(len(dates)) / 252), index=dates)
+    m = Manifest()
+    ret, status = rates.load_cash_returns(dates, m, fetch_cash=lambda s, e: (pd.DataFrame(), None), fetch_proxy=lambda tk: etf)
+    assert status == "UNCONFIRMED"
+    flat = pd.Series(1000.0, index=dates)                               # a flat series (no dividends in the feed) must be rejected
+    ret2, status2 = rates.load_cash_returns(dates, Manifest(), fetch_cash=lambda s, e: (pd.DataFrame(), None), fetch_proxy=lambda tk: flat)
+    assert status2 == "ESTIMATED" and ret2.notna().all()                # repo table now covers 2008 onwards -> no silent constant
+
+
+def test_repo_estimate_covers_dates_before_2010():
+    assert rates.repo_series(pd.bdate_range("2009-01-05", "2009-02-27")).notna().all()
+
+
+def test_repo_backfill_is_limited_to_one_year_before_the_table():
+    r = rates.repo_series(pd.bdate_range("2006-01-02", "2009-12-31"))
+    assert r["2006-06-01"] != r["2006-06-01"]                     # NaN: too old to estimate
+    assert r["2008-01-02"] == 9.0 and r["2009-06-01"] == 4.75     # within one year before the table -> first value; inside the table -> table

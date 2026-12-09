@@ -6,7 +6,8 @@ import pandas as pd
 from . import nse
 
 
-def load_benchmark_tr(price: pd.Series, index_name: str, manifest=None, fetch_tri=None, fetch_dy=None, const_div: float = 0.013, same_index: bool = True):
+def load_benchmark_tr(price: pd.Series, index_name: str, manifest=None, fetch_tri=None, fetch_dy=None, const_div: float = 0.013,
+                      same_index: bool = True, fetch_proxy=None, proxy_tickers=(), price_proxy_ticker: str | None = None, proxy_note: str = ""):
     """Returns (TRI level aligned to the price dates, status). `price` is the price index used for the same dates."""
     fetch_tri = fetch_tri or nse.fetch_tri
     fetch_dy = fetch_dy or nse.fetch_dividend_yield
@@ -31,6 +32,35 @@ def load_benchmark_tr(price: pd.Series, index_name: str, manifest=None, fetch_tr
                          note=f"coverage {cover:.0%}; daily correlation with price index {corr:.3f}; implied dividend uplift {uplift:.2%}/yr",
                          series=tri)
         return lvl, status
+    for tk in (proxy_tickers if fetch_proxy is not None else ()):          # market-traded ETF whose NAV tracks the TRI (less a small fee)
+        try:
+            px = fetch_proxy(tk)
+        except Exception:
+            px = None
+        if px is None or len(px) < 100:
+            continue
+        lvl = px.reindex(px.index.union(dates)).ffill().reindex(dates)
+        cover = px.reindex(dates).notna().mean()
+        corr = lvl.pct_change().corr(price.pct_change())
+        years = (dates[-1] - dates[0]).days / 365.25
+        uplift = ((lvl.iloc[-1] / lvl.iloc[0]) / (price.iloc[-1] / price.iloc[0])) ** (1 / years) - 1
+        if cover >= 0.97 and corr >= (0.98 if same_index else 0.95) and (not same_index or 0.0 <= uplift <= 0.05):
+            if manifest is not None:
+                manifest.add(label, "UNCONFIRMED", f"{tk} adjusted price (ETF proxy via Yahoo)",
+                             note=f"official TRI not downloadable; ETF NAV tracks the TRI less a small fee; correlation {corr:.3f}; implied dividend uplift {uplift:.2%}/yr. {proxy_note}".strip(), series=px)
+            return lvl * (price.iloc[0] / lvl.iloc[0]), "UNCONFIRMED"
+    if price_proxy_ticker and fetch_proxy is not None:
+        try:
+            pp = fetch_proxy(price_proxy_ticker)
+        except Exception:
+            pp = None
+        if pp is not None and len(pp) > 100 and pp.reindex(dates).notna().mean() >= 0.97:
+            lv = pp.reindex(pp.index.union(dates)).ffill().reindex(dates)
+            ret = lv.pct_change().fillna(0.0) + const_div / 252
+            if manifest is not None:
+                manifest.add(label, "ESTIMATED", f"{price_proxy_ticker} price index + constant {const_div:.1%} dividend yield",
+                             note=f"official TRI not downloadable; dividends are an assumption. {proxy_note}".strip(), series=pp)
+            return price.iloc[0] * (1 + ret).cumprod(), "ESTIMATED"
     try:
         dy = fetch_dy(index_name, dates[0] - pd.Timedelta(days=5), dates[-1])
     except Exception:

@@ -88,7 +88,38 @@ def _safe(sym: str) -> str:
     return re.sub(r"[^A-Za-z0-9_-]", "_", sym)
 
 
-def download_frames(symbols, start, end=None, cache_dir="data_cache", benchmark="^NSEI", pause=0.6):
+def load_known_actions(path="data/known_corporate_actions.csv") -> pd.DataFrame:
+    """CSV: symbol,date,type,note. Corporate actions (e.g. demergers) that the price source did NOT adjust."""
+    p = Path(path)
+    if not p.exists():
+        return pd.DataFrame(columns=["symbol", "date", "type", "note"])
+    df = pd.read_csv(p, parse_dates=["date"])
+    df["symbol"] = df["symbol"].str.strip().str.upper()
+    return df
+
+
+def apply_continuity(frames: dict, actions: pd.DataFrame):
+    """Make the price series continuous across an unadjusted corporate action: prices BEFORE the date are scaled by the
+    event-day price ratio, so the artificial one-day move becomes 0%. Approximation (treats the demerged value as retained);
+    every use is returned so it can be reported."""
+    applied = []
+    for r in actions.itertuples():
+        f = frames.get(r.symbol)
+        if f is None or r.date not in f.index:
+            continue
+        i = f.index.get_loc(r.date)
+        if i == 0:
+            continue
+        ratio = float(f["close"].iloc[i] / f["close"].iloc[i - 1])
+        cols = ["open", "high", "low", "close"]
+        f = f.copy()
+        f.iloc[:i, [f.columns.get_loc(c) for c in cols]] = f.iloc[:i][cols].to_numpy() * ratio
+        frames[r.symbol] = f
+        applied.append((r.symbol, str(r.date.date()), r.type, round(ratio, 4)))
+    return frames, applied
+
+
+def download_frames(symbols, start, end=None, cache_dir="data_cache", benchmark="^NSEI", pause=0.3):
     """Free historical data from Yahoo (adjusted for splits/dividends where Yahoo does so). Cached for a day.
     Returns ({symbol: OHLCV frame}, benchmark OHLCV frame or None). Symbols with no data are simply absent (and listed)."""
     import yfinance as yf
@@ -97,8 +128,12 @@ def download_frames(symbols, start, end=None, cache_dir="data_cache", benchmark=
 
     def fetch(ticker: str):
         path = cache / f"{_safe(ticker)}.csv"
+        miss = cache / f"{_safe(ticker)}.missing"
         if path.exists() and time.time() - path.stat().st_mtime < 86400:
             return _clean(pd.read_csv(path, index_col=0, parse_dates=True))
+        if miss.exists() and time.time() - miss.stat().st_mtime < 7 * 86400:
+            return None
+        empty_tries = 0
         for attempt in range(3):
             try:
                 df = yf.Ticker(ticker).history(start=start, end=end, auto_adjust=True)
@@ -106,10 +141,15 @@ def download_frames(symbols, start, end=None, cache_dir="data_cache", benchmark=
                     df = _clean(df)
                     df.to_csv(path)
                     return df
+                empty_tries += 1                          # Yahoo simply does not have it: one quick retry, then give up
+                if empty_tries >= 2:
+                    break
+                time.sleep(1)
+                continue
             except Exception as e:
                 print(f"  {ticker}: attempt {attempt + 1} failed ({type(e).__name__})")
             time.sleep(2 * (attempt + 1))
-        print(f"  WARNING: no data for {ticker} - skipped")
+        miss.write_text("no data")
         return None
 
     frames = {}
@@ -119,6 +159,24 @@ def download_frames(symbols, start, end=None, cache_dir="data_cache", benchmark=
             frames[sym] = df
         time.sleep(pause)
     return frames, fetch(benchmark)
+
+
+def fetch_close(ticker: str, start, cache_dir="data_cache"):
+    """Adjusted close of one Yahoo ticker (used for ETF / index proxies). Returns a Series or None."""
+    import yfinance as yf
+    path = Path(cache_dir) / f"{_safe(ticker)}.csv"
+    Path(cache_dir).mkdir(parents=True, exist_ok=True)
+    if path.exists() and time.time() - path.stat().st_mtime < 86400:
+        return _clean(pd.read_csv(path, index_col=0, parse_dates=True))["close"]
+    try:
+        h = yf.Ticker(ticker).history(start=start, auto_adjust=True)
+    except Exception:
+        return None
+    if h.empty:
+        return None
+    df = _clean(h)
+    df.to_csv(path)
+    return df["close"]
 
 
 def download_yahoo(symbols, start, end=None, cache_dir="data_cache", benchmark="^NSEI", pause=0.6) -> Panel:

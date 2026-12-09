@@ -35,7 +35,7 @@ jobs:
         continue-on-error: true
         run: python run_build_membership.py --index ${{ matrix.index }}
       - name: Phase 2 run
-        run: python run_phase2.py --index ${{ matrix.index }} --null-runs ${{ inputs.null_runs }} ${{ inputs.sweep && '' || '--no-sweep' }}
+        run: python run_phase2.py --index ${{ matrix.index }} --null-runs ${{ inputs.null_runs }} ${{ inputs.sweep == false && '--no-sweep' || '' }}
       - name: Show summary in the run summary
         if: always()
         run: cat reports/phase2/${{ matrix.index }}/PHASE2_SUMMARY.md >> "$GITHUB_STEP_SUMMARY" || true

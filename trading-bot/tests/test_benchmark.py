@@ -41,3 +41,22 @@ def test_other_index_tri_is_checked_on_correlation_only():
     _, strict = load_benchmark_tr(PRICE, "NIFTY 500", Manifest(), fetch_tri=lambda *a: wide)
     _, relaxed = load_benchmark_tr(PRICE, "NIFTY 500", Manifest(), fetch_tri=lambda *a: wide, same_index=False)
     assert strict == "INCOMPLETE" and relaxed == "VERIFIED"
+
+
+def test_etf_proxy_sits_between_official_tri_and_assumptions():
+    etf = PRICE * (1 + 0.012 / 252) ** np.arange(len(IDX))
+    m = Manifest()
+    lvl, status = load_benchmark_tr(PRICE, "NIFTY 50", m, fetch_tri=lambda *a: pd.DataFrame(), fetch_dy=lambda *a: pd.Series(dtype=float),
+                                    fetch_proxy=lambda tk: etf, proxy_tickers=("NIFTYBEES.NS",))
+    assert status == "UNCONFIRMED" and "NIFTYBEES" in m.entries["NIFTY 50 total return index"].source
+    junk = pd.Series(np.random.default_rng(3).normal(100, 5, len(IDX)), index=IDX)
+    _, status2 = load_benchmark_tr(PRICE, "NIFTY 50", Manifest(), fetch_tri=lambda *a: pd.DataFrame(), fetch_dy=lambda *a: pd.Series(dtype=float),
+                                   fetch_proxy=lambda tk: junk, proxy_tickers=("NIFTYBEES.NS",))
+    assert status2 == "ASSUMED"                                   # an unrelated series must be rejected
+
+
+def test_price_index_plus_dividend_estimate_for_other_universes():
+    other = PRICE * 1.3
+    _, status = load_benchmark_tr(PRICE, "NIFTY 500", Manifest(), fetch_tri=lambda *a: pd.DataFrame(), fetch_dy=lambda *a: pd.Series(dtype=float),
+                                  fetch_proxy=lambda tk: other, price_proxy_ticker="^CRSLDX", same_index=False)
+    assert status == "ESTIMATED"

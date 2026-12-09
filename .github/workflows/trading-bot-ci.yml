@@ -1,0 +1,25 @@
+name: trading-bot CI
+
+# Runs the trading-bot test-suite on every pull request that touches it (fast; no network data needed).
+on:
+  pull_request:
+    paths:
+      - "trading-bot/**"
+      - ".github/workflows/trading-bot-ci.yml"
+  workflow_dispatch:
+
+defaults:
+  run:
+    working-directory: trading-bot
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: pytest -q

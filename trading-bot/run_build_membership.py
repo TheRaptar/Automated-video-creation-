@@ -1,74 +1,96 @@
 #!/usr/bin/env python3
 """
-Build point-in-time membership for an index from the OFFICIAL monthly archives (best effort; formats verified by discovery).
-Rule against look-ahead: the file for month M is applied from the FIRST DAY OF MONTH M+1. Membership is declared valid only
-until the end of the month after the last archive found; after that it is UNKNOWN (nobody is eligible), never carried forward.
-Output: data/membership_<index>.csv and reports/membership_<index>/summary.md (coverage, size checks, unmatched files).
+Build point-in-time membership for nifty50 / nifty200 / nifty500 by replaying NSE's official inclusion/exclusion log
+(IndexInclExcl.xls), mapping company names to trading symbols, and VERIFYING the result against an official snapshot.
+Optional hand-maintained inputs (never guessed): data/name_aliases.csv (old_name,canonical_name), data/manual_symbols.csv (name,symbol).
+Output: data/membership_<index>.csv and reports/membership_<index>/ (summary, unresolved names, rename suggestions).
 """
 import argparse
-import time
-from datetime import date
+import io
 from pathlib import Path
 
 import pandas as pd
 
 from algo import nse
-from algo.universe import EXPECTED_SIZE, Membership, parse_monthly_zip, save_membership_csv
+from algo.membership_log import build_from_log, norm_name
+from algo.universe import save_membership_csv, snapshot_frames_from_zip
 
+SHEETS = {"nifty50": "Nifty 50", "nifty200": "Nifty 200", "nifty500": "Nifty 500"}
+LOG_URL = "https://archives.nseindia.com/content/indices/IndexInclExcl.xls"
 PATS = ["https://www.niftyindices.com/Indices_-_Market_Capitalisation_and_Weightage/indices_data{Mon}{Y}.zip",
         "https://archives.nseindia.com/content/indices/mcwb_{mon}{yy}.zip"]
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--index", default="nifty500", choices=["nifty50", "nifty200", "nifty500"])
-    ap.add_argument("--from", dest="first", default="2013-04")
-    ap.add_argument("--to", dest="last", default="2022-03")
+    ap.add_argument("--index", default="nifty500", choices=list(SHEETS))
+    ap.add_argument("--snapshot-months", default="2013-04", help="comma-separated YYYY-MM of official CSV snapshots to use for symbol mapping and verification")
     a = ap.parse_args()
-    sess = nse.make_session()
-    months = pd.period_range(a.first, a.last, freq="M")
-    snaps, missing, unmatched_all = {}, [], set()
-    for p in months:
-        mon = p.to_timestamp().strftime("%b")
-        content = None
-        for pat in PATS:
-            content, _ = nse.fetch_bytes(pat.format(Mon=mon, mon=mon.lower(), Y=p.year, yy=str(p.year)[2:]), sess)
-            if content:
-                break
-        if not content:
-            missing.append(str(p)); continue
-        try:
-            found, unmatched = parse_monthly_zip(content)
-            unmatched_all.update(unmatched)
-            if a.index in found:
-                snaps[(p + 1).to_timestamp()] = found[a.index]       # applies from the first day of the NEXT month
-            else:
-                missing.append(f"{p} (index file not matched)")
-        except Exception:
-            missing.append(f"{p} (unreadable)")
-        time.sleep(0.4)
     out = Path(f"reports/membership_{a.index}")
     out.mkdir(parents=True, exist_ok=True)
-    md = [f"# Membership build: {a.index}", "", f"Months requested: {len(months)}; snapshots obtained: {len(snaps)}; missing/unusable: {len(missing)}.", ""]
-    if not snaps:
-        md += ["**No snapshots could be built.** Point-in-time membership is UNAVAILABLE from these sources; research on this index must be labelled survivorship-biased.",
-               "", "Missing: " + ", ".join(missing[:60])]
-        (out / "summary.md").write_text("\n".join(md), encoding="utf-8")
-        print("no snapshots built"); return
-    m = Membership(a.index, [(d, frozenset(s), "SNAPSHOT") for d, s in sorted(snaps.items())])
-    m.valid_until = (max(snaps) + pd.offsets.MonthEnd(1))
+    sess = nse.make_session()
+    md = [f"# Point-in-time membership: {a.index}", ""]
+
+    content, status = nse.fetch_bytes(LOG_URL, sess)
+    if not content:
+        md += [f"**The inclusion/exclusion log could not be downloaded (status {status}).** Point-in-time membership is UNAVAILABLE."]
+        (out / "summary.md").write_text("\n".join(md), encoding="utf-8"); print("log download failed"); return
+    sheets = pd.read_excel(io.BytesIO(content), sheet_name=None)
+    if SHEETS[a.index] not in sheets:
+        md += [f"Sheet '{SHEETS[a.index]}' not found; sheets: {list(sheets)[:20]}"]
+        (out / "summary.md").write_text("\n".join(md), encoding="utf-8"); print("sheet missing"); return
+    current, url = nse.fetch_constituents(a.index, sess)
+    if current.empty:
+        md += ["Today's official constituent list could not be downloaded."]
+        (out / "summary.md").write_text("\n".join(md), encoding="utf-8"); print("current list missing"); return
+
+    snaps, notes = [], []
+    for ym in [m.strip() for m in a.snapshot_months.split(",") if m.strip()]:
+        p = pd.Period(ym, freq="M")
+        zc = None
+        for pat in PATS:
+            zc, _ = nse.fetch_bytes(pat.format(Mon=p.to_timestamp().strftime("%b"), mon=p.to_timestamp().strftime("%b").lower(), Y=p.year, yy=str(p.year)[2:]), sess)
+            if zc:
+                break
+        if not zc:
+            notes.append(f"{ym}: archive not downloadable"); continue
+        frames = snapshot_frames_from_zip(zc, a.index)
+        if not frames:
+            notes.append(f"{ym}: archive downloaded but no CSV/Excel file for {a.index} inside (PDF-only?)"); continue
+        fn, df = frames[0]
+        notes.append(f"{ym}: used {fn} ({len(df)} rows; columns {list(df.columns)[:6]})")
+        snaps.append((p.to_timestamp() + pd.Timedelta(days=14), df))
+
+    aliases, manual = {}, None
+    if Path("data/name_aliases.csv").exists():
+        al = pd.read_csv("data/name_aliases.csv")
+        aliases = {norm_name(o): norm_name(c) for o, c in zip(al["old_name"], al["canonical_name"])}
+    if Path("data/manual_symbols.csv").exists():
+        manual = pd.read_csv("data/manual_symbols.csv")
+    res = build_from_log(a.index, sheets[SHEETS[a.index]], current, snaps, aliases, manual)
+    rep, m = res["report"], res["membership"]
     Path("data").mkdir(exist_ok=True)
     save_membership_csv(m, f"data/membership_{a.index}.csv")
-    sc = m.size_check(tol=max(2, int(0.01 * EXPECTED_SIZE[a.index])))
-    md += [f"Membership valid from {min(snaps).date()} to {m.valid_until.date()} (UNKNOWN afterwards).",
-           f"Snapshots with the expected size (+/-{max(2, int(0.01 * EXPECTED_SIZE[a.index]))} of {EXPECTED_SIZE[a.index]}): {int(sc['ok'].sum())} of {len(sc)}.", "",
-           "Months missing or unusable: " + (", ".join(missing[:60]) or "none"), "",
-           "Files in the archives that were not matched to nifty50/200/500 (check whether they matter): " + (", ".join(sorted(unmatched_all)[:40]) or "none"), "",
-           "Size check (periods where the member count looks wrong):", ""]
-    bad = sc[~sc["ok"]]
-    md += ["none"] if bad.empty else ["| from | members | expected |", "|---|---|---|"] + [f"| {r.start.date()} | {r.size} | {r.expected} |" for r in bad.itertuples()]
+    res["unresolved"].to_csv(out / "unresolved_names.csv", index=False)
+    res["alias_candidates"].to_csv(out / "alias_candidates.csv", index=False)
+
+    pc = rep["present_vs_current"]
+    md += [f"Log events: {rep['events']} from {rep['first_event']} to {rep['last_event']}; {rep['periods']} membership periods.", "",
+           "## Check 1: does replaying the log reproduce TODAY's official list?",
+           f"Replayed present: {pc['a']} names; official list: {pc['b']}; in common: {pc['common']} (precision {pc['precision']:.1%}, recall {pc['recall']:.1%}, Jaccard {pc['jaccard']:.1%}).",
+           f"In the log's final state but not in today's list ({len(rep['only_in_log'])} shown): {', '.join(rep['only_in_log'][:40]) or 'none'}",
+           f"In today's list but not in the log's final state: {', '.join(rep['only_in_current'][:40]) or 'none'}", "",
+           "Differences are mostly RENAMED companies (the log uses the name at the time). `alias_candidates.csv` suggests pairs; confirm each by hand, then list them in data/name_aliases.csv and re-run.", "",
+           "## Check 2: does the replay match an official snapshot?", ""]
+    md += [f"- Snapshot {k}: replay {v['a']} names vs snapshot {v['b']}; in common {v['common']}; precision {v['precision']:.1%}, recall {v['recall']:.1%}, Jaccard {v['jaccard']:.1%}" for k, v in rep["verification"].items()] or ["- No snapshot could be used for verification."]
+    md += ["", "Snapshot files: " + "; ".join(notes), "",
+           f"## Names that could not be mapped to a trading symbol: {rep['unresolved_names']}", "",
+           "These are members (since 2009) that we cannot price: delisted, merged or renamed companies. Largest by time spent as a member:", ""]
+    top = res["unresolved"].head(40)
+    md += ["| name | member-days since 2009 |", "|---|---|"] + [f"| {r.name} | {r.member_days_since_2009} |" for r in top.itertuples()]
+    md += ["", "Status: UNCONFIRMED (reconstructed from an official log; accuracy measured by the two checks above, not guaranteed)."]
     (out / "summary.md").write_text("\n".join(md), encoding="utf-8")
-    print("\n".join(md[:6]))
+    print("\n".join(md[:14]))
 
 
 if __name__ == "__main__":

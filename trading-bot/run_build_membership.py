@@ -90,7 +90,7 @@ def main():
     md += ["| name | member-days since 2009 |", "|---|---|"] + [f"| {r.name} | {r.member_days_since_2009} |" for r in top.itertuples()]
     md += ["", "Status: UNCONFIRMED (reconstructed from an official log; accuracy measured by the two checks above, not guaranteed)."]
     (out / "summary.md").write_text("\n".join(md), encoding="utf-8")
-    print("\n".join(md[:14]))
+    print("\n".join(md[:48]))
 
 
 if __name__ == "__main__":

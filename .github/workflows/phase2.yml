@@ -12,6 +12,9 @@ on:
         type: boolean
         default: true
 
+permissions:
+  contents: write
+
 defaults:
   run:
     working-directory: trading-bot
@@ -39,6 +42,11 @@ jobs:
       - name: Show summary in the run summary
         if: always()
         run: cat reports/phase2/${{ matrix.index }}/PHASE2_SUMMARY.md >> "$GITHUB_STEP_SUMMARY" || true
+      - name: Publish the report to the workflow-reports branch
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash ../.github/scripts/publish_report.sh reports/phase2/${{ matrix.index }}/PHASE2_SUMMARY.md phase2_${{ matrix.index }}.md
       - uses: actions/upload-artifact@v4
         if: always()
         with:

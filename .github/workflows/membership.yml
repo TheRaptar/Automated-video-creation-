@@ -9,6 +9,9 @@ on:
         options: [nifty500, nifty200, nifty50]
         default: nifty500
 
+permissions:
+  contents: write
+
 defaults:
   run:
     working-directory: trading-bot
@@ -28,6 +31,11 @@ jobs:
       - name: Show report in the run summary
         if: always()
         run: cat reports/membership_${{ inputs.index }}/summary.md >> "$GITHUB_STEP_SUMMARY" || true
+      - name: Publish the report to the workflow-reports branch
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash ../.github/scripts/publish_report.sh reports/membership_${{ inputs.index }}/summary.md membership_${{ inputs.index }}.md
       - uses: actions/upload-artifact@v4
         if: always()
         with:

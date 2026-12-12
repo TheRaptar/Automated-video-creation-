@@ -27,7 +27,9 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
       - name: Build membership from the official monthly archives
-        run: python run_build_membership.py --index ${{ inputs.index }}
+        run: |
+          set -o pipefail
+          python run_build_membership.py --index ${{ inputs.index }} 2>&1 | tee build.log
       - name: Show report in the run summary
         if: always()
         run: cat reports/membership_${{ inputs.index }}/summary.md >> "$GITHUB_STEP_SUMMARY" || true
@@ -36,6 +38,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash ../.github/scripts/publish_report.sh reports/membership_${{ inputs.index }}/summary.md membership_${{ inputs.index }}.md
+      - name: Publish the build log
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash ../.github/scripts/publish_report.sh build.log membership_${{ inputs.index }}_log.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:

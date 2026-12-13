@@ -21,6 +21,17 @@ PATS = ["https://www.niftyindices.com/Indices_-_Market_Capitalisation_and_Weight
         "https://archives.nseindia.com/content/indices/mcwb_{mon}{yy}.zip"]
 
 
+def verification_lines(rep: dict) -> list:
+    """Check 2 report lines. A snapshot the replay was anchored on matches by construction, so it proves nothing."""
+    lines = [f"- Snapshot {k}: replay {v['a']} names vs snapshot {v['b']}; in common {v['common']}; precision {v['precision']:.1%}, recall {v['recall']:.1%}, Jaccard {v['jaccard']:.1%}"
+             for k, v in rep["verification"].items() if not (rep["anchored"] and k == rep["anchor_date"])]
+    if lines:
+        return lines
+    if rep["anchored"] and rep["anchor_date"] in rep["verification"]:
+        return ["- NOT VERIFIED: the only snapshot is the one the replay started from. Accuracy after that date is unmeasured; a second, later official snapshot is needed."]
+    return ["- No snapshot could be used for verification."]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--index", default="nifty500", choices=list(SHEETS))
@@ -88,7 +99,7 @@ def main():
            f"In today's list but not in the log's final state: {', '.join(rep['only_in_current'][:40]) or 'none'}", "",
            "Differences are mostly RENAMED companies (the log uses the name at the time). `alias_candidates.csv` suggests pairs; confirm each by hand, then list them in data/name_aliases.csv and re-run.", "",
            "## Check 2: does the replay match an official snapshot?", ""]
-    md += [f"- Snapshot {k}: replay {v['a']} names vs snapshot {v['b']}; in common {v['common']}; precision {v['precision']:.1%}, recall {v['recall']:.1%}, Jaccard {v['jaccard']:.1%}" for k, v in rep["verification"].items()] or ["- No snapshot could be used for verification."]
+    md += verification_lines(rep)
     md += ["", "Snapshot files: " + "; ".join(notes), "",
            f"## Names that could not be mapped to a trading symbol: {rep['unresolved_names']}", "",
            "These are members (since 2009) that we cannot price: delisted, merged or renamed companies. Largest by time spent as a member:", ""]

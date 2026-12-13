@@ -4,6 +4,11 @@ name: "Phase 2: re-run all strategies on corrected data (research mode only)"
 on:
   workflow_dispatch:
     inputs:
+      index:
+        description: "Index (run nifty50 first)"
+        type: choice
+        options: [nifty50, nifty200, nifty500]
+        default: nifty50
       null_runs:
         description: "Random-selection replays for the multi-factor null test (gate 5 needs >= 1000)"
         default: "1000"
@@ -23,10 +28,6 @@ jobs:
   phase2:
     runs-on: ubuntu-latest
     timeout-minutes: 240
-    strategy:
-      fail-fast: false
-      matrix:
-        index: [nifty50, nifty200, nifty500]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -36,21 +37,21 @@ jobs:
       - run: pytest -q
       - name: Point-in-time membership (best effort)
         continue-on-error: true
-        run: python run_build_membership.py --index ${{ matrix.index }}
+        run: python run_build_membership.py --index ${{ inputs.index }}
       - name: Phase 2 run
-        run: python run_phase2.py --index ${{ matrix.index }} --null-runs ${{ inputs.null_runs }} ${{ inputs.sweep == false && '--no-sweep' || '' }}
+        run: python run_phase2.py --index ${{ inputs.index }} --null-runs ${{ inputs.null_runs }} ${{ inputs.sweep == false && '--no-sweep' || '' }}
       - name: Show summary in the run summary
         if: always()
-        run: cat reports/phase2/${{ matrix.index }}/PHASE2_SUMMARY.md >> "$GITHUB_STEP_SUMMARY" || true
+        run: cat reports/phase2/${{ inputs.index }}/PHASE2_SUMMARY.md >> "$GITHUB_STEP_SUMMARY" || true
       - name: Publish the report to the workflow-reports branch
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
-        run: bash ../.github/scripts/publish_report.sh reports/phase2/${{ matrix.index }}/PHASE2_SUMMARY.md phase2_${{ matrix.index }}.md
+        run: bash ../.github/scripts/publish_report.sh reports/phase2/${{ inputs.index }}/PHASE2_SUMMARY.md phase2_${{ inputs.index }}.md
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: phase2-${{ matrix.index }}
+          name: phase2-${{ inputs.index }}
           path: |
             trading-bot/reports/
             trading-bot/data/

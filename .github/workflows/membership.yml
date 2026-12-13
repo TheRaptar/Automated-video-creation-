@@ -38,6 +38,16 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash ../.github/scripts/publish_report.sh reports/membership_${{ inputs.index }}/summary.md membership_${{ inputs.index }}.md
+      - name: Publish the rename suggestions
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash ../.github/scripts/publish_report.sh reports/membership_${{ inputs.index }}/alias_candidates.csv membership_${{ inputs.index }}_alias_candidates.csv
+      - name: Publish the unresolved names
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash ../.github/scripts/publish_report.sh reports/membership_${{ inputs.index }}/unresolved_names.csv membership_${{ inputs.index }}_unresolved_names.csv
       - name: Publish the build log
         if: always()
         env:

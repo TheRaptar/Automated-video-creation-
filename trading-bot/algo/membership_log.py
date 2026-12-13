@@ -105,7 +105,7 @@ def alias_candidates(only_log: list, only_current: list, cutoff: float = 0.75) -
 
 
 class NameResolver:
-    """Priority: manual aliases > current official list > older official snapshots."""
+    """Priority: manual symbols > current official list > older official snapshots > NSE listed / change files."""
 
     def __init__(self):
         self.map: dict = {}
@@ -134,7 +134,8 @@ def snapshot_pairs(df: pd.DataFrame):
 
 
 def build_from_log(index: str, sheet: pd.DataFrame, current: pd.DataFrame, snapshots: list | None = None,
-                   aliases: dict | None = None, manual_symbols: pd.DataFrame | None = None, verify_date="2013-04-15", anchor=None):
+                   aliases: dict | None = None, manual_symbols: pd.DataFrame | None = None, verify_date="2013-04-15", anchor=None,
+                   official: list | None = None, rename=None):
     """
     sheet: the raw inclusion/exclusion sheet; current: today's official list (Company Name, Symbol);
     snapshots: [(date, DataFrame)] older official CSV snapshots (used for symbol mapping and for verification).
@@ -156,8 +157,10 @@ def build_from_log(index: str, sheet: pd.DataFrame, current: pd.DataFrame, snaps
     snap_sets = {}
     for d, sdf in (snapshots or []):
         pairs = snapshot_pairs(sdf)
-        res.add(pairs, f"snapshot {pd.Timestamp(d).date()}")
+        res.add([(n, rename(s, d)) for n, s in pairs] if rename else pairs, f"snapshot {pd.Timestamp(d).date()}")   # old files carry old symbols
         snap_sets[pd.Timestamp(d)] = {norm_name(n) for n, _ in pairs}
+
+    res.add(official or [], "NSE files")                     # lowest priority: fills only names nothing above resolved
 
     final = set(intervals[-1][1]) if intervals else set()
     present = compare_sets(final, cur_norm)
@@ -184,7 +187,9 @@ def build_from_log(index: str, sheet: pd.DataFrame, current: pd.DataFrame, snaps
         m.valid_until = pd.Timestamp(events["date"].max())   # the log ends here: membership afterwards is UNKNOWN, not carried forward
     sizes = [len(s) for _, s, _ in sym_intervals]
     unresolved = pd.DataFrame(sorted(unresolved_days.items(), key=lambda kv: -kv[1]), columns=["name", "member_days_since_2009"])
-    report = {"events": len(events), "first_event": str(events["date"].min().date()) if len(events) else "", "last_event": str(events["date"].max().date()) if len(events) else "",
+    member_names = set().union(*(n for _, n in intervals)) if intervals else set()
+    from_official = sorted((n, res.map[n]) for n in member_names if res.source.get(n) == "NSE files")
+    report = {"from_official": len(from_official), "events": len(events), "first_event": str(events["date"].min().date()) if len(events) else "", "last_event": str(events["date"].max().date()) if len(events) else "",
               "periods": len(intervals), "present_vs_current": {k: present[k] for k in ("a", "b", "common", "precision", "recall", "jaccard")},
               "only_in_log": present["only_a"][:60], "only_in_current": present["only_b"][:60], "verification": {
                   k: {x: v[x] for x in ("a", "b", "common", "precision", "recall", "jaccard")} for k, v in verify.items()},
@@ -192,5 +197,5 @@ def build_from_log(index: str, sheet: pd.DataFrame, current: pd.DataFrame, snaps
               "anchor_date": str(pd.Timestamp(anchor[0]).date()) if anchor is not None else "",
               "valid_until": str(m.valid_until.date()) if m.valid_until is not None else "", "size_min": min(sizes), "size_max": max(sizes),
               "size_last_resolved": sizes[-1] if sizes else 0, "name_size_last": len(intervals[-1][1]) if intervals else 0}
-    return {"membership": m, "report": report, "unresolved": unresolved,
+    return {"membership": m, "report": report, "unresolved": unresolved, "official_matches": pd.DataFrame(from_official, columns=["name", "symbol"]),
             "alias_candidates": alias_candidates(present["only_a"], present["only_b"])}

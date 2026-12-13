@@ -3,7 +3,7 @@
 # Point-in-time membership: nifty50
 
 **Anchored replay:** started from the official snapshot of 2013-04-15 (with symbols) and applied only later log events. Membership is valid from 2013-04-15 to 2020-07-31 (the log ends there); later dates are UNKNOWN and excluded from research.
-Size check: expected 50 members; the replayed index had 51 names at the end (min 40, max 50 symbols resolved per period). A large drift means exclusions under renamed companies were missed.
+Size check: expected 50 members; the replayed index had 51 names at the end (min 50, max 52 symbols resolved per period). A large drift means exclusions under renamed companies were missed.
 
 Log events: 196 from 1996-09-18 to 2020-07-31; 17 membership periods.
 
@@ -20,27 +20,11 @@ Differences are mostly RENAMED companies (the log uses the name at the time). `a
 
 Snapshot files: 2013-04: used indices_dataApr2013/cnxnifty_Apr2013.csv (50 rows; columns ['Date', 'Index Name', 'Symbol', 'Security Name', 'Industry', 'Close Price'])
 
-## Names that could not be mapped to a trading symbol: 16
+## Names that could not be mapped to a trading symbol: 0
 
 These are members (since 2009) that we cannot price: delisted, merged or renamed companies. Largest by time spent as a member:
 
 | name | member-days since 2009 |
 |---|---|
-| wipro | 4825 |
-| zee entertainment enterprises | 4468 |
-| bharti infratel | 3908 |
-| indian oil corporation | 3544 |
-| upl | 3362 |
-| britannia industries | 2816 |
-| shree cement | 2460 |
-| yes bank | 1819 |
-| vedanta | 1162 |
-| bosch | 1039 |
-| indiabulls housing finance | 910 |
-| idea cellular | 735 |
-| aurobindo pharma | 731 |
-| tata motors dvr | 546 |
-| hindustan petroleum corporation | 546 |
-| united spirits | 175 |
 
 Status: UNCONFIRMED (reconstructed from an official log; accuracy measured by the two checks above, not guaranteed).

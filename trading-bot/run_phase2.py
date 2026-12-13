@@ -113,11 +113,13 @@ def main(argv=None):
     panel.benchmark_tr = tri.reindex(panel.dates).ffill()
     cash, cst = load_cash_returns(panel.dates, manifest, fetch_cash=nse.fetch_cash_index, fetch_proxy=closer)
 
+    start = None
     if member:
         if member.valid_until is not None and member.valid_until < panel.dates[-1]:
             panel = panel.slice(end=member.valid_until)             # membership is unknown after this date: do not research beyond it
             cash = cash.reindex(panel.dates)
         panel.members = member.mask(panel.dates, panel.symbols)
+        start = member.intervals[0][0]                              # nothing is eligible before this date
         cov_df = member.coverage(set(frames))
         cov_df.to_csv(out / "membership_coverage.csv", index=False)
         recent = cov_df[pd.to_datetime(cov_df["start"]) >= pd.Timestamp("2009-01-01")]
@@ -134,7 +136,7 @@ def main(argv=None):
         extra = ["Universe = TODAY's constituents. Stocks that left the index (including delisted ones) are absent: results are SURVIVORSHIP-BIASED and flattering."]
         label = f"{a.index}, CURRENT constituents (survivorship-biased)"
     manifest.save(out / "manifest.json")
-    rows = run_universe(panel, manifest, cash, out, label, null_runs=a.null_runs, do_sweep=not a.no_sweep, extra_md="\n\n".join(extra))
+    rows = run_universe(panel, manifest, cash, out, label, null_runs=a.null_runs, do_sweep=not a.no_sweep, extra_md="\n\n".join(extra), start=start)
     print(f"\nSummary: {out}/PHASE2_SUMMARY.md")
     for r in rows:
         print(f"  {r['strategy']:20s} CAGR {r['cagr']:.1%} vs benchmark {r['bench_cagr']:.1%} | gates {r['passed']}/8 | {r['verdict']}")

@@ -1,7 +1,7 @@
 # Point-in-time membership: nifty200
 
 **Anchored replay:** started from the official snapshot of 2013-04-15 (with symbols) and applied only later log events. Membership is valid from 2013-04-15 to 2020-07-31 (the log ends there); later dates are UNKNOWN and excluded from research.
-Size check: expected 200 members; the replayed index had 208 names at the end (min 153, max 200 symbols resolved per period). A large drift means exclusions under renamed companies were missed.
+Size check: expected 200 members; the replayed index had 208 names at the end (min 156, max 200 symbols resolved per period). A large drift means exclusions under renamed companies were missed.
 
 Log events: 466 from 2011-11-22 to 2020-07-31; 34 membership periods.
 
@@ -14,55 +14,55 @@ Differences are mostly RENAMED companies (the log uses the name at the time). `a
 
 ## Check 2: does the replay match an official snapshot?
 
-- Snapshot 2013-04-15: replay 200 names vs snapshot 200; in common 200; precision 100.0%, recall 100.0%, Jaccard 100.0%
+- NOT VERIFIED: the only snapshot is the one the replay started from. Accuracy after that date is unmeasured; a second, later official snapshot is needed.
 
 Snapshot files: 2013-04: used indices_dataApr2013/cnx200_Apr2013.csv (200 rows; columns ['Date', 'Index Name', 'Symbol', 'Security Name', 'Industry', 'Close Price'])
 
-## Names that could not be mapped to a trading symbol: 100
+## Names that could not be mapped to a trading symbol: 97
 
 These are members (since 2009) that we cannot price: delisted, merged or renamed companies. Largest by time spent as a member:
 
 | name | member-days since 2009 |
 |---|---|
-| bharti infratel | 4824 |
-| indiabulls housing finance | 4772 |
-| infotech enterprises | 4642 |
-| berger paints | 4635 |
-| sks microfinance | 4467 |
-| ajanta pharmaceuticals | 4093 |
-| natco pharma | 4093 |
-| rajesh exports | 4093 |
-| coromandel international | 4082 |
-| edelweiss financial services | 3917 |
-| the ramco cements | 3907 |
-| procter and gamble hygiene and health care | 3907 |
-| jubilant life sciences | 3907 |
-| national buildings construction corporation | 3907 |
-| syngene international | 3907 |
-| aditya birla fashion and retail | 3725 |
-| alkem laboratories | 3725 |
-| idfc bank | 3725 |
-| crompton greaves consumer electricals | 3679 |
-| rbl bank | 3610 |
-| balkrishna industries | 3547 |
-| manappuram finance | 3543 |
-| icici prudential life insurance company | 3543 |
-| endurance technologies | 3543 |
-| mahanagar gas | 3487 |
-| pnb housing finance | 3487 |
-| mangalore refinery and petrochemicals | 3361 |
-| housing and urban development corporation | 3330 |
-| quess corp | 3270 |
-| v guard industries | 3232 |
-| pfizer | 3179 |
-| general insurance corporation of | 3176 |
-| indiabulls ventures | 3176 |
-| godrej agrovet | 3176 |
-| future retail | 3119 |
-| dalmia bharat | 3000 |
-| l and t technology services | 2997 |
-| bandhan bank | 2997 |
-| escorts | 2997 |
-| larsen and toubro infotech | 2997 |
+| infotech enterprises | 4643 |
+| berger paints | 4636 |
+| sks microfinance | 4468 |
+| ajanta pharmaceuticals | 4094 |
+| rajesh exports | 4094 |
+| natco pharma | 4094 |
+| coromandel international | 4083 |
+| edelweiss financial services | 3918 |
+| the ramco cements | 3908 |
+| procter and gamble hygiene and health care | 3908 |
+| syngene international | 3908 |
+| jubilant life sciences | 3908 |
+| national buildings construction corporation | 3908 |
+| idfc bank | 3726 |
+| aditya birla fashion and retail | 3726 |
+| alkem laboratories | 3726 |
+| crompton greaves consumer electricals | 3680 |
+| rbl bank | 3611 |
+| balkrishna industries | 3548 |
+| manappuram finance | 3544 |
+| icici prudential life insurance company | 3544 |
+| endurance technologies | 3544 |
+| mahanagar gas | 3488 |
+| pnb housing finance | 3488 |
+| mangalore refinery and petrochemicals | 3362 |
+| housing and urban development corporation | 3331 |
+| quess corp | 3271 |
+| v guard industries | 3233 |
+| pfizer | 3180 |
+| indiabulls ventures | 3177 |
+| general insurance corporation of | 3177 |
+| godrej agrovet | 3177 |
+| future retail | 3120 |
+| dalmia bharat | 3001 |
+| l and t technology services | 2998 |
+| hdfc standard life insurance company | 2998 |
+| bandhan bank | 2998 |
+| escorts | 2998 |
+| larsen and toubro infotech | 2998 |
+| bombay burmah trading corporation | 2907 |
 
 Status: UNCONFIRMED (reconstructed from an official log; accuracy measured by the two checks above, not guaranteed).

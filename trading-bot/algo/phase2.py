@@ -36,21 +36,24 @@ def gates_markdown(gates) -> str:
 
 
 def run_universe(panel, manifest, cash_returns, out, label, null_runs: int = 1000, do_sweep: bool = True,
-                 max_positions: int | None = None, rf: float = 0.06, extra_md: str = "", capital: float = 1_000_000) -> list:
+                 max_positions: int | None = None, rf: float = 0.06, extra_md: str = "", capital: float = 1_000_000, start=None) -> list:
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
-    cut = panel.dates[int(len(panel.dates) * 0.7)]
-    bench = bench_equity(panel, capital)
+    dates = panel.dates if start is None else panel.dates[panel.dates >= start]
+    cut = dates[int(len(dates) * 0.7)]
+    bench = bench_equity(panel, capital).loc[dates[0]:]
+    bench = bench / bench.iloc[0] * capital
     pb = performance(bench, rf)
     variants = [(n, p) for n, p in VARIANTS if not (p.get("regime") == "macro" and panel.macro is None)]
     n_variants = sum(len(list(itertools.product(*GRIDS[n].values()))) for n, _ in variants)
-    years = (panel.dates[-1] - panel.dates[0]).days / 365.25
+    years = (dates[-1] - dates[0]).days / 365.25
+    extra_md = f"Measured from {dates[0].date()} to {dates[-1].date()}; earlier prices only warm up the indicators.\n\n{extra_md}"
     rows = []
     for name, params in variants:
         tag = name + (f"_{params['regime']}" if "regime" in params else "")
         strat = STRATEGIES[name](**params)
         cfg = Config(capital=capital, max_positions=max_positions or int(strat.params().get("top_n", 10)), slippage_bps=5.0,
-                     max_adv_pct=0.02, cash_returns=cash_returns)
+                     max_adv_pct=0.02, cash_returns=cash_returns, start=dates[0])
         res = run_backtest(panel, strat, cfg)
         sw = sweep(panel, name, cfg, cut, rf, bench, base=params) if do_sweep else None
         null_p = n_null = ic_t = None
@@ -65,7 +68,7 @@ def run_universe(panel, manifest, cash_returns, out, label, null_runs: int = 100
         po, bo = performance(res.equity.loc[cut:], rf), performance(bench.loc[cut:], rf)
         rows.append({"strategy": tag, "cagr": full["cagr"], "bench_cagr": pb["cagr"], "oos_cagr": po["cagr"], "bench_oos_cagr": bo["cagr"],
                      "max_drawdown": full["max_drawdown"], "bench_max_drawdown": pb["max_drawdown"], "trades": len(res.trades),
-                     "costs_pct_year": res.total_costs / capital / years, "interest_share": res.interest / max(1.0, res.equity.iloc[-1] - capital),
+                     "costs_pct_year": res.total_costs / capital / years, "interest_share": res.interest / (res.equity.iloc[-1] - capital) if res.equity.iloc[-1] > capital else None,
                      "passed": sum(g.status == "PASS" for g in gates), "verdict": verdict(gates), "edge": edge_claim_allowed(gates),
                      "gates": {g.id: g.status for g in gates}, "null_p": null_p, "ic_t": ic_t})
     write_summary(out, label, rows, manifest, extra_md, years, n_variants)
@@ -81,7 +84,7 @@ def write_summary(out, label, rows, manifest, extra_md, years, n_variants):
     md += ["## Results versus the total-return benchmark (after costs and slippage; BEFORE tax)", "",
            "| Strategy | CAGR | Benchmark CAGR | Out-of-sample CAGR | Benchmark out-of-sample | Max drawdown | Benchmark max drawdown | Trades | Costs/yr | Cash interest share of profit | Gates passed |",
            "|---|---|---|---|---|---|---|---|---|---|---|"]
-    md += [f"| {r['strategy']} | {pc(r['cagr'])} | {pc(r['bench_cagr'])} | {pc(r['oos_cagr'])} | {pc(r['bench_oos_cagr'])} | {pc(r['max_drawdown'])} | {pc(r['bench_max_drawdown'])} | {r['trades']} | {pc(r['costs_pct_year'])} | {pc(r['interest_share'])} | {r['passed']} of 8 |" for r in rows]
+    md += [f"| {r['strategy']} | {pc(r['cagr'])} | {pc(r['bench_cagr'])} | {pc(r['oos_cagr'])} | {pc(r['bench_oos_cagr'])} | {pc(r['max_drawdown'])} | {pc(r['bench_max_drawdown'])} | {r['trades']} | {pc(r['costs_pct_year'])} | {pc(r['interest_share']) if r['interest_share'] is not None else 'n/a (no profit)'} | {r['passed']} of 8 |" for r in rows]
     md += ["", "## Gate matrix (the eight gates of RESEARCH_CHARTER.md, unchanged)", "",
            "| Strategy | " + " | ".join(f"G{i}" for i in range(1, 9)) + " | Verdict |", "|---|" + "---|" * 9]
     short = {"PASS": "PASS", "FAIL": "FAIL", "NOT_EVALUATED": "n/e"}

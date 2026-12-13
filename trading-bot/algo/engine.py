@@ -38,6 +38,7 @@ class Config:
     impact_coeff: float = 0.8
     half_spread_bps: float = 3.0
     costs: DeliveryCosts = field(default_factory=DeliveryCosts)
+    start: pd.Timestamp | None = None     # first day traded and measured; earlier rows only warm up the signals
 
 
 @dataclass
@@ -110,7 +111,8 @@ def run_backtest(panel: Panel, strategy: Strategy, cfg: Config | None = None) ->
             "net_pnl": gross - costs_paid, "return": (gross - costs_paid) / (p["entry"] * p["shares"]),
             "days_held": (dates[i] - p["entry_date"]).days, "reason": reason})
 
-    for i in range(n_days):
+    first = int(dates.searchsorted(cfg.start)) if cfg.start is not None else 0
+    for i in range(first, n_days):
         o, l, c = O[i], L[i], C[i]
         if cash_ret is not None or daily_y:
             interest = cash * (cash_ret[i] if cash_ret is not None else daily_y)
@@ -189,6 +191,6 @@ def run_backtest(panel: Panel, strategy: Strategy, cfg: Config | None = None) ->
                   "last_price": Cff[-1, j], "unrealised_pnl": (Cff[-1, j] - p["entry"]) * p["shares"]}
                  for j, p in pos.items()]
     return Result(strategy.name, strategy.params(), cfg,
-                  pd.Series(equity, index=dates, name="equity"), pd.Series(exposure, index=dates),
-                  pd.Series(npos, index=dates), pd.DataFrame(trades), pd.DataFrame(open_rows),
+                  pd.Series(equity, index=dates[first:], name="equity"), pd.Series(exposure, index=dates[first:]),
+                  pd.Series(npos, index=dates[first:]), pd.DataFrame(trades), pd.DataFrame(open_rows),
                   total_costs, min_cash, interest=total_interest)

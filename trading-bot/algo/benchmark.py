@@ -32,12 +32,14 @@ def load_benchmark_tr(price: pd.Series, index_name: str, manifest=None, fetch_tr
                          note=f"coverage {cover:.0%}; daily correlation with price index {corr:.3f}; implied dividend uplift {uplift:.2%}/yr",
                          series=tri)
         return lvl, status
+    rejected = []                                                          # why each proxy was not used, shown in the report
     for tk in (proxy_tickers if fetch_proxy is not None else ()):          # market-traded ETF whose NAV tracks the TRI (less a small fee)
         try:
             px = fetch_proxy(tk)
         except Exception:
             px = None
         if px is None or len(px) < 100:
+            rejected.append(f"{tk}: download failed or too short")
             continue
         lvl = px.reindex(px.index.union(dates)).ffill().reindex(dates)
         cover = px.reindex(dates).notna().mean()
@@ -49,6 +51,7 @@ def load_benchmark_tr(price: pd.Series, index_name: str, manifest=None, fetch_tr
                 manifest.add(label, "UNCONFIRMED", f"{tk} adjusted price (ETF proxy via Yahoo)",
                              note=f"official TRI not downloadable; ETF NAV tracks the TRI less a small fee; correlation {corr:.3f}; implied dividend uplift {uplift:.2%}/yr. {proxy_note}".strip(), series=px)
             return lvl * (price.iloc[0] / lvl.iloc[0]), "UNCONFIRMED"
+        rejected.append(f"{tk} rejected: coverage {cover:.1%}, correlation {corr:.3f}, dividend uplift {uplift:.2%}/yr")
     if price_proxy_ticker and fetch_proxy is not None:
         try:
             pp = fetch_proxy(price_proxy_ticker)
@@ -76,5 +79,5 @@ def load_benchmark_tr(price: pd.Series, index_name: str, manifest=None, fetch_tr
     ret = price.pct_change().fillna(0.0) + const_div / 252
     lvl = price.iloc[0] * (1 + ret).cumprod()
     if manifest is not None:
-        manifest.add(label, "ASSUMED", f"price index + constant {const_div:.1%} dividend yield", note="no TRI or dividend-yield data could be downloaded")
+        manifest.add(label, "ASSUMED", f"price index + constant {const_div:.1%} dividend yield", note="; ".join(["no TRI or dividend-yield data could be downloaded"] + rejected))
     return lvl, "ASSUMED"

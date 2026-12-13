@@ -48,6 +48,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash ../.github/scripts/publish_report.sh reports/membership_${{ inputs.index }}/unresolved_names.csv membership_${{ inputs.index }}_unresolved_names.csv
+      - name: Publish the official-file matches
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash ../.github/scripts/publish_report.sh reports/membership_${{ inputs.index }}/official_matches.csv membership_${{ inputs.index }}_official_matches.csv
       - name: Publish the build log
         if: always()
         env:

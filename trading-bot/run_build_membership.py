@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from algo import nse
+from algo import nse, official_names
 from algo.membership_log import build_from_log, norm_name
 from algo.universe import EXPECTED_SIZE, save_membership_csv, snapshot_frames_from_zip
 
@@ -78,11 +78,19 @@ def main():
         aliases = {norm_name(o): norm_name(c) for o, c in zip(al["old_name"], al["canonical_name"])}
     if Path("data/manual_symbols.csv").exists():
         manual = pd.read_csv("data/manual_symbols.csv")
-    res = build_from_log(a.index, sheets[SHEETS[a.index]], current, snaps, aliases, manual, anchor=snaps[0] if snaps else None)
+    files = {}
+    for key, fn in official_names.FILES.items():
+        files[key], status = nse.fetch_bytes(official_names.BASE + fn, sess)
+        notes.append(f"{fn}: {'downloaded' if files[key] else f'NOT downloaded (status {status})'}")
+    changes = official_names.parse_symbol_changes(files["symbol_changes"]) if files["symbol_changes"] else []
+    official = official_names.official_pairs(files["listed"], files["symbol_changes"], files["name_changes"])
+    res = build_from_log(a.index, sheets[SHEETS[a.index]], current, snaps, aliases, manual, anchor=snaps[0] if snaps else None,
+                         official=official, rename=lambda s, d: official_names.latest_symbol(s, changes, d))
     rep, m = res["report"], res["membership"]
     Path("data").mkdir(exist_ok=True)
     save_membership_csv(m, f"data/membership_{a.index}.csv")
     res["unresolved"].to_csv(out / "unresolved_names.csv", index=False)
+    res["official_matches"].to_csv(out / "official_matches.csv", index=False)
     res["alias_candidates"].to_csv(out / "alias_candidates.csv", index=False)
 
     pc = rep["present_vs_current"]
@@ -92,6 +100,7 @@ def main():
                f"Membership is valid from {rep['anchor_date']} to {rep['valid_until']} (the log ends there); later dates are UNKNOWN and excluded from research.",
                f"Size check: expected {exp} members; the replayed index had {rep['name_size_last']} names at the end (min {rep['size_min']}, max {rep['size_max']} symbols resolved per period). "
                "A large drift means exclusions under renamed companies were missed.", ""]
+    md += [f"Names mapped using NSE's listed-company and change files (exact name match only): {rep['from_official']} (see official_matches.csv); {len(official)} usable names in those files; {len(changes)} symbol changes read.", ""]
     md += [f"Log events: {rep['events']} from {rep['first_event']} to {rep['last_event']}; {rep['periods']} membership periods.", "",
            "## Check 1: does replaying the log reproduce TODAY's official list?",
            f"Replayed present: {pc['a']} names; official list: {pc['b']}; in common: {pc['common']} (precision {pc['precision']:.1%}, recall {pc['recall']:.1%}, Jaccard {pc['jaccard']:.1%}).",

@@ -57,8 +57,10 @@ Each row is a real attempt to fetch a free data source. FAIL means the source co
 | Inclusion/exclusion log, sheet 'Nifty CPSE' | OK | 24 rows, columns ['Index Name', 'Event Date', 'Scrip Name', 'Description'] |
 | Inclusion/exclusion log, sheet 'Nifty Growth Sectors 15' | OK | 50 rows, columns ['Index Name', 'Event Date', 'Scrip Name', 'Description'] |
 | Inclusion/exclusion log, sheet 'Nifty50 Value 20' | OK | 28 rows, columns ['Index Name', 'Event Date', 'Scrip Name', 'Description'] |
-| Yahoo: index and ETF proxies (ticker, rows, first, last) | OK | NIFTYBEES.NS: 4420 rows 2009-01-02..2026-12-09; LIQUIDBEES.NS: 4420 rows 2009-01-02..2026-12-09; JUNIORBEES.NS: 4420 rows 2009-01-02..2026-12-09; MONIFTY500.NS: 786 rows 2023-09-29..2026-12-09; ^NSEI: 4719 rows 2007-09-17..2026-12-11; ^CRSLDX: 5216 rows 2005-09-26..2026-12-11; ^CNX200: 5656 rows 2004-01-01..2026-12-11; ^CNX100: 5173 rows 2005-11-30..2026-12-11; ^NSEBANK: 4734 rows 2007-09-17..2026-12-11 |
-| Yahoo: history for delisted / merged / renamed / demerged names | OK | 8 of 18 have history. With data (rows, last date): [('YESBANK', 5284, '2026-12-11'), ('ZEEL', 6067, '2026-12-11'), ('VEDL', 7766, '2026-12-11'), ('IOC', 7688, '2026-12-11'), ('GAIL', 7436, '2026-12-11'), ('BHEL', 7763, '2026-12-11'), ('UPL', 6069, '2026-12-11'), ('RCOM', 6036, '2026-12-11')]. Without: ['HDFC', 'DHFL', 'LAKSHVILAS', 'JPASSOCIAT', 'RELCAPITAL', 'TATAMOTORS', 'MINDTREE', 'LTI', 'IBULHSGFIN', 'AMTEKAUTO'] |
+| Yahoo: index and ETF proxies (ticker, rows, first, last) | OK | NIFTYBEES.NS: 4422 rows 2009-01-02..2026-12-11; LIQUIDBEES.NS: 4422 rows 2009-01-02..2026-12-11; JUNIORBEES.NS: 4422 rows 2009-01-02..2026-12-11; MONIFTY500.NS: 788 rows 2023-09-29..2026-12-11; ^NSEI: 4719 rows 2007-09-17..2026-12-11; ^CRSLDX: 5216 rows 2005-09-26..2026-12-11; ^CNX200: 5656 rows 2004-01-01..2026-12-11; ^CNX100: 5173 rows 2005-11-30..2026-12-11; ^NSEBANK: 4734 rows 2007-09-17..2026-12-11 |
+| Yahoo: history for delisted / merged / renamed / demerged names | OK | 8 of 18 have history. With data (rows, last date): [('YESBANK', 5284, '2026-12-11'), ('ZEEL', 6068, '2026-12-11'), ('VEDL', 7766, '2026-12-11'), ('IOC', 7688, '2026-12-11'), ('GAIL', 7436, '2026-12-11'), ('BHEL', 7763, '2026-12-11'), ('UPL', 6069, '2026-12-11'), ('RCOM', 6037, '2026-12-11')]. Without: ['HDFC', 'DHFL', 'LAKSHVILAS', 'JPASSOCIAT', 'RELCAPITAL', 'TATAMOTORS', 'MINDTREE', 'LTI', 'IBULHSGFIN', 'AMTEKAUTO'] |
+| Price check: NIFTYBEES.NS | OK | 4221 rows; 14 daily moves above 5.0%; correlation with ^NSEI 0.062 (without those days 0.950) |
+| Price check: LIQUIDBEES.NS | OK | 4221 rows; 7 daily moves above 0.5%; correlation with ^NSEI 0.027 (without those days 0.026) |
 
 ## Previews
 
@@ -431,4 +433,38 @@ Each row is a real attempt to fetch a free data source. FAIL means the source co
 3  Nifty50 Value 20 2015-03-27          HCL Technologies Ltd.  Inclusion into Index
 4  Nifty50 Value 20 2015-12-07       Mahindra & Mahindra Ltd.  Exclusion from Index
 5  Nifty50 Value 20 2015-12-07                      NMDC Ltd.  Exclusion from Index
+```
+**Price check: NIFTYBEES.NS**
+```
+                                Close   Adj Close    Volume    move  index_move
+Date                                                                           
+2010-02-05 00:00:00+05:30   54.500000   54.500000     11120  0.1077     -0.0261
+2010-02-08 00:00:00+05:30   48.205002   48.205002      7000 -0.1155      0.0088
+2010-10-06 00:00:00+05:30   52.500000   52.500000      2470 -0.1546      0.0066
+2010-10-07 00:00:00+05:30   61.619999   61.619999     10390  0.1737     -0.0107
+2015-08-24 00:00:00+05:30   79.339996   79.339996   4685560 -0.0576     -0.0592
+2019-09-20 00:00:00+05:30  119.546997  119.546997   4017110  0.0531      0.0532
+2019-12-19 00:00:00+05:30   13.020000   13.020000   2715930 -0.8993      0.0031
+2019-12-23 00:00:00+05:30  129.929993  129.929993    318322  8.9685     -0.0007
+2020-03-12 00:00:00+05:30  102.989998  102.989998  10397243 -0.0747     -0.0830
+2020-03-19 00:00:00+05:30   89.470001   89.470001   9073817 -0.0688     -0.0242
+2020-03-23 00:00:00+05:30   83.519997   83.519997   8143705 -0.1016     -0.1298
+2020-04-07 00:00:00+05:30   92.410004   92.410004   4840105  0.0672      0.0876
+```
+**Price check: LIQUIDBEES.NS**
+```
+                                Close   Adj Close   Volume    move  index_move
+Date                                                                          
+2013-03-28 00:00:00+05:30  1000.00000  598.028198        0  0.0048      0.0073
+2013-08-30 00:00:00+05:30   999.98999  611.892944        0  0.0058      0.0116
+2013-10-31 00:00:00+05:30  1000.00000  616.102661        0  0.0055      0.0076
+2013-12-31 00:00:00+05:30  1000.00000  622.231445        0  0.0051      0.0021
+2014-01-31 00:00:00+05:30  1000.00000  625.346008        0  0.0050      0.0026
+2014-03-31 00:00:00+05:30   999.98999  631.454834        0  0.0052      0.0012
+2014-05-30 00:00:00+05:30  1000.00000  637.660645        0  0.0050     -0.0008
+2014-06-30 00:00:00+05:30  1000.00000  640.810364        0  0.0049      0.0137
+2014-07-31 00:00:00+05:30   999.98999  644.169556        0  0.0052     -0.0090
+2014-08-28 00:00:00+05:30  1000.00000  647.360901        0  0.0050      0.0023
+2023-05-31 00:00:00+05:30  1000.00000  898.132874  1789706  0.0053     -0.0053
+2025-01-31 00:00:00+05:30  1000.00000  972.498901  2913028  0.0050      0.0111
 ```

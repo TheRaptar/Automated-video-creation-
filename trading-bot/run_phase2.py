@@ -104,8 +104,9 @@ def main(argv=None):
     if a.index == "nifty50":
         tri, st = load_benchmark_tr(panel.benchmark.dropna(), idx_name, manifest, fetch_proxy=closer, proxy_tickers=("NIFTYBEES.NS",))
     else:
-        tri, st = load_benchmark_tr(panel.benchmark.dropna(), idx_name, manifest, fetch_proxy=closer, price_proxy_ticker="^CRSLDX", same_index=False,
-                                    proxy_note="Nifty 500 price index used as the proxy.")
+        ptk = "^CNX200" if a.index == "nifty200" else "^CRSLDX"
+        tri, st = load_benchmark_tr(panel.benchmark.dropna(), idx_name, manifest, fetch_proxy=closer, price_proxy_ticker=ptk, same_index=False,
+                                    proxy_note=f"{ptk} price index used as the proxy.")
         if st == "ASSUMED":
             tri, st = load_benchmark_tr(panel.benchmark.dropna(), idx_name, manifest, fetch_proxy=closer, proxy_tickers=("NIFTYBEES.NS",),
                                         proxy_note=f"MISMATCH: the Nifty 50 ETF is the benchmark for a {idx_name} universe.")
@@ -113,6 +114,9 @@ def main(argv=None):
     cash, cst = load_cash_returns(panel.dates, manifest, fetch_cash=nse.fetch_cash_index, fetch_proxy=closer)
 
     if member:
+        if member.valid_until is not None and member.valid_until < panel.dates[-1]:
+            panel = panel.slice(end=member.valid_until)             # membership is unknown after this date: do not research beyond it
+            cash = cash.reindex(panel.dates)
         panel.members = member.mask(panel.dates, panel.symbols)
         cov_df = member.coverage(set(frames))
         cov_df.to_csv(out / "membership_coverage.csv", index=False)

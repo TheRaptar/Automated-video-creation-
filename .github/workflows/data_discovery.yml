@@ -4,6 +4,9 @@ name: "Phase 2: data discovery (what do the free sources really return?)"
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 defaults:
   run:
     working-directory: trading-bot
@@ -23,6 +26,11 @@ jobs:
       - name: Show report in the run summary
         if: always()
         run: cat reports/discovery/summary.md >> "$GITHUB_STEP_SUMMARY" || true
+      - name: Publish the report to the workflow-reports branch
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash ../.github/scripts/publish_report.sh reports/discovery/summary.md discovery.md
       - uses: actions/upload-artifact@v4
         if: always()
         with:

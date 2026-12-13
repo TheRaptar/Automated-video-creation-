@@ -76,3 +76,16 @@ def test_month_suffix_filenames_are_recognised():
     assert index_key_from_filename("indices_dataApr2013/cnx200_Apr2013.csv") == "nifty200"
     assert index_key_from_filename("cnxnifty_Apr2013.csv") == "nifty50" and index_key_from_filename("NIFTY_500_Mar2019.pdf") == "nifty500"
     assert index_key_from_filename("cnxauto_Apr2013.csv") is None and index_key_from_filename("NIFTY_Midcap_50_Mar2019.pdf") is None
+
+
+def test_anchored_replay_starts_from_the_snapshot_and_stops_where_the_log_ends():
+    s = pd.DataFrame({"Index Name": ["Nifty 50"] * 3, "Event Date": ["01-06-2014", "01-06-2014", "31-07-2020"], "Scrip Name": ["Delta Ltd.", "Beta Ltd.", "Gamma & Co. Ltd."],
+                      "Description": ["Inclusion into Index", "Exclusion from Index", "Exclusion from Index"]})
+    snap = pd.DataFrame({"Company Name": ["Beta Ltd.", "Gamma & Co. Ltd."], "Symbol": ["BETA", "GAMMA"]})
+    cur = pd.DataFrame({"Company Name": ["Delta Ltd."], "Symbol": ["DELTA"]})
+    out = build_from_log("nifty50", s, cur, snapshots=[("2013-04-15", snap)], anchor=("2013-04-15", snap))
+    m, rep = out["membership"], out["report"]
+    assert m.members_on("2013-06-01") == {"BETA", "GAMMA"} and m.members_on("2015-01-01") == {"GAMMA", "DELTA"} and m.members_on("2020-08-01") == frozenset({"DELTA"})
+    assert m.members_on("2013-01-01") == frozenset()                       # before the anchor: unknown
+    assert rep["anchored"] and rep["valid_until"] == "2020-07-31" and m.valid_until == pd.Timestamp("2020-07-31")
+    assert m.mask(pd.bdate_range("2020-07-29", "2020-08-04"), ["DELTA"]).loc["2020-08-03", "DELTA"] == False     # nothing eligible after the log ends

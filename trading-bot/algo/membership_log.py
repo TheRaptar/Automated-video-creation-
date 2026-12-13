@@ -57,9 +57,10 @@ def apply_aliases(events: pd.DataFrame, aliases: dict) -> pd.DataFrame:
     return ev
 
 
-def forward_intervals(events: pd.DataFrame) -> list:
-    """Replay the log from the start: [(date, frozenset of normalised names)]; exclusions are applied before inclusions per date."""
-    state, out = set(), []
+def forward_intervals(events: pd.DataFrame, start_state=frozenset(), start_date=None) -> list:
+    """Replay the log: [(date, frozenset of normalised names)]; exclusions are applied before inclusions per date.
+    With start_state/start_date the replay is ANCHORED at a known official snapshot instead of starting from an empty index."""
+    state, out = set(start_state), ([(pd.Timestamp(start_date), frozenset(start_state))] if start_date is not None else [])
     for d, g in events.groupby("date", sort=True):
         for r in g[g.action == "EXCLUDE"].itertuples():
             state.discard(r.norm)
@@ -133,14 +134,19 @@ def snapshot_pairs(df: pd.DataFrame):
 
 
 def build_from_log(index: str, sheet: pd.DataFrame, current: pd.DataFrame, snapshots: list | None = None,
-                   aliases: dict | None = None, manual_symbols: pd.DataFrame | None = None, verify_date="2013-04-15"):
+                   aliases: dict | None = None, manual_symbols: pd.DataFrame | None = None, verify_date="2013-04-15", anchor=None):
     """
     sheet: the raw inclusion/exclusion sheet; current: today's official list (Company Name, Symbol);
     snapshots: [(date, DataFrame)] older official CSV snapshots (used for symbol mapping and for verification).
     Returns dict(membership, report, unresolved, alias_candidates).
     """
     events = apply_aliases(parse_log_sheet(sheet), aliases or {})
-    intervals = forward_intervals(events)
+    if anchor is not None:                                   # (date, snapshot DataFrame): start from an official snapshot
+        a_date, a_df = pd.Timestamp(anchor[0]), anchor[1]
+        a_state = frozenset(norm_name(n) for n, _ in snapshot_pairs(a_df))
+        intervals = forward_intervals(events[events["date"] > a_date], a_state, a_date)
+    else:
+        intervals = forward_intervals(events)
     cur_pairs = list(zip(current["Company Name"], current["Symbol"]))
     cur_norm = {norm_name(n) for n, _ in cur_pairs}
     res = NameResolver()
@@ -170,15 +176,21 @@ def build_from_log(index: str, sheet: pd.DataFrame, current: pd.DataFrame, snaps
             elif end.year >= 2009:
                 unresolved_days[n] = unresolved_days.get(n, 0) + max(0, (end - max(start, pd.Timestamp("2009-01-01"))).days)
         sym_intervals.append((start, frozenset(syms), "RECONSTRUCTED"))
-    # today's official list overrides the last replayed state (the present is known exactly)
-    cur_syms = frozenset(str(s).strip().upper() for s in current["Symbol"])
-    sym_intervals.append((pd.Timestamp.today().normalize(), cur_syms, "SNAPSHOT"))
+    if anchor is None:                                       # today's official list overrides the last replayed state
+        cur_syms = frozenset(str(s).strip().upper() for s in current["Symbol"])
+        sym_intervals.append((pd.Timestamp.today().normalize(), cur_syms, "SNAPSHOT"))
     m = Membership(index, sym_intervals)
+    if anchor is not None:
+        m.valid_until = pd.Timestamp(events["date"].max())   # the log ends here: membership afterwards is UNKNOWN, not carried forward
+    sizes = [len(s) for _, s, _ in sym_intervals]
     unresolved = pd.DataFrame(sorted(unresolved_days.items(), key=lambda kv: -kv[1]), columns=["name", "member_days_since_2009"])
     report = {"events": len(events), "first_event": str(events["date"].min().date()) if len(events) else "", "last_event": str(events["date"].max().date()) if len(events) else "",
               "periods": len(intervals), "present_vs_current": {k: present[k] for k in ("a", "b", "common", "precision", "recall", "jaccard")},
               "only_in_log": present["only_a"][:60], "only_in_current": present["only_b"][:60], "verification": {
                   k: {x: v[x] for x in ("a", "b", "common", "precision", "recall", "jaccard")} for k, v in verify.items()},
-              "unresolved_names": len(unresolved_days)}
+              "unresolved_names": len(unresolved_days), "anchored": anchor is not None,
+              "anchor_date": str(pd.Timestamp(anchor[0]).date()) if anchor is not None else "",
+              "valid_until": str(m.valid_until.date()) if m.valid_until is not None else "", "size_min": min(sizes), "size_max": max(sizes),
+              "size_last_resolved": sizes[-1] if sizes else 0, "name_size_last": len(intervals[-1][1]) if intervals else 0}
     return {"membership": m, "report": report, "unresolved": unresolved,
             "alias_candidates": alias_candidates(present["only_a"], present["only_b"])}

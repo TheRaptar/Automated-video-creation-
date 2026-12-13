@@ -13,12 +13,23 @@ import pandas as pd
 
 from algo import nse
 from algo.membership_log import build_from_log, norm_name
-from algo.universe import save_membership_csv, snapshot_frames_from_zip
+from algo.universe import EXPECTED_SIZE, save_membership_csv, snapshot_frames_from_zip
 
 SHEETS = {"nifty50": "Nifty 50", "nifty200": "Nifty 200", "nifty500": "Nifty 500"}
 LOG_URL = "https://archives.nseindia.com/content/indices/IndexInclExcl.xls"
 PATS = ["https://www.niftyindices.com/Indices_-_Market_Capitalisation_and_Weightage/indices_data{Mon}{Y}.zip",
         "https://archives.nseindia.com/content/indices/mcwb_{mon}{yy}.zip"]
+
+
+def verification_lines(rep: dict) -> list:
+    """Check 2 report lines. A snapshot the replay was anchored on matches by construction, so it proves nothing."""
+    lines = [f"- Snapshot {k}: replay {v['a']} names vs snapshot {v['b']}; in common {v['common']}; precision {v['precision']:.1%}, recall {v['recall']:.1%}, Jaccard {v['jaccard']:.1%}"
+             for k, v in rep["verification"].items() if not (rep["anchored"] and k == rep["anchor_date"])]
+    if lines:
+        return lines
+    if rep["anchored"] and rep["anchor_date"] in rep["verification"]:
+        return ["- NOT VERIFIED: the only snapshot is the one the replay started from. Accuracy after that date is unmeasured; a second, later official snapshot is needed."]
+    return ["- No snapshot could be used for verification."]
 
 
 def main():
@@ -67,7 +78,7 @@ def main():
         aliases = {norm_name(o): norm_name(c) for o, c in zip(al["old_name"], al["canonical_name"])}
     if Path("data/manual_symbols.csv").exists():
         manual = pd.read_csv("data/manual_symbols.csv")
-    res = build_from_log(a.index, sheets[SHEETS[a.index]], current, snaps, aliases, manual)
+    res = build_from_log(a.index, sheets[SHEETS[a.index]], current, snaps, aliases, manual, anchor=snaps[0] if snaps else None)
     rep, m = res["report"], res["membership"]
     Path("data").mkdir(exist_ok=True)
     save_membership_csv(m, f"data/membership_{a.index}.csv")
@@ -75,6 +86,12 @@ def main():
     res["alias_candidates"].to_csv(out / "alias_candidates.csv", index=False)
 
     pc = rep["present_vs_current"]
+    if rep["anchored"]:
+        exp = EXPECTED_SIZE[a.index]
+        md += [f"**Anchored replay:** started from the official snapshot of {rep['anchor_date']} (with symbols) and applied only later log events. "
+               f"Membership is valid from {rep['anchor_date']} to {rep['valid_until']} (the log ends there); later dates are UNKNOWN and excluded from research.",
+               f"Size check: expected {exp} members; the replayed index had {rep['name_size_last']} names at the end (min {rep['size_min']}, max {rep['size_max']} symbols resolved per period). "
+               "A large drift means exclusions under renamed companies were missed.", ""]
     md += [f"Log events: {rep['events']} from {rep['first_event']} to {rep['last_event']}; {rep['periods']} membership periods.", "",
            "## Check 1: does replaying the log reproduce TODAY's official list?",
            f"Replayed present: {pc['a']} names; official list: {pc['b']}; in common: {pc['common']} (precision {pc['precision']:.1%}, recall {pc['recall']:.1%}, Jaccard {pc['jaccard']:.1%}).",
@@ -82,7 +99,7 @@ def main():
            f"In today's list but not in the log's final state: {', '.join(rep['only_in_current'][:40]) or 'none'}", "",
            "Differences are mostly RENAMED companies (the log uses the name at the time). `alias_candidates.csv` suggests pairs; confirm each by hand, then list them in data/name_aliases.csv and re-run.", "",
            "## Check 2: does the replay match an official snapshot?", ""]
-    md += [f"- Snapshot {k}: replay {v['a']} names vs snapshot {v['b']}; in common {v['common']}; precision {v['precision']:.1%}, recall {v['recall']:.1%}, Jaccard {v['jaccard']:.1%}" for k, v in rep["verification"].items()] or ["- No snapshot could be used for verification."]
+    md += verification_lines(rep)
     md += ["", "Snapshot files: " + "; ".join(notes), "",
            f"## Names that could not be mapped to a trading symbol: {rep['unresolved_names']}", "",
            "These are members (since 2009) that we cannot price: delisted, merged or renamed companies. Largest by time spent as a member:", ""]
@@ -90,7 +107,7 @@ def main():
     md += ["| name | member-days since 2009 |", "|---|---|"] + [f"| {r.name} | {r.member_days_since_2009} |" for r in top.itertuples()]
     md += ["", "Status: UNCONFIRMED (reconstructed from an official log; accuracy measured by the two checks above, not guaranteed)."]
     (out / "summary.md").write_text("\n".join(md), encoding="utf-8")
-    print("\n".join(md[:14]))
+    print("\n".join(md[:56]))
 
 
 if __name__ == "__main__":

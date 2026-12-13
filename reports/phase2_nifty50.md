@@ -11,7 +11,7 @@ History used: 7.3 years. Strategy variants counted for multiple-testing adjustme
 | daily prices nifty50 (Yahoo, adjusted) | **INCOMPLETE** | Yahoo Finance via yfinance | - | 73 symbols used; 7 excluded (confirmed unadjusted splits only); 4 flagged for manual review but kept ['NESTLEIND', 'PNB', 'VEDL', 'YESBANK']; 96% of today's list available; 86% clean; not reconciled with NSE |
 | price history of delisted / merged stocks | **UNAVAILABLE** | none free | - | stocks that no longer trade are mostly absent from Yahoo; the coverage figures below show how much is missing |
 | macro series (India VIX, USDINR, Brent, US10Y) | **UNCONFIRMED** | Yahoo Finance | - |  |
-| NIFTY 50 total return index | **ASSUMED** | price index + constant 1.3% dividend yield | - | no TRI or dividend-yield data could be downloaded; NIFTYBEES.NS rejected: coverage 99.9%, correlation 0.062, dividend uplift 0.74%/yr |
+| NIFTY 50 total return index | **ASSUMED** | price index + constant 1.3% dividend yield | - | no TRI or dividend-yield data could be downloaded; NIFTYBEES.NS rejected: coverage 99.8%, correlation 0.942, dividend uplift 0.74%/yr; 5 bad price days dropped (more than 5% off the usual ETF/index ratio) |
 | cash returns (overnight rate) | **UNCONFIRMED** | LIQUIDBEES.NS adjusted price (liquid-ETF proxy via Yahoo) | 2009-11-09 to 2026-12-11 (4,217 rows) | official overnight-rate index could not be downloaded; the ETF tracks it less a small fee |
 | point-in-time membership nifty50 | **UNCONFIRMED** | NSE inclusion/exclusion log replayed forward (run_build_membership.py) | - | accuracy checks against today's list and an official snapshot are in reports/membership_*/summary.md |
 
@@ -32,8 +32,8 @@ Share of the earliest 2009-era members still in the index today: 56% (so a 'curr
 | Strategy | CAGR | Benchmark CAGR | Out-of-sample CAGR | Benchmark out-of-sample | Max drawdown | Benchmark max drawdown | Trades | Costs/yr | Cash interest share of profit | Gates passed |
 |---|---|---|---|---|---|---|---|---|---|---|
 | momentum | 0.7% | 11.3% | 2.1% | 3.6% | -27.7% | -38.3% | 642 | 2.1% | 417.6% | 0 of 8 |
-| donchian | -1.6% | 11.3% | -2.4% | 3.6% | -33.3% | -38.3% | 717 | 2.2% | n/a (no profit) | 0 of 8 |
-| rsi2 | 0.0% | 11.3% | -4.8% | 3.6% | -16.2% | -38.3% | 1485 | 5.2% | 82153.6% | 0 of 8 |
+| donchian | -1.6% | 11.3% | -2.4% | 3.6% | -33.2% | -38.3% | 718 | 2.3% | n/a (no profit) | 0 of 8 |
+| rsi2 | 0.0% | 11.3% | -4.8% | 3.6% | -16.2% | -38.3% | 1485 | 5.2% | 82127.7% | 0 of 8 |
 | multifactor_trend | 5.2% | 11.3% | -2.2% | 3.6% | -19.5% | -38.3% | 396 | 1.1% | 28.0% | 0 of 8 |
 | multifactor_macro | 6.3% | 11.3% | 2.0% | 3.6% | -19.9% | -38.3% | 392 | 1.1% | 30.5% | 0 of 8 |
 

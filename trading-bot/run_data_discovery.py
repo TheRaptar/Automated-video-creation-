@@ -121,6 +121,20 @@ def main():
     except Exception as e:
         rec("Yahoo delisted-name probe", False, f"{type(e).__name__}: {e}")
 
+    try:                                                   # are the ETF proxies' daily prices sound? show the biggest moves
+        import yfinance as yf
+        nifty = yf.Ticker("^NSEI").history(start="2009-11-01", auto_adjust=True)["Close"].pct_change()
+        for tk, limit in (("NIFTYBEES.NS", 0.05), ("LIQUIDBEES.NS", 0.005)):
+            h = yf.Ticker(tk).history(start="2009-11-01", auto_adjust=False)
+            r = h["Adj Close"].pct_change()
+            big = r[r.abs() > limit]
+            worst = r.abs().sort_values(ascending=False).dropna().head(12).index
+            table = h.loc[worst, ["Close", "Adj Close", "Volume"]].assign(move=r.loc[worst].round(4), index_move=nifty.reindex(worst).round(4))
+            rec(f"Price check: {tk}", len(h) > 0, f"{len(h)} rows; {len(big)} daily moves above {limit:.1%}; correlation with ^NSEI {r.corr(nifty):.3f} "
+                f"(without those days {r[r.abs() <= limit].corr(nifty):.3f})", preview=table.sort_index().to_string())
+    except Exception as e:
+        rec("ETF price check", False, f"{type(e).__name__}: {e}")
+
     (OUT / "discovery.json").write_text(json.dumps(results, indent=2, default=str), encoding="utf-8")
     md = ["# Data discovery report", "", "Each row is a real attempt to fetch a free data source. FAIL means the source could not be used as-is.", "",
           "| Source | Result | Detail |", "|---|---|---|"]

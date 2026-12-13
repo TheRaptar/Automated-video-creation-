@@ -41,6 +41,14 @@ def load_benchmark_tr(price: pd.Series, index_name: str, manifest=None, fetch_tr
         if px is None or len(px) < 100:
             rejected.append(f"{tk}: download failed or too short")
             continue
+        dropped = 0
+        if same_index:                                                     # an ETF tracks its index: a price far off its usual ratio is a bad print
+            ratio = (px / price.reindex(px.index)).dropna()
+            off = (ratio / ratio.rolling(21, center=True, min_periods=5).median() - 1).abs()
+            bad = off[off > 0.05].index
+            if len(bad) <= 0.01 * len(ratio):                              # many bad days = bad source; leave it for the checks to reject
+                px, dropped = px.drop(bad), len(bad)
+        cleaned = f"; {dropped} bad price days dropped (more than 5% off the usual ETF/index ratio)" if dropped else ""
         lvl = px.reindex(px.index.union(dates)).ffill().reindex(dates)
         cover = px.reindex(dates).notna().mean()
         corr = lvl.pct_change().corr(price.pct_change())
@@ -49,9 +57,9 @@ def load_benchmark_tr(price: pd.Series, index_name: str, manifest=None, fetch_tr
         if cover >= 0.97 and corr >= (0.98 if same_index else 0.95) and (not same_index or 0.0 <= uplift <= 0.05):
             if manifest is not None:
                 manifest.add(label, "UNCONFIRMED", f"{tk} adjusted price (ETF proxy via Yahoo)",
-                             note=f"official TRI not downloadable; ETF NAV tracks the TRI less a small fee; correlation {corr:.3f}; implied dividend uplift {uplift:.2%}/yr. {proxy_note}".strip(), series=px)
+                             note=f"official TRI not downloadable; ETF NAV tracks the TRI less a small fee; correlation {corr:.3f}; implied dividend uplift {uplift:.2%}/yr{cleaned}. {proxy_note}".strip(), series=px)
             return lvl * (price.iloc[0] / lvl.iloc[0]), "UNCONFIRMED"
-        rejected.append(f"{tk} rejected: coverage {cover:.1%}, correlation {corr:.3f}, dividend uplift {uplift:.2%}/yr")
+        rejected.append(f"{tk} rejected: coverage {cover:.1%}, correlation {corr:.3f}, dividend uplift {uplift:.2%}/yr{cleaned}")
     if price_proxy_ticker and fetch_proxy is not None:
         try:
             pp = fetch_proxy(price_proxy_ticker)

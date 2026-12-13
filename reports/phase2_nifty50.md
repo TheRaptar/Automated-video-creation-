@@ -1,6 +1,6 @@
 # Phase 2 summary: nifty50, point-in-time membership (partial price coverage)
 
-History used: 10.7 years. Strategy variants counted for multiple-testing adjustment: 72.
+History used: 7.3 years. Strategy variants counted for multiple-testing adjustment: 72.
 
 ## Data status
 
@@ -11,13 +11,15 @@ History used: 10.7 years. Strategy variants counted for multiple-testing adjustm
 | daily prices nifty50 (Yahoo, adjusted) | **UNCONFIRMED** | Yahoo Finance via yfinance | - | 61 symbols used; 4 excluded (confirmed unadjusted splits only); 2 flagged for manual review but kept ['NESTLEIND', 'PNB']; 96% of today's list available; 91% clean; not reconciled with NSE |
 | price history of delisted / merged stocks | **UNAVAILABLE** | none free | - | stocks that no longer trade are mostly absent from Yahoo; the coverage figures below show how much is missing |
 | macro series (India VIX, USDINR, Brent, US10Y) | **UNCONFIRMED** | Yahoo Finance | - |  |
-| NIFTY 50 total return index | **ASSUMED** | price index + constant 1.3% dividend yield | - | no TRI or dividend-yield data could be downloaded |
+| NIFTY 50 total return index | **ASSUMED** | price index + constant 1.3% dividend yield | - | no TRI or dividend-yield data could be downloaded; NIFTYBEES.NS rejected: coverage 99.9%, correlation 0.062, dividend uplift 0.74%/yr |
 | cash returns (overnight rate) | **UNCONFIRMED** | LIQUIDBEES.NS adjusted price (liquid-ETF proxy via Yahoo) | 2009-11-09 to 2026-12-11 (4,217 rows) | official overnight-rate index could not be downloaded; the ETF tracks it less a small fee |
 | point-in-time membership nifty50 | **UNCONFIRMED** | NSE inclusion/exclusion log replayed forward (run_build_membership.py) | - | accuracy checks against today's list and an official snapshot are in reports/membership_*/summary.md |
 
 Status legend: **VERIFIED** = downloaded from the primary source AND passed the automated checks; **UNCONFIRMED** = from a secondary source (e.g. Yahoo) that passed the automated checks but was not reconciled with the exchange; **ESTIMATED** = derived or approximated from other data (size of the error unknown); **ASSUMED** = a constant or rule of thumb, not data; **INCOMPLETE** = partial coverage: usable only for the stated range; **UNAVAILABLE** = could not be obtained.
 
 ## Universe and survivorship
+
+Measured from 2013-04-15 to 2020-07-31; earlier prices only warm up the indicators.
 
 Point-in-time membership replayed from NSE's official inclusion/exclusion log, with company names mapped to symbols.
 
@@ -29,11 +31,11 @@ Share of the earliest 2009-era members still in the index today: 56% (so a 'curr
 
 | Strategy | CAGR | Benchmark CAGR | Out-of-sample CAGR | Benchmark out-of-sample | Max drawdown | Benchmark max drawdown | Trades | Costs/yr | Cash interest share of profit | Gates passed |
 |---|---|---|---|---|---|---|---|---|---|---|
-| momentum | 0.2% | 9.3% | 2.4% | 6.6% | -24.3% | -38.3% | 628 | 1.3% | 1329.8% | 0 of 8 |
-| donchian | -0.5% | 9.3% | -2.7% | 6.6% | -30.7% | -38.3% | 692 | 1.5% | 14611120.1% | 0 of 8 |
-| rsi2 | 0.6% | 9.3% | -1.7% | 6.6% | -13.6% | -38.3% | 1396 | 3.4% | 370.6% | 0 of 8 |
-| multifactor_trend | 5.0% | 9.3% | 4.8% | 6.6% | -19.5% | -38.3% | 362 | 0.8% | 21.6% | 0 of 8 |
-| multifactor_macro | 5.7% | 9.3% | 7.6% | 6.6% | -19.9% | -38.3% | 365 | 0.8% | 24.3% | 0 of 8 |
+| momentum | 0.1% | 11.3% | 2.0% | 3.6% | -24.2% | -38.3% | 628 | 2.0% | 5331.5% | 0 of 8 |
+| donchian | -0.9% | 11.3% | -2.4% | 3.6% | -30.6% | -38.3% | 692 | 2.2% | n/a (no profit) | 0 of 8 |
+| rsi2 | 0.7% | 11.3% | -4.5% | 3.6% | -13.7% | -38.3% | 1396 | 4.9% | 449.0% | 0 of 8 |
+| multifactor_trend | 7.2% | 11.3% | 0.3% | 3.6% | -19.5% | -38.3% | 362 | 1.1% | 20.0% | 0 of 8 |
+| multifactor_macro | 8.3% | 11.3% | 4.6% | 3.6% | -19.9% | -38.3% | 365 | 1.1% | 23.1% | 0 of 8 |
 
 ## Gate matrix (the eight gates of RESEARCH_CHARTER.md, unchanged)
 

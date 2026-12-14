@@ -36,3 +36,11 @@ def test_bad_etf_prints_are_dropped_from_the_benchmark_proxy():
                                       fetch_proxy=lambda t: etf, proxy_tickers=("NIFTYBEES.NS",))
     assert status == "UNCONFIRMED" and "3 bad price days dropped" in m.to_markdown()
     assert level.pct_change().abs().max() < 0.05
+
+
+def test_secondary_benchmark_is_reported_against_each_strategy():
+    from algo.phase2 import secondary_markdown
+    d = pd.bdate_range("2015-01-01", periods=600)
+    nifty = pd.Series([100 * 1.0004 ** i for i in range(600)], index=d)
+    md = secondary_markdown(nifty, [{"strategy": "momentum", "cagr": 0.0, "oos_cagr": 0.0}], d[420], 0.06)
+    assert "not used by the gates" in md and "| momentum | -" in md

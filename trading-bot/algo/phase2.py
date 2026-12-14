@@ -16,6 +16,7 @@ from .alphalab import evaluate_factor, fwd_returns
 from .engine import Config, run_backtest
 from .metrics import performance
 from .montecarlo import null_test
+from .registry import is_registered
 from .report import write_report
 from .robust import sweep
 from .strategies import GRIDS, STRATEGIES
@@ -62,7 +63,8 @@ def run_universe(panel, manifest, cash_returns, out, label, null_runs: int = 100
             null_p, n_null = nt["p_sharpe"], nt["n"]
             score, _ = strat.target(panel)
             ic_t = evaluate_factor(score, fwd_returns(panel, 21), 21, cut)["ic_all"]["t"]
-        gates = evaluate_gates(res, bench, panel.benchmark, cfg, cut, sw, null_p, n_null or 0, ic_t, n_variants, False, 0.0, None, rf)
+        gates = evaluate_gates(res, bench, panel.benchmark, cfg, cut, sw, null_p, n_null or 0, ic_t, n_variants,
+                               is_registered(name, strat.params()), 0.0, None, rf)
         full, _, _ = write_report(out / tag, res, panel, cut, rf, sw, label, len(panel.symbols), manifest.to_markdown())
         (out / tag / "gates.md").write_text(f"# Acceptance gates: {tag}\n\n**{verdict(gates)}**\n\n" + gates_markdown(gates), encoding="utf-8")
         po, bo = performance(res.equity.loc[cut:], rf), performance(bench.loc[cut:], rf)

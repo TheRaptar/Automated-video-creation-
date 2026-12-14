@@ -12,6 +12,7 @@ History used: 7.4 years. Strategy variants counted for multiple-testing adjustme
 | price history of delisted / merged stocks | **UNAVAILABLE** | none free | - | stocks that no longer trade are mostly absent from Yahoo; the coverage figures below show how much is missing |
 | macro series (India VIX, USDINR, Brent, US10Y) | **UNCONFIRMED** | Yahoo Finance | - |  |
 | NIFTY 500 total return index | **ESTIMATED** | ^CRSLDX price index + constant 1.3% dividend yield | 2009-11-09 to 2026-12-11 (4,207 rows) | official TRI not downloadable; dividends are an assumption. ^CRSLDX price index used as the proxy. |
+| NIFTY 50 total return index | **ASSUMED** | price index + constant 1.3% dividend yield | - | no TRI or dividend-yield data could be downloaded; NIFTYBEES.NS rejected: coverage 99.9%, correlation 0.943, dividend uplift 0.74%/yr; 5 bad price days dropped (more than 5% off the usual ETF/index ratio) |
 | cash returns (overnight rate) | **UNCONFIRMED** | LIQUIDBEES.NS adjusted price (liquid-ETF proxy via Yahoo) | 2009-11-09 to 2026-12-11 (4,217 rows) | official overnight-rate index could not be downloaded; the ETF tracks it less a small fee |
 | point-in-time membership nifty500 | **UNCONFIRMED** | NSE inclusion/exclusion log replayed forward (run_build_membership.py) | - | accuracy checks against today's list and an official snapshot are in reports/membership_*/summary.md |
 
@@ -26,6 +27,18 @@ Point-in-time membership replayed from NSE's official inclusion/exclusion log, w
 Since 2009, on average 86% of each period's members have prices (lowest 78%). The missing ones are delisted, merged, renamed or absent from Yahoo: survivorship bias is REDUCED but NOT removed.
 
 Share of the earliest 2009-era members still in the index today: 47% (so a 'current members' universe would have missed the rest).
+
+### Secondary benchmark: Nifty 50 (reported only, not used by the gates)
+
+Nifty 50: 11.6% a year, later period 4.2%, worst fall -38.3%.
+
+| Strategy | CAGR minus Nifty 50 | Later period minus Nifty 50 |
+|---|---|---|
+| momentum | -5.4 points | -4.9 points |
+| donchian | -1.3 points | -6.4 points |
+| rsi2 | -1.2 points | -6.3 points |
+| multifactor_trend | +1.2 points | +3.6 points |
+| multifactor_macro | +1.8 points | +9.1 points |
 
 ## Results versus the total-return benchmark (after costs and slippage; BEFORE tax)
 

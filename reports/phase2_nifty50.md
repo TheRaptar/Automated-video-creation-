@@ -11,8 +11,8 @@ History used: 7.3 years. Strategy variants counted for multiple-testing adjustme
 | daily prices nifty50 (Yahoo, adjusted) | **INCOMPLETE** | Yahoo Finance via yfinance | - | 73 symbols used; 7 excluded (confirmed unadjusted splits only); 4 flagged for manual review but kept ['NESTLEIND', 'PNB', 'VEDL', 'YESBANK']; 96% of today's list available; 86% clean; not reconciled with NSE |
 | price history of delisted / merged stocks | **UNAVAILABLE** | none free | - | stocks that no longer trade are mostly absent from Yahoo; the coverage figures below show how much is missing |
 | macro series (India VIX, USDINR, Brent, US10Y) | **UNCONFIRMED** | Yahoo Finance | - |  |
-| NIFTY 50 total return index | **ASSUMED** | price index + constant 1.3% dividend yield | - | no TRI or dividend-yield data could be downloaded; NIFTYBEES.NS rejected: coverage 99.8%, correlation 0.942, dividend uplift 0.74%/yr; 5 bad price days dropped (more than 5% off the usual ETF/index ratio) |
-| cash returns (overnight rate) | **UNCONFIRMED** | LIQUIDBEES.NS adjusted price (liquid-ETF proxy via Yahoo) | 2009-11-09 to 2026-12-11 (4,217 rows) | official overnight-rate index could not be downloaded; the ETF tracks it less a small fee |
+| NIFTY 50 total return index | **ASSUMED** | price index + constant 1.3% dividend yield | - | no TRI or dividend-yield data could be downloaded; NIFTYBEES.NS rejected: coverage 99.8%, correlation 0.942, dividend uplift 0.72%/yr; 5 bad price days dropped (more than 5% off the usual ETF/index ratio) |
+| cash returns (overnight rate) | **UNCONFIRMED** | LIQUIDBEES.NS adjusted price (liquid-ETF proxy via Yahoo) | 2009-11-09 to 2026-12-14 (4,218 rows) | official overnight-rate index could not be downloaded; the ETF tracks it less a small fee |
 | point-in-time membership nifty50 | **UNCONFIRMED** | NSE inclusion/exclusion log replayed forward (run_build_membership.py) | - | accuracy checks against today's list and an official snapshot are in reports/membership_*/summary.md |
 
 Status legend: **VERIFIED** = downloaded from the primary source AND passed the automated checks; **UNCONFIRMED** = from a secondary source (e.g. Yahoo) that passed the automated checks but was not reconciled with the exchange; **ESTIMATED** = derived or approximated from other data (size of the error unknown); **ASSUMED** = a constant or rule of thumb, not data; **INCOMPLETE** = partial coverage: usable only for the stated range; **UNAVAILABLE** = could not be obtained.
@@ -23,19 +23,19 @@ Measured from 2013-04-15 to 2020-07-31; earlier prices only warm up the indicato
 
 Point-in-time membership replayed from NSE's official inclusion/exclusion log, with company names mapped to symbols.
 
-Since 2009, on average 87% of each period's members have prices (lowest 82%). The missing ones are delisted, merged, renamed or absent from Yahoo: survivorship bias is REDUCED but NOT removed.
+Since 2009, on average 91% of each period's members have prices (lowest 86%). The missing ones are delisted, merged, renamed or absent from Yahoo: survivorship bias is REDUCED but NOT removed.
 
-Share of the earliest 2009-era members still in the index today: 56% (so a 'current members' universe would have missed the rest).
+Share of the earliest 2009-era members still in the index today: 58% (so a 'current members' universe would have missed the rest).
 
 ## Results versus the total-return benchmark (after costs and slippage; BEFORE tax)
 
 | Strategy | CAGR | Benchmark CAGR | Out-of-sample CAGR | Benchmark out-of-sample | Max drawdown | Benchmark max drawdown | Trades | Costs/yr | Cash interest share of profit | Gates passed |
 |---|---|---|---|---|---|---|---|---|---|---|
-| momentum | 0.7% | 11.3% | 2.1% | 3.6% | -27.7% | -38.3% | 642 | 2.1% | 417.6% | 0 of 8 |
-| donchian | -1.6% | 11.3% | -2.4% | 3.6% | -33.2% | -38.3% | 718 | 2.3% | n/a (no profit) | 0 of 8 |
-| rsi2 | 0.0% | 11.3% | -4.8% | 3.6% | -16.2% | -38.3% | 1485 | 5.2% | 82127.7% | 0 of 8 |
-| multifactor_trend | 5.2% | 11.3% | -2.2% | 3.6% | -19.5% | -38.3% | 396 | 1.1% | 28.0% | 0 of 8 |
-| multifactor_macro | 6.3% | 11.3% | 2.0% | 3.6% | -19.9% | -38.3% | 392 | 1.1% | 30.5% | 0 of 8 |
+| momentum | 1.3% | 11.3% | 2.0% | 3.6% | -26.5% | -38.3% | 642 | 2.2% | 239.8% | 0 of 8 |
+| donchian | -1.4% | 11.3% | -3.3% | 3.6% | -31.2% | -38.3% | 727 | 2.3% | n/a (no profit) | 0 of 8 |
+| rsi2 | 0.4% | 11.3% | -5.0% | 3.6% | -15.3% | -38.3% | 1521 | 5.4% | 705.0% | 0 of 8 |
+| multifactor_trend | 5.6% | 11.3% | -2.0% | 3.6% | -20.8% | -38.3% | 398 | 1.1% | 25.8% | 0 of 8 |
+| multifactor_macro | 6.8% | 11.3% | 2.1% | 3.6% | -20.6% | -38.3% | 395 | 1.2% | 28.4% | 0 of 8 |
 
 ## Gate matrix (the eight gates of RESEARCH_CHARTER.md, unchanged)
 

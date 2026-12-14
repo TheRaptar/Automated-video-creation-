@@ -11,9 +11,9 @@ History used: 7.3 years. Strategy variants counted for multiple-testing adjustme
 | daily prices nifty200 (Yahoo, adjusted) | **INCOMPLETE** | Yahoo Finance via yfinance | - | 315 symbols used; 15 excluded (confirmed unadjusted splits only); 19 flagged for manual review but kept ['63MOONS', 'ABREL', 'AVANTIFEED', 'EMBDL', 'FCONSUMER', 'GVKPIL', 'J&KBANK', 'NESTLEIND']; 98% of today's list available; 90% clean; not reconciled with NSE |
 | price history of delisted / merged stocks | **UNAVAILABLE** | none free | - | stocks that no longer trade are mostly absent from Yahoo; the coverage figures below show how much is missing |
 | macro series (India VIX, USDINR, Brent, US10Y) | **UNCONFIRMED** | Yahoo Finance | - |  |
-| NIFTY 200 total return index | **ESTIMATED** | ^CNX200 price index + constant 1.3% dividend yield | 2009-11-09 to 2026-12-11 (4,212 rows) | official TRI not downloadable; dividends are an assumption. ^CNX200 price index used as the proxy. |
-| NIFTY 50 total return index | **ASSUMED** | price index + constant 1.3% dividend yield | - | no TRI or dividend-yield data could be downloaded; NIFTYBEES.NS rejected: coverage 99.9%, correlation 0.943, dividend uplift 0.74%/yr; 5 bad price days dropped (more than 5% off the usual ETF/index ratio) |
-| cash returns (overnight rate) | **UNCONFIRMED** | LIQUIDBEES.NS adjusted price (liquid-ETF proxy via Yahoo) | 2009-11-09 to 2026-12-11 (4,217 rows) | official overnight-rate index could not be downloaded; the ETF tracks it less a small fee |
+| NIFTY 200 total return index | **ESTIMATED** | ^CNX200 price index + constant 1.3% dividend yield | 2009-11-09 to 2026-12-14 (4,213 rows) | official TRI not downloadable; dividends are an assumption. ^CNX200 price index used as the proxy. |
+| NIFTY 50 total return index | **ASSUMED** | price index + constant 1.3% dividend yield | - | no TRI or dividend-yield data could be downloaded; NIFTYBEES.NS rejected: coverage 99.9%, correlation 0.943, dividend uplift 0.72%/yr; 5 bad price days dropped (more than 5% off the usual ETF/index ratio) |
+| cash returns (overnight rate) | **UNCONFIRMED** | LIQUIDBEES.NS adjusted price (liquid-ETF proxy via Yahoo) | 2009-11-09 to 2026-12-14 (4,218 rows) | official overnight-rate index could not be downloaded; the ETF tracks it less a small fee |
 | point-in-time membership nifty200 | **UNCONFIRMED** | NSE inclusion/exclusion log replayed forward (run_build_membership.py) | - | accuracy checks against today's list and an official snapshot are in reports/membership_*/summary.md |
 
 Status legend: **VERIFIED** = downloaded from the primary source AND passed the automated checks; **UNCONFIRMED** = from a secondary source (e.g. Yahoo) that passed the automated checks but was not reconciled with the exchange; **ESTIMATED** = derived or approximated from other data (size of the error unknown); **ASSUMED** = a constant or rule of thumb, not data; **INCOMPLETE** = partial coverage: usable only for the stated range; **UNAVAILABLE** = could not be obtained.
@@ -35,7 +35,7 @@ Nifty 50: 11.3% a year, later period 3.6%, worst fall -38.3%.
 | Strategy | CAGR minus Nifty 50 | Later period minus Nifty 50 |
 |---|---|---|
 | momentum | -9.5 points | -7.0 points |
-| donchian | -9.0 points | -9.2 points |
+| donchian | -8.9 points | -9.2 points |
 | rsi2 | -5.2 points | -12.2 points |
 | multifactor_trend | -1.9 points | -9.0 points |
 | multifactor_macro | -0.5 points | -3.6 points |
@@ -45,7 +45,7 @@ Nifty 50: 11.3% a year, later period 3.6%, worst fall -38.3%.
 | Strategy | CAGR | Benchmark CAGR | Out-of-sample CAGR | Benchmark out-of-sample | Max drawdown | Benchmark max drawdown | Trades | Costs/yr | Cash interest share of profit | Gates passed |
 |---|---|---|---|---|---|---|---|---|---|---|
 | momentum | 1.7% | 11.6% | -3.4% | 1.7% | -35.3% | -38.1% | 717 | 2.8% | 180.8% | 0 of 8 |
-| donchian | 2.3% | 11.6% | -5.6% | 1.7% | -38.9% | -38.1% | 836 | 3.4% | 69.0% | 0 of 8 |
+| donchian | 2.3% | 11.6% | -5.6% | 1.7% | -38.8% | -38.1% | 837 | 3.5% | 68.3% | 0 of 8 |
 | rsi2 | 6.1% | 11.6% | -8.7% | 1.7% | -29.0% | -38.1% | 2961 | 14.0% | 33.0% | 0 of 8 |
 | multifactor_trend | 9.3% | 11.6% | -5.4% | 1.7% | -27.6% | -38.1% | 597 | 2.2% | 19.5% | 0 of 8 |
 | multifactor_macro | 10.8% | 11.6% | 0.0% | 1.7% | -15.9% | -38.1% | 562 | 2.1% | 20.9% | 0 of 8 |

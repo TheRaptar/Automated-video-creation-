@@ -11,9 +11,9 @@ History used: 7.4 years. Strategy variants counted for multiple-testing adjustme
 | daily prices nifty500 (Yahoo, adjusted) | **INCOMPLETE** | Yahoo Finance via yfinance | - | 784 symbols used; 20 excluded (confirmed unadjusted splits only); 65 flagged for manual review but kept ['3IINFOLTD', '63MOONS', 'ABBOTINDIA', 'ABREL', 'AHLUCONT', 'ALKYLAMINE', 'ALLCARGO', 'AVANTIFEED']; 97% of today's list available; 89% clean; not reconciled with NSE |
 | price history of delisted / merged stocks | **UNAVAILABLE** | none free | - | stocks that no longer trade are mostly absent from Yahoo; the coverage figures below show how much is missing |
 | macro series (India VIX, USDINR, Brent, US10Y) | **UNCONFIRMED** | Yahoo Finance | - |  |
-| NIFTY 500 total return index | **ESTIMATED** | ^CRSLDX price index + constant 1.3% dividend yield | 2009-11-09 to 2026-12-11 (4,207 rows) | official TRI not downloadable; dividends are an assumption. ^CRSLDX price index used as the proxy. |
-| NIFTY 50 total return index | **ASSUMED** | price index + constant 1.3% dividend yield | - | no TRI or dividend-yield data could be downloaded; NIFTYBEES.NS rejected: coverage 99.9%, correlation 0.943, dividend uplift 0.74%/yr; 5 bad price days dropped (more than 5% off the usual ETF/index ratio) |
-| cash returns (overnight rate) | **UNCONFIRMED** | LIQUIDBEES.NS adjusted price (liquid-ETF proxy via Yahoo) | 2009-11-09 to 2026-12-11 (4,217 rows) | official overnight-rate index could not be downloaded; the ETF tracks it less a small fee |
+| NIFTY 500 total return index | **ESTIMATED** | ^CRSLDX price index + constant 1.3% dividend yield | 2009-11-09 to 2026-12-14 (4,208 rows) | official TRI not downloadable; dividends are an assumption. ^CRSLDX price index used as the proxy. |
+| NIFTY 50 total return index | **ASSUMED** | price index + constant 1.3% dividend yield | - | no TRI or dividend-yield data could be downloaded; NIFTYBEES.NS rejected: coverage 99.9%, correlation 0.943, dividend uplift 0.72%/yr; 5 bad price days dropped (more than 5% off the usual ETF/index ratio) |
+| cash returns (overnight rate) | **UNCONFIRMED** | LIQUIDBEES.NS adjusted price (liquid-ETF proxy via Yahoo) | 2009-11-09 to 2026-12-14 (4,218 rows) | official overnight-rate index could not be downloaded; the ETF tracks it less a small fee |
 | point-in-time membership nifty500 | **UNCONFIRMED** | NSE inclusion/exclusion log replayed forward (run_build_membership.py) | - | accuracy checks against today's list and an official snapshot are in reports/membership_*/summary.md |
 
 Status legend: **VERIFIED** = downloaded from the primary source AND passed the automated checks; **UNCONFIRMED** = from a secondary source (e.g. Yahoo) that passed the automated checks but was not reconciled with the exchange; **ESTIMATED** = derived or approximated from other data (size of the error unknown); **ASSUMED** = a constant or rule of thumb, not data; **INCOMPLETE** = partial coverage: usable only for the stated range; **UNAVAILABLE** = could not be obtained.
@@ -35,7 +35,7 @@ Nifty 50: 11.6% a year, later period 4.2%, worst fall -38.3%.
 | Strategy | CAGR minus Nifty 50 | Later period minus Nifty 50 |
 |---|---|---|
 | momentum | -5.4 points | -4.9 points |
-| donchian | -1.3 points | -6.4 points |
+| donchian | -1.2 points | -6.4 points |
 | rsi2 | -1.2 points | -6.3 points |
 | multifactor_trend | +1.2 points | +3.6 points |
 | multifactor_macro | +1.8 points | +9.1 points |

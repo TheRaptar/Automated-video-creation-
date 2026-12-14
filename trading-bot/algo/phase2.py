@@ -36,7 +36,7 @@ def gates_markdown(gates) -> str:
 
 
 def run_universe(panel, manifest, cash_returns, out, label, null_runs: int = 1000, do_sweep: bool = True,
-                 max_positions: int | None = None, rf: float = 0.06, extra_md: str = "", capital: float = 1_000_000, start=None) -> list:
+                 max_positions: int | None = None, rf: float = 0.06, extra_md: str = "", capital: float = 1_000_000, start=None, secondary: pd.Series | None = None) -> list:
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     dates = panel.dates if start is None else panel.dates[panel.dates >= start]
@@ -71,8 +71,20 @@ def run_universe(panel, manifest, cash_returns, out, label, null_runs: int = 100
                      "costs_pct_year": res.total_costs / capital / years, "interest_share": res.interest / (res.equity.iloc[-1] - capital) if res.equity.iloc[-1] > capital else None,
                      "passed": sum(g.status == "PASS" for g in gates), "verdict": verdict(gates), "edge": edge_claim_allowed(gates),
                      "gates": {g.id: g.status for g in gates}, "null_p": null_p, "ic_t": ic_t})
+    if secondary is not None:
+        extra_md += "\n\n" + secondary_markdown(secondary.reindex(dates).ffill(), rows, cut, rf)
     write_summary(out, label, rows, manifest, extra_md, years, n_variants)
     return rows
+
+
+def secondary_markdown(nifty50: pd.Series, rows: list, cut, rf: float) -> str:
+    """Common yardstick for every universe. Reported only: the gates use each universe's own index."""
+    full, oos = performance(nifty50.dropna(), rf), performance(nifty50.loc[cut:].dropna(), rf)
+    md = ["### Secondary benchmark: Nifty 50 (reported only, not used by the gates)", "",
+          f"Nifty 50: {full['cagr']:.1%} a year, later period {oos['cagr']:.1%}, worst fall {full['max_drawdown']:.1%}.", "",
+          "| Strategy | CAGR minus Nifty 50 | Later period minus Nifty 50 |", "|---|---|---|"]
+    md += [f"| {r['strategy']} | {(r['cagr'] - full['cagr']) * 100:+.1f} points | {(r['oos_cagr'] - oos['cagr']) * 100:+.1f} points |" for r in rows]
+    return "\n".join(md)
 
 
 def write_summary(out, label, rows, manifest, extra_md, years, n_variants):

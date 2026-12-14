@@ -111,6 +111,11 @@ def main(argv=None):
             tri, st = load_benchmark_tr(panel.benchmark.dropna(), idx_name, manifest, fetch_proxy=closer, proxy_tickers=("NIFTYBEES.NS",),
                                         proxy_note=f"MISMATCH: the Nifty 50 ETF is the benchmark for a {idx_name} universe.")
     panel.benchmark_tr = tri.reindex(panel.dates).ffill()
+    secondary = None
+    if a.index != "nifty50":
+        nsei = closer("^NSEI")
+        if nsei is not None and len(nsei) > 100:
+            secondary, _ = load_benchmark_tr(nsei.dropna(), "NIFTY 50", manifest, fetch_proxy=closer, proxy_tickers=("NIFTYBEES.NS",))
     cash, cst = load_cash_returns(panel.dates, manifest, fetch_cash=nse.fetch_cash_index, fetch_proxy=closer)
 
     start = None
@@ -136,7 +141,7 @@ def main(argv=None):
         extra = ["Universe = TODAY's constituents. Stocks that left the index (including delisted ones) are absent: results are SURVIVORSHIP-BIASED and flattering."]
         label = f"{a.index}, CURRENT constituents (survivorship-biased)"
     manifest.save(out / "manifest.json")
-    rows = run_universe(panel, manifest, cash, out, label, null_runs=a.null_runs, do_sweep=not a.no_sweep, extra_md="\n\n".join(extra), start=start)
+    rows = run_universe(panel, manifest, cash, out, label, null_runs=a.null_runs, do_sweep=not a.no_sweep, extra_md="\n\n".join(extra), start=start, secondary=secondary)
     print(f"\nSummary: {out}/PHASE2_SUMMARY.md")
     for r in rows:
         print(f"  {r['strategy']:20s} CAGR {r['cagr']:.1%} vs benchmark {r['bench_cagr']:.1%} | gates {r['passed']}/8 | {r['verdict']}")

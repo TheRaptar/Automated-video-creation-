@@ -21,6 +21,13 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
+      - name: Probe historical (pre-2015) sources
+        run: python run_history_probe.py
+      - name: Publish the historical probe
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash ../.github/scripts/publish_report.sh reports/history_probe.md history_probe.md
       - name: Probe every data source
         run: python run_data_discovery.py
       - name: Show report in the run summary

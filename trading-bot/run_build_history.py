@@ -119,6 +119,42 @@ def adjust(prices: pd.DataFrame, events: pd.DataFrame) -> tuple:
     return prices, pd.DataFrame(checks, columns=["symbol", "ex_date", "factor", "raw_gap", "applied", "purpose"])
 
 
+CLEAN = sorted({round(1 / n, 4) for n in (2, 3, 4, 5, 6, 8, 10, 20, 25, 50, 100)} |
+               {round(k / (k + m), 4) for k in range(1, 6) for m in range(1, 6)})        # splits 1/n and bonuses k:m -> m/(k+m)
+
+
+def detect_splits(prices: pd.DataFrame, window: int = 10) -> pd.DataFrame:
+    """
+    Splits/bonuses seen in prices alone: a one-day drop to a clean ratio, a level shift in the 10-day medians to the same ratio,
+    and share volume rising by the opposite amount. A crash does not match all three, so it is left alone.
+    """
+    out = []
+    p = prices.sort_values(["SYMBOL", "date"])
+    for sym, g in p.groupby("SYMBOL", sort=False):
+        c, q, d = g["CLOSE"].to_numpy(float), g["TOTTRDQTY"].to_numpy(float), g["date"].to_numpy("datetime64[D]")
+        if len(g) < 2 * window + 1:
+            continue
+        r = c[1:] / np.where(c[:-1] > 0, c[:-1], np.nan)
+        for k in np.flatnonzero((r < 0.85) & ((d[1:] - d[:-1]).astype(int) <= 7)) + 1:
+            if k < window or k + window > len(g):
+                continue
+            f = min(CLEAN, key=lambda x: abs(np.log(r[k - 1] / x)))
+            mc0, mc1 = np.median(c[k - window:k]), np.median(c[k:k + window])
+            mq0, mq1 = np.median(q[k - window:k]), np.median(q[k:k + window])
+            if mq0 > 0 and abs(r[k - 1] / f - 1) < 0.08 and abs(mc1 / mc0 / f - 1) < 0.12 and 0.5 < (mq1 / mq0) * f < 2.0:
+                out.append((sym, pd.Timestamp(d[k]), f, "detected from prices"))
+    return pd.DataFrame(out, columns=["SYMBOL", "date", "factor", "purpose"])
+
+
+def merge_events(api: pd.DataFrame, found: pd.DataFrame, days: int = 3) -> tuple:
+    """API events first; a price-detected event is added only when no API event of that symbol lies within `days`."""
+    if api.empty or found.empty:
+        return pd.concat([api, found], ignore_index=True), 0
+    near = {s: g["date"].to_numpy("datetime64[D]") for s, g in api.groupby("SYMBOL")}
+    keep = [not (r.SYMBOL in near and np.abs(near[r.SYMBOL] - np.datetime64(r.date, "D")).astype(int).min() <= days) for r in found.itertuples()]
+    return pd.concat([api, found[keep]], ignore_index=True), int(sum(keep))
+
+
 def diagnostics(prices: pd.DataFrame, actions: pd.DataFrame, events: pd.DataFrame, checks: pd.DataFrame) -> list:
     """Why events are missing and what the large moves left in the data are."""
     md = ["", "## Diagnostics"]
@@ -138,6 +174,8 @@ def diagnostics(prices: pd.DataFrame, actions: pd.DataFrame, events: pd.DataFram
     big = g[g["move"].abs() > 0.4]
     pause, penny = big["gap_days"] > 30, big["prev"] < 10
     rest = big[~pause & ~penny]
+    Path("data_history").mkdir(exist_ok=True)
+    rest.assign(prev_close=rest["prev"]).drop(columns=["prev"]).to_csv(Path("data_history") / "unexplained_drops.csv", index=False)
     md += ["", f"Moves above 40%: {len(big)}. After a break of over 30 days: {int(pause.sum())}; other, previous price under Rs 10: "
            f"{int((penny & ~pause).sum())}; the rest: {len(rest)} (down {int((rest['move'] < 0).sum())}, up {int((rest['move'] > 0).sum())}).",
            "", "Most traded of the rest (symbol, date, previous close, close, series):"]
@@ -175,7 +213,12 @@ def main():
         if not actions.empty:
             actions = apply_renames(actions.assign(SYMBOL=actions["symbol"], date=pd.to_datetime(actions["exDate"], format="%d-%b-%Y", errors="coerce")), changes)
             actions["symbol"] = actions["SYMBOL"]
-        events, unread = events_from_actions(actions)
+        api_events, unread = events_from_actions(actions)
+        found = detect_splits(prices)
+        _, added = merge_events(api_events, found)
+        recall = (sum(((found["SYMBOL"] == e.SYMBOL) & ((found["date"] - e.date).abs() <= pd.Timedelta(days=3))).any() for e in api_events.itertuples())
+                  if len(found) else 0)
+        events, _ = merge_events(api_events, found)
         prices, checks = adjust(prices, events)
         checks.to_csv(out / "adjustment_checks.csv", index=False)
         for y, g in prices.groupby(prices["date"].dt.year):
@@ -184,7 +227,9 @@ def main():
         left = (prices.sort_values("date").groupby("SYMBOL")["CLOSE"].pct_change().abs() > 0.4).sum()
         md += ["", f"Symbols: {len(last)}; stopped trading before {a.last}-12-01: {int((last < f'{a.last}-12-01').sum())}.",
                f"Symbol renames read: {len(changes)}. Corporate-action records: {len(actions)}; years that failed: {failed or 'none'}.",
-               f"Split/bonus events read: {len(events)}; mentioned but unreadable: {unread}.",
+               f"Split/bonus events read from NSE records: {len(api_events)}; mentioned but unreadable: {unread}.",
+               f"Detected from prices alone: {len(found)}; of the NSE-record events, {recall} were also detected ({recall / max(1, len(api_events)):.0%}); "
+               f"detected events with no NSE record, added: {added}.",
                f"Events matched to prices: {len(checks)}; confirmed by the price gap and applied: {int(checks['applied'].sum())}; "
                f"not confirmed (not applied): {int((~checks['applied']).sum())}.",
                f"Daily moves above 40% remaining after adjustment: {int(left)}.",

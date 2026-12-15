@@ -23,3 +23,20 @@ def test_renames_give_history_the_later_symbol():
     df = pd.DataFrame({"SYMBOL": ["OLD", "OLD"], "date": pd.to_datetime(["2001-01-01", "2012-01-01"])})
     out = apply_renames(df, [(pd.Timestamp("2005-01-01"), "OLD", "NEW", "x")])
     assert list(out["SYMBOL"]) == ["NEW", "OLD"]
+
+
+def _stock(sym, closes, qty):
+    d = pd.bdate_range("2005-01-03", periods=len(closes))
+    return pd.DataFrame({"SYMBOL": sym, "date": d, "CLOSE": closes, "TOTTRDQTY": qty})
+
+
+def test_split_is_detected_but_crash_and_quiet_drop_are_not():
+    from run_build_history import detect_splits, merge_events
+    n = 40
+    split = _stock("SPL", [100.0] * 20 + [20.0] * 20, [1000] * 20 + [5000] * 20)               # 1:5 split, volume x5
+    crash = _stock("CRASH", [178.0] * 20 + [40.0] * 20, [1000] * 20 + [4400] * 20)               # 0.225 is not a clean ratio
+    quiet = _stock("QUIET", [100.0] * 20 + [20.0] * 20, [1000] * n)                                # clean ratio, volume unchanged
+    got = detect_splits(pd.concat([split, crash, quiet]))
+    assert list(got["SYMBOL"]) == ["SPL"] and got["factor"].iloc[0] == 0.2
+    api = pd.DataFrame({"SYMBOL": ["SPL"], "date": [got["date"].iloc[0]], "factor": [0.2], "purpose": ["x"]})
+    assert merge_events(api, got)[1] == 0                                                            # not counted twice

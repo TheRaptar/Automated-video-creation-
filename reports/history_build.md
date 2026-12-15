@@ -29,3 +29,75 @@ Events matched to prices: 565; confirmed by the price gap and applied: 552; not 
 Daily moves above 40% remaining after adjustment: 6591.
 
 Not adjusted: dividends, rights, demergers, mergers. Unverified against a second source.
+
+## Diagnostics
+
+Record fields: ['bcEndDate', 'bcStartDate', 'caBroadcastDate', 'comp', 'exDate', 'faceVal', 'ind', 'isin', 'ndEndDate', 'ndStartDate', 'recDate', 'series', 'subject', 'symbol', 'SYMBOL', 'date']
+Records by year: {1996: 181, 1997: 240, 1998: 242, 1999: 247, 2000: 218, 2001: 200, 2002: 104, 2003: 70, 2004: 77, 2005: 829, 2006: 1156, 2007: 1572, 2008: 1571, 2009: 1524, 2010: 1778, 2011: 1808, 2012: 1816, 2013: 1898, 2014: 1931}
+Events read by year: {1996: 1, 1998: 1, 2000: 1, 2002: 1, 2005: 2, 2006: 60, 2007: 78, 2008: 78, 2009: 42, 2010: 120, 2011: 47, 2012: 41, 2013: 50, 2014: 45}
+
+Possible splits/bonuses NOT read: 87. Most common wordings:
+- 8 x 'Agm/Div Fin-#% + Spl-#%'
+- 3 x 'Conv Into Bonds-Physical'
+- 3 x 'Div Fin-#% + Spl-#%'
+- 3 x 'Agm/Div Fin-#%+Spl-#%'
+- 2 x 'Div-(Fin-#%+Spl-#%)'
+- 2 x 'Agm/Div-#%+Spl Div-#%'
+- 1 x 'Div/Entitlement In Ciba Speciality Chemicals(I) Ltd(Cscl)/Div Of Cscl/Sub-Division Of Equity Shares'
+- 1 x 'Agm/Div-#%/Fv Sp Rs#to #purpose Revised'
+- 1 x 'Agm/Div-(Fin-#%+Spl-#%)'
+- 1 x 'Div-(Fin-Rs#.#+Spl-Rs#.#)'
+- 1 x 'Agm/Div-#%/Spl Rs#-Rs#'
+- 1 x 'Agm/Div-Fin-#% + Spl-#%'
+- 1 x 'Fin Div-Rs#+Spl Div-Rs#'
+- 1 x 'Agm/Spl Dividend @ #%'
+- 1 x 'Agm/Div.#%/Spl Div.#%'
+- 1 x 'Agm/Div.-Fin.#%+Spl.#%'
+- 1 x 'Agm/Div-Fn #% + Spl-#%'
+- 1 x 'Right-# Bond:#eqsh@Rs.#'
+- 1 x 'Spl Interim Dividend-#% Purpose Revised'
+- 1 x 'Sch-Fv Spl-Int Div-#%   Purpose Revised'
+- 1 x 'Div Fin-#% + Spl-#%  Purpose Revised'
+- 1 x 'Spl Int Div-#%'
+- 1 x 'Div Int-#% + Spl-#%   Purpose Revised'
+- 1 x 'Div - Int #% + Spl #%  Purpose Revised'
+- 1 x 'Div Int-Rs#.#+Spl-Rs# Purpose Revised'
+
+Moves above 40%: 6591. After a break of over 30 days: 419; other, previous price under Rs 10: 5725; the rest: 447 (down 409, up 38).
+
+Most traded of the rest (symbol, date, previous close, close, series):
+- SATYAMCOMP 2009-01-07 178.95 -> 40.25 EQ
+- HUBTOWN 2009-03-26 1826.90 -> 999.45 EQ
+- SATYAMCOMP 2000-08-09 1168.85 -> 249.95 EQ
+- GTL 2011-06-20 338.30 -> 127.95 EQ
+- 63MOONS 2013-08-01 539.85 -> 191.65 EQ
+- ZEEL 1999-12-01 3365.82 -> 326.40 EQ
+- SATYAMCOMP 1999-08-13 929.00 -> 477.35 EQ
+- SATYAMCOMP 2009-01-09 40.25 -> 23.75 EQ
+- SATYAMCOMP 2009-01-12 23.75 -> 34.40 EQ
+- BHARTIARTL 2009-07-24 814.10 -> 415.95 EQ
+- SATYAMCOMP 1999-08-11 863.05 -> 465.30 EQ
+- ROLTA 2009-04-13 72.10 -> 103.15 EQ
+- MASTEK 2003-04-10 558.55 -> 287.75 EQ
+- RIIL 2009-04-08 420.30 -> 613.70 EQ
+- ITC 2005-09-21 964.80 -> 70.10 EQ
+- ESSAROIL 2009-04-06 80.75 -> 119.20 EQ
+- INDIABULLS 2007-01-02 660.45 -> 305.45 EQ
+- INFY 2004-07-01 1381.03 -> 352.20 EQ
+- ZEEMEDIA 2010-04-15 75.35 -> 18.35 EQ
+- BAJAJHLDNG 2008-03-14 2101.05 -> 778.35 EQ
+
+Events not confirmed by price:
+- ASTRAZEN 2008-01-04 factor 0.5 raw gap 0.9673 'Sch Of Agmt- Bonus Deb1:1'
+- BRITANNIA 2010-03-08 factor 0.5 raw gap 0.928 'Sch Of Agmt- Bonus Deb1:1'
+- KWALITY 2010-06-15 factor 0.5833 raw gap 0.8509 'Bonus 5:7'
+- BIRLAPOWER 2010-10-20 factor 0.8333 raw gap 1.0 'Bonus 1:5'
+- TULSI 2011-01-07 factor 0.9091 raw gap 0.9603 'Bonus 1:10 (Record Date Revised)'
+- DRREDDY 2011-03-17 factor 0.1429 raw gap 0.972 'Scheme Of Arrangement - Bonus Debentures 6:1'
+- COROMANDEL 2012-07-13 factor 0.5 raw gap 0.963 'Annual General Meeting/Dividend Rs.3/- Per Share/Scheme Of Arrangement - Bonus Debentures 1:1 (Purpose Revised)'
+- AJRINFRA 2013-01-23 factor 0.9714 raw gap 0.9858 'Bonus 1:34'
+- PRADIP 2013-02-12 factor 0.8333 raw gap 0.9169 'Bonus 1:5'
+- GULFPETRO 2013-07-09 factor 0.4524 raw gap 0.8214 'Bonus 23:19'
+- TTML 2013-08-07 factor 0.8824 raw gap 0.9688 'Bonus 2:15'
+- DIAPOWER 2013-08-26 factor 0.75 raw gap 0.8996 'Bonus 1:3'
+- ZEEL 2014-03-03 factor 0.0455 raw gap 0.9948 'Bonus Preference Shares 21:1'

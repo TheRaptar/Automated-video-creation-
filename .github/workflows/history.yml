@@ -39,6 +39,14 @@ jobs:
       - name: Build prices
         if: ${{ inputs.mode != 'prevclose-probe' }}
         run: python run_build_history.py
+      - name: Compare events with Yahoo's split lists (stocks still listed)
+        if: ${{ always() && inputs.mode != 'prevclose-probe' }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python run_history_validate.py
+          bash ../.github/scripts/publish_report.sh reports/history_validation.md history_validation.md
       - name: Publish the report
         if: ${{ always() && inputs.mode != 'prevclose-probe' }}
         env:

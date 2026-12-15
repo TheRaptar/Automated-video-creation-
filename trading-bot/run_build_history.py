@@ -219,6 +219,7 @@ def main():
         recall = (sum(((found["SYMBOL"] == e.SYMBOL) & ((found["date"] - e.date).abs() <= pd.Timedelta(days=3))).any() for e in api_events.itertuples())
                   if len(found) else 0)
         events, _ = merge_events(api_events, found)
+        events.assign(source=np.where(events["purpose"] == "detected from prices", "detected", "nse")).to_csv(out / "events_all.csv", index=False)
         prices, checks = adjust(prices, events)
         checks.to_csv(out / "adjustment_checks.csv", index=False)
         for y, g in prices.groupby(prices["date"].dt.year):

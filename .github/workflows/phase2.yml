@@ -10,8 +10,8 @@ on:
         options: [nifty50, nifty200, nifty500]
         default: nifty50
       null_runs:
-        description: "Random-selection replays for the multi-factor null test (gate 5 needs >= 1000)"
-        default: "1000"
+        description: "Random-selection replays for the multi-factor null test (gate 5 needs >= 7199 with 72 variants)"
+        default: "10000"
       sweep:
         description: "Run the parameter-stability sweeps (gate 7)"
         type: boolean
@@ -27,7 +27,7 @@ defaults:
 jobs:
   phase2:
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

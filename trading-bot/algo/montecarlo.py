@@ -15,6 +15,9 @@ question that decides whether our PORTFOLIO is worth trading:
 """
 from __future__ import annotations
 
+import multiprocessing as mp
+import os
+
 import numpy as np
 import pandas as pd
 
@@ -78,16 +81,29 @@ class EqualWeightTimed(Strategy):
         return Signals(df if self.gate is None else _gate(df, self.gate), self.score * 0.0)
 
 
+_JOB: tuple = ()          # shared with forked workers, so the price panel is not pickled for every run
+
+
+def _null_run(k: int) -> tuple:
+    panel, ref, cfg, score, d_ref, gate, seed, rf = _JOB
+    res = run_backtest(panel, RandomPicks(ref, score, d_ref, gate, seed * 100003 + k), cfg)
+    pf = performance(res.equity, rf)
+    return pf["cagr"], pf["sharpe"], pf["max_drawdown"], res.total_costs
+
+
 def null_test(panel, ref: MultiFactor, cfg: Config, n: int = 200, seed: int = 19, rf: float = 0.06) -> dict:
     score, d_ref = ref.target(panel)
     gate = ref.gate(panel)
     real = run_backtest(panel, ref, cfg)
     pr = performance(real.equity, rf)
-    rows = []
-    for k in range(n):
-        res = run_backtest(panel, RandomPicks(ref, score, d_ref, gate, seed * 100003 + k), cfg)
-        pf = performance(res.equity, rf)
-        rows.append((pf["cagr"], pf["sharpe"], pf["max_drawdown"], res.total_costs))
+    global _JOB
+    _JOB = (panel, ref, cfg, score, d_ref, gate, seed, rf)
+    workers = os.cpu_count() or 1
+    if workers > 1 and n >= 50 and "fork" in mp.get_all_start_methods():
+        with mp.get_context("fork").Pool(workers) as pool:
+            rows = pool.map(_null_run, range(n), chunksize=20)          # same seeds and order as a serial run
+    else:
+        rows = [_null_run(k) for k in range(n)]
     null = pd.DataFrame(rows, columns=["cagr", "sharpe", "max_drawdown", "costs"])
     ctrl_cfg = Config(**{**cfg.__dict__, "max_positions": len(panel.symbols)})
     ctrl = run_backtest(panel, EqualWeightTimed(score, gate), ctrl_cfg)

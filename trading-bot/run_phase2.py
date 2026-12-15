@@ -32,7 +32,7 @@ def main(argv=None):
     ap.add_argument("--universe-file", default="universe_nifty50.txt")
     ap.add_argument("--membership-csv", default=None)
     ap.add_argument("--years", type=float, default=16)
-    ap.add_argument("--null-runs", type=int, default=1000)
+    ap.add_argument("--null-runs", type=int, default=10000)
     ap.add_argument("--no-sweep", action="store_true")
     ap.add_argument("--keep-excluded", action="store_true", help="do not drop symbols the data audit says to exclude")
     ap.add_argument("--no-macro", action="store_true")

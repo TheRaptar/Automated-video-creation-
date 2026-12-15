@@ -30,3 +30,10 @@ No gate, threshold or charter text has been changed. The charter stays **propose
 ## Wording
 The charter and gate texts say "Nifty 50 TRI". Your decision is: own index primary, Nifty 50 secondary (reported only).
 I read this as gates 1, 3, 4, 6 and 7 using the own index. The charter should say so before it is confirmed.
+
+## Update: approved method fixes (14 December 2026)
+- Random runs: default 10,000, spread across CPU cores with the same seeds. Gate 5 can now pass in principle.
+- Gate 2 reads `registry/hypotheses.json`. It is empty; the four existing strategies are listed as already tested and cannot pass.
+- A held stock with no price for 20 sessions is sold at 70% of its last price. **The 30% loss is an assumption** (not measured
+  for India) and needs your confirmation before results on older data are relied on.
+- Unchanged: all thresholds, the charter text, and gates 4, 6 and 8.

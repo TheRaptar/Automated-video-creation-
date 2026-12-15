@@ -1,0 +1,4 @@
+{
+  "tested_before_register": ["momentum", "donchian", "rsi2", "multifactor"],
+  "hypotheses": []
+}

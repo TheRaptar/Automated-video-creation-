@@ -1,0 +1,37 @@
+name: "Build pre-2015 price history"
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [phase2-sync-and-ci]
+    paths: ["trading-bot/run_build_history.py"]
+
+permissions:
+  contents: write
+
+defaults:
+  run:
+    working-directory: trading-bot
+
+jobs:
+  history:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python run_build_history.py
+      - name: Publish the report
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash ../.github/scripts/publish_report.sh reports/history_build.md history_build.md
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: history-pre2015
+          path: trading-bot/data_history/
+          retention-days: 90

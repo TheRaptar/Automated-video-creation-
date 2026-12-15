@@ -38,6 +38,8 @@ class Config:
     impact_coeff: float = 0.8
     half_spread_bps: float = 3.0
     costs: DeliveryCosts = field(default_factory=DeliveryCosts)
+    delist_after: int = 20                # held stock with no price for this many sessions is written off (0 = never)
+    delist_loss: float = 0.30             # assumed loss against its last price; an assumption, not measured
     start: pd.Timestamp | None = None     # first day traded and measured; earlier rows only warm up the signals
 
 
@@ -159,6 +161,13 @@ def run_backtest(panel: Panel, strategy: Strategy, cfg: Config | None = None) ->
                     sell(j, o[j], i, "stop"); blocked.add(j)
                 elif l[j] <= st:
                     sell(j, st, i, "stop"); blocked.add(j)
+
+        # (3b) a stock that stopped trading cannot stay in the book at its last price
+        if cfg.delist_after:
+            for j in list(pos):
+                pos[j]["missing"] = 0 if np.isfinite(c[j]) else pos[j].get("missing", 0) + 1
+                if pos[j]["missing"] >= cfg.delist_after:
+                    sell(j, Cff[i, j] * (1 - cfg.delist_loss), i, "delisted")
 
         # (4) value at the close, trail stops
         held_val = 0.0

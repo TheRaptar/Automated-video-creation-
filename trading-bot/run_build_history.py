@@ -1,0 +1,170 @@
+#!/usr/bin/env python3
+"""
+Build split/bonus-adjusted daily equity prices from NSE's own files, including stocks that later stopped trading.
+Not adjusted: dividends, rights issues, demergers, mergers. Nothing here is used by any strategy yet.
+Output: data_history/ (yearly prices, corporate actions) and reports/history_build.md.
+"""
+from __future__ import annotations
+
+import argparse
+import io
+import re
+import time
+import zipfile
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import requests
+
+from algo.official_names import BASE, parse_symbol_changes
+from run_history_probe import HOSTS, UA
+
+KEEP = ["SYMBOL", "SERIES", "OPEN", "HIGH", "LOW", "CLOSE", "TOTTRDQTY", "TOTTRDVAL"]
+NUM = r"(\d+(?:\.\d+)?)"
+BONUS = re.compile(r"bonus[^0-9]*(\d+)\s*:\s*(\d+)", re.I)
+SPLIT = re.compile(rf"(?:split|sub-?division|splt|spl)\D*?(?:rs\.?|re\.?)?\s*{NUM}\D*?to\D*?(?:rs\.?|re\.?)?\s*{NUM}", re.I)
+
+
+def adjustment_factor(purpose: str):
+    """Multiplier for prices BEFORE the ex-date, or None if the text holds no readable split or bonus."""
+    f, found = 1.0, False
+    m = BONUS.search(purpose)
+    if m and int(m[1]) > 0 and int(m[2]) > 0:
+        f, found = f * int(m[2]) / (int(m[1]) + int(m[2])), True
+    m = SPLIT.search(purpose)
+    if m and 0 < float(m[2]) < float(m[1]):
+        f, found = f * float(m[2]) / float(m[1]), True
+    return f if found else None
+
+
+def fetch_day(day: pd.Timestamp):
+    mon = day.strftime("%b").upper()
+    path = f"/content/historical/EQUITIES/{day.year}/{mon}/cm{day.day:02d}{mon}{day.year}bhav.csv.zip"
+    status = "missing"
+    for host in HOSTS:
+        for attempt in range(3):
+            try:
+                r = requests.get(host + path, headers=UA, timeout=30)
+                if r.status_code == 404:
+                    break
+                r.raise_for_status()
+                z = zipfile.ZipFile(io.BytesIO(r.content))
+                df = pd.read_csv(z.open(z.namelist()[0]))
+                df.columns = [c.strip().upper() for c in df.columns]
+                df = df[df["SERIES"].astype(str).str.strip().isin(["EQ", "BE"])][KEEP].assign(date=day)
+                return day, df, "ok"
+            except Exception:
+                status = "error"
+                time.sleep(2 * (attempt + 1))
+    return day, None, status
+
+
+def apply_renames(df: pd.DataFrame, changes: list) -> pd.DataFrame:
+    """Give history the symbol used after each rename, applying renames in date order."""
+    for d, old, new, _ in changes:
+        df.loc[(df["SYMBOL"] == old) & (df["date"] < d), "SYMBOL"] = new
+    return df
+
+
+def fetch_actions(first: int, last: int) -> tuple:
+    s, rows, failed = requests.Session(), [], []
+    s.get("https://www.nseindia.com/companies-listing/corporate-filings-actions", headers=UA, timeout=30)
+    for y in range(first, last + 1):
+        try:
+            r = s.get("https://www.nseindia.com/api/corporates-corporateActions", headers=UA, timeout=60,
+                      params={"index": "equities", "from_date": f"01-01-{y}", "to_date": f"31-12-{y}"})
+            r.raise_for_status()
+            rows += r.json()
+        except Exception:
+            failed.append(y)
+    return pd.DataFrame(rows), failed
+
+
+def events_from_actions(actions: pd.DataFrame) -> tuple:
+    """(events[SYMBOL, date, factor, purpose], rows that mention a split or bonus but could not be read)."""
+    if actions.empty:
+        return pd.DataFrame(columns=["SYMBOL", "date", "factor", "purpose"]), 0
+    text = actions["subject" if "subject" in actions else "purpose"].fillna("").astype(str)
+    ev = pd.DataFrame({"SYMBOL": actions["symbol"], "date": pd.to_datetime(actions["exDate"], format="%d-%b-%Y", errors="coerce"),
+                       "factor": text.map(adjustment_factor), "purpose": text})
+    wanted = text.str.contains(r"bonus|split|sub-?division|splt", case=False, regex=True)
+    unread = int((wanted & (ev["factor"].isna() | ev["date"].isna())).sum())
+    return ev.dropna(subset=["factor", "date"]).drop_duplicates(["SYMBOL", "date", "factor"]), unread
+
+
+def adjust(prices: pd.DataFrame, events: pd.DataFrame) -> tuple:
+    """Apply factors to earlier rows, and check each against the raw price gap on its ex-date."""
+    prices = prices.sort_values(["SYMBOL", "date"]).reset_index(drop=True)
+    mult = np.ones(len(prices))
+    where = prices.groupby("SYMBOL").indices
+    close, dates = prices["CLOSE"].to_numpy(float), prices["date"].to_numpy()
+    checks = []
+    for e in events.itertuples():
+        idx = where.get(e.SYMBOL)
+        if idx is None:
+            continue
+        k = int(np.searchsorted(dates[idx], np.datetime64(e.date)))
+        if k == 0 or k >= len(idx):
+            continue
+        gap = close[idx[k]] / close[idx[k - 1]]
+        ok = abs(np.log(gap / e.factor)) < abs(np.log(gap))          # the raw jump is nearer the factor than "no change"
+        checks.append((e.SYMBOL, e.date.date(), round(e.factor, 4), round(float(gap), 4), bool(ok), e.purpose))
+        if ok:
+            mult[idx[:k]] *= e.factor
+    for c in ("OPEN", "HIGH", "LOW", "CLOSE"):
+        prices[c] = (prices[c] * mult).round(4)
+    prices["TOTTRDQTY"] = prices["TOTTRDQTY"] / mult
+    return prices, pd.DataFrame(checks, columns=["symbol", "ex_date", "factor", "raw_gap", "applied", "purpose"])
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--first", type=int, default=1996)
+    ap.add_argument("--last", type=int, default=2014)
+    a = ap.parse_args()
+    out = Path("data_history")
+    out.mkdir(exist_ok=True)
+    days = pd.bdate_range(f"{a.first}-01-01", f"{a.last}-12-31")
+    with ThreadPoolExecutor(6) as pool:
+        got = list(pool.map(fetch_day, days))
+    frames = [f for _, f, s in got if s == "ok"]
+    md = ["# Pre-2015 price build", "", "| year | days downloaded | not found (holiday or gap) | errors |", "|---|---|---|---|"]
+    for y in range(a.first, a.last + 1):
+        n = [s for d, _, s in got if d.year == y]
+        md.append(f"| {y} | {n.count('ok')} | {n.count('missing')} | {n.count('error')} |")
+    if not frames:
+        md.append("\n**No price files could be downloaded.**")
+    else:
+        prices = pd.concat(frames, ignore_index=True)
+        prices["SYMBOL"] = prices["SYMBOL"].astype(str).str.strip()
+        r = requests.get(BASE + "symbolchange.csv", headers=UA, timeout=60)
+        changes = parse_symbol_changes(r.content) if r.ok else []
+        prices = apply_renames(prices, changes).drop_duplicates(["SYMBOL", "date"])
+        actions, failed = fetch_actions(a.first, a.last)
+        actions.to_csv(out / "corporate_actions_raw.csv", index=False)
+        if not actions.empty:
+            actions = apply_renames(actions.assign(SYMBOL=actions["symbol"], date=pd.to_datetime(actions["exDate"], format="%d-%b-%Y", errors="coerce")), changes)
+            actions["symbol"] = actions["SYMBOL"]
+        events, unread = events_from_actions(actions)
+        prices, checks = adjust(prices, events)
+        checks.to_csv(out / "adjustment_checks.csv", index=False)
+        for y, g in prices.groupby(prices["date"].dt.year):
+            g.to_csv(out / f"prices_{y}.csv.gz", index=False)
+        last = prices.groupby("SYMBOL")["date"].max()
+        left = (prices.sort_values("date").groupby("SYMBOL")["CLOSE"].pct_change().abs() > 0.4).sum()
+        md += ["", f"Symbols: {len(last)}; stopped trading before {a.last}-12-01: {int((last < f'{a.last}-12-01').sum())}.",
+               f"Symbol renames read: {len(changes)}. Corporate-action records: {len(actions)}; years that failed: {failed or 'none'}.",
+               f"Split/bonus events read: {len(events)}; mentioned but unreadable: {unread}.",
+               f"Events matched to prices: {len(checks)}; confirmed by the price gap and applied: {int(checks['applied'].sum())}; "
+               f"not confirmed (not applied): {int((~checks['applied']).sum())}.",
+               f"Daily moves above 40% remaining after adjustment: {int(left)}.",
+               "", "Not adjusted: dividends, rights, demergers, mergers. Unverified against a second source."]
+    Path("reports").mkdir(exist_ok=True)
+    Path("reports/history_build.md").write_text("\n".join(md), encoding="utf-8")
+    print("\n".join(md))
+
+
+if __name__ == "__main__":
+    main()

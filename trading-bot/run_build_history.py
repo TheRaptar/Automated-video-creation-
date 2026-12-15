@@ -119,6 +119,34 @@ def adjust(prices: pd.DataFrame, events: pd.DataFrame) -> tuple:
     return prices, pd.DataFrame(checks, columns=["symbol", "ex_date", "factor", "raw_gap", "applied", "purpose"])
 
 
+def diagnostics(prices: pd.DataFrame, actions: pd.DataFrame, events: pd.DataFrame, checks: pd.DataFrame) -> list:
+    """Why events are missing and what the large moves left in the data are."""
+    md = ["", "## Diagnostics"]
+    if not actions.empty:
+        col = "subject" if "subject" in actions else "purpose"
+        text = actions[col].fillna("").astype(str)
+        hint = text.str.contains(r"bon|spl|sub.?div|face|fv\b|f\.v", case=False, regex=True)
+        missed = text[hint & text.map(adjustment_factor).isna()]
+        year = pd.to_datetime(actions["exDate"], format="%d-%b-%Y", errors="coerce").dt.year
+        md += ["", f"Record fields: {list(actions.columns)}", f"Records by year: {year.value_counts().sort_index().to_dict()}",
+               f"Events read by year: {events['date'].dt.year.value_counts().sort_index().to_dict() if len(events) else {}}",
+               "", f"Possible splits/bonuses NOT read: {len(missed)}. Most common wordings:"]
+        md += [f"- {n} x {t!r}" for t, n in missed.str.replace(r"\d+", "#", regex=True).value_counts().head(25).items()]
+    g = prices.sort_values(["SYMBOL", "date"]).copy()
+    by = g.groupby("SYMBOL")
+    g["move"], g["gap_days"], g["prev"] = by["CLOSE"].pct_change(), by["date"].diff().dt.days, by["CLOSE"].shift()
+    big = g[g["move"].abs() > 0.4]
+    pause, penny = big["gap_days"] > 30, big["prev"] < 10
+    rest = big[~pause & ~penny]
+    md += ["", f"Moves above 40%: {len(big)}. After a break of over 30 days: {int(pause.sum())}; other, previous price under Rs 10: "
+           f"{int((penny & ~pause).sum())}; the rest: {len(rest)} (down {int((rest['move'] < 0).sum())}, up {int((rest['move'] > 0).sum())}).",
+           "", "Most traded of the rest (symbol, date, previous close, close, series):"]
+    md += [f"- {r.SYMBOL} {r.date.date()} {r.prev:.2f} -> {r.CLOSE:.2f} {r.SERIES}" for r in rest.nlargest(20, "TOTTRDVAL").itertuples()]
+    md += ["", "Events not confirmed by price:"]
+    md += [f"- {r.symbol} {r.ex_date} factor {r.factor} raw gap {r.raw_gap} {r.purpose!r}" for r in checks[~checks["applied"]].itertuples()]
+    return md
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--first", type=int, default=1996)
@@ -161,6 +189,7 @@ def main():
                f"not confirmed (not applied): {int((~checks['applied']).sum())}.",
                f"Daily moves above 40% remaining after adjustment: {int(left)}.",
                "", "Not adjusted: dividends, rights, demergers, mergers. Unverified against a second source."]
+        md += diagnostics(prices, actions, events, checks)
     Path("reports").mkdir(exist_ok=True)
     Path("reports/history_build.md").write_text("\n".join(md), encoding="utf-8")
     print("\n".join(md))

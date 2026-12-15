@@ -2,16 +2,21 @@
 
 Sample: the 150 most traded stocks still trading in December 2014. Window 1996-2014, dates within 3 days, factor within 10%.
 
-Yahoo lists 133 splits/bonuses in the window; our events include 95 of them (71%).
+Yahoo lists 133 splits/bonuses in the window; our events include 93 of them (70%).
 
-Events from price detection: 255; confirmed by Yahoo: 18 (7%).
+Events from price detection: 37; confirmed by Yahoo: 16 (43%).
 Events from NSE records: 93; confirmed by Yahoo: 77 (83%).
+
+Price-detected events by factor (confirmed / total):
+- 0.25 or lower: 7 / 14
+- 0.25 to 0.5: 9 / 23
 
 Yahoo events we do not have (symbol, date, factor), first 40:
 - RELIANCE 1997-10-27 0.5
 - INFY 1997-08-19 0.5
 - INFY 1999-02-10 0.5
 - INFY 2000-01-27 0.5
+- TATASTEEL 2004-08-11 0.667
 - ITC 2005-09-21 0.1
 - ONGC 2011-02-08 0.5
 - UNITECH 2006-06-23 0.077
@@ -38,6 +43,7 @@ Yahoo events we do not have (symbol, date, factor), first 40:
 - GLENMARK 2003-10-23 0.2
 - PVP 1999-03-22 0.5
 - KTKBANK 2002-10-25 0.5
+- ASIANPAINT 2003-08-22 0.667
 - UPL 2005-09-27 0.2
 - SUNTV 2007-07-23 0.5
 - OFSS 2003-09-05 0.5
@@ -49,42 +55,39 @@ Yahoo events we do not have (symbol, date, factor), first 40:
 
 Our events Yahoo does not list (may be Yahoo gaps or our false positives), first 40:
 - BALRAMCHIN 1996-05-08 0.4444 detected
-- HINDALCO 1996-09-04 0.6667 detected
 - ADANIENT 1996-10-09 0.4444 detected
-- BATAINDIA 1996-10-23 0.8333 detected
-- ABB 1996-12-11 0.8 detected
-- IFCI 1997-08-29 0.8 detected
-- BAJAJHLDNG 1997-09-18 0.6667 detected
 - WIPRO 1997-10-22 0.375 detected
-- HDFC 1998-06-11 0.8333 detected
 - HEROMOTOCO 1998-08-12 0.5 detected
-- AUROPHARMA 1998-10-22 0.5714 detected
 - RANBAXY 1998-11-26 0.5 detected
-- PRAJIND 1998-11-30 0.8 detected
-- SRF 1998-12-16 0.8333 detected
-- SHRIRAMFIN 1999-01-12 0.75 detected
-- SHRIRAMFIN 1999-02-09 0.75 detected
-- BOMDYEING 1999-03-01 0.8 detected
-- SAIL 1999-03-01 0.8 detected
-- SHRIRAMFIN 1999-04-12 0.8333 detected
-- PRAJIND 1999-05-04 0.8333 detected
 - ACC 1999-05-19 0.1 detected
-- SAIL 1999-08-02 0.8 detected
-- ABB 1999-11-17 0.8333 detected
-- SHRIRAMFIN 2000-01-17 0.8333 detected
-- IFCI 2000-03-03 0.8333 detected
-- AXISBANK 2000-03-08 0.8333 detected
-- KOTAKBANK 2000-03-09 0.8333 detected
-- ROLTA 2000-03-09 0.8333 detected
-- SHRIRAMFIN 2000-03-30 0.7143 detected
-- SHRIRAMFIN 2000-04-07 0.7143 detected
-- GTL 2000-05-12 0.8333 detected
-- M&M 2000-07-24 0.8333 detected
-- ASIANPAINT 2000-08-02 0.6 detected
-- GTL 2000-08-07 0.8 detected
-- ADANIENT 2000-08-11 0.8333 detected
-- PRAJIND 2000-08-18 0.8 detected
-- SHRIRAMFIN 2000-10-17 0.8333 detected
-- SHRIRAMFIN 2000-11-10 0.8 detected
 - DABUR 2000-11-29 0.1 detected
 - HCLTECH 2000-11-29 0.5 detected
+- DRREDDY 2001-10-15 0.5 detected
+- MASTEK 2003-04-10 0.5 detected
+- AUROPHARMA 2003-10-27 0.5 detected
+- WOCKPHARMA 2004-04-29 0.375 detected
+- ASHOKLEY 2004-06-29 0.1 detected
+- ADANIENT 2004-07-29 0.1 detected
+- PVP 2004-10-14 0.2857 detected
+- KTKBANK 2005-01-13 0.5 detected
+- HEXAWARE 2005-04-28 0.2 detected
+- AMBUJACEM 2005-06-20 0.125 detected
+- RANBAXY 2005-07-25 0.5 detected
+- MASTEK 2006-03-27 0.4444 detected
+- UNITECH 2006-06-23 0.2 nse
+- FEL 2006-12-12 0.2 nse
+- PUNJLLOYD 2007-03-29 0.2 nse
+- SUNTV 2007-07-23 0.25 detected
+- JPASSOCIAT 2007-12-17 0.2 nse
+- ROLTA 2008-01-24 0.5 nse
+- JPASSOCIAT 2009-12-17 0.6666666666666666 nse
+- LITL 2010-01-04 0.1 nse
+- IVRCLINFRA 2010-03-18 0.5 nse
+- HDFC 2010-08-18 0.2 nse
+- SINTEX 2010-10-27 0.5 nse
+- ONGC 2011-02-08 0.25 nse
+- HEXAWARE 2011-02-24 0.5 nse
+- DRREDDY 2011-03-17 0.14285714285714285 nse
+- TITAN 2011-06-23 0.05 nse
+- TATAMTRDVR 2011-09-12 0.2 nse
+- ZEEL 2014-03-03 0.045454545454545456 nse

@@ -127,6 +127,8 @@ def detect_splits(prices: pd.DataFrame, window: int = 10, max_factor: float = 0.
     """
     Splits/bonuses seen in prices alone: a one-day drop to a clean ratio, a level shift in the 10-day medians to the same ratio,
     and share volume rising by the opposite amount. A crash does not match all three, so it is left alone.
+    Only factors up to `max_factor` (a halving or more): the first check against Yahoo showed milder "splits" (ratios of 0.6 to 0.9)
+    were mostly ordinary market falls, with 7% confirmed.
     """
     out = []
     p = prices.sort_values(["SYMBOL", "date"])
@@ -135,10 +137,10 @@ def detect_splits(prices: pd.DataFrame, window: int = 10, max_factor: float = 0.
         if len(g) < 2 * window + 1:
             continue
         r = c[1:] / np.where(c[:-1] > 0, c[:-1], np.nan)
-        for k in np.flatnonzero((r < 0.85) & ((d[1:] - d[:-1]).astype(int) <= 7)) + 1:
+        for k in np.flatnonzero((r < max_factor * 1.08) & ((d[1:] - d[:-1]).astype(int) <= 7)) + 1:
             if k < window or k + window > len(g):
                 continue
-            f = min(CLEAN, key=lambda x: abs(np.log(r[k - 1] / x)))
+            f = min((x for x in CLEAN if x <= max_factor), key=lambda x: abs(np.log(r[k - 1] / x)))
             mc0, mc1 = np.median(c[k - window:k]), np.median(c[k:k + window])
             mq0, mq1 = np.median(q[k - window:k]), np.median(q[k:k + window])
             if mq0 > 0 and abs(r[k - 1] / f - 1) < 0.08 and abs(mc1 / mc0 / f - 1) < 0.12 and 0.5 < (mq1 / mq0) * f < 2.0:

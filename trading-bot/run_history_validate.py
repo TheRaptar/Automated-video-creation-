@@ -51,6 +51,10 @@ def main():
     md += [f"Yahoo lists {tot['yahoo']} splits/bonuses in the window; our events include {tot['yahoo_found']} of them ({tot['yahoo_found'] / max(1, tot['yahoo']):.0%}).", ""]
     for src, g in mine.groupby("source"):
         md.append(f"Events from {'NSE records' if src == 'nse' else 'price detection'}: {len(g)}; confirmed by Yahoo: {int(g['confirmed'].sum())} ({g['confirmed'].mean():.0%}).")
+    det = mine[mine["source"] == "detected"] if len(mine) else mine
+    if len(det):
+        b = pd.cut(det["factor"], [0, 0.25, 0.5, 1.0], labels=["0.25 or lower", "0.25 to 0.5", "above 0.5"])
+        md += ["", "Price-detected events by factor (confirmed / total):"] + [f"- {k}: {int(g['confirmed'].sum())} / {len(g)}" for k, g in det.groupby(b, observed=True)]
     md += ["", "Yahoo events we do not have (symbol, date, factor), first 40:"] + [f"- {s} {d} {f}" for s, d, f in missed[:40]]
     bad = mine[~mine["confirmed"]].sort_values("date").head(40) if len(mine) else mine
     md += ["", "Our events Yahoo does not list (may be Yahoo gaps or our false positives), first 40:"] + [f"- {r.SYMBOL} {r.date.date()} {r.factor} {r.source}" for r in bad.itertuples()]

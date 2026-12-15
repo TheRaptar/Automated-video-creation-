@@ -2,6 +2,12 @@ name: "Build pre-2015 price history"
 
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "What to run"
+        type: choice
+        options: [build, prevclose-probe]
+        default: build
   push:
     branches: [phase2-sync-and-ci]
     paths: ["trading-bot/run_build_history.py"]
@@ -23,9 +29,18 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
-      - run: python run_build_history.py
+      - name: Probe PREVCLOSE
+        if: ${{ inputs.mode == 'prevclose-probe' }}
+        run: |
+          python run_prevclose_probe.py
+          bash ../.github/scripts/publish_report.sh reports/prevclose_probe.md prevclose_probe.md
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Build prices
+        if: ${{ inputs.mode != 'prevclose-probe' }}
+        run: python run_build_history.py
       - name: Publish the report
-        if: always()
+        if: ${{ always() && inputs.mode != 'prevclose-probe' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash ../.github/scripts/publish_report.sh reports/history_build.md history_build.md

@@ -38,7 +38,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
       - name: Build prices
         if: ${{ inputs.mode != 'prevclose-probe' }}
-        run: python run_build_history.py
+        run: python run_build_history.py --first 2006
       - name: Compare events with Yahoo's split lists (stocks still listed)
         if: ${{ always() && inputs.mode != 'prevclose-probe' }}
         continue-on-error: true

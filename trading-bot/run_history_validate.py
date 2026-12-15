@@ -27,10 +27,11 @@ def main():
     ev = pd.read_csv(D / "events_all.csv", parse_dates=["date"])
     px = pd.concat(pd.read_csv(f, usecols=["SYMBOL", "date", "TOTTRDVAL"], parse_dates=["date"]) for f in sorted(D.glob("prices_*.csv.gz")))
     last = px.groupby("SYMBOL")["date"].max()
+    first = px["date"].min()
     live = last[last >= "2014-12-01"].index
     top = px[px["SYMBOL"].isin(live)].groupby("SYMBOL")["TOTTRDVAL"].sum().nlargest(150).index
     rows, mine_ok = [], []
-    md = ["# Event check against Yahoo split lists", "", f"Sample: the {len(top)} most traded stocks still trading in December 2014. Window 1996-2014, dates within 3 days, factor within 10%.", ""]
+    md = ["# Event check against Yahoo split lists", "", f"Sample: the {len(top)} most traded stocks still trading in December 2014. Window {first.year}-2014, dates within 3 days, factor within 10%.", ""]
     tot = {"yahoo": 0, "yahoo_found": 0}
     mine, missed = [], []
     for sym in top:
@@ -38,7 +39,7 @@ def main():
             y = yahoo_splits(sym)
         except Exception:
             continue
-        y = y[(y["date"] >= "1996-01-01") & (y["date"] <= "2014-12-31")]
+        y = y[(y["date"] >= first) & (y["date"] <= "2014-12-31")]
         m = ev[ev["SYMBOL"] == sym]
         tot["yahoo"] += len(y)
         hit = match(y, m) if len(y) else pd.Series(dtype=bool)

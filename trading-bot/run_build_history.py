@@ -191,6 +191,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--first", type=int, default=1996)
     ap.add_argument("--last", type=int, default=2014)
+    ap.add_argument("--use-detected", action="store_true", help="also apply price-detected splits (only 43% confirmed by Yahoo; off by default)")
     a = ap.parse_args()
     out = Path("data_history")
     out.mkdir(exist_ok=True)
@@ -221,8 +222,9 @@ def main():
         recall = (sum(((found["SYMBOL"] == e.SYMBOL) & ((found["date"] - e.date).abs() <= pd.Timedelta(days=3))).any() for e in api_events.itertuples())
                   if len(found) else 0)
         events, _ = merge_events(api_events, found)
+        used = events if a.use_detected else events[events["purpose"] != "detected from prices"]
         events.assign(source=np.where(events["purpose"] == "detected from prices", "detected", "nse")).to_csv(out / "events_all.csv", index=False)
-        prices, checks = adjust(prices, events)
+        prices, checks = adjust(prices, used)
         checks.to_csv(out / "adjustment_checks.csv", index=False)
         for y, g in prices.groupby(prices["date"].dt.year):
             g.to_csv(out / f"prices_{y}.csv.gz", index=False)
@@ -230,6 +232,7 @@ def main():
         left = (prices.sort_values("date").groupby("SYMBOL")["CLOSE"].pct_change().abs() > 0.4).sum()
         md += ["", f"Symbols: {len(last)}; stopped trading before {a.last}-12-01: {int((last < f'{a.last}-12-01').sum())}.",
                f"Symbol renames read: {len(changes)}. Corporate-action records: {len(actions)}; years that failed: {failed or 'none'}.",
+               "Applied: " + ("NSE records plus price-detected events." if a.use_detected else "NSE-record events only."),
                f"Split/bonus events read from NSE records: {len(api_events)}; mentioned but unreadable: {unread}.",
                f"Detected from prices alone: {len(found)}; of the NSE-record events, {recall} were also detected ({recall / max(1, len(api_events)):.0%}); "
                f"detected events with no NSE record, added: {added}.",

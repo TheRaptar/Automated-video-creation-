@@ -123,7 +123,7 @@ CLEAN = sorted({round(1 / n, 4) for n in (2, 3, 4, 5, 6, 8, 10, 20, 25, 50, 100)
                {round(k / (k + m), 4) for k in range(1, 6) for m in range(1, 6)})        # splits 1/n and bonuses k:m -> m/(k+m)
 
 
-def detect_splits(prices: pd.DataFrame, window: int = 10) -> pd.DataFrame:
+def detect_splits(prices: pd.DataFrame, window: int = 10, max_factor: float = 0.5) -> pd.DataFrame:
     """
     Splits/bonuses seen in prices alone: a one-day drop to a clean ratio, a level shift in the 10-day medians to the same ratio,
     and share volume rising by the opposite amount. A crash does not match all three, so it is left alone.

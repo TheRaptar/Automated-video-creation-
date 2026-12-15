@@ -40,3 +40,9 @@ def test_split_is_detected_but_crash_and_quiet_drop_are_not():
     assert list(got["SYMBOL"]) == ["SPL"] and got["factor"].iloc[0] == 0.2
     api = pd.DataFrame({"SYMBOL": ["SPL"], "date": [got["date"].iloc[0]], "factor": [0.2], "purpose": ["x"]})
     assert merge_events(api, got)[1] == 0                                                            # not counted twice
+
+
+def test_ordinary_market_drops_are_not_treated_as_splits():
+    from run_build_history import detect_splits
+    drop = _stock("DROP", [100.0] * 20 + [83.0] * 20, [1000] * 20 + [1200] * 20)     # -17% with more volume
+    assert detect_splits(drop).empty

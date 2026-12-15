@@ -2,16 +2,6 @@
 
 | year | days downloaded | not found (holiday or gap) | errors |
 |---|---|---|---|
-| 1996 | 249 | 13 | 0 |
-| 1997 | 242 | 19 | 0 |
-| 1998 | 247 | 14 | 0 |
-| 1999 | 249 | 12 | 0 |
-| 2000 | 250 | 10 | 0 |
-| 2001 | 248 | 13 | 0 |
-| 2002 | 251 | 10 | 0 |
-| 2003 | 251 | 10 | 0 |
-| 2004 | 252 | 10 | 0 |
-| 2005 | 249 | 11 | 0 |
 | 2006 | 247 | 13 | 0 |
 | 2007 | 249 | 12 | 0 |
 | 2008 | 246 | 16 | 0 |
@@ -22,37 +12,31 @@
 | 2013 | 248 | 13 | 0 |
 | 2014 | 243 | 18 | 0 |
 
-Symbols: 2797; stopped trading before 2014-12-01: 1236.
-Symbol renames read: 1091. Corporate-action records: 17462; years that failed: none.
-Split/bonus events read from NSE records: 567; mentioned but unreadable: 3.
-Detected from prices alone: 312; of the NSE-record events, 199 were also detected (35%); detected events with no NSE record, added: 113.
-Events matched to prices: 678; confirmed by the price gap and applied: 665; not confirmed (not applied): 13.
-Daily moves above 40% remaining after adjustment: 6478.
+Symbols: 1839; stopped trading before 2014-12-01: 278.
+Symbol renames read: 1091. Corporate-action records: 15054; years that failed: none.
+Applied: NSE-record events only.
+Split/bonus events read from NSE records: 561; mentioned but unreadable: 2.
+Detected from prices alone: 212; of the NSE-record events, 198 were also detected (35%); detected events with no NSE record, added: 14.
+Events matched to prices: 560; confirmed by the price gap and applied: 547; not confirmed (not applied): 13.
+Daily moves above 40% remaining after adjustment: 237.
 
 Not adjusted: dividends, rights, demergers, mergers. Unverified against a second source.
 
 ## Diagnostics
 
 Record fields: ['bcEndDate', 'bcStartDate', 'caBroadcastDate', 'comp', 'exDate', 'faceVal', 'ind', 'isin', 'ndEndDate', 'ndStartDate', 'recDate', 'series', 'subject', 'symbol', 'SYMBOL', 'date']
-Records by year: {1996: 181, 1997: 240, 1998: 242, 1999: 247, 2000: 218, 2001: 200, 2002: 104, 2003: 70, 2004: 77, 2005: 829, 2006: 1156, 2007: 1572, 2008: 1571, 2009: 1524, 2010: 1778, 2011: 1808, 2012: 1816, 2013: 1898, 2014: 1931}
-Events read by year: {1996: 4, 1997: 5, 1998: 9, 1999: 4, 2000: 15, 2001: 6, 2002: 5, 2003: 4, 2004: 15, 2005: 34, 2006: 71, 2007: 80, 2008: 79, 2009: 45, 2010: 121, 2011: 47, 2012: 41, 2013: 50, 2014: 45}
+Records by year: {2006: 1156, 2007: 1572, 2008: 1571, 2009: 1524, 2010: 1778, 2011: 1808, 2012: 1816, 2013: 1898, 2014: 1931}
+Events read by year: {2006: 67, 2007: 80, 2008: 79, 2009: 45, 2010: 121, 2011: 47, 2012: 41, 2013: 50, 2014: 45}
 
-Possible splits/bonuses NOT read: 87. Most common wordings:
-- 8 x 'Agm/Div Fin-#% + Spl-#%'
-- 3 x 'Conv Into Bonds-Physical'
-- 3 x 'Div Fin-#% + Spl-#%'
+Possible splits/bonuses NOT read: 74. Most common wordings:
+- 7 x 'Agm/Div Fin-#% + Spl-#%'
 - 3 x 'Agm/Div Fin-#%+Spl-#%'
-- 2 x 'Div-(Fin-#%+Spl-#%)'
 - 2 x 'Agm/Div-#%+Spl Div-#%'
-- 1 x 'Div/Entitlement In Ciba Speciality Chemicals(I) Ltd(Cscl)/Div Of Cscl/Sub-Division Of Equity Shares'
-- 1 x 'Agm/Div-#%/Fv Sp Rs#to #purpose Revised'
-- 1 x 'Agm/Div-(Fin-#%+Spl-#%)'
-- 1 x 'Div-(Fin-Rs#.#+Spl-Rs#.#)'
-- 1 x 'Agm/Div-#%/Spl Rs#-Rs#'
 - 1 x 'Agm/Div-Fin-#% + Spl-#%'
 - 1 x 'Fin Div-Rs#+Spl Div-Rs#'
 - 1 x 'Agm/Spl Dividend @ #%'
 - 1 x 'Agm/Div.#%/Spl Div.#%'
+- 1 x 'Div Fin-#% + Spl-#%'
 - 1 x 'Agm/Div.-Fin.#%+Spl.#%'
 - 1 x 'Agm/Div-Fn #% + Spl-#%'
 - 1 x 'Right-# Bond:#eqsh@Rs.#'
@@ -63,30 +47,37 @@ Possible splits/bonuses NOT read: 87. Most common wordings:
 - 1 x 'Div Int-#% + Spl-#%   Purpose Revised'
 - 1 x 'Div - Int #% + Spl #%  Purpose Revised'
 - 1 x 'Div Int-Rs#.#+Spl-Rs# Purpose Revised'
+- 1 x 'Div - Int #% + Spl #% Purpose Revised'
+- 1 x 'Spl. Int. Div.-#%       Purpose Revised'
+- 1 x 'Agm/Div Fin-#% + Spl-#%Purpose Revised'
+- 1 x 'Agm/Div Fin-#% +Spl-#%'
+- 1 x 'Agm/Spl &Fin Dividend-#%'
+- 1 x 'Spl Dividend-Rs#/- Per Sh'
+- 1 x 'Agm/Spl/Bon-#:#/Div-#%'
 
-Moves above 40%: 6478. After a break of over 30 days: 419; other, previous price under Rs 10: 5719; the rest: 340 (down 302, up 38).
+Moves above 40%: 237. After a break of over 30 days: 8; other, previous price under Rs 10: 130; the rest: 99 (down 81, up 18).
 
 Most traded of the rest (symbol, date, previous close, close, series):
 - SATYAMCOMP 2009-01-07 178.95 -> 40.25 EQ
 - HUBTOWN 2009-03-26 1826.90 -> 999.45 EQ
 - GTL 2011-06-20 338.30 -> 127.95 EQ
 - 63MOONS 2013-08-01 539.85 -> 191.65 EQ
-- ZEEL 1999-12-01 3365.82 -> 326.40 EQ
-- SATYAMCOMP 1999-08-13 185.80 -> 95.47 EQ
 - SATYAMCOMP 2009-01-09 40.25 -> 23.75 EQ
 - SATYAMCOMP 2009-01-12 23.75 -> 34.40 EQ
-- SATYAMCOMP 1999-08-11 172.61 -> 93.06 EQ
+- BHARTIARTL 2009-07-24 814.10 -> 415.95 EQ
 - ROLTA 2009-04-13 72.10 -> 103.15 EQ
 - RIIL 2009-04-08 420.30 -> 613.70 EQ
-- ITC 2005-09-21 964.80 -> 70.10 EQ
 - ESSAROIL 2009-04-06 80.75 -> 119.20 EQ
 - INDIABULLS 2007-01-02 660.45 -> 305.45 EQ
+- ZEEMEDIA 2010-04-15 75.35 -> 18.35 EQ
 - BAJAJHLDNG 2008-03-14 2101.05 -> 778.35 EQ
 - COREEDUTEC 2013-02-25 293.85 -> 110.50 EQ
+- JINDALSTEL 2009-09-14 3371.35 -> 575.00 EQ
 - SPICETELE 2009-02-02 45.85 -> 80.25 EQ
 - GTLINFRA 2011-06-20 29.60 -> 16.95 EQ
 - COREEDUTEC 2008-10-13 143.85 -> 59.85 EQ
 - COREEDUTEC 2013-02-27 111.65 -> 60.50 EQ
+- SPICETELE 2009-02-12 52.05 -> 79.30 EQ
 
 Events not confirmed by price:
 - ASTRAZEN 2008-01-04 factor 0.5 raw gap 0.9673 'Sch Of Agmt- Bonus Deb1:1'

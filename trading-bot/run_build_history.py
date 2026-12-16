@@ -123,10 +123,12 @@ CLEAN = sorted({round(1 / n, 4) for n in (2, 3, 4, 5, 6, 8, 10, 20, 25, 50, 100)
                {round(k / (k + m), 4) for k in range(1, 6) for m in range(1, 6)})        # splits 1/n and bonuses k:m -> m/(k+m)
 
 
-def detect_splits(prices: pd.DataFrame, window: int = 10) -> pd.DataFrame:
+def detect_splits(prices: pd.DataFrame, window: int = 10, max_factor: float = 0.5) -> pd.DataFrame:
     """
     Splits/bonuses seen in prices alone: a one-day drop to a clean ratio, a level shift in the 10-day medians to the same ratio,
     and share volume rising by the opposite amount. A crash does not match all three, so it is left alone.
+    Only factors up to `max_factor` (a halving or more): the first check against Yahoo showed milder "splits" (ratios of 0.6 to 0.9)
+    were mostly ordinary market falls, with 7% confirmed.
     """
     out = []
     p = prices.sort_values(["SYMBOL", "date"])
@@ -135,10 +137,10 @@ def detect_splits(prices: pd.DataFrame, window: int = 10) -> pd.DataFrame:
         if len(g) < 2 * window + 1:
             continue
         r = c[1:] / np.where(c[:-1] > 0, c[:-1], np.nan)
-        for k in np.flatnonzero((r < 0.85) & ((d[1:] - d[:-1]).astype(int) <= 7)) + 1:
+        for k in np.flatnonzero((r < max_factor * 1.08) & ((d[1:] - d[:-1]).astype(int) <= 7)) + 1:
             if k < window or k + window > len(g):
                 continue
-            f = min(CLEAN, key=lambda x: abs(np.log(r[k - 1] / x)))
+            f = min((x for x in CLEAN if x <= max_factor), key=lambda x: abs(np.log(r[k - 1] / x)))
             mc0, mc1 = np.median(c[k - window:k]), np.median(c[k:k + window])
             mq0, mq1 = np.median(q[k - window:k]), np.median(q[k:k + window])
             if mq0 > 0 and abs(r[k - 1] / f - 1) < 0.08 and abs(mc1 / mc0 / f - 1) < 0.12 and 0.5 < (mq1 / mq0) * f < 2.0:
@@ -189,6 +191,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--first", type=int, default=1996)
     ap.add_argument("--last", type=int, default=2014)
+    ap.add_argument("--use-detected", action="store_true", help="also apply price-detected splits (only 43% confirmed by Yahoo; off by default)")
     a = ap.parse_args()
     out = Path("data_history")
     out.mkdir(exist_ok=True)
@@ -219,7 +222,9 @@ def main():
         recall = (sum(((found["SYMBOL"] == e.SYMBOL) & ((found["date"] - e.date).abs() <= pd.Timedelta(days=3))).any() for e in api_events.itertuples())
                   if len(found) else 0)
         events, _ = merge_events(api_events, found)
-        prices, checks = adjust(prices, events)
+        used = events if a.use_detected else events[events["purpose"] != "detected from prices"]
+        events.assign(source=np.where(events["purpose"] == "detected from prices", "detected", "nse")).to_csv(out / "events_all.csv", index=False)
+        prices, checks = adjust(prices, used)
         checks.to_csv(out / "adjustment_checks.csv", index=False)
         for y, g in prices.groupby(prices["date"].dt.year):
             g.to_csv(out / f"prices_{y}.csv.gz", index=False)
@@ -227,6 +232,7 @@ def main():
         left = (prices.sort_values("date").groupby("SYMBOL")["CLOSE"].pct_change().abs() > 0.4).sum()
         md += ["", f"Symbols: {len(last)}; stopped trading before {a.last}-12-01: {int((last < f'{a.last}-12-01').sum())}.",
                f"Symbol renames read: {len(changes)}. Corporate-action records: {len(actions)}; years that failed: {failed or 'none'}.",
+               "Applied: " + ("NSE records plus price-detected events." if a.use_detected else "NSE-record events only."),
                f"Split/bonus events read from NSE records: {len(api_events)}; mentioned but unreadable: {unread}.",
                f"Detected from prices alone: {len(found)}; of the NSE-record events, {recall} were also detected ({recall / max(1, len(api_events)):.0%}); "
                f"detected events with no NSE record, added: {added}.",

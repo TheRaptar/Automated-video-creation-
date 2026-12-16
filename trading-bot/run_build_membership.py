@@ -12,7 +12,7 @@ from pathlib import Path
 import pandas as pd
 
 from algo import nse, official_names
-from algo.membership_log import build_from_log, norm_name
+from algo.membership_log import build_from_log, members_on, norm_name
 from algo.universe import EXPECTED_SIZE, save_membership_csv, snapshot_frames_from_zip
 
 SHEETS = {"nifty50": "Nifty 50", "nifty200": "Nifty 200", "nifty500": "Nifty 500"}
@@ -35,9 +35,11 @@ def verification_lines(rep: dict) -> list:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--index", default="nifty500", choices=list(SHEETS))
+    ap.add_argument("--back-to", default="", help="also rebuild membership backwards from the anchor snapshot to this date, e.g. 2006-01-01 (separate output files)")
     ap.add_argument("--snapshot-months", default="2013-04", help="comma-separated YYYY-MM of official CSV snapshots to use for symbol mapping and verification")
     a = ap.parse_args()
-    out = Path(f"reports/membership_{a.index}")
+    suffix = "_back" if a.back_to else ""
+    out = Path(f"reports/membership_{a.index}{suffix}")
     out.mkdir(parents=True, exist_ok=True)
     sess = nse.make_session()
     md = [f"# Point-in-time membership: {a.index}", ""]
@@ -78,17 +80,21 @@ def main():
         aliases = {norm_name(o): norm_name(c) for o, c in zip(al["old_name"], al["canonical_name"])}
     if Path("data/manual_symbols.csv").exists():
         manual = pd.read_csv("data/manual_symbols.csv")
+    if a.back_to and Path("data/manual_symbols_nse.csv").exists():                       # symbols as used in NSE's own price files
+        extra_manual = pd.read_csv("data/manual_symbols_nse.csv")
+        manual = extra_manual if manual is None else pd.concat([manual, extra_manual], ignore_index=True)
     files = {}
     for key, fn in official_names.FILES.items():
         files[key], status = nse.fetch_bytes(official_names.BASE + fn, sess)
         notes.append(f"{fn}: {'downloaded' if files[key] else f'NOT downloaded (status {status})'}")
     changes = official_names.parse_symbol_changes(files["symbol_changes"]) if files["symbol_changes"] else []
-    official = official_names.official_pairs(files["listed"], files["symbol_changes"], files["name_changes"])
+    official = official_names.official_pairs(files["listed"], files["symbol_changes"], files["name_changes"], files["delisted"])
     res = build_from_log(a.index, sheets[SHEETS[a.index]], current, snaps, aliases, manual, anchor=snaps[0] if snaps else None,
-                         official=official, rename=lambda s, d: official_names.latest_symbol(s, changes, d))
+                         official=official, rename=lambda s, d: official_names.latest_symbol(s, changes, d),
+                         back_to=a.back_to or None)
     rep, m = res["report"], res["membership"]
     Path("data").mkdir(exist_ok=True)
-    save_membership_csv(m, f"data/membership_{a.index}.csv")
+    save_membership_csv(m, f"data/membership_{a.index}{suffix}.csv")
     res["unresolved"].to_csv(out / "unresolved_names.csv", index=False)
     res["official_matches"].to_csv(out / "official_matches.csv", index=False)
     res["alias_candidates"].to_csv(out / "alias_candidates.csv", index=False)
@@ -101,6 +107,18 @@ def main():
                f"Size check: expected {exp} members; the replayed index had {rep['name_size_last']} names at the end (min {rep['size_min']}, max {rep['size_max']} symbols resolved per period). "
                "A large drift means exclusions under renamed companies were missed.", ""]
     md += [f"Names mapped using NSE's listed-company and change files (exact name match only): {rep['from_official']} (see official_matches.csv); {len(official)} usable names in those files; {len(changes)} symbol changes read.", ""]
+    if rep["back_checks"]:
+        b = rep["back_checks"]
+        md += [f"**Backward rebuild to {a.back_to}.** Index size by period: min {rep['size_min']}, max {rep['size_max']} symbols (expected {EXPECTED_SIZE[a.index]}); "
+               f"replaying the whole log from its start would match the April 2013 snapshot with precision {b['inception_vs_snapshot']['precision']:.0%} and recall {b['inception_vs_snapshot']['recall']:.0%}; "
+               f"on {b['backward_vs_inception']['date']} the backward and from-the-start versions share {b['backward_vs_inception']['common']} of {b['backward_vs_inception']['a']}/{b['backward_vs_inception']['b']} names "
+               f"(Jaccard {b['backward_vs_inception']['jaccard']:.0%}).", ""]
+    if rep["back_checks"]:
+        md += ["**Members at sample dates** (* = no trading symbol found):", ""]
+        for d in ("2006-06-01", "2008-06-01", "2010-06-01", "2012-06-01"):
+            names = sorted(members_on(res["name_intervals"], d))
+            md += [f"- {d} ({len(names)} names): " + ", ".join(n + ("" if res["resolver"].resolve(n) else "*") for n in names)]
+        md += [""]
     md += [f"Log events: {rep['events']} from {rep['first_event']} to {rep['last_event']}; {rep['periods']} membership periods.", "",
            "## Check 1: does replaying the log reproduce TODAY's official list?",
            f"Replayed present: {pc['a']} names; official list: {pc['b']}; in common: {pc['common']} (precision {pc['precision']:.1%}, recall {pc['recall']:.1%}, Jaccard {pc['jaccard']:.1%}).",

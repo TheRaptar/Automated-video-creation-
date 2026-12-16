@@ -8,6 +8,10 @@ on:
         type: choice
         options: [nifty500, nifty200, nifty50]
         default: nifty500
+      back_to:
+        description: "Also rebuild backwards to this date (e.g. 2006-01-01); leave empty for the normal build"
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -29,39 +33,44 @@ jobs:
       - name: Build membership from the official monthly archives
         run: |
           set -o pipefail
-          python run_build_membership.py --index ${{ inputs.index }} 2>&1 | tee build.log
+          python run_build_membership.py --index ${{ inputs.index }} ${{ inputs.back_to != '' && format('--back-to {0}', inputs.back_to) || '' }} 2>&1 | tee build.log
       - name: Show report in the run summary
         if: always()
-        run: cat reports/membership_${{ inputs.index }}/summary.md >> "$GITHUB_STEP_SUMMARY" || true
+        run: cat reports/membership_${{ inputs.index }}${{ inputs.back_to != '' && '_back' || '' }}/summary.md >> "$GITHUB_STEP_SUMMARY" || true
       - name: Publish the report to the workflow-reports branch
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
-        run: bash ../.github/scripts/publish_report.sh reports/membership_${{ inputs.index }}/summary.md membership_${{ inputs.index }}.md
+        run: bash ../.github/scripts/publish_report.sh reports/membership_${{ inputs.index }}${{ inputs.back_to != '' && '_back' || '' }}/summary.md membership_${{ inputs.index }}${{ inputs.back_to != '' && '_back' || '' }}.md
       - name: Publish the rename suggestions
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
-        run: bash ../.github/scripts/publish_report.sh reports/membership_${{ inputs.index }}/alias_candidates.csv membership_${{ inputs.index }}_alias_candidates.csv
+        run: bash ../.github/scripts/publish_report.sh reports/membership_${{ inputs.index }}${{ inputs.back_to != '' && '_back' || '' }}/alias_candidates.csv membership_${{ inputs.index }}${{ inputs.back_to != '' && '_back' || '' }}_alias_candidates.csv
       - name: Publish the unresolved names
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
-        run: bash ../.github/scripts/publish_report.sh reports/membership_${{ inputs.index }}/unresolved_names.csv membership_${{ inputs.index }}_unresolved_names.csv
+        run: bash ../.github/scripts/publish_report.sh reports/membership_${{ inputs.index }}${{ inputs.back_to != '' && '_back' || '' }}/unresolved_names.csv membership_${{ inputs.index }}${{ inputs.back_to != '' && '_back' || '' }}_unresolved_names.csv
       - name: Publish the official-file matches
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
-        run: bash ../.github/scripts/publish_report.sh reports/membership_${{ inputs.index }}/official_matches.csv membership_${{ inputs.index }}_official_matches.csv
+        run: bash ../.github/scripts/publish_report.sh reports/membership_${{ inputs.index }}${{ inputs.back_to != '' && '_back' || '' }}/official_matches.csv membership_${{ inputs.index }}${{ inputs.back_to != '' && '_back' || '' }}_official_matches.csv
+      - name: Publish the membership table
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash ../.github/scripts/publish_report.sh data/membership_${{ inputs.index }}${{ inputs.back_to != '' && '_back' || '' }}.csv membership_${{ inputs.index }}${{ inputs.back_to != '' && '_back' || '' }}.csv
       - name: Publish the build log
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
-        run: bash ../.github/scripts/publish_report.sh build.log membership_${{ inputs.index }}_log.txt
+        run: bash ../.github/scripts/publish_report.sh build.log membership_${{ inputs.index }}${{ inputs.back_to != '' && '_back' || '' }}_log.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: membership-${{ inputs.index }}
           path: |
-            trading-bot/reports/membership_${{ inputs.index }}/
+            trading-bot/reports/membership_${{ inputs.index }}${{ inputs.back_to != '' && '_back' || '' }}/
             trading-bot/data/

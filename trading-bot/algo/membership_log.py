@@ -226,5 +226,5 @@ def build_from_log(index: str, sheet: pd.DataFrame, current: pd.DataFrame, snaps
               "anchor_date": str(pd.Timestamp(anchor[0]).date()) if anchor is not None else "",
               "valid_until": str(m.valid_until.date()) if m.valid_until is not None else "", "size_min": min(sizes), "size_max": max(sizes),
               "size_last_resolved": sizes[-1] if sizes else 0, "name_size_last": len(intervals[-1][1]) if intervals else 0}
-    return {"membership": m, "report": report, "unresolved": unresolved, "official_matches": pd.DataFrame(from_official, columns=["name", "symbol"]),
+    return {"name_intervals": intervals, "resolver": res, "membership": m, "report": report, "unresolved": unresolved, "official_matches": pd.DataFrame(from_official, columns=["name", "symbol"]),
             "alias_candidates": alias_candidates(present["only_a"], present["only_b"])}

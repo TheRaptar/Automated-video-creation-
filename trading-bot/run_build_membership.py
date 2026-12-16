@@ -12,7 +12,7 @@ from pathlib import Path
 import pandas as pd
 
 from algo import nse, official_names
-from algo.membership_log import build_from_log, norm_name
+from algo.membership_log import build_from_log, members_on, norm_name
 from algo.universe import EXPECTED_SIZE, save_membership_csv, snapshot_frames_from_zip
 
 SHEETS = {"nifty50": "Nifty 50", "nifty200": "Nifty 200", "nifty500": "Nifty 500"}
@@ -110,6 +110,12 @@ def main():
                f"replaying the whole log from its start would match the April 2013 snapshot with precision {b['inception_vs_snapshot']['precision']:.0%} and recall {b['inception_vs_snapshot']['recall']:.0%}; "
                f"on {b['backward_vs_inception']['date']} the backward and from-the-start versions share {b['backward_vs_inception']['common']} of {b['backward_vs_inception']['a']}/{b['backward_vs_inception']['b']} names "
                f"(Jaccard {b['backward_vs_inception']['jaccard']:.0%}).", ""]
+    if rep["back_checks"]:
+        md += ["**Members at sample dates** (* = no trading symbol found):", ""]
+        for d in ("2006-06-01", "2008-06-01", "2010-06-01", "2012-06-01"):
+            names = sorted(members_on(res["name_intervals"], d))
+            md += [f"- {d} ({len(names)} names): " + ", ".join(n + ("" if res["resolver"].resolve(n) else "*") for n in names)]
+        md += [""]
     md += [f"Log events: {rep['events']} from {rep['first_event']} to {rep['last_event']}; {rep['periods']} membership periods.", "",
            "## Check 1: does replaying the log reproduce TODAY's official list?",
            f"Replayed present: {pc['a']} names; official list: {pc['b']}; in common: {pc['common']} (precision {pc['precision']:.1%}, recall {pc['recall']:.1%}, Jaccard {pc['jaccard']:.1%}).",

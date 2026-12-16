@@ -7,12 +7,12 @@ on:
         description: "What to run"
         type: choice
         options: [build, prevclose-probe, pre2015-backtest]
+        default: build
       index:
         description: "Index for the backtest"
         type: choice
         options: [nifty50, nifty200, nifty500]
         default: nifty50
-        default: build
   push:
     branches: [phase2-sync-and-ci]
     paths: ["trading-bot/run_build_history.py"]

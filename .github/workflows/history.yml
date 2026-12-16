@@ -6,7 +6,12 @@ on:
       mode:
         description: "What to run"
         type: choice
-        options: [build, prevclose-probe]
+        options: [build, prevclose-probe, pre2015-backtest]
+      index:
+        description: "Index for the backtest"
+        type: choice
+        options: [nifty50, nifty200, nifty500]
+        default: nifty50
         default: build
   push:
     branches: [phase2-sync-and-ci]
@@ -47,6 +52,14 @@ jobs:
         run: |
           python run_history_validate.py
           bash ../.github/scripts/publish_report.sh reports/history_validation.md history_validation.md
+      - name: New-data test on 2006-2014 NSE prices
+        if: ${{ inputs.mode == 'pre2015-backtest' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl -fsSL -o data/membership_back.csv "https://raw.githubusercontent.com/${{ github.repository }}/workflow-reports/reports/membership_${{ inputs.index }}_back.csv"
+          python run_pre2015.py --index ${{ inputs.index }} --membership-csv data/membership_back.csv
+          bash ../.github/scripts/publish_report.sh reports/pre2015/${{ inputs.index }}/PHASE2_SUMMARY.md pre2015_${{ inputs.index }}.md
       - name: Publish the report
         if: ${{ always() && inputs.mode != 'prevclose-probe' }}
         env:
@@ -56,5 +69,7 @@ jobs:
         if: always()
         with:
           name: history-pre2015
-          path: trading-bot/data_history/
+          path: |
+            trading-bot/data_history/
+            trading-bot/reports/pre2015/
           retention-days: 90

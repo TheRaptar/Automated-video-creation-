@@ -12,7 +12,7 @@ import pandas as pd
 from .membership_log import norm_name
 
 BASE = "https://archives.nseindia.com/content/equities/"
-FILES = {"listed": "EQUITY_L.csv", "symbol_changes": "symbolchange.csv", "name_changes": "namechange.csv"}
+FILES = {"listed": "EQUITY_L.csv", "symbol_changes": "symbolchange.csv", "name_changes": "namechange.csv", "delisted": "delisted.xlsx"}
 SYMBOL = re.compile(r"^[A-Z0-9&\-]+$")
 
 
@@ -40,7 +40,7 @@ def latest_symbol(symbol: str, changes: list, since=None) -> str:
     return symbol
 
 
-def official_pairs(listed: bytes | None, symbol_changes: bytes | None, name_changes: bytes | None) -> list:
+def official_pairs(listed: bytes | None, symbol_changes: bytes | None, name_changes: bytes | None, delisted: bytes | None = None) -> list:
     changes = parse_symbol_changes(symbol_changes) if symbol_changes else []
     found: dict = {}
 
@@ -54,6 +54,13 @@ def official_pairs(listed: bytes | None, symbol_changes: bytes | None, name_chan
             add(r[1], r[0])
     for d, _, new, name in changes:
         add(name, latest_symbol(new, changes, d))
+    if delisted:                                             # sheet "delisted": Symbol, Company Name, ...
+        try:
+            d = pd.read_excel(io.BytesIO(delisted), sheet_name="delisted")
+            for sym, name in zip(d["Symbol"].astype(str).str.strip(), d["Company Name"].astype(str)):
+                add(name, sym)
+        except Exception:
+            pass
     if name_changes:                                         # columns: symbol, previous name, new name, date
         for r in _rows(name_changes):
             if len(r) >= 4 and pd.notna(_date(r[3])):

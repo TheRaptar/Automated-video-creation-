@@ -57,6 +57,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash ../.github/scripts/publish_report.sh reports/membership_${{ inputs.index }}${{ inputs.back_to != '' && '_back' || '' }}/official_matches.csv membership_${{ inputs.index }}${{ inputs.back_to != '' && '_back' || '' }}_official_matches.csv
+      - name: Publish the membership table
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash ../.github/scripts/publish_report.sh data/membership_${{ inputs.index }}${{ inputs.back_to != '' && '_back' || '' }}.csv membership_${{ inputs.index }}${{ inputs.back_to != '' && '_back' || '' }}.csv
       - name: Publish the build log
         if: always()
         env:

@@ -80,12 +80,15 @@ def main():
         aliases = {norm_name(o): norm_name(c) for o, c in zip(al["old_name"], al["canonical_name"])}
     if Path("data/manual_symbols.csv").exists():
         manual = pd.read_csv("data/manual_symbols.csv")
+    if a.back_to and Path("data/manual_symbols_nse.csv").exists():                       # symbols as used in NSE's own price files
+        extra_manual = pd.read_csv("data/manual_symbols_nse.csv")
+        manual = extra_manual if manual is None else pd.concat([manual, extra_manual], ignore_index=True)
     files = {}
     for key, fn in official_names.FILES.items():
         files[key], status = nse.fetch_bytes(official_names.BASE + fn, sess)
         notes.append(f"{fn}: {'downloaded' if files[key] else f'NOT downloaded (status {status})'}")
     changes = official_names.parse_symbol_changes(files["symbol_changes"]) if files["symbol_changes"] else []
-    official = official_names.official_pairs(files["listed"], files["symbol_changes"], files["name_changes"])
+    official = official_names.official_pairs(files["listed"], files["symbol_changes"], files["name_changes"], files["delisted"])
     res = build_from_log(a.index, sheets[SHEETS[a.index]], current, snaps, aliases, manual, anchor=snaps[0] if snaps else None,
                          official=official, rename=lambda s, d: official_names.latest_symbol(s, changes, d),
                          back_to=a.back_to or None)

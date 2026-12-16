@@ -70,6 +70,25 @@ def forward_intervals(events: pd.DataFrame, start_state=frozenset(), start_date=
     return out
 
 
+def backward_intervals(events: pd.DataFrame, anchor_state, anchor_date, floor) -> list:
+    """
+    Walk back from a known snapshot, undoing log events dated on or before it: an inclusion is removed, an exclusion put back.
+    Returns [(date, frozenset)] ascending, the first starting at `floor`. Names that changed after an event make this drift,
+    so index sizes must be checked.
+    """
+    anchor_date, floor, state = pd.Timestamp(anchor_date), pd.Timestamp(floor), set(anchor_state)
+    out = []
+    ev = events[(events["date"] <= anchor_date) & (events["date"] > floor)]
+    for d, g in sorted(ev.groupby("date"), key=lambda kv: kv[0], reverse=True):
+        out.append((pd.Timestamp(d), frozenset(state)))                     # the state AFTER this date's events
+        for r in g[g.action == "INCLUDE"].itertuples():
+            state.discard(r.norm)
+        for r in g[g.action == "EXCLUDE"].itertuples():
+            state.add(r.norm)
+    out.append((floor, frozenset(state)))
+    return sorted(out, key=lambda x: x[0])
+
+
 def members_on(intervals: list, d) -> frozenset:
     d, cur = pd.Timestamp(d), frozenset()
     for start, s in intervals:
@@ -135,7 +154,7 @@ def snapshot_pairs(df: pd.DataFrame):
 
 def build_from_log(index: str, sheet: pd.DataFrame, current: pd.DataFrame, snapshots: list | None = None,
                    aliases: dict | None = None, manual_symbols: pd.DataFrame | None = None, verify_date="2013-04-15", anchor=None,
-                   official: list | None = None, rename=None):
+                   official: list | None = None, rename=None, back_to=None):
     """
     sheet: the raw inclusion/exclusion sheet; current: today's official list (Company Name, Symbol);
     snapshots: [(date, DataFrame)] older official CSV snapshots (used for symbol mapping and for verification).
@@ -146,6 +165,16 @@ def build_from_log(index: str, sheet: pd.DataFrame, current: pd.DataFrame, snaps
         a_date, a_df = pd.Timestamp(anchor[0]), anchor[1]
         a_state = frozenset(norm_name(n) for n, _ in snapshot_pairs(a_df))
         intervals = forward_intervals(events[events["date"] > a_date], a_state, a_date)
+        back_checks = {}
+        if back_to is not None:
+            back = backward_intervals(events, a_state, a_date, back_to)
+            intervals = [iv for iv in back if iv[0] < a_date] + intervals
+            inception = forward_intervals(events)                        # the old way: replay from the start of the log
+            back_checks["inception_vs_snapshot"] = {k: v for k, v in compare_sets(set(members_on(inception, a_date)), set(a_state)).items()
+                                                    if k in ("a", "b", "common", "precision", "recall", "jaccard")}
+            probe = pd.Timestamp(back_to) + pd.Timedelta(days=365)
+            back_checks["backward_vs_inception"] = {"date": str(probe.date()), **{k: v for k, v in compare_sets(
+                set(members_on(back, probe)), set(members_on(inception, probe))).items() if k in ("a", "b", "common", "jaccard")}}
     else:
         intervals = forward_intervals(events)
     cur_pairs = list(zip(current["Company Name"], current["Symbol"]))
@@ -193,7 +222,7 @@ def build_from_log(index: str, sheet: pd.DataFrame, current: pd.DataFrame, snaps
               "periods": len(intervals), "present_vs_current": {k: present[k] for k in ("a", "b", "common", "precision", "recall", "jaccard")},
               "only_in_log": present["only_a"][:60], "only_in_current": present["only_b"][:60], "verification": {
                   k: {x: v[x] for x in ("a", "b", "common", "precision", "recall", "jaccard")} for k, v in verify.items()},
-              "unresolved_names": len(unresolved_days), "anchored": anchor is not None,
+              "unresolved_names": len(unresolved_days), "anchored": anchor is not None, "back_checks": back_checks if anchor is not None else {},
               "anchor_date": str(pd.Timestamp(anchor[0]).date()) if anchor is not None else "",
               "valid_until": str(m.valid_until.date()) if m.valid_until is not None else "", "size_min": min(sizes), "size_max": max(sizes),
               "size_last_resolved": sizes[-1] if sizes else 0, "name_size_last": len(intervals[-1][1]) if intervals else 0}

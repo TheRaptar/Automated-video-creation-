@@ -13,7 +13,7 @@
 | 2014 | 243 | 18 | 0 |
 
 Symbols: 1839; stopped trading before 2014-12-01: 278.
-Symbol renames read: 1091. Corporate-action records: 15054; years that failed: none.
+Symbol renames read: 1092. Corporate-action records: 15054; years that failed: none.
 Applied: NSE-record events only.
 Split/bonus events read from NSE records: 561; mentioned but unreadable: 2.
 Detected from prices alone: 212; of the NSE-record events, 198 were also detected (35%); detected events with no NSE record, added: 14.

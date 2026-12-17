@@ -29,7 +29,7 @@ def test_orchestrator_end_to_end_without_membership(monkeypatch, tmp_path):
     p = fake_world(monkeypatch)
     rows = run_phase2.main(["--index", "nifty50", "--null-runs", "10", "--no-sweep", "--out", str(tmp_path), "--membership-csv", str(tmp_path / "none.csv")])
     text = (tmp_path / "PHASE2_SUMMARY.md").read_text()
-    assert len(rows) == 5 and all(not r["edge"] for r in rows)
+    assert len(rows) == 6 and all(not r["edge"] for r in rows)
     assert "survivorship" in text.lower() and "UNCONFIRMED" in text                   # ETF proxies were used, and are labelled as such
     assert "ASSUMED" not in text.split("## Results")[0] or "cash" not in text.split("## Results")[0].split("ASSUMED")[0][-80:]
     assert (tmp_path / "data_audit" / "summary.md").exists() and (tmp_path / "manifest.json").exists()
@@ -43,4 +43,4 @@ def test_orchestrator_with_point_in_time_membership(monkeypatch, tmp_path):
     rows = run_phase2.main(["--index", "nifty50", "--null-runs", "10", "--no-sweep", "--out", str(tmp_path / "o"), "--membership-csv", str(tmp_path / "m.csv")])
     text = (tmp_path / "o" / "PHASE2_SUMMARY.md").read_text()
     assert "point-in-time membership" in text and "REDUCED but NOT removed" in text and (tmp_path / "o" / "membership_coverage.csv").exists()
-    assert len(rows) == 5
+    assert len(rows) == 6

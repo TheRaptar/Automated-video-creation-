@@ -28,3 +28,4 @@ Not testable with free data (excluded until data exists): iceberg/dark-pool dete
 * Stocks that stop trading: 30% loss stays the base case. A strategy that passes gates must also be reported at 100% loss before paper trading.
 * New hypothesis: price-only low volatility (registry/hypotheses.json). Disclosure: low volatility was one of four inputs of the multi-factor strategy, so the historical data is not fully unseen. Forward paper trading is the real test.
 * H1 (momentum) is the already-tested momentum strategy and H4 is a risk-reduction idea that does not target gate 1: neither is registered. H2 quality needs fundamentals; H3 is cost-dominated.
+* Low volatility neighbouring settings for gate 7, fixed before its first run: top_n 10/20/30, lookback 126/252, rebalance every 42/63 sessions.

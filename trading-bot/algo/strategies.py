@@ -188,7 +188,41 @@ class MultiFactor(Strategy):
         return Signals(df if g is None else _gate(df, g), score)
 
 
-STRATEGIES = {"momentum": TrendMomentum, "donchian": Donchian, "rsi2": RSI2Pullback, "multifactor": MultiFactor}
+@dataclass
+class LowVolatility(Strategy):
+    """Pre-registered (registry/hypotheses.json): hold the `top_n` members with the lowest daily volatility over
+    `lookback` sessions, rebalanced every `rebalance_days` sessions. No market filter and no stop-loss."""
+    top_n: int = 20
+    lookback: int = 252
+    rebalance_days: int = 63
+    name = "lowvol"
+    stop_atr_mult = None
+    trailing_stop = False
+
+    def target(self, p):
+        """(score table, desired-holdings table), the interface the random-selection test uses."""
+        score = -p.close.pct_change(fill_method=None).rolling(self.lookback, min_periods=self.lookback).std()
+        if p.members is not None:
+            score = score.where(p.members.reindex(index=score.index, columns=score.columns).fillna(False).astype(bool))
+        S = score.to_numpy(float)
+        desired = np.zeros(S.shape, bool)
+        starts = rebalance_starts(S, self.rebalance_days, self.top_n)
+        for k, i in enumerate(starts):
+            valid = np.flatnonzero(np.isfinite(S[i]))
+            pick = valid[np.argsort(-S[i, valid], kind="stable")][: self.top_n]
+            desired[i:starts[k + 1] if k + 1 < len(starts) else len(S), pick] = True
+        return score, pd.DataFrame(desired, index=score.index, columns=score.columns)
+
+    def gate(self, p):
+        return None
+
+    def signals(self, p):
+        score, desired = self.target(p)
+        return Signals(desired, score)
+
+
+STRATEGIES = {"momentum": TrendMomentum, "donchian": Donchian, "rsi2": RSI2Pullback, "multifactor": MultiFactor,
+              "lowvol": LowVolatility}
 
 # Small grids for the robustness check (does the idea work across settings, or only for one lucky setting?)
 GRIDS = {
@@ -196,4 +230,5 @@ GRIDS = {
     "donchian": {"entry": [20, 55, 100], "exit_n": [10, 20, 40]},
     "rsi2": {"entry_thr": [5, 10, 15], "exit_thr": [60, 70, 80]},
     "multifactor": {"top_n": [10, 15, 20], "buffer": [1.0, 1.5, 2.0], "rebalance_days": [21, 42]},
+    "lowvol": {"top_n": [10, 20, 30], "lookback": [126, 252], "rebalance_days": [42, 63]},     # fixed before its first run
 }

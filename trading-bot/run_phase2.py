@@ -15,7 +15,7 @@ import pandas as pd
 
 from algo import nse
 from algo.audit import audit_frames, write_audit_report
-from algo.benchmark import load_benchmark_tr
+from algo.benchmark import load_universe_benchmarks
 from algo.data import apply_continuity, build_panel, download_frames, fetch_close, load_known_actions
 from algo.loader import read_universe
 from algo.phase2 import run_universe
@@ -100,22 +100,8 @@ def main(argv=None):
         panel.macro = panel.macro.reindex(panel.dates).ffill()
 
     closer = lambda tk: fetch_close(tk, start)
-    idx_name = INDEX_NAMES[a.index]
-    if a.index == "nifty50":
-        tri, st = load_benchmark_tr(panel.benchmark.dropna(), idx_name, manifest, fetch_proxy=closer, proxy_tickers=("NIFTYBEES.NS",))
-    else:
-        ptk = "^CNX200" if a.index == "nifty200" else "^CRSLDX"
-        tri, st = load_benchmark_tr(panel.benchmark.dropna(), idx_name, manifest, fetch_proxy=closer, price_proxy_ticker=ptk, same_index=False,
-                                    proxy_note=f"{ptk} price index used as the proxy.")
-        if st == "ASSUMED":
-            tri, st = load_benchmark_tr(panel.benchmark.dropna(), idx_name, manifest, fetch_proxy=closer, proxy_tickers=("NIFTYBEES.NS",),
-                                        proxy_note=f"MISMATCH: the Nifty 50 ETF is the benchmark for a {idx_name} universe.")
+    tri, secondary = load_universe_benchmarks(a.index, INDEX_NAMES[a.index], panel.benchmark.dropna(), manifest, closer)
     panel.benchmark_tr = tri.reindex(panel.dates).ffill()
-    secondary = None
-    if a.index != "nifty50":
-        nsei = closer("^NSEI")
-        if nsei is not None and len(nsei) > 100:
-            secondary, _ = load_benchmark_tr(nsei.dropna(), "NIFTY 50", manifest, fetch_proxy=closer, proxy_tickers=("NIFTYBEES.NS",))
     cash, cst = load_cash_returns(panel.dates, manifest, fetch_cash=nse.fetch_cash_index, fetch_proxy=closer)
 
     start = None

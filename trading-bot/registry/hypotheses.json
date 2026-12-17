@@ -1,4 +1,20 @@
 {
-  "tested_before_register": ["momentum", "donchian", "rsi2", "multifactor"],
-  "hypotheses": []
+  "tested_before_register": [
+    "momentum",
+    "donchian",
+    "rsi2",
+    "multifactor"
+  ],
+  "hypotheses": [
+    {
+      "strategy": "lowvol",
+      "params": {
+        "top_n": 20,
+        "lookback": 252,
+        "rebalance_days": 63
+      },
+      "registered_on": "2026-12-17",
+      "rationale": "Low-volatility anomaly: leverage-constrained and lottery-seeking investors overpay for volatile stocks, so calm stocks have earned higher risk-adjusted returns (Baker, Bradley and Wurgler 2011; Frazzini and Pedersen 2014). Hold the 20 index members with the lowest 252-day daily volatility, equal weight, rebalanced every 63 trading days. Not yet implemented or run."
+    }
+  ]
 }

@@ -21,7 +21,7 @@ from .report import write_report
 from .robust import sweep
 from .strategies import GRIDS, STRATEGIES
 
-VARIANTS = [("momentum", {}), ("donchian", {}), ("rsi2", {}), ("multifactor", {"regime": "trend"}), ("multifactor", {"regime": "macro"})]
+VARIANTS = [("momentum", {}), ("donchian", {}), ("rsi2", {}), ("multifactor", {"regime": "trend"}), ("multifactor", {"regime": "macro"}), ("lowvol", {})]
 
 
 def bench_equity(panel, capital: float) -> pd.Series:
@@ -58,7 +58,7 @@ def run_universe(panel, manifest, cash_returns, out, label, null_runs: int = 100
         res = run_backtest(panel, strat, cfg)
         sw = sweep(panel, name, cfg, cut, rf, bench, base=params) if do_sweep else None
         null_p = n_null = ic_t = None
-        if name == "multifactor":
+        if name in ("multifactor", "lowvol"):
             nt = null_test(panel, strat, cfg, n=null_runs)
             null_p, n_null = nt["p_sharpe"], nt["n"]
             score, _ = strat.target(panel)

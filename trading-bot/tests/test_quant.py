@@ -137,3 +137,25 @@ def test_smooth_state_cuts_flicker():
     raw = pd.Series(rng.random(200) > 0.4, index=idx)
     sm = smooth_state(raw)
     assert (sm != sm.shift()).sum() < (raw != raw.shift()).sum() / 3
+
+
+def test_lowvol_picks_calmest_members_without_lookahead_and_matches_registration():
+    import json
+    from pathlib import Path
+
+    from algo.data import build_panel
+    from algo.strategies import LowVolatility
+    idx = pd.bdate_range("2010-01-01", periods=400)
+    rng = np.random.default_rng(1)
+    frames = {}
+    for i, vol in enumerate((0.005, 0.01, 0.02, 0.04)):
+        c = pd.Series(100 * np.cumprod(1 + rng.normal(0, vol, len(idx))), index=idx)
+        frames[f"S{i}"] = pd.DataFrame({"open": c, "high": c, "low": c, "close": c, "volume": 1e6}, index=idx)
+    panel = build_panel(frames, pd.Series(100.0, index=idx))
+    strat = LowVolatility(top_n=2)
+    _, full = strat.target(panel)
+    assert set(full.columns[full.iloc[-1]]) == {"S0", "S1"}
+    _, early = strat.target(panel.slice(end=idx[320]))
+    assert early.equals(full.loc[:idx[320]])
+    reg = json.loads((Path(__file__).resolve().parents[1] / "registry" / "hypotheses.json").read_text(encoding="utf-8"))
+    assert reg["hypotheses"][0]["params"] == LowVolatility().params()

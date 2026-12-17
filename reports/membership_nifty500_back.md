@@ -3,7 +3,7 @@
 **Anchored replay:** started from the official snapshot of 2013-04-15 (with symbols) and applied only later log events. Membership is valid from 2013-04-15 to 2020-09-14 (the log ends there); later dates are UNKNOWN and excluded from research.
 Size check: expected 500 members; the replayed index had 518 names at the end (min 461, max 502 symbols resolved per period). A large drift means exclusions under renamed companies were missed.
 
-Names mapped using NSE's listed-company and change files (exact name match only): 325 (see official_matches.csv); 6257 usable names in those files; 1092 symbol changes read.
+Names mapped using NSE's listed-company and change files (exact name match only): 325 (see official_matches.csv); 6260 usable names in those files; 1093 symbol changes read.
 
 **Backward rebuild to 2006-01-01.** Index size by period: min 461, max 502 symbols (expected 500); replaying the whole log from its start would match the April 2013 snapshot with precision 98% and recall 98%; on 2007-01-01 the backward and from-the-start versions share 495 of 505/500 names (Jaccard 97%).
 
@@ -35,38 +35,38 @@ These are members (since 2009) that we cannot price: delisted, merged or renamed
 
 | name | member-days since 2009 |
 |---|---|
-| inox leisure | 5858 |
-| future retail | 4700 |
-| care | 4646 |
-| justdial | 4646 |
-| equitas holdings | 3729 |
-| ujjivan financial services | 3614 |
-| advanced enzyme tech | 3614 |
-| icici prudential life insurance company | 3547 |
-| indiabulls ventures | 3365 |
-| icici securities | 3001 |
-| tcns clothing co | 2819 |
-| bayer cropscience | 2637 |
+| inox leisure | 5859 |
+| future retail | 4701 |
+| justdial | 4647 |
+| care | 4647 |
+| equitas holdings | 3730 |
+| advanced enzyme tech | 3615 |
+| ujjivan financial services | 3615 |
+| icici prudential life insurance company | 3548 |
+| indiabulls ventures | 3366 |
+| icici securities | 3002 |
+| tcns clothing co | 2820 |
+| bayer cropscience | 2638 |
 | ptc fin serv | 1827 |
 | state trading corporation of | 1758 |
 | ndtv | 1730 |
 | unity infraprojects | 1551 |
 | indiabulls financial services | 1538 |
-| first leasing co of | 1366 |
 | jay shree tea and industries | 1366 |
+| first leasing co of | 1366 |
 | chemplast sanmar | 1264 |
 | paper products | 1212 |
-| tata metaliks | 1212 |
 | lakshmi energy and foods | 1212 |
+| tata metaliks | 1212 |
 | nitin fire protection industries | 1106 |
-| texmaco rail and eng | 1092 |
 | 8k miles soft services | 1092 |
 | manpasand beverages | 1092 |
+| texmaco rail and eng | 1092 |
 | utv software communication | 1078 |
 | d s kulkarni developers | 1012 |
+| pricol | 1012 |
 | andhra sugars | 1012 |
 | nrb bearings | 1012 |
-| pricol | 1012 |
 | nagarjuna fertilizers and chemicals | 970 |
 | mahindra ugine steel co | 907 |
 | television eighteen | 901 |
@@ -74,6 +74,6 @@ These are members (since 2009) that we cannot price: delisted, merged or renamed
 | himachal fut com old | 768 |
 | hindustan motors | 749 |
 | reliance natural resources | 644 |
-| hindustan media vent | 546 |
+| tide water oil | 546 |
 
 Status: UNCONFIRMED (reconstructed from an official log; accuracy measured by the two checks above, not guaranteed).

@@ -60,3 +60,24 @@ def test_price_index_plus_dividend_estimate_for_other_universes():
     _, status = load_benchmark_tr(PRICE, "NIFTY 500", Manifest(), fetch_tri=lambda *a: pd.DataFrame(), fetch_dy=lambda *a: pd.Series(dtype=float),
                                   fetch_proxy=lambda tk: other, price_proxy_ticker="^CRSLDX", same_index=False)
     assert status == "ESTIMATED"
+
+
+def test_universe_uses_its_own_index_with_nifty50_secondary():
+    from algo import benchmark as bm
+    d = pd.bdate_range("2010-01-01", periods=300)
+    nsei = pd.Series(range(1000, 1300), index=d, dtype=float)
+    asked = []
+
+    def fetch(tk):
+        asked.append(tk)
+        return nsei * (2.0 if tk == "^CRSLDX" else 0.1)
+
+    orig = bm.nse.fetch_tri, bm.nse.fetch_dividend_yield
+    bm.nse.fetch_tri = lambda *a: pd.DataFrame()
+    bm.nse.fetch_dividend_yield = lambda *a: pd.Series(dtype=float)
+    try:
+        tri, secondary = bm.load_universe_benchmarks("nifty500", "NIFTY 500", nsei, None, fetch)
+    finally:
+        bm.nse.fetch_tri, bm.nse.fetch_dividend_yield = orig
+    assert asked[0] == "^CRSLDX" and "NIFTYBEES.NS" in asked
+    assert tri is not None and secondary is not None

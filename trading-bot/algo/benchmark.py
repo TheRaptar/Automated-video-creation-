@@ -89,3 +89,20 @@ def load_benchmark_tr(price: pd.Series, index_name: str, manifest=None, fetch_tr
     if manifest is not None:
         manifest.add(label, "ASSUMED", f"price index + constant {const_div:.1%} dividend yield", note="; ".join(["no TRI or dividend-yield data could be downloaded"] + rejected))
     return lvl, "ASSUMED"
+
+
+PRICE_PROXY = {"nifty200": "^CNX200", "nifty500": "^CRSLDX"}
+
+
+def load_universe_benchmarks(index: str, index_name: str, nsei: pd.Series, manifest, fetch):
+    """(primary, secondary) total-return series. Primary is the universe's own index; Nifty 50 is secondary and reported only."""
+    nifty50 = dict(fetch_proxy=fetch, proxy_tickers=("NIFTYBEES.NS",))
+    if index == "nifty50":
+        return load_benchmark_tr(nsei, index_name, manifest, **nifty50)[0], None
+    ptk = PRICE_PROXY[index]
+    tri, st = load_benchmark_tr(nsei, index_name, manifest, fetch_proxy=fetch, price_proxy_ticker=ptk, same_index=False,
+                                proxy_note=f"{ptk} price index used as the proxy.")
+    if st == "ASSUMED":
+        tri, _ = load_benchmark_tr(nsei, index_name, manifest, proxy_note=f"MISMATCH: the Nifty 50 ETF is the benchmark for a {index_name} universe.", **nifty50)
+    secondary, _ = load_benchmark_tr(nsei, "NIFTY 50", manifest, **nifty50)
+    return tri, secondary

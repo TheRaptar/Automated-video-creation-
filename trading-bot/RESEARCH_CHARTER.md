@@ -1,4 +1,4 @@
-# Research charter (proposed - to be confirmed BEFORE any new strategy test is run)
+# Research charter (confirmed 2026-12-17, decided by Claude under the owner's delegation; gate text unchanged)
 
 Rules: every strategy needs a written economic hypothesis and fixed parameter ranges before testing. Parameters may not be tuned to
 improve results. Every test is logged in a registry (count of all variants tried) so multiple-testing corrections are honest.
@@ -21,3 +21,10 @@ Data already used (2015-2026) is considered contaminated; new evidence must come
 * H3 short-term reversal as liquidity provision: gross signal existed (rev_5d) but costs dominated; test only a cost-aware implementation.
 * H4 time-series trend as RISK reduction (not return enhancement): drawdown reduction was suggestive (p 0.15-0.25); test on pre-2015 data incl. 2008.
 Not testable with free data (excluded until data exists): iceberg/dark-pool detection, tick-level order flow, HFT.
+
+## Decisions recorded 2026-12-17
+* Gates: all eight unchanged.
+* Benchmark (owner's rule): each universe is judged against its own index; Nifty 50 is a secondary comparison, reported only. This applies where gates 1 and 4 name Nifty 50 TRI.
+* Stocks that stop trading: 30% loss stays the base case. A strategy that passes gates must also be reported at 100% loss before paper trading.
+* New hypothesis: price-only low volatility (registry/hypotheses.json). Disclosure: low volatility was one of four inputs of the multi-factor strategy, so the historical data is not fully unseen. Forward paper trading is the real test.
+* H1 (momentum) is the already-tested momentum strategy and H4 is a risk-reduction idea that does not target gate 1: neither is registered. H2 quality needs fundamentals; H3 is cost-dominated.

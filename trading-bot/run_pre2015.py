@@ -9,7 +9,7 @@ from pathlib import Path
 import pandas as pd
 
 from algo import nse
-from algo.benchmark import load_benchmark_tr
+from algo.benchmark import load_universe_benchmarks
 from algo.data import build_panel, fetch_close
 from algo.phase2 import run_universe
 from algo.provenance import Manifest
@@ -51,7 +51,7 @@ def main():
     panel = build_panel(frames, nsei.dropna())
     panel = panel.slice(end="2014-12-31")
     closer = lambda tk: fetch_close(tk, start_px)
-    tri, _ = load_benchmark_tr(panel.benchmark.dropna(), NAMES[a.index], manifest, fetch_proxy=closer, proxy_tickers=("NIFTYBEES.NS",))
+    tri, secondary = load_universe_benchmarks(a.index, NAMES[a.index], panel.benchmark.dropna(), manifest, closer)
     panel.benchmark_tr = tri.reindex(panel.dates).ffill()
     cash, _ = load_cash_returns(panel.dates, manifest, fetch_cash=nse.fetch_cash_index, fetch_proxy=closer)
     panel.members = member.mask(panel.dates, panel.symbols)
@@ -64,10 +64,10 @@ def main():
              "They were designed after seeing later data and were never registered, so gate 2 cannot pass; the figures show how they behave on data they were not built on.**",
              f"Price coverage: on average {cov['share'].mean():.0%} of each period's members have prices (lowest {cov['share'].min():.0%}).",
              "The macro-filter variant is not run (no India VIX history here), so there are fewer variants. The delisting loss (30%) is an assumption.",
-             f"The index benchmark starts in {nsei.dropna().index[0].date()} (Yahoo ^NSEI), so earlier months cannot be measured."]
+             f"The regime filter and trading calendar use Yahoo ^NSEI, which starts {nsei.dropna().index[0].date()}, so earlier months cannot be measured. The benchmark source is listed under Data status."]
     manifest.save(out / "manifest.json")
     rows = run_universe(panel, manifest, cash, out, f"{a.index}, NSE prices 2006-2014 (new-data test)", null_runs=a.null_runs,
-                        do_sweep=True, extra_md="\n\n".join(extra), start=start)
+                        do_sweep=True, extra_md="\n\n".join(extra), start=start, secondary=secondary)
     for r in rows:
         print(f"  {r['strategy']:20s} CAGR {r['cagr']:.1%} vs benchmark {r['bench_cagr']:.1%} | gates {r['passed']}/8")
 

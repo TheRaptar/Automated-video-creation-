@@ -11,6 +11,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from .risk_limits import limits_check
 from .acceptance import edge_claim_allowed, evaluate_gates, verdict
 from .alphalab import evaluate_factor, fwd_returns
 from .engine import Config, run_backtest
@@ -37,7 +38,7 @@ def gates_markdown(gates) -> str:
 
 
 def run_universe(panel, manifest, cash_returns, out, label, null_runs: int = 1000, do_sweep: bool = True,
-                 max_positions: int | None = None, rf: float = 0.06, extra_md: str = "", capital: float = 1_000_000, start=None, secondary: pd.Series | None = None) -> list:
+                 max_positions: int | None = None, rf: float = 0.06, extra_md: str = "", capital: float = 1_000_000, start=None, secondary: pd.Series | None = None, sectors: dict | None = None) -> list:
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     dates = panel.dates if start is None else panel.dates[panel.dates >= start]
@@ -63,8 +64,9 @@ def run_universe(panel, manifest, cash_returns, out, label, null_runs: int = 100
             null_p, n_null = nt["p_sharpe"], nt["n"]
             score, _ = strat.target(panel)
             ic_t = evaluate_factor(score, fwd_returns(panel, 21), 21, cut)["ic_all"]["t"]
+        lim_ok, lim_ev = limits_check(res, sectors)
         gates = evaluate_gates(res, bench, panel.benchmark, cfg, cut, sw, null_p, n_null or 0, ic_t, n_variants,
-                               is_registered(name, strat.params()), 0.0, None, rf)
+                               is_registered(name, strat.params()), 0.0, lim_ok, rf, lim_ev)
         full, _, _ = write_report(out / tag, res, panel, cut, rf, sw, label, len(panel.symbols), manifest.to_markdown())
         (out / tag / "gates.md").write_text(f"# Acceptance gates: {tag}\n\n**{verdict(gates)}**\n\n" + gates_markdown(gates), encoding="utf-8")
         po, bo = performance(res.equity.loc[cut:], rf), performance(bench.loc[cut:], rf)
@@ -106,7 +108,7 @@ def write_summary(out, label, rows, manifest, extra_md, years, n_variants):
     md += ["", "n/e = not evaluated (counts as not passed). Gate 2 fails by construction for these four strategies: they were tested before the charter existed.", "",
            "## What this does and does not show", "",
            "- An edge may only be claimed if all eight gates pass. " + ("**At least one strategy passed all eight gates: independent validation is still required.**" if any(r["edge"] for r in rows) else "**No strategy passed all eight gates, so no edge is claimed.**"),
-           "- Tax scenarios (gate 4), sector limits (gate 6) and paper trading (gate 8) are not yet available.",
+           "- Tax (gate 4) assumes capital gains rates, not business income; sector limits (gate 6) use today's sector classification; paper trading (gate 8) is not yet available.",
            "- Prices are from a secondary source and were not reconciled with the exchange (see Data status).",
            "- Results are not a prediction. Not investment advice."]
     (Path(out) / "PHASE2_SUMMARY.md").write_text("\n".join(md), encoding="utf-8")

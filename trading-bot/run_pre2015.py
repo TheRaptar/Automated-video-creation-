@@ -9,6 +9,7 @@ from pathlib import Path
 import pandas as pd
 
 from algo import nse
+from algo.risk_limits import sector_map
 from algo.benchmark import load_universe_benchmarks
 from algo.data import build_panel, fetch_close
 from algo.phase2 import run_universe
@@ -67,7 +68,8 @@ def main():
              f"The regime filter and trading calendar use Yahoo ^NSEI, which starts {nsei.dropna().index[0].date()}, so earlier months cannot be measured. The benchmark source is listed under Data status."]
     manifest.save(out / "manifest.json")
     rows = run_universe(panel, manifest, cash, out, f"{a.index}, NSE prices 2006-2014 (new-data test)", null_runs=a.null_runs,
-                        do_sweep=True, extra_md="\n\n".join(extra), start=start, secondary=secondary)
+                        do_sweep=True, extra_md="\n\n".join(extra), start=start, secondary=secondary,
+                        sectors=sector_map(nse.fetch_constituents(a.index)[0]))
     for r in rows:
         print(f"  {r['strategy']:20s} CAGR {r['cagr']:.1%} vs benchmark {r['bench_cagr']:.1%} | gates {r['passed']}/8")
 

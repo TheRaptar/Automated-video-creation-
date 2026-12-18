@@ -18,6 +18,7 @@ from algo.audit import audit_frames, write_audit_report
 from algo.benchmark import load_universe_benchmarks
 from algo.data import apply_continuity, build_panel, download_frames, fetch_close, load_known_actions
 from algo.loader import read_universe
+from algo.risk_limits import sector_map
 from algo.phase2 import run_universe
 from algo.provenance import Manifest
 from algo.rates import load_cash_returns
@@ -43,6 +44,7 @@ def main(argv=None):
     manifest = Manifest()
     start = (date.today() - timedelta(days=int(a.years * 365.25 + 400))).isoformat()
 
+    current_df = None
     df, url = nse.fetch_constituents(a.index)
     if len(df) and "Symbol" in df.columns:
         current_df = df
@@ -127,7 +129,8 @@ def main(argv=None):
         extra = ["Universe = TODAY's constituents. Stocks that left the index (including delisted ones) are absent: results are SURVIVORSHIP-BIASED and flattering."]
         label = f"{a.index}, CURRENT constituents (survivorship-biased)"
     manifest.save(out / "manifest.json")
-    rows = run_universe(panel, manifest, cash, out, label, null_runs=a.null_runs, do_sweep=not a.no_sweep, extra_md="\n\n".join(extra), start=start, secondary=secondary)
+    rows = run_universe(panel, manifest, cash, out, label, null_runs=a.null_runs, do_sweep=not a.no_sweep, extra_md="\n\n".join(extra), start=start, secondary=secondary,
+                        sectors=sector_map(current_df))
     print(f"\nSummary: {out}/PHASE2_SUMMARY.md")
     for r in rows:
         print(f"  {r['strategy']:20s} CAGR {r['cagr']:.1%} vs benchmark {r['bench_cagr']:.1%} | gates {r['passed']}/8 | {r['verdict']}")

@@ -74,7 +74,7 @@ def run_universe(panel, manifest, cash_returns, out, label, null_runs: int = 100
                      "max_drawdown": full["max_drawdown"], "bench_max_drawdown": pb["max_drawdown"], "trades": len(res.trades),
                      "costs_pct_year": res.total_costs / capital / years, "interest_share": res.interest / (res.equity.iloc[-1] - capital) if res.equity.iloc[-1] > capital else None,
                      "passed": sum(g.status == "PASS" for g in gates), "verdict": verdict(gates), "edge": edge_claim_allowed(gates),
-                     "gates": {g.id: g.status for g in gates}, "null_p": null_p, "ic_t": ic_t})
+                     "gates": {g.id: g.status for g in gates}, "evidence": {g.id: g.evidence for g in gates}, "null_p": null_p, "ic_t": ic_t})
     if secondary is not None:
         extra_md += "\n\n" + secondary_markdown(secondary.reindex(dates).ffill(), rows, cut, rf)
     write_summary(out, label, rows, manifest, extra_md, years, n_variants)
@@ -105,6 +105,8 @@ def write_summary(out, label, rows, manifest, extra_md, years, n_variants):
            "| Strategy | " + " | ".join(f"G{i}" for i in range(1, 9)) + " | Verdict |", "|---|" + "---|" * 9]
     short = {"PASS": "PASS", "FAIL": "FAIL", "NOT_EVALUATED": "n/e"}
     md += [f"| {r['strategy']} | " + " | ".join(short[r["gates"][i]] for i in range(1, 9)) + f" | {r['verdict']} |" for r in rows]
+    md += ["", "### Evidence for gates 4 (tax) and 6 (stock and sector caps)", ""]
+    md += [f"- **{r['strategy']}**, gate 4: {r['evidence'][4]}. Gate 6: {r['evidence'][6]}" for r in rows]
     md += ["", "n/e = not evaluated (counts as not passed). Gate 2 fails by construction for these four strategies: they were tested before the charter existed.", "",
            "## What this does and does not show", "",
            "- An edge may only be claimed if all eight gates pass. " + ("**At least one strategy passed all eight gates: independent validation is still required.**" if any(r["edge"] for r in rows) else "**No strategy passed all eight gates, so no edge is claimed.**"),

@@ -14,8 +14,8 @@ def test_pipeline_runs_end_to_end_and_never_claims_an_edge(tmp_path):
     m.add("benchmark TRI", "ASSUMED", "test")
     rows = run_universe(p, m, cash, tmp_path, "SYNTHETIC test", null_runs=20, do_sweep=True)
     assert {r["strategy"] for r in rows} == {"momentum", "donchian", "rsi2", "multifactor_trend", "multifactor_macro", "lowvol"}
-    assert all(not r["edge"] for r in rows)                                      # gates 2, 4, 6, 8 can never pass in Phase 2
-    assert all(r["gates"][2] == "FAIL" and r["gates"][4] == "NOT_EVALUATED" and r["gates"][8] == "FAIL" for r in rows)
+    assert all(not r["edge"] for r in rows)                                      # gate 8 can never pass in Phase 2; gate 2 passes only for the registered low-volatility strategy
+    assert all(r["gates"][2] == ("PASS" if r["strategy"] == "lowvol" else "FAIL") and r["gates"][4] in ("PASS", "FAIL") and r["gates"][8] == "FAIL" for r in rows)
     assert all(r["gates"][5] == "NOT_EVALUATED" for r in rows if not r["strategy"].startswith(("multifactor", "lowvol")))
     assert all(r["gates"][5] in ("PASS", "FAIL") for r in rows if r["strategy"].startswith(("multifactor", "lowvol")))
     text = (tmp_path / "PHASE2_SUMMARY.md").read_text()

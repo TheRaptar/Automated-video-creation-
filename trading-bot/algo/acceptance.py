@@ -50,7 +50,7 @@ def rolling_excess_share(strat: pd.Series, bench: pd.Series, window: int = 756, 
 
 def evaluate_gates(res, bench_eq: pd.Series, price_index: pd.Series, cfg, cut, sweep_df=None, null_p=None, n_null=0,
                    ic_t=None, n_variants: int = 1, rationale_registered: bool = False, paper_months: float = 0.0,
-                   sector_limits_ok=None, rf: float = 0.06) -> list:
+                   sector_limits_ok=None, rf: float = 0.06, sector_evidence: str = "") -> list:
     eq = res.equity
     bench = bench_eq.reindex(eq.index).ffill()
     gates = []
@@ -91,7 +91,9 @@ def evaluate_gates(res, bench_eq: pd.Series, price_index: pd.Series, cfg, cut, s
         gates.append(Gate(3, GATE_NAMES[3], "PASS" if pos >= 2 and not viol else "FAIL", "; ".join(rows) + (" (a bucket lost more than the benchmark)" if viol else "")))
 
     # 4. tax
-    gates.append(Gate(4, GATE_NAMES[4], "NOT_EVALUATED", "costs and slippage are in the numbers; short-/long-term tax scenarios are not implemented until Phase 5"))
+    from .tax import tax_gate
+    t_ok, t_ev = tax_gate(res, bench)
+    gates.append(Gate(4, GATE_NAMES[4], "PASS" if t_ok else "FAIL", t_ev))
 
     # 5. chance
     if null_p is None or ic_t is None:
@@ -105,11 +107,11 @@ def evaluate_gates(res, bench_eq: pd.Series, price_index: pd.Series, cfg, cut, s
     # 6. risk and liquidity
     mdd_s, mdd_b = performance(eq, rf)["max_drawdown"], performance(bench, rf)["max_drawdown"]
     dd_ok, adv_ok = abs(mdd_s) <= abs(mdd_b), cfg.max_adv_pct <= 0.02
-    ev6 = f"max drawdown {mdd_s:.1%} vs TRI {mdd_b:.1%}; order size cap {cfg.max_adv_pct:.0%} of daily traded value (limit 2%)"
+    ev6 = f"max drawdown {mdd_s:.1%} vs TRI {mdd_b:.1%}; order size cap {cfg.max_adv_pct:.0%} of daily traded value (limit 2%)" + (f"; {sector_evidence}" if sector_evidence else "")
     if not (dd_ok and adv_ok):
         gates.append(Gate(6, GATE_NAMES[6], "FAIL", ev6))
     elif sector_limits_ok is None:
-        gates.append(Gate(6, GATE_NAMES[6], "NOT_EVALUATED", ev6 + "; sector exposure caps cannot be checked without sector data"))
+        gates.append(Gate(6, GATE_NAMES[6], "NOT_EVALUATED", ev6 + "; sector and stock caps could not be checked"))
     else:
         gates.append(Gate(6, GATE_NAMES[6], "PASS" if sector_limits_ok else "FAIL", ev6))
 

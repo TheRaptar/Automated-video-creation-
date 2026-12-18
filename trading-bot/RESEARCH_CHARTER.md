@@ -31,4 +31,6 @@ Not testable with free data (excluded until data exists): iceberg/dark-pool dete
 * Low volatility neighbouring settings for gate 7, fixed before its first run: top_n 10/20/30, lookback 126/252, rebalance every 42/63 sessions.
 * Gate 4 (fixed 2026-12-18): capital-gains tax at 20% (held up to 12 months) and 12.5% above Rs 1.25 lakh a year (held longer), losses not carried forward, tax paid each 31 March, open positions sold on the last day. Pass = after-tax CAGR above the benchmark's buy-and-hold after tax. The all-gains-short-term scenario is reported alongside.
 * Gate 6 (fixed 2026-12-18): no stock above 10% of equity when bought; no sector above 25% of equity at cost on any day. Sectors are today's NSE classification, so the sector cap is not checked when under 90% of invested money has a known sector.
-* Gate 6 stock cap clarified 2026-12-18 before any real-data result: 0.5 point is allowed above 10% because the fill price after slippage moves the weight slightly at purchase.
+
+## Hypothesis log
+* lowvol (registered 2026-12-17): tested once on Nifty 500, 2008-2014, run 50215057003. Result: 9.0% a year against the index's 13.6% (later period 12.3% against 20.3%), 1 of 8 gates passed. Rejected as specified. Its settings are not to be changed to rescue it; any variant needs a new registration and a new test.

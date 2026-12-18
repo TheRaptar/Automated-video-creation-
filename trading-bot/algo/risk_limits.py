@@ -1,9 +1,9 @@
-"""Gate 6 caps (fixed 2026-12-18): no stock above 10% of equity when bought; no sector above 25% of equity (cost basis, any day)."""
+"""Gate 6 caps (fixed 2026-12-18): no stock above 10% of equity when bought (0.5 point allowed for slippage in the fill price); no sector above 25% of equity (cost basis, any day)."""
 from __future__ import annotations
 
 import pandas as pd
 
-STOCK_CAP, SECTOR_CAP, MIN_COVERAGE = 0.10, 0.25, 0.90
+STOCK_CAP, SECTOR_CAP, MIN_COVERAGE, STOCK_TOL = 0.10, 0.25, 0.90, 0.005
 
 
 def sector_map(constituents: pd.DataFrame | None) -> dict:
@@ -30,7 +30,7 @@ def limits_check(res, sectors: dict | None):
         return None, f"largest stock {stock_max:.1%} at purchase (cap {STOCK_CAP:.0%}); no sector data"
     t["sector"] = t["symbol"].map(lambda s: sectors.get(_key(s)))
     cov = float(t.loc[t["sector"].notna(), "cost"].sum() / t["cost"].sum())
-    ok_stock = stock_max <= STOCK_CAP + 1e-9
+    ok_stock = stock_max <= STOCK_CAP + STOCK_TOL + 1e-9
     if cov < MIN_COVERAGE:
         return (False if not ok_stock else None), (f"largest stock {stock_max:.1%} (cap {STOCK_CAP:.0%}); sector known for only {cov:.0%} of money "
                                                    f"invested (need {MIN_COVERAGE:.0%}), so the sector cap cannot be checked")

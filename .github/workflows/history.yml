@@ -58,8 +58,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           curl -fsSL -o data/membership_back.csv "https://raw.githubusercontent.com/${{ github.repository }}/workflow-reports/reports/membership_${{ inputs.index }}_back.csv"
-          python run_pre2015.py --index ${{ inputs.index }} --membership-csv data/membership_back.csv
+          python run_pre2015.py --index ${{ inputs.index }} --membership-csv data/membership_back.csv 2>&1 | tee run_pre2015.log
           bash ../.github/scripts/publish_report.sh reports/pre2015/${{ inputs.index }}/PHASE2_SUMMARY.md pre2015_${{ inputs.index }}.md
+      - name: Publish the error text of a failed test
+        if: ${{ failure() && inputs.mode == 'pre2015-backtest' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          { echo '# pre-2015 run failed'; echo; echo '```'; tail -n 60 run_pre2015.log | cut -c1-400; echo '```'; } > pre2015_error.md
+          bash ../.github/scripts/publish_report.sh pre2015_error.md pre2015_error.md
       - name: Publish the report
         if: ${{ always() && inputs.mode != 'prevclose-probe' }}
         env:

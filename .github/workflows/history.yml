@@ -13,12 +13,17 @@ on:
         type: choice
         options: [nifty50, nifty200, nifty500]
         default: nifty50
+      reuse_prices_from:
+        description: "Run id whose price history artifact to reuse instead of rebuilding (empty = rebuild, about 2-3 hours)"
+        type: string
+        default: ""
   push:
     branches: [phase2-sync-and-ci]
     paths: ["trading-bot/run_build_history.py"]
 
 permissions:
   contents: write
+  actions: read
 
 defaults:
   run:
@@ -41,11 +46,19 @@ jobs:
           bash ../.github/scripts/publish_report.sh reports/prevclose_probe.md prevclose_probe.md
         env:
           GH_TOKEN: ${{ github.token }}
+      - name: Reuse an earlier price history
+        if: ${{ inputs.mode == 'pre2015-backtest' && inputs.reuse_prices_from != '' }}
+        uses: actions/download-artifact@v4
+        with:
+          name: history-pre2015
+          run-id: ${{ inputs.reuse_prices_from }}
+          github-token: ${{ github.token }}
+          path: trading-bot
       - name: Build prices
-        if: ${{ inputs.mode != 'prevclose-probe' }}
+        if: ${{ inputs.mode != 'prevclose-probe' && inputs.reuse_prices_from == '' }}
         run: python run_build_history.py --first 2006
       - name: Compare events with Yahoo's split lists (stocks still listed)
-        if: ${{ always() && inputs.mode != 'prevclose-probe' }}
+        if: ${{ always() && inputs.mode != 'prevclose-probe' && inputs.reuse_prices_from == '' }}
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
@@ -58,7 +71,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           curl -fsSL -o data/membership_back.csv "https://raw.githubusercontent.com/${{ github.repository }}/workflow-reports/reports/membership_${{ inputs.index }}_back.csv"
-          python run_pre2015.py --index ${{ inputs.index }} --membership-csv data/membership_back.csv 2>&1 | tee run_pre2015.log
+          ls data_history | head -5
+          python run_pre2015.py --index ${{ inputs.index }} --membership-csv data/membership_back.csv > run_pre2015.log 2>&1 || { tail -n 60 run_pre2015.log; exit 1; }
+          tail -n 5 run_pre2015.log
           bash ../.github/scripts/publish_report.sh reports/pre2015/${{ inputs.index }}/PHASE2_SUMMARY.md pre2015_${{ inputs.index }}.md
       - name: Publish the error text of a failed test
         if: ${{ failure() && inputs.mode == 'pre2015-backtest' }}

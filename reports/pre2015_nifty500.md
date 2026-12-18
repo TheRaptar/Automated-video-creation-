@@ -58,6 +58,14 @@ Nifty 50: 13.2% a year, later period 18.8%, worst fall -45.2%.
 | multifactor_trend | FAIL | FAIL | PASS | PASS | FAIL | n/e | FAIL | FAIL | NOT PASSED (2 of 8 gates passed): no reliable edge can be claimed |
 | lowvol | FAIL | PASS | FAIL | FAIL | FAIL | n/e | FAIL | FAIL | NOT PASSED (1 of 8 gates passed): no reliable edge can be claimed |
 
+### Evidence for gates 4 (tax) and 6 (stock and sector caps)
+
+- **momentum**, gate 4: after-tax CAGR 11.2% vs benchmark buy-and-hold after tax 12.5% (actual holding periods; need strategy ahead); if every gain were taxed as short-term: 11.2%. Gate 6: max drawdown -13.2% vs TRI -46.6%; order size cap 2% of daily traded value (limit 2%); largest stock 10.2% (cap 10%); sector known for only 50% of money invested (need 90%), so the sector cap cannot be checked; sector and stock caps could not be checked
+- **donchian**, gate 4: after-tax CAGR 16.2% vs benchmark buy-and-hold after tax 12.5% (actual holding periods; need strategy ahead); if every gain were taxed as short-term: 16.2%. Gate 6: max drawdown -31.3% vs TRI -46.6%; order size cap 2% of daily traded value (limit 2%); largest stock 10.6% (cap 10%); sector known for only 60% of money invested (need 90%), so the sector cap cannot be checked
+- **rsi2**, gate 4: after-tax CAGR 16.8% vs benchmark buy-and-hold after tax 12.5% (actual holding periods; need strategy ahead); if every gain were taxed as short-term: 16.8%. Gate 6: max drawdown -15.5% vs TRI -46.6%; order size cap 2% of daily traded value (limit 2%); largest stock 10.7% (cap 10%); sector known for only 68% of money invested (need 90%), so the sector cap cannot be checked
+- **multifactor_trend**, gate 4: after-tax CAGR 13.4% vs benchmark buy-and-hold after tax 12.5% (actual holding periods; need strategy ahead); if every gain were taxed as short-term: 13.4%. Gate 6: max drawdown -8.3% vs TRI -46.6%; order size cap 2% of daily traded value (limit 2%); largest stock 6.8% (cap 10%); sector known for only 75% of money invested (need 90%), so the sector cap cannot be checked; sector and stock caps could not be checked
+- **lowvol**, gate 4: after-tax CAGR 8.1% vs benchmark buy-and-hold after tax 12.5% (actual holding periods; need strategy ahead); if every gain were taxed as short-term: 7.5%. Gate 6: max drawdown -18.7% vs TRI -46.6%; order size cap 2% of daily traded value (limit 2%); largest stock 5.0% (cap 10%); sector known for only 72% of money invested (need 90%), so the sector cap cannot be checked; sector and stock caps could not be checked
+
 n/e = not evaluated (counts as not passed). Gate 2 fails by construction for these four strategies: they were tested before the charter existed.
 
 ## What this does and does not show

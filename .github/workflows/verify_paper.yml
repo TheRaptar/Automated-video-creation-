@@ -26,7 +26,9 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
       - name: Unit tests
-        run: python -m pytest -q 2>&1 | tail -5
+        run: |
+          set -o pipefail
+          python -m pytest -q 2>&1 | tail -5
       - name: Run the paper-trading engine on the latest prices (rehearsal)
         run: |
           python run_paper.py --rehearsal-from ${{ inputs.rehearsal_from }} --out reports/paper_rehearsal > paper.log 2>&1 || { tail -n 40 paper.log; exit 1; }
@@ -45,8 +47,12 @@ jobs:
         id: verify
         continue-on-error: true
         run: |
-          python verify_paper.py --rehearsal-from ${{ inputs.rehearsal_from }} > verify.log 2>&1; echo "exit=$?"; tail -n 30 verify.log
+          set +e
+          python verify_paper.py --rehearsal-from ${{ inputs.rehearsal_from }} > verify.log 2>&1
+          code=$?
+          tail -n 30 verify.log
           cp reports/published_check.md reports/paper_verification/ 2>/dev/null || true
+          exit $code
       - name: Publish the verification report
         if: ${{ always() }}
         env:

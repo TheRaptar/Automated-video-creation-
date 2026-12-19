@@ -49,6 +49,10 @@ def test_engine_matches_independent_simulator_and_orders_follow_signals():
         buys = o[o.side == "BUY"]
         assert set(buys.symbol) <= {s for j, s in enumerate(syms) if last[j]} - held and len(buys) <= 10 - len(held) + len(o[o.side == "SELL"])
         assert list(buys.score) == sorted(buys.score, reverse=True) and (buys.est_shares >= 0).all()
+        proceeds = sum(row.shares * p.close.ffill().iloc[cut][row.symbol] for row in r.open_positions.itertuples() if row.symbol in set(o[o.side == "SELL"].symbol)) if len(r.open_positions) else 0
+        spend = float((buys.est_shares * buys.est_price).sum())
+        eq_now = float(r.equity.iloc[-1])
+        assert spend <= eq_now * 1.0 and (buys.est_shares.max() * buys.est_price.iloc[buys.est_shares.argmax()] <= eq_now / 10 * 1.0015 + 1 if len(buys) else True)
         seen |= set(o.side)
     assert seen == {"BUY", "SELL"}
 

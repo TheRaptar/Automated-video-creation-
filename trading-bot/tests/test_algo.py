@@ -38,7 +38,10 @@ def test_costs_match_zerodha_example():
     buy, sell = c.charges("BUY", 150_000), c.charges("SELL", 160_000)
     assert 22.5 + 150 < buy < 190          # STT 150 + stamp 22.5 + small exchange/GST
     assert 160 < sell < 200                # STT 160 + DP 15.93 + small exchange/GST
-    assert abs(c.dp_charge * 1.18 - 15.93) < 1e-9
+    assert abs(c.dp_charge * 1.18 - 15.34) < 1e-9        # Zerodha: Rs 15.34 per scrip on a sale
+    # hand calculation for Rs 1,00,000: STT 100 + NSE 2.97 + SEBI 0.10 + GST 18% of (2.97 + 0.10) + stamp 15 (buy) or DP 15.34 (sell)
+    assert abs(c.charges("BUY", 100_000) - (100 + 2.97 + 0.10 + 0.18 * 3.07 + 15.0)) < 1e-9
+    assert abs(c.charges("SELL", 100_000) - (100 + 2.97 + 0.10 + 0.18 * 3.07 + 15.34)) < 1e-9
 
 
 # ---------------------------------------------------------------- no look-ahead

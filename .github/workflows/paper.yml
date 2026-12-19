@@ -42,9 +42,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           D=paper; [ -d reports/paper_rehearsal ] && D=paper_rehearsal
-          for f in summary.md equity.csv trades.csv positions.csv tomorrow.csv members.csv; do
-            [ -f reports/$D/$f ] && bash ../.github/scripts/publish_report.sh reports/$D/$f $D/$f
-          done
+          (cd reports/$D && find . -type f | sed 's|^\./||' | while read f; do bash ../../../.github/scripts/publish_report.sh "$f" "$D/$f"; done)
           cp reports/$D/summary.md "$GITHUB_STEP_SUMMARY"
       - name: Publish the error text of a failed day
         if: ${{ failure() }}

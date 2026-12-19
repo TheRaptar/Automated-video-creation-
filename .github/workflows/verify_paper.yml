@@ -1,0 +1,61 @@
+name: "Verify paper trading (rehearsal on real prices, no broker, no orders)"
+
+on:
+  workflow_dispatch:
+    inputs:
+      rehearsal_from:
+        description: "Replay start for the rehearsal"
+        type: string
+        default: "2026-01-02"
+
+permissions:
+  contents: write
+
+defaults:
+  run:
+    working-directory: trading-bot
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Unit tests
+        run: python -m pytest -q 2>&1 | tail -5
+      - name: Run the paper-trading engine on the latest prices (rehearsal)
+        run: |
+          python run_paper.py --rehearsal-from ${{ inputs.rehearsal_from }} --out reports/paper_rehearsal > paper.log 2>&1 || { tail -n 40 paper.log; exit 1; }
+          cat reports/paper_rehearsal/summary.md
+      - name: Publish the rehearsal record
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd reports/paper_rehearsal
+          find . -type f | sed 's|^\./||' | while read f; do bash ../../../.github/scripts/publish_report.sh "$f" "paper_rehearsal/$f"; done
+      - name: Check the published copies match the local files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python check_published.py reports/paper_rehearsal paper_rehearsal reports/published_check.md
+      - name: Verify with an independent implementation
+        id: verify
+        continue-on-error: true
+        run: |
+          python verify_paper.py --rehearsal-from ${{ inputs.rehearsal_from }} > verify.log 2>&1; echo "exit=$?"; tail -n 30 verify.log
+          cp reports/published_check.md reports/paper_verification/ 2>/dev/null || true
+      - name: Publish the verification report
+        if: ${{ always() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p reports/paper_verification && cp verify.log reports/paper_verification/verify_log.txt 2>/dev/null || true
+          cd reports/paper_verification
+          find . -type f | sed 's|^\./||' | while read f; do bash ../../../.github/scripts/publish_report.sh "$f" "paper_verification/$f"; done
+          cat verification.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+      - name: Fail if any verification test failed
+        if: ${{ steps.verify.outcome == 'failure' }}
+        run: exit 1

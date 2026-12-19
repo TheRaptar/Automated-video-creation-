@@ -30,7 +30,7 @@ class Config:
     use_stops: bool = True
     atr_period: int = 14
     min_adv: float = 5e7                  # skip stocks trading < Rs 5 crore/day (20-day average)
-    max_adv_pct: float = 0.05             # never buy more than 5% of a day's traded value
+    max_adv_pct: float = 0.02             # never buy more than 2% of a day's traded value (Research Charter gate 6)
     cash_buffer: float = 0.02             # keep 2% of equity as cash
     cash_yield: float = 0.0               # constant annual yield on idle cash (legacy / fallback)
     cash_returns: pd.Series | None = None  # daily return on idle cash by date (preferred: official overnight-rate index)
@@ -56,6 +56,7 @@ class Result:
     total_costs: float
     min_cash: float
     interest: float = 0.0
+    next_orders: pd.DataFrame = field(default_factory=pd.DataFrame)   # orders decided at the last close, for the next open
 
 
 def run_backtest(panel: Panel, strategy: Strategy, cfg: Config | None = None) -> Result:
@@ -180,7 +181,7 @@ def run_backtest(panel: Panel, strategy: Strategy, cfg: Config | None = None) ->
         min_cash = min(min_cash, cash)
 
         # (5) decide tomorrow's orders from today's close
-        if i < n_days - 1:
+        if True:                       # also on the last day: those are the orders for the next session
             des = desired[i]
             sells = [(j, "signal") for j in pos if not des[j]]
             pending_sell = sells
@@ -196,10 +197,18 @@ def run_backtest(panel: Panel, strategy: Strategy, cfg: Config | None = None) ->
                 cand.sort(key=lambda j: -(score[i, j] if np.isfinite(score[i, j]) else -np.inf))
                 pending_buy = [(j, atr[i, j], adv[i, j]) for j in cand[:free]]
 
+    orders = [{"side": "SELL", "symbol": syms[j], "reason": reason, "score": float("nan"), "est_price": Cff[-1, j], "est_shares": pos[j]["shares"]}
+              for j, reason in pending_sell if j in pos]
+    eq_last = equity[-1] if equity else cfg.capital
+    for j, _atr, adv_sig in pending_buy:
+        px = Cff[-1, j]
+        budget = min(eq_last / cfg.max_positions, cash - cfg.cash_buffer * eq_last, adv_sig * cfg.max_adv_pct if np.isfinite(adv_sig) else np.inf)
+        orders.append({"side": "BUY", "symbol": syms[j], "reason": "signal", "score": float(score[-1, j]), "est_price": px,
+                       "est_shares": int(budget / (px * 1.0015)) if budget > 0 and px > 0 else 0})
     open_rows = [{"symbol": syms[j], "entry_date": p["entry_date"], "shares": p["shares"], "entry_price": p["entry"],
                   "last_price": Cff[-1, j], "unrealised_pnl": (Cff[-1, j] - p["entry"]) * p["shares"]}
                  for j, p in pos.items()]
     return Result(strategy.name, strategy.params(), cfg,
                   pd.Series(equity, index=dates[first:], name="equity"), pd.Series(exposure, index=dates[first:]),
                   pd.Series(npos, index=dates[first:]), pd.DataFrame(trades), pd.DataFrame(open_rows),
-                  total_costs, min_cash, interest=total_interest)
+                  total_costs, min_cash, interest=total_interest, next_orders=pd.DataFrame(orders, columns=["side", "symbol", "reason", "score", "est_price", "est_shares"]))

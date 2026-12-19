@@ -20,7 +20,7 @@
 
 ### 2. RSI(2) and 200-day average: PASS
 
-independent recomputation over 210,715 stock-days: max RSI difference 0.00e+00, max 200-day average difference 4.55e-13, cells defined by only one method 0
+independent recomputation over 210,715 stock-days: max RSI difference 0.00e+00, max 200-day average difference 3.98e-13, cells defined by only one method 0
 
 ### 3. Stock selection and buy/sell signals: PASS
 
@@ -48,7 +48,7 @@ every buy filled 5.000 bps above the next open and every sell 5.000 bps below it
 
 ### 9. Repeated runs, duplicate records, restatement detection: PASS
 
-two runs on the same data give identical output (fingerprint b9a8df33dbd2e430 vs b9a8df33dbd2e430); duplicate trade records 0; overlapping holdings of one stock 0; restatement check: 0 changes for identical history, 1 detected when one earlier trade is dropped; a doctored ledger with a duplicate trade is refused: True
+two runs on the same data give identical output (fingerprint dbb6366719ed2659 vs dbb6366719ed2659); duplicate trade records 0; overlapping holdings of one stock 0; restatement check: 0 changes for identical history, 1 detected when one earlier trade is dropped; a doctored ledger with a duplicate trade is refused: True
 
 ## Actual simulated trades (first 15 of the window)
 
@@ -56,9 +56,9 @@ two runs on the same data give identical output (fingerprint b9a8df33dbd2e430 vs
 |:-----------|:--------------------|---------:|--------------:|:--------------------|-------------:|--------:|----------:|:---------|
 | LEMONTREE  | 2026-01-05 00:00:00 |      648 |      154.067  | 2026-01-06 00:00:00 |     150.924  | 235.109 | -2271.45  | signal   |
 | NETWEB     | 2026-01-05 00:00:00 |       32 |     3043.62   | 2026-01-06 00:00:00 |    3285.31   | 239.812 |  7494.04  | signal   |
-| CCL        | 2026-01-05 00:00:00 |      110 |      907.52   | 2026-01-06 00:00:00 |     927.438  | 239.471 |  1951.51  | signal   |
+| CCL        | 2026-01-05 00:00:00 |      110 |      907.52   | 2026-01-06 00:00:00 |     927.438  | 239.471 |  1951.52  | signal   |
 | SWIGGY     | 2026-01-05 00:00:00 |      257 |      387.394  | 2026-01-06 00:00:00 |     378.211  | 234.162 | -2594.15  | signal   |
-| NATCOPHARM | 2026-01-05 00:00:00 |       96 |      889.937  | 2026-01-06 00:00:00 |     904.962  | 206.708 |  1235.66  | signal   |
+| NATCOPHARM | 2026-01-05 00:00:00 |       96 |      889.938  | 2026-01-06 00:00:00 |     904.962  | 206.708 |  1235.65  | signal   |
 | WELSPUNLIV | 2026-01-06 00:00:00 |      626 |      131.987  | 2026-01-07 00:00:00 |     129.318  | 197.236 | -1868.11  | signal   |
 | BSOFT      | 2026-01-06 00:00:00 |      243 |      418.017  | 2026-01-08 00:00:00 |     433.21   | 244.918 |  3447.08  | signal   |
 | LTTS       | 2026-01-05 00:00:00 |       23 |     4337.45   | 2026-01-09 00:00:00 |    4328.29   | 236.836 |  -447.385 | signal   |
@@ -78,10 +78,10 @@ two runs on the same data give identical output (fingerprint b9a8df33dbd2e430 vs
 | SELL   | UNITDSPR   | signal   | nan       |     1435    |           55 |
 | SELL   | LICHSGFIN  | signal   | nan       |      569.9  |          153 |
 | SELL   | ABBOTINDIA | signal   | nan       |    27120    |            3 |
-| BUY    | PRESTIGE   | signal   |  -3.54453 |     1659.7  |            3 |
-| BUY    | SAGILITY   | signal   |  -3.67539 |       43.05 |          115 |
-| BUY    | GLAXO      | signal   |  -3.77509 |     2799.5  |            1 |
-| BUY    | EMBASSY    | signal   |  -4.04851 |      421.79 |           11 |
+| BUY    | PRESTIGE   | signal   |  -3.54453 |     1659.7  |           52 |
+| BUY    | SAGILITY   | signal   |  -3.67539 |       43.05 |         2019 |
+| BUY    | GLAXO      | signal   |  -3.77509 |     2799.5  |           31 |
+| BUY    | EMBASSY    | signal   |  -4.04851 |      421.79 |          179 |
 
 ## Open positions
 

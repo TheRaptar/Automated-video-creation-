@@ -74,7 +74,7 @@ def main(argv=None):
     dd = float((eq / eq.cummax() - 1).min())
     days = (eq.index[-1] - fstart).days
     md = [f"# {'REHEARSAL, NOT EVIDENCE: ' if a.rehearsal_from else ''}Paper trading: {reg['strategy']} on {reg['universe']} (NO real orders, NO broker)", "",
-          f"- Forward start {reg['forward_start']}; last price date {last.date()}; {days} days elapsed; earliest review {(fstart + pd.DateOffset(months=reg['min_paper_months'])).date()}.",
+          f"- Start {fstart.date()}; last price date {last.date()}; {days} days elapsed; earliest review {(fstart + pd.DateOffset(months=reg['min_paper_months'])).date()}.",
           f"- Universe: {len(frames)} of {len(members)} current members had prices ({src}).",
           f"- Paper account: start {eq.iloc[0]:,.0f}, now {eq.iloc[-1]:,.0f} ({eq.iloc[-1] / eq.iloc[0] - 1:+.2%}); Nifty 500 price index over the same days {idx_eq.iloc[-1] / idx_eq.iloc[0] - 1:+.2%}.",
           f"- Largest fall so far {dd:.1%}; closed trades {len(res.trades)}; open positions {len(held)}.",

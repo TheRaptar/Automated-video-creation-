@@ -5,6 +5,11 @@ on:
   schedule:
     - cron: "30 12 * * 1-5"
   workflow_dispatch:
+    inputs:
+      rehearsal_from:
+        description: "TEST ONLY: replay from this date (e.g. 2026-11-02); published under paper_rehearsal, never as evidence"
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -29,17 +34,18 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Paper-trade the registered forward test
         run: |
-          python run_paper.py > paper.log 2>&1 || { tail -n 40 paper.log; exit 1; }
+          python run_paper.py ${{ inputs.rehearsal_from != '' && format('--rehearsal-from {0} --out reports/paper_rehearsal', inputs.rehearsal_from) || '' }} > paper.log 2>&1 || { tail -n 40 paper.log; exit 1; }
           tail -n 12 paper.log
       - name: Publish the record
         if: ${{ success() }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          D=paper; [ -d reports/paper_rehearsal ] && D=paper_rehearsal
           for f in summary.md equity.csv trades.csv positions.csv tomorrow.csv members.csv; do
-            [ -f reports/paper/$f ] && bash ../.github/scripts/publish_report.sh reports/paper/$f paper/$f
+            [ -f reports/$D/$f ] && bash ../.github/scripts/publish_report.sh reports/$D/$f $D/$f
           done
-          cp reports/paper/summary.md "$GITHUB_STEP_SUMMARY"
+          cp reports/$D/summary.md "$GITHUB_STEP_SUMMARY"
       - name: Publish the error text of a failed day
         if: ${{ failure() }}
         env:

@@ -39,13 +39,14 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="reports/paper")
     ap.add_argument("--warmup-from", default="2025-01-01")
+    ap.add_argument("--rehearsal-from", default=None, help="TEST ONLY: replay from this earlier date; output is labelled a rehearsal")
     a = ap.parse_args(argv)
     reg = json.loads(REGISTRY.read_text(encoding="utf-8"))["forward_tests"][0]
     strat: Strategy = STRATEGIES[reg["strategy"]](**reg["params"])
     assert strat.params() == reg["params"], "settings differ from the registration: refusing to run"
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    fstart = pd.Timestamp(reg["forward_start"])
+    fstart = pd.Timestamp(a.rehearsal_from or reg["forward_start"])
     if pd.Timestamp(date.today()) < fstart:
         (out / "summary.md").write_text(f"# Paper trading: {reg['strategy']} on {reg['universe']}\n\nNot started: forward_start is {reg['forward_start']}.\n")
         print("not started")
@@ -72,7 +73,7 @@ def main(argv=None):
     pd.DataFrame({"symbol": sorted(held)}).to_csv(out / "tomorrow.csv", index=False)
     dd = float((eq / eq.cummax() - 1).min())
     days = (eq.index[-1] - fstart).days
-    md = [f"# Paper trading: {reg['strategy']} on {reg['universe']} (NO real orders, NO broker)", "",
+    md = [f"# {'REHEARSAL, NOT EVIDENCE: ' if a.rehearsal_from else ''}Paper trading: {reg['strategy']} on {reg['universe']} (NO real orders, NO broker)", "",
           f"- Forward start {reg['forward_start']}; last price date {last.date()}; {days} days elapsed; earliest review {(fstart + pd.DateOffset(months=reg['min_paper_months'])).date()}.",
           f"- Universe: {len(frames)} of {len(members)} current members had prices ({src}).",
           f"- Paper account: start {eq.iloc[0]:,.0f}, now {eq.iloc[-1]:,.0f} ({eq.iloc[-1] / eq.iloc[0] - 1:+.2%}); Nifty 500 price index over the same days {idx_eq.iloc[-1] / idx_eq.iloc[0] - 1:+.2%}.",

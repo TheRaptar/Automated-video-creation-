@@ -18,3 +18,13 @@ def is_registered(strategy: str, params: dict, path: Path = PATH, today: dt.date
     today = today or dt.date.today()
     return any(h.get("strategy") == strategy and h.get("params") == params and str(h.get("rationale", "")).strip()
                and dt.date.fromisoformat(h["registered_on"]) < today for h in reg.get("hypotheses", []))
+
+
+def forward_test(strategy: str, params: dict, path: Path = PATH):
+    """The forward-test registration for these exact settings, or None. Evidence counts only from its forward_start date."""
+    if not path.exists():
+        return None
+    for h in json.loads(path.read_text(encoding="utf-8")).get("forward_tests", []):
+        if h.get("strategy") == strategy and h.get("params") == params and str(h.get("rationale", "")).strip():
+            return h
+    return None

@@ -34,3 +34,10 @@ Not testable with free data (excluded until data exists): iceberg/dark-pool dete
 
 ## Hypothesis log
 * lowvol (registered 2026-12-17): tested once on Nifty 500, 2008-2014, run 50215057003. Result: 9.0% a year against the index's 13.6% (later period 12.3% against 20.3%), 1 of 8 gates passed. Rejected as specified. Its settings are not to be changed to rescue it; any variant needs a new registration and a new test.
+
+## Amendment: forward-test route (decided by the owner, 2026-12-19, option B)
+* Gate 2 is unchanged for historical reports: a strategy tested before registration still fails it there.
+* A strategy tested before registration may qualify ONLY through a forward-test registration in registry/hypotheses.json ("forward_tests"): exact settings, rationale, forward_start date and universe fixed in advance. All history before forward_start is exploratory and counts for nothing.
+* Eligibility for any live capital: at least 6 months of paper trading from forward_start, then gates 1, 3, 4, 5, 6 and 7 evaluated on forward data only, with gate 8 being the paper record itself. No gate is relaxed and nothing is re-tuned during the forward period.
+* Registered: rsi2 on Nifty 500, forward_start 2026-12-21, earliest review 2027-06-21.
+* Live trading additionally needs the owner's explicit written approval after that review. Nothing here enables it.

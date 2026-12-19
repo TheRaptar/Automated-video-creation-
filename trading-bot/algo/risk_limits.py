@@ -24,7 +24,8 @@ def limits_check(res, sectors: dict | None):
     eq = res.equity
     t = t.assign(entry_date=pd.to_datetime(t["entry_date"]), exit_date=pd.to_datetime(t["exit_date"]))
     t["cost"] = t["entry_price"] * t["shares"]
-    w = t["cost"].to_numpy() / eq.reindex(t["entry_date"], method="ffill").to_numpy()
+    before = eq.shift(1).fillna(eq.iloc[0])                 # orders are sized on the previous close
+    w = t["cost"].to_numpy() / before.reindex(t["entry_date"], method="ffill").to_numpy()
     stock_max = float(w.max())
     if not sectors:
         return None, f"largest stock {stock_max:.1%} at purchase (cap {STOCK_CAP:.0%}); no sector data"

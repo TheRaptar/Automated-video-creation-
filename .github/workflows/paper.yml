@@ -1,0 +1,49 @@
+name: "Paper trading (no broker, no orders)"
+
+# 12:30 UTC = 18:00 IST on weekdays, after the NSE close and the Yahoo update.
+on:
+  schedule:
+    - cron: "30 12 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: paper-trading
+  cancel-in-progress: false
+
+defaults:
+  run:
+    working-directory: trading-bot
+
+jobs:
+  paper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Paper-trade the registered forward test
+        run: |
+          python run_paper.py > paper.log 2>&1 || { tail -n 40 paper.log; exit 1; }
+          tail -n 12 paper.log
+      - name: Publish the record
+        if: ${{ success() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for f in summary.md equity.csv trades.csv positions.csv tomorrow.csv members.csv; do
+            [ -f reports/paper/$f ] && bash ../.github/scripts/publish_report.sh reports/paper/$f paper/$f
+          done
+          cp reports/paper/summary.md "$GITHUB_STEP_SUMMARY"
+      - name: Publish the error text of a failed day
+        if: ${{ failure() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          { echo "# Paper run failed $(date -u +%F)"; echo '```'; tail -n 40 paper.log | cut -c1-400; echo '```'; } > paper_error.md
+          bash ../.github/scripts/publish_report.sh paper_error.md paper/error.md

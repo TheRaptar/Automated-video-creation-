@@ -200,11 +200,13 @@ def run_backtest(panel: Panel, strategy: Strategy, cfg: Config | None = None) ->
     orders = [{"side": "SELL", "symbol": syms[j], "reason": reason, "score": float("nan"), "est_price": Cff[-1, j], "est_shares": pos[j]["shares"]}
               for j, reason in pending_sell if j in pos]
     eq_last = equity[-1] if equity else cfg.capital
+    cash_est = cash + sum(pos[j]["shares"] * Cff[-1, j] * (1 - slip) for j, _ in pending_sell if j in pos)   # the sells fill first, at the open
     for j, _atr, adv_sig in pending_buy:
-        px = Cff[-1, j]
-        budget = min(eq_last / cfg.max_positions, cash - cfg.cash_buffer * eq_last, adv_sig * cfg.max_adv_pct if np.isfinite(adv_sig) else np.inf)
-        orders.append({"side": "BUY", "symbol": syms[j], "reason": "signal", "score": float(score[-1, j]), "est_price": px,
-                       "est_shares": int(budget / (px * 1.0015)) if budget > 0 and px > 0 else 0})
+        px = Cff[-1, j] * (1 + slip)
+        budget = min(eq_last / cfg.max_positions, cash_est - cfg.cash_buffer * eq_last, adv_sig * cfg.max_adv_pct if np.isfinite(adv_sig) else np.inf)
+        sh = int(budget / (px * 1.0015)) if budget > 0 and px > 0 else 0
+        cash_est -= sh * px
+        orders.append({"side": "BUY", "symbol": syms[j], "reason": "signal", "score": float(score[-1, j]), "est_price": Cff[-1, j], "est_shares": sh})
     open_rows = [{"symbol": syms[j], "entry_date": p["entry_date"], "shares": p["shares"], "entry_price": p["entry"],
                   "last_price": Cff[-1, j], "unrealised_pnl": (Cff[-1, j] - p["entry"]) * p["shares"]}
                  for j, p in pos.items()]

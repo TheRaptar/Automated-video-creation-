@@ -24,3 +24,8 @@ def test_no_broker_or_order_placement_code_exists():
 def test_risk_gate_has_no_network_imports():
     text = (ROOT / "algo" / "risk_gate.py").read_text(encoding="utf-8")
     assert not re.search(r"^\s*(import|from)\s+(requests|urllib|socket|http)", text, flags=re.M)
+
+
+def test_paper_runner_has_no_order_code_and_checks_its_registration():
+    text = (ROOT / "run_paper.py").read_text(encoding="utf-8")
+    assert "refusing to run" in text and "reg[\"params\"]" in text

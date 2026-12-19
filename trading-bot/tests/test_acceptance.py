@@ -114,3 +114,12 @@ def test_limits_check_flags_concentrated_sector_and_unknown_sectors():
     assert ok is None and "cannot be checked" in ev
     ok, _ = limits_check(res, {"S0": "A", "S1": "B", "S2": "C"})
     assert ok is True
+
+
+def test_forward_registration_matches_the_strategy_and_is_exact():
+    from algo.registry import forward_test
+    from algo.strategies import RSI2Pullback
+    h = forward_test("rsi2", RSI2Pullback().params())
+    assert h and h["forward_start"] == "2026-12-21" and h["min_paper_months"] == 6
+    assert forward_test("rsi2", {**RSI2Pullback().params(), "entry_thr": 5.0}) is None
+    assert forward_test("donchian", {}) is None

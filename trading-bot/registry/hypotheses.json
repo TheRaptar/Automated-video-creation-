@@ -16,5 +16,22 @@
       "registered_on": "2026-12-17",
       "rationale": "Low-volatility anomaly: leverage-constrained and lottery-seeking investors overpay for volatile stocks, so calm stocks have earned higher risk-adjusted returns (Baker, Bradley and Wurgler 2011; Frazzini and Pedersen 2014). Hold the 20 index members with the lowest 252-day daily volatility, equal weight, rebalanced every 63 trading days. Not yet implemented or run."
     }
+  ],
+  "forward_tests": [
+    {
+      "strategy": "rsi2",
+      "params": {
+        "entry_thr": 10.0,
+        "exit_thr": 65.0,
+        "ma": 200,
+        "rsi_n": 2,
+        "regime": true
+      },
+      "registered_on": "2026-12-19",
+      "forward_start": "2026-12-21",
+      "min_paper_months": 6,
+      "universe": "nifty500",
+      "rationale": "Short-term mean reversion in an uptrend: buy a stock whose 2-day RSI falls below 10 while it is above its 200-day average and the market is in an uptrend, sell when RSI passes 65. Tested on history BEFORE this registration (2006-2014 and 2015-2026), so that history is exploratory only and cannot count as evidence. Owner decision 2026-12-19 (option B): the only evidence that counts is forward paper trading from forward_start."
+    }
   ]
 }

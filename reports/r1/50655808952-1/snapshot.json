@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "data_hash": "bcf7491f1fd8889b271eeb2629a992d1425f2395e17be815970739431d824154",
+  "files": [
+    {
+      "path": "cohort.csv",
+      "bytes": 659,
+      "sha256": "d15b2ef3b02c1e441d988da6b6731e45d041329abb67aa24e58d82474e5b06c0"
+    },
+    {
+      "path": "crosscheck.csv",
+      "bytes": 1608,
+      "sha256": "a6ff93b24fcc3216c2a5175e0f4d4161141506be953306e32887311877b07ec5"
+    },
+    {
+      "path": "day_status.csv",
+      "bytes": 3170,
+      "sha256": "fe2718793594257d83b08f291b7e0028f600ecd5e269f969f39a4ee1ce9c4ea8"
+    },
+    {
+      "path": "independent_prices.csv",
+      "bytes": 1171279,
+      "sha256": "85b91a18133342ed9674acbb658da8eba315bdd6f7e421275ca36e627b9408bd"
+    },
+    {
+      "path": "independent_splits.csv",
+      "bytes": 355,
+      "sha256": "938beef50ac56bdb8d7a79fba62297f60fd4ae3918c054692f5d24961fb78f3a"
+    },
+    {
+      "path": "nse_actions_raw.csv",
+      "bytes": 305633,
+      "sha256": "746c9b52aca075c779b6aa8df412763df5de0386d00447d8da87d3029331b6e1"
+    },
+    {
+      "path": "nse_price_samples.csv",
+      "bytes": 230695,
+      "sha256": "928a3bbc7d389b328b889491988758f4728cfffa2d01c87bcabc0fff83496aed"
+    },
+    {
+      "path": "return_pairs.csv",
+      "bytes": 166711,
+      "sha256": "4359d15e47166e27d27eb67cdc2de00fa959ea67ef9319387ddde92d30c185d7"
+    },
+    {
+      "path": "selected_nse_events.csv",
+      "bytes": 34,
+      "sha256": "c7a884c57f9834ce040ff42c4b773045ba580d239c5a85a4d6c45caeb9f7234a"
+    },
+    {
+      "path": "symbolchange.csv",
+      "bytes": 70706,
+      "sha256": "54899bada2220c133d3850eae082f071a101ce170d62586a1aaf025fc238d5d5"
+    }
+  ]
+}

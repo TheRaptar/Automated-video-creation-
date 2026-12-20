@@ -32,6 +32,40 @@
       "min_paper_months": 6,
       "universe": "nifty500",
       "rationale": "Short-term mean reversion in an uptrend: buy a stock whose 2-day RSI falls below 10 while it is above its 200-day average and the market is in an uptrend, sell when RSI passes 65. Tested on history BEFORE this registration (2006-2014 and 2015-2026), so that history is exploratory only and cannot count as evidence. Owner decision 2026-12-19 (option B): the only evidence that counts is forward paper trading from forward_start."
+    },
+    {
+      "registered_on": "2026-12-20",
+      "forward_start": "2026-12-21",
+      "min_paper_months": 6,
+      "universe": "nifty500",
+      "shadow_of": "rsi2",
+      "strategy": "rsi2_timestop",
+      "params": {
+        "entry_thr": 10.0,
+        "exit_thr": 65.0,
+        "ma": 200,
+        "rsi_n": 2,
+        "regime": true,
+        "max_hold_sessions": 5
+      },
+      "rationale": "Shadow variant of the registered RSI(2): identical signals, plus a sale at the next open once a stock has been held 5 sessions without the RSI exit. Chosen from the 2026 diagnosis (trades still open after 5 sessions won 31% or less and lost money before costs). The 5 comes from that history, so history proves nothing; only forward paper trading counts. After a time stop the stock cannot be bought again until its signal resets."
+    },
+    {
+      "registered_on": "2026-12-20",
+      "forward_start": "2026-12-21",
+      "min_paper_months": 6,
+      "universe": "nifty500",
+      "shadow_of": "rsi2",
+      "strategy": "rsi2_sectorcap",
+      "params": {
+        "entry_thr": 10.0,
+        "exit_thr": 65.0,
+        "ma": 200,
+        "rsi_n": 2,
+        "regime": true,
+        "max_per_sector": 2
+      },
+      "rationale": "Shadow variant of the registered RSI(2): identical signals, but at most 2 of the 10 positions in one sector (20%, inside the Charter's 25% sector cap). Chosen from the 2026 diagnosis (auto and tyre stocks fell together and were the largest sector loss) and because the engine never enforced the sector cap. Sectors are today's NSE classification; stocks with no sector are uncapped."
     }
   ]
 }

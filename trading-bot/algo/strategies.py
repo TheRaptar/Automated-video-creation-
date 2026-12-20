@@ -221,8 +221,22 @@ class LowVolatility(Strategy):
         return Signals(desired, score)
 
 
+@dataclass
+class RSI2TimeStop(RSI2Pullback):
+    """Shadow variant of the registered RSI(2): identical signals, plus exit after `max_hold_sessions` sessions if the signal has not ended the trade."""
+    max_hold_sessions: int = 5
+    name = "rsi2_timestop"
+
+
+@dataclass
+class RSI2SectorCap(RSI2Pullback):
+    """Shadow variant of the registered RSI(2): identical signals, but never more than `max_per_sector` positions in one sector."""
+    max_per_sector: int = 2
+    name = "rsi2_sectorcap"
+
+
 STRATEGIES = {"momentum": TrendMomentum, "donchian": Donchian, "rsi2": RSI2Pullback, "multifactor": MultiFactor,
-              "lowvol": LowVolatility}
+              "lowvol": LowVolatility, "rsi2_timestop": RSI2TimeStop, "rsi2_sectorcap": RSI2SectorCap}
 
 # Small grids for the robustness check (does the idea work across settings, or only for one lucky setting?)
 GRIDS = {

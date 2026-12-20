@@ -1,0 +1,49 @@
+name: "R1: pre-2006 feasibility audit (research only)"
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "trading-bot/run_pre2006_audit.py"
+      - ".github/workflows/pre2006_audit.yml"
+permissions:
+  contents: write
+concurrency:
+  group: pre2006-feasibility-audit
+  cancel-in-progress: false
+defaults:
+  run:
+    working-directory: trading-bot
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Run bounded research audit
+        run: python run_pre2006_audit.py --out "reports/r1/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+      - name: Publish new summary and hash manifest (never replace previous run)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          dir="reports/r1/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          for f in summary.md snapshot.json crosscheck.csv day_status.csv cohort.csv; do
+            if [ -f "$dir/$f" ]; then
+              bash ../.github/scripts/publish_report.sh "$dir/$f" "r1/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}/$f"
+            fi
+          done
+          test -s "$dir/summary.md"
+          test -s "$dir/snapshot.json"
+          cp "$dir/summary.md" "$GITHUB_STEP_SUMMARY"
+      - name: Retain raw audit evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pre2006-audit-${{ github.run_id }}-${{ github.run_attempt }}
+          path: trading-bot/reports/r1/${{ github.run_id }}-${{ github.run_attempt }}/
+          retention-days: 90

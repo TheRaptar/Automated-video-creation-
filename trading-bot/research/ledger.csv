@@ -1,0 +1,5 @@
+utc_time,experiment_id,family,hypothesis_id,purpose,dataset,data_hash,git_commit,params,metrics,note
+2026-12-20T00:00:00Z,legacy-phase1,price-indicator,-,legacy,"Nifty 50, 2006-2020, Yahoo prices",,legacy,{},"{""trials"": 4}","Phase 1 research (AUDIT.md): momentum, Donchian, RSI(2), multi-factor as first built. Approximate count."
+2026-12-20T00:00:00Z,legacy-phase2,price-indicator,-,legacy,"Nifty 50/200/500, April 2013 to 2020",,legacy,{},"{""trials"": 72}",PHASE2_REPORT.md: 72 strategy variants tried (the report's own count).
+2026-12-20T00:00:00Z,legacy-pre2015,price-indicator,-,legacy,"Nifty 500, 2008-2014",,legacy,{},"{""trials"": 5}","Pre-2015 test: momentum, Donchian, RSI(2), multi-factor trend, low volatility (parameter grids not counted)."
+2026-12-20T00:00:00Z,legacy-lowvol-forward-registration,price-indicator,lowvol,legacy,"Nifty 500, 2008-2014",,legacy,{},"{""trials"": 1}",Registered 2026-12-17 and tested once; rejected (see Charter hypothesis log).

@@ -1,0 +1,42 @@
+name: "Analyse RSI(2) performance (diagnostic, no orders)"
+
+on:
+  workflow_dispatch:
+    inputs:
+      window_from:
+        description: "Replay window start"
+        type: string
+        default: "2026-01-02"
+
+permissions:
+  contents: write
+
+defaults:
+  run:
+    working-directory: trading-bot
+
+jobs:
+  analyse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Analyse
+        run: |
+          set +e
+          python analyze_rsi2.py --window-from ${{ inputs.window_from }} > analyze.log 2>&1
+          code=$?
+          tail -n 25 analyze.log
+          exit $code
+      - name: Publish
+        if: ${{ always() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p reports/rsi2_analysis && cp analyze.log reports/rsi2_analysis/log.txt
+          cd reports/rsi2_analysis
+          find . -type f | sed 's|^\./||' | while read f; do bash ../../../.github/scripts/publish_report.sh "$f" "rsi2_analysis/$f"; done

@@ -57,10 +57,10 @@ Each row is a real attempt to fetch a free data source. FAIL means the source co
 | Inclusion/exclusion log, sheet 'Nifty CPSE' | OK | 24 rows, columns ['Index Name', 'Event Date', 'Scrip Name', 'Description'] |
 | Inclusion/exclusion log, sheet 'Nifty Growth Sectors 15' | OK | 50 rows, columns ['Index Name', 'Event Date', 'Scrip Name', 'Description'] |
 | Inclusion/exclusion log, sheet 'Nifty50 Value 20' | OK | 28 rows, columns ['Index Name', 'Event Date', 'Scrip Name', 'Description'] |
-| Yahoo: index and ETF proxies (ticker, rows, first, last) | OK | NIFTYBEES.NS: 4422 rows 2009-01-02..2026-12-11; LIQUIDBEES.NS: 4422 rows 2009-01-02..2026-12-11; JUNIORBEES.NS: 4422 rows 2009-01-02..2026-12-11; MONIFTY500.NS: 788 rows 2023-09-29..2026-12-11; ^NSEI: 4719 rows 2007-09-17..2026-12-11; ^CRSLDX: 5216 rows 2005-09-26..2026-12-11; ^CNX200: 5656 rows 2004-01-01..2026-12-11; ^CNX100: 5173 rows 2005-11-30..2026-12-11; ^NSEBANK: 4734 rows 2007-09-17..2026-12-11 |
-| Yahoo: history for delisted / merged / renamed / demerged names | OK | 8 of 18 have history. With data (rows, last date): [('YESBANK', 5284, '2026-12-11'), ('ZEEL', 6068, '2026-12-11'), ('VEDL', 7766, '2026-12-11'), ('IOC', 7688, '2026-12-11'), ('GAIL', 7436, '2026-12-11'), ('BHEL', 7763, '2026-12-11'), ('UPL', 6069, '2026-12-11'), ('RCOM', 6037, '2026-12-11')]. Without: ['HDFC', 'DHFL', 'LAKSHVILAS', 'JPASSOCIAT', 'RELCAPITAL', 'TATAMOTORS', 'MINDTREE', 'LTI', 'IBULHSGFIN', 'AMTEKAUTO'] |
-| Price check: NIFTYBEES.NS | OK | 4221 rows; 14 daily moves above 5.0%; correlation with ^NSEI 0.062 (without those days 0.950) |
-| Price check: LIQUIDBEES.NS | OK | 4221 rows; 7 daily moves above 0.5%; correlation with ^NSEI 0.027 (without those days 0.026) |
+| Yahoo: index and ETF proxies (ticker, rows, first, last) | OK | NIFTYBEES.NS: 4427 rows 2009-01-02..2026-12-18; LIQUIDBEES.NS: 4427 rows 2009-01-02..2026-12-18; JUNIORBEES.NS: 4427 rows 2009-01-02..2026-12-18; MONIFTY500.NS: 793 rows 2023-09-29..2026-12-18; ^NSEI: 4724 rows 2007-09-17..2026-12-18; ^CRSLDX: 5221 rows 2005-09-26..2026-12-18; ^CNX200: 5661 rows 2004-01-01..2026-12-18; ^CNX100: 5178 rows 2005-11-30..2026-12-18; ^NSEBANK: 4739 rows 2007-09-17..2026-12-18 |
+| Yahoo: history for delisted / merged / renamed / demerged names | OK | 8 of 18 have history. With data (rows, last date): [('YESBANK', 5289, '2026-12-18'), ('ZEEL', 6073, '2026-12-18'), ('VEDL', 7771, '2026-12-18'), ('IOC', 7693, '2026-12-18'), ('GAIL', 7441, '2026-12-18'), ('BHEL', 7768, '2026-12-18'), ('UPL', 6074, '2026-12-18'), ('RCOM', 6042, '2026-12-18')]. Without: ['HDFC', 'DHFL', 'LAKSHVILAS', 'JPASSOCIAT', 'RELCAPITAL', 'TATAMOTORS', 'MINDTREE', 'LTI', 'IBULHSGFIN', 'AMTEKAUTO'] |
+| Price check: NIFTYBEES.NS | OK | 4226 rows; 14 daily moves above 5.0%; correlation with ^NSEI 0.062 (without those days 0.950) |
+| Price check: LIQUIDBEES.NS | OK | 4226 rows; 7 daily moves above 0.5%; correlation with ^NSEI 0.027 (without those days 0.026) |
 
 ## Previews
 
@@ -456,15 +456,15 @@ Date
                                 Close   Adj Close   Volume    move  index_move
 Date                                                                          
 2013-03-28 00:00:00+05:30  1000.00000  598.028381        0  0.0048      0.0073
-2013-08-30 00:00:00+05:30   999.98999  611.892578        0  0.0058      0.0116
+2013-08-30 00:00:00+05:30   999.98999  611.892700        0  0.0058      0.0116
 2013-10-31 00:00:00+05:30  1000.00000  616.102356        0  0.0055      0.0076
-2013-12-31 00:00:00+05:30  1000.00000  622.231445        0  0.0051      0.0021
-2014-01-31 00:00:00+05:30  1000.00000  625.345703        0  0.0050      0.0026
-2014-03-31 00:00:00+05:30   999.98999  631.454895        0  0.0052      0.0012
-2014-05-30 00:00:00+05:30  1000.00000  637.660950        0  0.0050     -0.0008
+2013-12-31 00:00:00+05:30  1000.00000  622.231567        0  0.0051      0.0021
+2014-01-31 00:00:00+05:30  1000.00000  625.346069        0  0.0050      0.0026
+2014-03-31 00:00:00+05:30   999.98999  631.454956        0  0.0052      0.0012
+2014-05-30 00:00:00+05:30  1000.00000  637.660706        0  0.0050     -0.0008
 2014-06-30 00:00:00+05:30  1000.00000  640.810425        0  0.0049      0.0137
 2014-07-31 00:00:00+05:30   999.98999  644.169617        0  0.0052     -0.0090
-2014-08-28 00:00:00+05:30  1000.00000  647.360840        0  0.0050      0.0023
+2014-08-28 00:00:00+05:30  1000.00000  647.360718        0  0.0050      0.0023
 2023-05-31 00:00:00+05:30  1000.00000  898.132874  1789706  0.0053     -0.0053
-2025-01-31 00:00:00+05:30  1000.00000  972.498901  2913028  0.0050      0.0111
+2025-01-31 00:00:00+05:30  1000.00000  972.498962  2913028  0.0050      0.0111
 ```

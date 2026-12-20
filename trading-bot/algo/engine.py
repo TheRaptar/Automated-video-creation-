@@ -24,6 +24,7 @@ from .strategies import Strategy
 class Config:
     capital: float = 1_000_000.0
     max_positions: int = 10
+    sectors: dict | None = None           # symbol -> sector, only used by strategies that cap positions per sector
     slippage_bps: float = 5.0             # each fill is this much worse than the quoted price
     stop_atr_mult: float | None = None    # None -> use the strategy's suggestion
     trailing_stop: bool | None = None
@@ -94,6 +95,9 @@ def run_backtest(panel: Panel, strategy: Strategy, cfg: Config | None = None) ->
     cash, total_costs, min_cash = cfg.capital, 0.0, cfg.capital
     pos: dict[int, dict] = {}
     blocked: set[int] = set()
+    max_hold = getattr(strategy, "max_hold_sessions", None)        # optional time stop (None for the registered RSI(2))
+    max_sector = getattr(strategy, "max_per_sector", None)         # optional cap on positions per sector (None for the registered RSI(2))
+    sec = [(cfg.sectors or {}).get(str(s).split(".")[0].upper()) for s in syms] if max_sector else None
     pending_sell: list[tuple[int, str]] = []
     pending_buy: list[tuple[int, float, float]] = []
     equity, exposure, npos, trades = [], [], [], []
@@ -136,6 +140,8 @@ def run_backtest(panel: Panel, strategy: Strategy, cfg: Config | None = None) ->
             for j, atr_sig, adv_sig in pending_buy:
                 if j in pos or len(pos) >= cfg.max_positions or not np.isfinite(o[j]):
                     continue
+                if max_sector and sec[j] is not None and sum(1 for k in pos if sec[k] == sec[j]) >= max_sector:
+                    continue
                 fill = o[j] * (1 + slip_for(j, i, target))
                 budget = min(target, cash - cfg.cash_buffer * equity_open,
                              adv_sig * cfg.max_adv_pct if np.isfinite(adv_sig) else np.inf)
@@ -149,7 +155,7 @@ def run_backtest(panel: Panel, strategy: Strategy, cfg: Config | None = None) ->
                 cash -= value + ch
                 total_costs += ch
                 stop = fill - mult * atr_sig if (mult and np.isfinite(atr_sig)) else -np.inf
-                pos[j] = {"shares": shares, "entry": fill, "entry_date": dates[i], "stop": stop, "buy_charges": ch}
+                pos[j] = {"shares": shares, "entry": fill, "entry_date": dates[i], "stop": stop, "buy_charges": ch, "entry_idx": i}
             pending_buy = []
 
         # (3) protective stops (gap-aware)
@@ -184,6 +190,11 @@ def run_backtest(panel: Panel, strategy: Strategy, cfg: Config | None = None) ->
         if True:                       # also on the last day: those are the orders for the next session
             des = desired[i]
             sells = [(j, "signal") for j in pos if not des[j]]
+            if max_hold:                                   # time stop: leave after max_hold sessions even if the signal still holds
+                for j, p in pos.items():
+                    if des[j] and i - p["entry_idx"] >= max_hold - 1:
+                        sells.append((j, "time stop"))
+                        blocked.add(j)                     # and do not re-enter until the signal resets
             pending_sell = sells
             for j in list(blocked):
                 if not des[j]:
@@ -195,6 +206,22 @@ def run_backtest(panel: Panel, strategy: Strategy, cfg: Config | None = None) ->
                         if j not in pos and j not in blocked and np.isfinite(c[j])
                         and (cfg.min_adv <= 0 or adv[i, j] >= cfg.min_adv)]
                 cand.sort(key=lambda j: -(score[i, j] if np.isfinite(score[i, j]) else -np.inf))
+                if max_sector:
+                    counts: dict = {}
+                    gone = {j for j, _ in sells}
+                    for k in pos:
+                        if k not in gone and sec[k] is not None:
+                            counts[sec[k]] = counts.get(sec[k], 0) + 1
+                    chosen = []
+                    for j in cand:
+                        if sec[j] is not None and counts.get(sec[j], 0) >= max_sector:
+                            continue
+                        chosen.append(j)
+                        if sec[j] is not None:
+                            counts[sec[j]] = counts.get(sec[j], 0) + 1
+                        if len(chosen) >= free:
+                            break
+                    cand = chosen
                 pending_buy = [(j, atr[i, j], adv[i, j]) for j in cand[:free]]
 
     orders = [{"side": "SELL", "symbol": syms[j], "reason": reason, "score": float("nan"), "est_price": Cff[-1, j], "est_shares": pos[j]["shares"]}

@@ -24,22 +24,40 @@ SAVED = BASE + "/members.csv"
 TRADE_KEY = ["symbol", "entry_date", "exit_date", "shares"]
 
 
+def load_registrations():
+    """Every forward-test registration (the registered RSI(2) first, then its shadow variants), each checked against its code."""
+    out = []
+    for reg in json.loads(REGISTRY.read_text(encoding="utf-8"))["forward_tests"]:
+        strat: Strategy = STRATEGIES[reg["strategy"]](**reg["params"])
+        assert strat.params() == reg["params"], "settings differ from the registration: refusing to run"
+        out.append((reg, strat))
+    return out
+
+
 def load_registration():
-    reg = json.loads(REGISTRY.read_text(encoding="utf-8"))["forward_tests"][0]
-    strat: Strategy = STRATEGIES[reg["strategy"]](**reg["params"])
-    assert strat.params() == reg["params"], "settings differ from the registration: refusing to run"
-    return reg, strat
+    return load_registrations()[0]
+
+
+def read_sectors(path: Path) -> dict:
+    sectors = {}
+    if path.exists():
+        for line in path.read_text().splitlines()[1:]:
+            parts = line.split(",", 1)
+            if len(parts) == 2 and parts[1].strip():
+                sectors[parts[0].strip().upper()] = parts[1].strip()
+    return sectors
 
 
 def load_members(index: str, out: Path) -> tuple[set, str]:
     df, url = nse.fetch_constituents(index)
     if len(df) and "Symbol" in df.columns:
         syms = {s.strip().upper() for s in df["Symbol"]}
-        (out / "members.csv").write_text("Symbol\n" + "\n".join(sorted(syms)) + "\n")
+        ind = dict(zip(df["Symbol"].str.strip().str.upper(), df["Industry"].astype(str).str.replace(",", " "))) if "Industry" in df.columns else {}
+        (out / "members.csv").write_text("Symbol,Industry\n" + "\n".join(f"{x},{ind.get(x, '')}" for x in sorted(syms)) + "\n")
         return syms, f"official list ({url})"
     try:
         text = urlopen(SAVED, timeout=30).read().decode()
-        syms = {s.strip().upper() for s in text.split()[1:] if s.strip()}
+        syms = {ln.split(",")[0].strip().upper() for ln in text.splitlines()[1:] if ln.strip()}
         (out / "members.csv").write_text(text)
         return syms, "last saved list (NSE list unavailable today)"
     except Exception as e:
@@ -79,29 +97,14 @@ def restated(prev_text: str, new: pd.DataFrame) -> int:
     return int((merged["_merge"] == "left_only").sum())
 
 
-def main(argv=None):
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default="reports/paper")
-    ap.add_argument("--warmup-from", default="2025-01-01")
-    ap.add_argument("--rehearsal-from", default=None, help="TEST ONLY: replay from this earlier date; output is labelled a rehearsal")
-    a = ap.parse_args(argv)
-    reg, strat = load_registration()
-    out = Path(a.out)
+def run_one(reg, strat, panel, frames, members, src, sectors, out: Path, fstart, rehearsal: bool, warmup_from: str, shadow: bool):
     out.mkdir(parents=True, exist_ok=True)
-    fstart = pd.Timestamp(a.rehearsal_from or reg["forward_start"])
-    today = pd.Timestamp(date.today())
-    if today < fstart:
-        (out / "summary.md").write_text(f"# Paper trading: {reg['strategy']} on {reg['universe']}\n\nNot started: forward_start is {reg['forward_start']}.\n")
-        print("not started")
-        return
-    members, src = load_members(reg["universe"], out)
-    panel, frames = load_panel(reg, members, a.warmup_from, today)
     last = panel.dates[-1]
-    cfg = Config(capital=1_000_000.0, max_positions=10, start=fstart)
+    cfg = Config(capital=1_000_000.0, max_positions=10, start=fstart, sectors=sectors)
     res = run_backtest(panel, strat, cfg)
     check_integrity(res)
     eq = res.equity.loc[fstart:]
-    idx = fetch_close("^CRSLDX", a.warmup_from)
+    idx = fetch_close("^CRSLDX", warmup_from)
     idx = idx.reindex(panel.dates).ffill().loc[fstart:] if idx is not None else panel.benchmark.loc[fstart:]
     idx_eq = idx / idx.iloc[0] * eq.iloc[0]
     eq.rename("equity").to_csv(out / "equity.csv")
@@ -112,15 +115,17 @@ def main(argv=None):
     (out / "orders").mkdir(exist_ok=True)
     orders.to_csv(out / "orders" / f"{last.date()}.csv", index=False)
     changed = 0
-    if not a.rehearsal_from:
+    if not rehearsal:
         try:
-            changed = restated(urlopen(BASE + "/trades.csv", timeout=30).read().decode(), res.trades)
+            url = BASE + (f"/shadow/{reg['strategy']}" if shadow else "") + "/trades.csv"
+            changed = restated(urlopen(url, timeout=30).read().decode(), res.trades)
         except Exception:
             changed = 0
     dd = float((eq / eq.cummax() - 1).min())
     days = (eq.index[-1] - fstart).days
     held = len(res.open_positions)
-    md = [f"# {'REHEARSAL, NOT EVIDENCE: ' if a.rehearsal_from else ''}Paper trading: {reg['strategy']} on {reg['universe']} (NO real orders, NO broker)", "",
+    tag = f"SHADOW VARIANT of {reg['shadow_of']} (not the registered strategy): " if shadow else ""
+    md = [f"# {'REHEARSAL, NOT EVIDENCE: ' if rehearsal else ''}{tag}Paper trading: {reg['strategy']} on {reg['universe']} (NO real orders, NO broker)", "",
           f"- Start {fstart.date()}; last price date {last.date()}; {days} days elapsed; earliest review {(fstart + pd.DateOffset(months=reg['min_paper_months'])).date()}.",
           f"- Universe: {len(frames)} of {len(members)} current members had prices ({src}).",
           f"- Paper account: start {eq.iloc[0]:,.0f}, now {eq.iloc[-1]:,.0f} ({eq.iloc[-1] / eq.iloc[0] - 1:+.2%}); Nifty 500 price index over the same days {idx_eq.iloc[-1] / idx_eq.iloc[0] - 1:+.2%}.",
@@ -130,7 +135,39 @@ def main(argv=None):
           "- Costs (Zerodha delivery rates), 5 bps slippage and the 2% of daily traded value limit are the backtest's. Tax is not deducted here.", "",
           "This is evidence only after 6 months; it says nothing about live trading approval (see RESEARCH_CHARTER.md)."]
     (out / "summary.md").write_text("\n".join(md) + "\n", encoding="utf-8")
-    print("\n".join(md))
+    return {"strategy": reg["strategy"], "start": eq.iloc[0], "now": eq.iloc[-1], "index": idx_eq.iloc[-1] / idx_eq.iloc[0] - 1, "drawdown": dd,
+            "trades": len(res.trades), "open": held, "charges": float(res.trades["costs"].sum()) if len(res.trades) else 0.0, "md": "\n".join(md)}
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default="reports/paper")
+    ap.add_argument("--warmup-from", default="2025-01-01")
+    ap.add_argument("--rehearsal-from", default=None, help="TEST ONLY: replay from this earlier date; output is labelled a rehearsal")
+    a = ap.parse_args(argv)
+    regs = load_registrations()
+    reg = regs[0][0]
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    fstart = pd.Timestamp(a.rehearsal_from or reg["forward_start"])
+    today = pd.Timestamp(date.today())
+    if today < fstart:
+        (out / "summary.md").write_text(f"# Paper trading: {reg['strategy']} on {reg['universe']}\n\nNot started: forward_start is {reg['forward_start']}.\n")
+        print("not started")
+        return
+    members, src = load_members(reg["universe"], out)
+    sectors = read_sectors(out / "members.csv")
+    panel, frames = load_panel(reg, members, a.warmup_from, today)
+    rows = []
+    for k, (r, strat) in enumerate(regs):
+        rows.append(run_one(r, strat, panel, frames, members, src, sectors, out if k == 0 else out / "shadow" / r["strategy"], fstart, bool(a.rehearsal_from), a.warmup_from, k > 0))
+        print(rows[-1]["md"] if k == 0 else f"[shadow {r['strategy']}] account {rows[-1]['now']:,.0f}")
+    cmp_ = ["# " + ("REHEARSAL, NOT EVIDENCE: " if a.rehearsal_from else "") + "Registered RSI(2) and its shadow variants (paper accounts, no real orders)", "",
+            "| Strategy | Role | Account now | Return | Nifty 500 | Largest fall | Closed trades | Open | Charges |", "|---|---|---|---|---|---|---|---|---|"]
+    for k, x in enumerate(rows):
+        cmp_.append(f"| {x['strategy']} | {'registered' if k == 0 else 'shadow'} | {x['now']:,.0f} | {x['now'] / x['start'] - 1:+.2%} | {x['index']:+.2%} | {x['drawdown']:.1%} | {x['trades']} | {x['open']} | {x['charges']:,.0f} |")
+    cmp_ += ["", "The shadows are exploratory side tests. They never feed into the registered RSI(2) record (see the Charter amendment of 2026-12-20)."]
+    (out / "comparison.md").write_text("\n".join(cmp_) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

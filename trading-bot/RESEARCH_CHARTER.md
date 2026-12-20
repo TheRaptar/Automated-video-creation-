@@ -41,3 +41,10 @@ Not testable with free data (excluded until data exists): iceberg/dark-pool dete
 * Eligibility for any live capital: at least 6 months of paper trading from forward_start, then gates 1, 3, 4, 5, 6 and 7 evaluated on forward data only, with gate 8 being the paper record itself. No gate is relaxed and nothing is re-tuned during the forward period.
 * Registered: rsi2 on Nifty 500, forward_start 2026-12-21, earliest review 2027-06-21.
 * Live trading additionally needs the owner's explicit written approval after that review. Nothing here enables it.
+
+## Amendment: shadow variants of the forward test (owner decision B, 2026-12-20)
+* Two shadow variants of the registered RSI(2) are registered in registry/hypotheses.json with forward_start 2026-12-21, the same as RSI(2): rsi2_timestop (exit after 5 sessions) and rsi2_sectorcap (at most 2 positions per sector). Each has its own Rs 10 lakh paper account and its own record under reports/paper/shadow/.
+* The registered RSI(2) is untouched: same settings, same account, same record. The shadows never feed into its evidence.
+* Both variants were chosen after seeing the 2026 diagnosis, so all history is exploratory for them. Only forward paper trading from forward_start counts, under the same rules as RSI(2) (6 months, gates 1, 3 to 7 on forward data, then the owner's written approval).
+* Multiple testing: three related strategies are being forward-tested. At review, gate 7 and the significance test count all three, so a variant that passes alone must still pass with that count. No further variants may be added before the review.
+* No gate, threshold or setting of RSI(2) is changed.

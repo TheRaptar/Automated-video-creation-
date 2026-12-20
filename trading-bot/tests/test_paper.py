@@ -111,3 +111,75 @@ def test_runner_does_nothing_before_the_forward_start(monkeypatch, tmp_path):
     monkeypatch.setattr(run_paper, "date", type("D", (), {"today": staticmethod(lambda: pd.Timestamp("2026-12-19").date())}))
     run_paper.main(["--out", str(tmp_path)])
     assert "Not started" in (tmp_path / "summary.md").read_text()
+
+
+def _cfg_sec(p, sec=None):
+    return Config(capital=1_000_000, max_positions=10, start=p.dates[260], min_adv=0, sectors=sec)
+
+
+def test_shadow_variants_are_inert_when_their_limits_never_bind():
+    from algo.strategies import RSI2SectorCap, RSI2TimeStop
+    p = synthetic_panel(40, 9, seed=11)
+    base = run_backtest(p, RSI2Pullback(), _cfg_sec(p))
+    sec = {str(s).split(".")[0].upper(): f"S{i % 4}" for i, s in enumerate(p.symbols)}
+    for strat, cfg in ((RSI2TimeStop(max_hold_sessions=10_000), _cfg_sec(p)), (RSI2SectorCap(max_per_sector=99), _cfg_sec(p, sec))):
+        r = run_backtest(p, strat, cfg)
+        pd.testing.assert_frame_equal(r.trades, base.trades)
+        pd.testing.assert_series_equal(r.equity, base.equity)
+    assert RSI2Pullback().params() == {"entry_thr": 10.0, "exit_thr": 65.0, "ma": 200, "rsi_n": 2, "regime": True}   # the registered settings
+
+
+def test_time_stop_exits_after_five_sessions_and_does_not_reenter_at_once():
+    from algo.strategies import RSI2TimeStop
+    p = synthetic_panel(40, 9, seed=11)
+    r = run_backtest(p, RSI2TimeStop(), _cfg_sec(p))
+    di = p.dates
+    held = (pd.to_datetime(r.trades.exit_date).map(di.get_loc) - pd.to_datetime(r.trades.entry_date).map(di.get_loc))
+    assert held.max() == 5 and (r.trades.reason == "time stop").sum() > 50
+    stopped = r.trades[r.trades.reason == "time stop"]
+    for s in stopped.itertuples():                      # the same stock is not bought again until its signal has reset
+        again = r.trades[(r.trades.symbol == s.symbol) & (pd.to_datetime(r.trades.entry_date) > pd.Timestamp(s.entry_date)) & (pd.to_datetime(r.trades.entry_date) <= pd.Timestamp(s.exit_date) + pd.Timedelta(days=1))]
+        assert len(again) == 0
+
+
+def test_sector_cap_never_holds_more_than_two_per_sector_and_unknown_sectors_are_uncapped():
+    from algo.strategies import RSI2SectorCap
+    p = synthetic_panel(40, 9, seed=11)
+    sec = {str(s).split(".")[0].upper(): f"S{i % 3}" for i, s in enumerate(p.symbols)}
+    r = run_backtest(p, RSI2SectorCap(), _cfg_sec(p, sec))
+    t = r.trades.assign(entry_date=pd.to_datetime(r.trades.entry_date), exit_date=pd.to_datetime(r.trades.exit_date))
+    t["sec"] = t.symbol.map(lambda s: sec[str(s).split(".")[0].upper()])
+    worst = 0
+    for d in p.dates[260:]:
+        live = t[(t.entry_date <= d) & (t.exit_date > d)]
+        worst = max(worst, int(live.groupby("sec").size().max()) if len(live) else 0)
+    assert worst <= 2 and len(r.trades) > 100
+    free = run_backtest(p, RSI2SectorCap(), _cfg_sec(p, {}))          # no sector data: nothing is capped
+    pd.testing.assert_frame_equal(free.trades, run_backtest(p, RSI2Pullback(), _cfg_sec(p)).trades)
+
+
+def test_runner_writes_primary_and_shadow_records_separately(monkeypatch, tmp_path):
+    from algo.registry import forward_test
+    from algo.strategies import RSI2SectorCap, RSI2TimeStop
+    for s in (RSI2Pullback(), RSI2TimeStop(), RSI2SectorCap()):                  # all three are registered with exactly their code's settings
+        assert forward_test(s.name, s.params())
+    p = synthetic_panel(40, 9, seed=11)
+
+    def members(index, out):
+        (out / "members.csv").write_text("Symbol,Industry\n" + "\n".join(f"{str(s).split('.')[0]},S{i % 3}" for i, s in enumerate(p.symbols)) + "\n")
+        return set(p.symbols), "test"
+    monkeypatch.setattr(run_paper, "load_members", members)
+    monkeypatch.setattr(run_paper, "load_panel", lambda reg, m, w, t: (p, {s: 0 for s in p.symbols}))
+    monkeypatch.setattr(run_paper, "fetch_close", lambda tk, w: None)
+    monkeypatch.setattr(run_paper, "urlopen", lambda *a, **k: (_ for _ in ()).throw(OSError("offline")))
+    run_paper.main(["--out", str(tmp_path), "--rehearsal-from", str(p.dates[260].date())])
+    for sub in ("", "shadow/rsi2_timestop", "shadow/rsi2_sectorcap"):
+        d = tmp_path / sub
+        assert (d / "trades.csv").exists() and (d / "equity.csv").exists() and (d / "next_orders.csv").exists() and (d / "summary.md").exists()
+    assert "SHADOW VARIANT" in (tmp_path / "shadow/rsi2_timestop/summary.md").read_text()
+    assert "SHADOW" not in (tmp_path / "summary.md").read_text()
+    cmp_ = (tmp_path / "comparison.md").read_text()
+    assert cmp_.count("shadow") >= 3 and "registered" in cmp_
+    alone = run_backtest(p, RSI2Pullback(), Config(capital=1_000_000, max_positions=10, start=p.dates[260], sectors=run_paper.read_sectors(tmp_path / "members.csv")))
+    pd.testing.assert_frame_equal(pd.read_csv(tmp_path / "trades.csv", parse_dates=["entry_date", "exit_date"]).reset_index(drop=True),
+                                  alone.trades.reset_index(drop=True), check_dtype=False, atol=1e-6)      # the shadows leave the registered record untouched

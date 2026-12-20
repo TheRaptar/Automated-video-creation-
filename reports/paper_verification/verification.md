@@ -1,4 +1,4 @@
-# Paper-trading verification, 2026-12-19 (rehearsal window from 2026-01-02, NO real orders, NO broker)
+# Paper-trading verification, 2026-12-20 (rehearsal window from 2026-01-02, NO real orders, NO broker)
 
 | # | Test | Result |
 |---|---|---|
@@ -48,7 +48,7 @@ every buy filled 5.000 bps above the next open and every sell 5.000 bps below it
 
 ### 9. Repeated runs, duplicate records, restatement detection: PASS
 
-two runs on the same data give identical output (fingerprint dbb6366719ed2659 vs dbb6366719ed2659); duplicate trade records 0; overlapping holdings of one stock 0; restatement check: 0 changes for identical history, 1 detected when one earlier trade is dropped; a doctored ledger with a duplicate trade is refused: True
+two runs on the same data give identical output (fingerprint fa31068c5dd2c1c6 vs fa31068c5dd2c1c6); duplicate trade records 0; overlapping holdings of one stock 0; restatement check: 0 changes for identical history, 1 detected when one earlier trade is dropped; a doctored ledger with a duplicate trade is refused: True
 
 ## Actual simulated trades (first 15 of the window)
 
@@ -56,12 +56,12 @@ two runs on the same data give identical output (fingerprint dbb6366719ed2659 vs
 |:-----------|:--------------------|---------:|--------------:|:--------------------|-------------:|--------:|----------:|:---------|
 | LEMONTREE  | 2026-01-05 00:00:00 |      648 |      154.067  | 2026-01-06 00:00:00 |     150.924  | 235.109 | -2271.45  | signal   |
 | NETWEB     | 2026-01-05 00:00:00 |       32 |     3043.62   | 2026-01-06 00:00:00 |    3285.31   | 239.812 |  7494.04  | signal   |
-| CCL        | 2026-01-05 00:00:00 |      110 |      907.52   | 2026-01-06 00:00:00 |     927.438  | 239.471 |  1951.52  | signal   |
+| CCL        | 2026-01-05 00:00:00 |      110 |      907.52   | 2026-01-06 00:00:00 |     927.438  | 239.471 |  1951.51  | signal   |
 | SWIGGY     | 2026-01-05 00:00:00 |      257 |      387.394  | 2026-01-06 00:00:00 |     378.211  | 234.162 | -2594.15  | signal   |
 | NATCOPHARM | 2026-01-05 00:00:00 |       96 |      889.938  | 2026-01-06 00:00:00 |     904.962  | 206.708 |  1235.65  | signal   |
 | WELSPUNLIV | 2026-01-06 00:00:00 |      626 |      131.987  | 2026-01-07 00:00:00 |     129.318  | 197.236 | -1868.11  | signal   |
 | BSOFT      | 2026-01-06 00:00:00 |      243 |      418.017  | 2026-01-08 00:00:00 |     433.21   | 244.918 |  3447.08  | signal   |
-| LTTS       | 2026-01-05 00:00:00 |       23 |     4337.45   | 2026-01-09 00:00:00 |    4328.29   | 236.836 |  -447.385 | signal   |
+| LTTS       | 2026-01-05 00:00:00 |       23 |     4337.45   | 2026-01-09 00:00:00 |    4328.29   | 236.836 |  -447.374 | signal   |
 | CEMPRO     | 2026-01-05 00:00:00 |      129 |      769.217  | 2026-01-09 00:00:00 |     716.457  | 228.819 | -7034.82  | signal   |
 | GRAVITA    | 2026-01-06 00:00:00 |       56 |     1809.05   | 2026-01-09 00:00:00 |    1706.94   | 234.564 | -5952.79  | signal   |
 | APARINDS   | 2026-01-05 00:00:00 |       12 |     8243.51   | 2026-01-13 00:00:00 |    7845.82   | 230.245 | -5002.54  | signal   |

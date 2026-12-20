@@ -1,0 +1,21 @@
+symbol,nse_rows,independent_rows,overlap,return_pairs,within_2pp,comparable_nse_splits,independent_splits,matched_splits,status
+SBIN,212,2598,212,202,202,0,0,0,independent prices returned; identity not independently proven
+RELIANCE,212,2597,212,202,202,0,1,0,independent prices returned; identity not independently proven
+TISCO,212,2600,212,202,202,0,1,0,independent prices returned; identity not independently proven
+ACC,212,902,63,60,60,0,0,0,independent prices returned; identity not independently proven
+THERMAX,212,905,63,60,60,0,1,0,independent prices returned; identity not independently proven
+VSNL,178,902,63,60,60,0,0,0,independent prices returned; identity not independently proven
+IPCL,212,0,0,0,0,0,0,0,no independent prices
+LML,212,0,0,0,0,0,0,0,no independent prices
+L&T,193,0,0,0,0,0,0,0,no independent prices
+BHEL,211,2597,211,201,201,0,0,0,independent prices returned; identity not independently proven
+GRMAGNET,123,0,0,0,0,0,0,0,no independent prices
+FEDERALBNK,190,2599,190,181,181,0,1,0,independent prices returned; identity not independently proven
+EIHOTEL,212,2600,212,202,202,0,1,0,independent prices returned; identity not independently proven
+MYSORECEM,211,2597,211,201,201,0,0,0,independent prices returned; identity not independently proven
+ESTERIND,99,0,0,0,0,0,0,0,no independent prices
+AHMEDFORGE,162,0,0,0,0,0,0,0,no independent prices
+ZODIACLOTH,158,902,43,41,41,0,1,0,independent prices returned; identity not independently proven
+HINDIND,98,0,0,0,0,0,0,0,no independent prices
+TATADVMATL,97,0,0,0,0,0,0,0,no independent prices
+BTWIND,88,0,0,0,0,0,0,0,no independent prices

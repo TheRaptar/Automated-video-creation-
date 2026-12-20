@@ -1,0 +1,49 @@
+$BAGMANE.NS: possibly delisted; no timezone found
+$BAGMANE.NS: possibly delisted; no timezone found
+# RSI(2) diagnostic analysis, 2026-12-20 (registered settings untouched; NOT forward-test evidence)
+
+Settings: {'entry_thr': 10.0, 'exit_thr': 65.0, 'ma': 200, 'rsi_n': 2, 'regime': True}. Universe: 499 of 500 current Nifty 500 stocks had prices (official list (https://niftyindices.com/IndexConstituent/ind_nifty500list.csv)); sector labels for 500 stocks. Costs are Zerodha delivery rates; slippage 5 bps each side; position cap 10% and 10 positions.
+## The 2026 replay (2026-01-02 to 2026-12-18)
+
+Account 1,000,000 -> 869,302 (-13.07%) from 2026-01-02 to 2026-12-18; 178 closed trades, 10 still open.
+
+### 1. Gross versus net
+
+| Step                                                             |     Rupees |
+|:-----------------------------------------------------------------|-----------:|
+| Profit/loss on closed trades, open-to-open, before ANY friction  |  -76,213.0 |
+| minus slippage (5 bps on each buy and each sell)                 |  -16,428.2 |
+| = GROSS profit/loss (what the signals earned at realistic fills) |  -92,641.2 |
+| minus charges on closed trades (all components below)            |  -39,248.4 |
+| = NET profit/loss on closed trades                               | -131,889.6 |
+| plus open positions: unrealised profit/loss                      |    2,197.9 |
+| minus buy-side charges already paid on open positions            |   -1,006.7 |
+| = change in account value                                        | -130,698.5 |
+
+Share of the net loss on closed trades that is friction (slippage + charges): 42%; share that is the signals themselves losing money before any friction: 58%.
+
+### 2. Cost breakdown
+
+|                                                      |     Rupees |   % of buy+sell value |
+|:-----------------------------------------------------|-----------:|----------------------:|
+| STT                                                  | 32,856.448 |                 0.100 |
+| Exchange (NSE)                                       |    975.836 |                 0.003 |
+| SEBI fee                                             |     32.856 |                 0.000 |
+| GST on exchange + SEBI                               |    181.565 |                 0.001 |
+| Stamp duty                                           |  2,471.182 |                 0.008 |
+| DP charge (incl. GST)                                |  2,730.520 |                 0.008 |
+| Brokerage                                            |      0.000 |                 0.000 |
+| Slippage (not a charge; paid through the fill price) | 16,428.205 |                 0.050 |
+| TOTAL charges (excluding slippage)                   | 39,248.407 |                 0.119 |
+| TOTAL friction (charges + slippage)                  | 55,676.612 |                 0.169 |
+| Check: charges recorded by the engine                | 39,248.407 |               nan     |
+
+Traded value 32,856,448 (32.9x starting capital). Average round trip: charges 220 (0.238% of the buy value) plus slippage 92 (0.100%).
+
+### 3. Counterfactual: same signals with frictions removed (diagnostic only)
+
+| Diagnostic run (same signals)          |   Final account | Return   |   Closed trades |
+|:---------------------------------------|----------------:|:---------|----------------:|
+| actual (registered settings)           |       869,301.5 | -13.07%  |             178 |
+| no charges, with slippage              |       906,542.8 | -9.35%   |             178 |
+| charges, no slippage

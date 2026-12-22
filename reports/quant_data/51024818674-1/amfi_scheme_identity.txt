@@ -1,0 +1,3 @@
+140088;INF204KB17I5;-;Nippon India ETF Gold BeES
+140086;INF732E01037;-;Nippon India ETF Nifty 1D Rate Liquid BeES
+140084;INF204KB14I2;-;Nippon India ETF Nifty 50 BeES

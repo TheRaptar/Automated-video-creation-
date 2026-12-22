@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "data_hash": "07b1355e296934b6db1ba6832513875d40254cefc0446b2edd8d6edc1d331ec1",
+  "files": [
+    {
+      "path": "amfi_scheme_identity.txt",
+      "bytes": 167,
+      "sha256": "6217982c43ac1bc331f669216f9fe3db916f70bec2a265399cb2a933a4e80f17"
+    },
+    {
+      "path": "q1_common_dates.csv",
+      "bytes": 258,
+      "sha256": "71d7610500ab1222738c5088edfe31bfddbbc30dab13a034e7af3c39d2ccc3b8"
+    },
+    {
+      "path": "q1_coverage.csv",
+      "bytes": 967,
+      "sha256": "2b216e12f8bceb9b086c5bd76563fe3f6196dc80bfdfe9d6a7335d914577b856"
+    },
+    {
+      "path": "q1_nse_sample.csv",
+      "bytes": 7219,
+      "sha256": "c2fe9de872256ad1a363380200f254b33a6c0a2036b01e39c87247f9a0266a9e"
+    },
+    {
+      "path": "r1_event_checks.csv",
+      "bytes": 740,
+      "sha256": "f3c401b5ece7ebd41da07d28873e5bd98baf587859639327bbdf35fd8c8c777d"
+    },
+    {
+      "path": "r1_event_windows.csv",
+      "bytes": 3310,
+      "sha256": "54c7dffbefd69e5c91e4d03b80b4984eb71dbf9e985f28ea8c05845d8ea33c2a"
+    }
+  ]
+}

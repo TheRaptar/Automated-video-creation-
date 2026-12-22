@@ -1,0 +1,95 @@
+# Raptar operating model
+
+December 2026 · Research and paper trading only
+
+The [charter](RESEARCH_CHARTER.md) and [registered settings](registry/hypotheses.json)
+govern every eligibility decision. No strategy has qualified. Live execution is absent.
+The platform can report a problem without silently changing a registered experiment.
+
+## One daily review
+
+[Open the workflow](https://github.com/TheRaptar/Automated-video-creation-/actions/workflows/raptar.yml) after a registered paper run.
+The job reads a separate full checkout of the report branch with read-only permissions.
+Its summary and 90-day artifact identify the code commit, evidence commit, account-level
+exceptions, input hashes and current market checks. No report is written to the paper branch.
+A completed review means the checks ran. Inspect the findings even on a green run.
+
+To reproduce with the same code and a clean, full checkout of the original report commit,
+run from trading-bot with its requirements installed.
+
+```sh
+python run_platform.py --reports-repo /path/to/workflow-reports --out review-001
+python -m pytest -q
+```
+
+A new output directory is required. Offline mode withholds previews that need market
+observations. Add `--refresh` to cross-check the active symbols against a fresh download
+from the existing free end-of-day provider. This re-measurement can change after data
+revisions. The JSON saves the observed close and turnover proxy. It does not archive
+the original full market panel. Use `--stop` to hold proposed exposure increases in
+this review only. A preview never authorizes trading or alters the paper accounts.
+
+## Shared evidence and decision process
+
+1. **Data and research.** Check the pinned [data audit](https://github.com/TheRaptar/Automated-video-creation-/tree/workflow-reports/reports/quant_data/51035509028-1)
+   against its canonical SHA-256 manifest. A changed snapshot stops the run. A newer
+   audit requires checking its provenance before updating the pin. The ledger's legacy
+   count is approximate. Every new trial gets its own data hash, rationale and trial count.
+   Registration precedes testing. No new trial is launched here.
+2. **Hypotheses.** Q1 uses the existing inverse-volatility allocator and monthly simulator
+   as a proposed risk sleeve. On the frozen sample, provider closes for both NIFTYBEES
+   and GOLDBEES still carry pre-split factors on 19 and 20 December 2019.
+   [NSE/CML/42873](https://archives.nseindia.com/content/circulars/CML42873.pdf)
+   and [42888](https://archives.nseindia.com/content/circulars/CML42888.pdf) fix the
+   change date. The control compares the three dates within half a paisa in post-split
+   units. It does not repair them. Daily raw execution units, verified distributions,
+   total-return benchmarks and date-specific fees/tax are outstanding. Q2 is a held-out
+   validation window, conditional on historical membership, independent prices, events
+   and delistings. Q3 is an overlay to consider only after a recorded Q1 result.
+   No automatic exemption from stock, sector or statistical criteria applies.
+3. **Strategy and portfolio.** The existing engine runs the registered primary account
+   and two independent shadows. Never add their capital, pool their observations or
+   treat them as three independent discoveries. Eligible future strategies should
+   propose holdings to a common portfolio before any risk or execution decision.
+   Net overlaps once. Include turnover and costs. No unvalidated strategy receives
+   capital. Walk-forward tests must separate training, decisions and subsequent fills.
+   An allocation or ML rule must beat a simpler predeclared baseline outside its training
+   window after realistic expenses. Preserve failed trials. Keep 30% and 100% delisting
+   scenarios and record turnover, risk, taxes and statistical uncertainty separately.
+4. **Reconciliation.** Rebuild closing cash from original paper capital, open purchases,
+   exits and delivery charges. Match marked equity, realised and unrealised profit and
+   fees within one paisa. Zero idle interest and no tax debit are properties of this
+   registered replay. Suspensions, stop exits and delisting events need separate review.
+   Check sector cost against 25% of closing equity and purchases against the existing
+   10% plus 0.5 percentage point fill tolerance. Current sector classifications are proxies.
+5. **Timing.** A dated file can be a replay. Inspect report Git commit times, require one
+   observed publication from the 18:00 IST cutoff until strictly before the next
+   regular 09:00 IST [pre-open](https://www.nseindia.com/static/products-services/equity-market-pre-open).
+   This conservative evidence convention is separate from the trading window.
+   Missing, amended or late decisions earn no credit. Count a nonempty matched session
+   at most once. Different buy quantities can arise from opening prices. Flag them for
+   review and withhold credit pending an independently defined tracking band.
+   Only the runner's known 2026 calendar is supported. Special sessions and new years
+   need verified calendars. Git timestamps are operational evidence, not an exchange clock.
+6. **Risk and review.** Preview price, stock, sector, position count, daily loss, cash
+   buffer, slippage and fees together. Reserve each accepted estimate before the next.
+   A pending sale frees no cash or capacity. Turnover is a 20-session close-times-volume
+   proxy. The check cannot establish raw traded value, fill availability or broker liquidity.
+   A hold is diagnostic. A sell can remain reviewable when buys are frozen. Insufficient
+   market evidence must never create an authorization. Stale sessions fail the job.
+   Gate 8 needs six months, six verified rebalances and a verified tracking band.
+   No such band has been established. The other seven gates still apply independently.
+
+## Boundary for a future authorized execution service
+
+Keep connectivity outside research and CI. Only a separately approved adapter could
+consume a reconciled portfolio and signed-off risk limits. It would require a private
+secret store, scoped credentials, revocation and separation from public artifacts.
+Before submission, reconcile settled positions, buying power, pending quantities,
+calendar, quote age and all limits. Persist an intent ID and state before transmission.
+Deduplicate acknowledgements and fills, including partial fills. After a disconnect,
+query authoritative order and position records before retrying. Unknown status must
+freeze new risk. Record every transition and reconcile end-of-day statements.
+Require a tested persistent emergency stop, independent monitoring, restart drills,
+broker authorization and explicit approval for real capital. These controls remain
+future work. There is no live switch or credential path in the review.

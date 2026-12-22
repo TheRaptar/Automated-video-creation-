@@ -1,0 +1,255 @@
+"""Raptar daily controls. Audit a Git checkout of workflow-reports, read only."""
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+import subprocess
+import tempfile
+
+import pandas as pd
+
+from algo.acceptance import paper_gate
+from algo.data import download_frames
+from algo.engine import Config
+from algo.ledger import trial_count
+from algo.paper_control import (account_state, market_observation, orders_for,
+                                reconcile, require, review_basket)
+from algo.snapshot import snapshot
+from run_paper import HOLIDAYS_2026, expected_session, load_registrations, market_now
+
+ROOT = Path(__file__).resolve().parent
+AUDIT = "quant_data/51035509028-1"
+PIN = "8224da1c990ecb5f4137d21778f7b44b51506c4e99bcdc93c5b8838c8d15958a"
+TZ = "Asia/Kolkata"
+
+
+def research_status(folder):
+    """Verify the exact existing audit. This run cannot approve new strategy tests."""
+    manifest = json.loads((folder / "snapshot.json").read_text())
+    expected = snapshot(folder, [f["path"] for f in manifest["files"]])
+    require(expected == manifest and expected["data_hash"] == PIN, "research snapshot changed")
+    coverage = pd.read_csv(folder / "q1_coverage.csv").set_index("ticker")
+    sample = pd.read_csv(folder / "q1_nse_sample.csv", parse_dates=["date"])
+    # NSE/CML/42873 and 42888. Compare in post-split units on BOTH sides of the change.
+    bad = []
+    for symbol, ratio in (("NIFTYBEES.NS", 10), ("GOLDBEES.NS", 100)):
+        x = sample[sample.ticker.eq(symbol)].set_index("date")
+        for date in pd.date_range("2019-12-18", "2019-12-20"):
+            row = x.loc[date]
+            scale = ratio if date < pd.Timestamp("2019-12-19") else 1
+            if (row.nse_status != "ok" or not row.nse_raw_ohlc_valid or
+                    not abs(row.nse_raw_close / scale - row.yahoo_close) <= .005):
+                bad.append([symbol, str(date.date())])
+    events = pd.read_csv(folder / "r1_event_checks.csv")
+    return dict(audit=AUDIT, data_hash=PIN, ledger_trial_count=trial_count(),
+                Q1=dict(status="BLOCKED", split_window_exceptions=bad,
+                        invalid_rows=coverage.invalid_rows.astype(int).to_dict(),
+                        needs=["verified TRI and distributions", "raw trading units", "dated fees and tax"]),
+                Q2=dict(status="BLOCKED", unresolved_event_candidates=len(events),
+                        needs=["point-in-time constituents", "independent prices and entitlements"]),
+                Q3=dict(status="WAITING", needs=["Q1 recorded", "point-in-time breadth"]))
+
+
+def git(root, *args):
+    return subprocess.check_output(["git", "-C", str(root), *args], text=True).strip()
+
+
+def publication_history(root):
+    """Commit timestamps are the earliest *observed* publication, never a backdated filename."""
+    require(git(root, "rev-parse", "--is-shallow-repository") == "false", "full report history required")
+    require(not git(root, "status", "--porcelain", "--", "reports/paper"), "dirty paper inputs")
+    log = git(root, "log", "--reverse", "--format=@%H %cI", "--name-only", "--",
+              "reports/paper/orders", "reports/paper/shadow")
+    history = {}
+    for line in log.splitlines():
+        if line.startswith("@"):
+            revision, stamp = line[1:].split()
+        elif "/orders/" in line and line.endswith(".csv"):
+            history.setdefault(line, []).append((revision, stamp))
+    return history
+
+
+def timing(day, changes, as_of):
+    if not changes:
+        return "MISSING"
+    if len(changes) != 1:
+        return "REVISED"
+    stamp = pd.Timestamp(changes[0][1]).tz_convert(TZ)
+    next_day = day + pd.Timedelta(days=1)
+    while next_day.weekday() >= 5 or next_day in HOLIDAYS_2026:
+        next_day += pd.Timedelta(days=1)
+    if day.year != 2026 or next_day.year != 2026:
+        return "UNVERIFIED_CALENDAR"
+    if stamp > as_of or stamp < day.tz_localize(TZ) + pd.Timedelta(hours=18):
+        return "INVALID_TIME"
+    return "TIMELY" if stamp < next_day.tz_localize(TZ) + pd.Timedelta(hours=9) else "LATE"
+
+
+def table(path):
+    # The unmodified runner writes one newline for an empty trades/positions frame.
+    return pd.DataFrame() if path.read_bytes() in (b"\n", b"\r\n") else pd.read_csv(path)
+
+
+def account(root, reg, history, as_of, sectors, quotes, stop):
+    name = reg["strategy"]
+    folder = root / "reports/paper"
+    if reg.get("shadow_of"):
+        folder = folder / "shadow" / name
+    equity = pd.read_csv(folder / "equity.csv", index_col=0, parse_dates=True)["equity"]
+    start = pd.Timestamp(reg["forward_start"])
+    require(len(equity) and equity.index[0] == start, "wrong start or rehearsal")
+    last = equity.index[-1]
+    target = expected_session(as_of)
+    require(last <= target, "future paper session")
+    cfg = Config(capital=1_000_000., max_positions=10, start=start)
+    positions, trades = table(folder / "positions.csv"), table(folder / "trades.csv")
+    pf, basis, fees, fills, issues = account_state(equity, trades, positions, cfg)
+    if last != target:
+        issues.append(f"stale record through {last.date()}, expected {target.date()}")
+    sessions = pd.bdate_range(start, last).difference(pd.DatetimeIndex(HOLIDAYS_2026))
+    calendar_ok = last.year == 2026 and sessions.equals(equity.index)
+    if not calendar_ok:
+        issues.append("calendar coverage unverified")
+    freeze = stop or bool(issues)
+    evidence, count = [], 0
+    latest = folder / "next_orders.csv"
+    orders = orders_for(pd.read_csv(latest), last)
+    for i, day in enumerate(equity.index):
+        path = folder / "orders" / f"{day.date()}.csv"
+        revisions = history.get(path.relative_to(root).as_posix(), [])
+        status = timing(day, revisions, as_of) if path.is_file() else "MISSING"
+        record = dict(session=str(day.date()), status=status, publications=revisions)
+        if status != "TIMELY":
+            issues.append(f"{day.date()} {status}")
+            freeze |= day == last
+        if path.is_file():
+            planned = orders_for(pd.read_csv(path), day)
+            if day == last:
+                require(path.read_bytes() == latest.read_bytes(), "latest decisions differ from frozen copy")
+            else:
+                comparison = reconcile(planned, fills.get(equity.index[i + 1], {}))
+                record.update(comparison)
+                if comparison["unexpected"] or comparison["unfilled"] or comparison["quantity_drift"]:
+                    issues.append(f"{day.date()} fill differences")
+                if calendar_ok and status == "TIMELY" and comparison["exact_nonempty"]:
+                    count += 1
+        evidence.append(record)
+    for row in positions.itertuples(index=False):
+        q = quotes.get(row.symbol)
+        if q and abs(q.last_price - row.last_price) > .01:
+            issues.append(f"{row.symbol} mark differs from recorded close")
+            freeze = True
+    age = (last.year - start.year) * 12 + last.month - start.month
+    age -= int(start + pd.DateOffset(months=age) > last)
+    # Past timing exceptions stay attached to the affected session only.
+    preview = review_basket(orders, pf, basis, sectors, quotes, cfg, freeze=freeze)
+    gate = paper_gate(age, count, tracking_ok=None)
+    return dict(strategy=name, role="shadow" if reg.get("shadow_of") else "primary",
+                through=str(last.date()), equity=pf.equity, cash=pf.cash, fees=fees,
+                positions=pf.positions, issues=issues, publications=evidence,
+                verified_rebalances=count, gate8=vars(gate), basket=preview)
+
+
+def load_quotes(symbols, day):
+    """Repeat the existing data-provider measurement for active names only, without stale cache."""
+    if not symbols:
+        return {}, []
+    with tempfile.TemporaryDirectory() as cache:
+        frames, ref = download_frames(sorted(symbols), str((day - pd.Timedelta(days=60)).date()),
+                                      end=str((day + pd.Timedelta(days=1)).date()), cache_dir=cache)
+    if ref is None or ref.empty or ref.index[-1] != day:
+        return {}, ["missing current Nifty 50 session"]
+    sessions = ref.index[-20:]
+    if len(sessions) != 20 or day.year != 2026 or not sessions.equals(
+            pd.bdate_range(sessions[0], day).difference(pd.DatetimeIndex(HOLIDAYS_2026))):
+        return {}, ["unverified 20-session calendar"]
+    quotes, missing = {}, []
+    for sym in sorted(symbols):
+        try:
+            quotes[sym] = market_observation(frames[sym], sessions)
+        except (KeyError, ValueError, TypeError):
+            missing.append(sym)
+    return quotes, missing
+
+
+def build(root, as_of, *, refresh=False, stop=False):
+    root = Path(root).resolve()
+    history = publication_history(root)
+    reports = root / "reports"
+    research = research_status(reports / AUDIT)
+    regs = load_registrations()
+    require(len(regs) == 3 and [reg["strategy"] for reg, _ in regs] ==
+            ["rsi2", "rsi2_timestop", "rsi2_sectorcap"], "unexpected registered accounts")
+    members = pd.read_csv(reports / "paper/members.csv")
+    require(members.Symbol.is_unique and members.Symbol.notna().all(), "duplicate or absent members")
+    sectors = {row.Symbol: str(row.Industry).strip() for row in members.itertuples()
+               if pd.notna(row.Industry) and str(row.Industry).strip().lower() not in ("", "nan", "unknown")}
+    paths, active = [Path("paper/members.csv")], set()
+    for reg, strategy in regs:
+        require(strategy.params() == reg["params"] and reg["universe"] == "nifty500"
+                and bool(reg.get("shadow_of")) == (strategy.name != "rsi2"), "registration mismatch")
+        rel = Path("paper") if not reg.get("shadow_of") else Path("paper/shadow") / strategy.name
+        paths.extend(rel / f for f in ("equity.csv", "positions.csv", "trades.csv", "next_orders.csv"))
+        paths.extend(p.relative_to(reports) for p in (reports / rel / "orders").glob("*.csv"))
+        for f in ("positions.csv", "next_orders.csv"):
+            active.update(table(reports / rel / f).get("symbol", []))
+    require(len(active) <= 60 and active <= set(members.Symbol), "unknown or excessive active universe")
+    quotes, missing = {}, sorted(active)
+    if refresh:
+        try:
+            quotes, missing = load_quotes(active, expected_session(as_of))
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            missing.append(f"quote check unavailable ({type(exc).__name__})")
+    accounts = [account(root, r, history, as_of, sectors, quotes, stop) for r, _ in regs]
+    require(len({a["through"] for a in accounts}) == 1, "inconsistent account sessions")
+    return dict(schema=1, mode="PAPER_REVIEW_ONLY", live_enabled=False, new_exposure_stop=stop,
+                as_of=as_of.isoformat(), expected_session=str(expected_session(as_of).date()),
+                reports_commit=git(root, "rev-parse", "HEAD"), paper_inputs=snapshot(reports, paths),
+                code_commit=git(ROOT, "rev-parse", "HEAD"),
+                rules=snapshot(ROOT, ["registry/hypotheses.json", "research/ledger.csv", "RESEARCH_CHARTER.md"]),
+                research=research, accounts=accounts, market_checks=dict(requested=refresh,
+                unavailable=missing, observations={s: vars(q) for s, q in quotes.items()}))
+
+
+def summary(result):
+    lines = ["# Raptar daily review", "", "Paper only. Live execution disabled.",
+             f"Required session {result['expected_session']} • reports commit {result['reports_commit']}",
+             "", "| Account | Through | Holdings | Cash (INR) | Fees (INR) | Exact timely rebalances | Gate 8 |",
+             "|---|---|---:|---:|---:|---:|---|"]
+    for a in result["accounts"]:
+        lines.append(f"| {a['strategy']} | {a['through']} | {len(a['positions'])} | {a['cash']:.2f} | "
+                     f"{a['fees']:.2f} | {a['verified_rebalances']} | {a['gate8']['status']} |")
+    for a in result["accounts"]:
+        issues = a["issues"] + a["basket"]["issues"]
+        lines.extend(["", f"**{a['strategy']}** • {a['basket']['held_for_review']} of "
+                      f"{len(a['basket']['orders'])} estimates held. " + " / ".join(issues[:6])])
+    r = result["research"]
+    lines += ["", f"Research audit {r['audit']}. Q1 blocked with {len(r['Q1']['split_window_exceptions'])} "
+              f"split-window exceptions. Q2 blocked with {r['Q2']['unresolved_event_candidates']} "
+              "unresolved candidates. Q3 awaits Q1.", "",
+              "Evidence gaps remain visible. No tracking band has been verified. No capital allocation or orders.",
+              f"Market checks unavailable for {len(result['market_checks']['unavailable'])} inputs."]
+    return "\n".join(lines) + "\n"
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--reports-repo", required=True, type=Path)
+    p.add_argument("--out", required=True, type=Path)
+    p.add_argument("--refresh", action="store_true", help="Check marks and turnover with free EOD data")
+    p.add_argument("--stop", action="store_true", help="Suspend all exposure increases in the preview")
+    args = p.parse_args()
+    result = build(args.reports_repo, market_now(), refresh=args.refresh, stop=args.stop)
+    content = json.dumps(result, indent=2, sort_keys=True, allow_nan=False)
+    md = summary(result)
+    args.out.mkdir(parents=True, exist_ok=False)
+    (args.out / "review.json").write_text(content + "\n")
+    (args.out / "summary.md").write_text(md)
+    print(md)
+    if any(a["through"] != result["expected_session"] for a in result["accounts"]):
+        raise SystemExit("Stale paper session. Review retained. No promotion.")
+
+
+if __name__ == "__main__":
+    main()

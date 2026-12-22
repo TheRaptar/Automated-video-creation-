@@ -102,13 +102,13 @@ def start_session(token: str, body: dict, size: int) -> requests.Response:
         data=json.dumps(body), timeout=60)
 
 
-def set_thumbnail(token: str, video_id: str) -> None:
-    if not THUMB.exists():
+def set_thumbnail(token: str, video_id: str, thumb: Path = THUMB) -> None:
+    if not thumb.exists():
         return
     try:
         r = requests.post(THUMB_URL, params={"videoId": video_id, "uploadType": "media"},
                           headers={"Authorization": f"Bearer {token}", "Content-Type": "image/jpeg"},
-                          data=THUMB.read_bytes(), timeout=120)
+                          data=thumb.read_bytes(), timeout=120)
         if r.ok:
             print("Thumbnail set.")
         else:
@@ -154,7 +154,7 @@ def _upload_one(video_path: Path, meta_path: Path, token: str, synthetic: bool, 
                 summary(f"### YouTube upload done ({kind} | {lang})\n**{meta['title']}**  \n"
                         f"https://youtube.com/watch?v={vid}  (requested: {wanted}, actual: {actual})")
                 if meta.get("format") == "long":
-                    set_thumbnail(token, vid)
+                    set_thumbnail(token, vid, video_path.parent / "thumbnail.jpg")
                 yt_seo = meta.get("youtube_seo") if isinstance(meta.get("youtube_seo"), dict) else {}
                 try:
                     import analytics_optimizer

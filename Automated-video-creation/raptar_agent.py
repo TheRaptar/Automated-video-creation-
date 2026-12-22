@@ -940,7 +940,9 @@ Return ONLY JSON:
         localized["subtitle_color"] = profile["subtitle_color"]
         localized["subtitle_shadow"] = profile["subtitle_shadow"]
 
-        if translated:
+        if not translated:
+            localized["_translation_failed"] = True
+        else:
             localized["title"] = translated.get("title") or localized["title"]
             localized["description"] = translated.get("description") or localized["description"]
             if isinstance(translated.get("hashtags"), list):

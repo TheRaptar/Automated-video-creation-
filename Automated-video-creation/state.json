@@ -6,177 +6,141 @@
     "world records",
     "space and astronomy"
   ],
-  "last_style": "story",
+  "last_style": "horror",
   "uploads": [
     "2026-11-06T08:48:56+00:00",
     "2026-11-06T12:09:20+00:00",
     "2026-11-06T12:26:02+00:00",
     "2026-11-06T15:00:01+00:00",
-    "2026-11-06T15:35:53+00:00"
+    "2026-11-06T15:35:53+00:00",
+    "2026-12-22T15:43:16+00:00"
   ],
   "trends": {
-    "date": "2026-11-10",
+    "date": "2026-12-22",
+    "geo_key": "IN,US,GB",
     "ideas": [
       {
-        "topic": "The Squirrel That Helped Build The Ocean Bridge",
-        "angle": "3D Pixar mythological fable: while giant warriors carried boulders to Lanka, one tiny squirrel carried single grains of sand and earned three golden stripes",
-        "why_trending": "3D animated mythological reels viral engagement",
-        "format": "story",
+        "topic": "The Ocean's Forgotten Loom",
+        "angle": "A deep-sea weaver crab crafts intricate tapestries from thermal vent minerals, unintentionally encoding the history of the ocean floor.",
+        "why_trending": "Inspired by curiosity around data centers, deep-sea mysteries, and the 'Dune' aesthetic popularity.",
+        "format": "animated",
         "style": "animated_myth",
-        "target_audience": "all_ages",
-        "score": 10,
+        "score": 9.0,
         "used": false
       },
       {
-        "topic": "Sheru The Lion & Bheem's Midnight Chai Mission",
-        "angle": "3D Pixar buddy comedy: the richest lion in the universe lands his golden helicopter only for his clever friend to ask for one milk packet",
-        "why_trending": "3D animated character buddy comedies and regional Tamil/Indian animation reels",
-        "format": "story",
+        "topic": "The Last Analog Clockwork Guardian",
+        "angle": "In a world of fully digital consciousness, a lonely clockwork automaton keeps the 'physical rhythm' of a town alive.",
+        "why_trending": "Contrasts with the massive backlash against disc-free/digital-only media shifts.",
+        "format": "animated",
         "style": "animated_comedy",
-        "target_audience": "all_ages",
-        "score": 10,
+        "score": 8.0,
         "used": false
       },
       {
-        "topic": "Morning Workout Routine with Leila",
-        "angle": "Follow aesthetic AI fitness influencer Leila through her 6 AM morning discipline routine, workout sets, and radiant lifestyle",
-        "why_trending": "aesthetic fitness influencer routines and athletic motivation reels",
+        "topic": "Whispers of the Winter Solstice",
+        "angle": "A spirit of the longest night tries to convince a bustling, high-tech city to pause for a single minute of darkness.",
+        "why_trending": "Winter Solstice Wikipedia trending and festive sentiment.",
+        "format": "short",
+        "style": "animated_anime",
+        "score": 9.0,
+        "used": false
+      },
+      {
+        "topic": "The Infinite Library of Lost Pencils",
+        "angle": "A whimsical detective discovers where every lost pencil goes, using them to rewrite the boring parts of reality.",
+        "why_trending": "Based on the trending 'Pencil making CPUs faster' engineering quirk turned into a magic system.",
+        "format": "short",
+        "style": "fable",
+        "score": 7.0,
+        "used": false
+      },
+      {
+        "topic": "The Echo in the Server Farm",
+        "angle": "An AI researcher realizes the hum of the cooling fans in a massive data center is actually a rhythmic code from a forgotten signal.",
+        "why_trending": "Combining AI/data center cooling trends with psychological thriller tropes.",
+        "format": "story",
+        "style": "horror",
+        "score": 9.0,
+        "used": true
+      },
+      {
+        "topic": "Neuro-Sync: The Price of Efficiency",
+        "angle": "In 2026, a tech upgrade promises instant learning, but it starts overwriting childhood memories with corporate data.",
+        "why_trending": "Rising anxiety over AI tech, tokenizer limits, and information ethics.",
+        "format": "long",
+        "style": "scifi",
+        "score": 9.0,
+        "used": false
+      },
+      {
+        "topic": "Leila's Solstice Sunlight Session",
+        "angle": "Leila demonstrates a 'sunlight-synced' morning routine designed to reset the circadian rhythm after the longest night of the year.",
+        "why_trending": "Fitness trends and winter seasonal wellness.",
         "format": "short",
         "style": "fitness_glamour",
-        "target_audience": "fitness_lifestyle",
-        "score": 10,
+        "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Trench That Knocked Back",
-        "angle": "A deep sea research crew taps on the hull seven miles down, and something massive taps back from the abyss",
-        "why_trending": "ocean horror and deep sea creepypasta trends",
-        "format": "short",
+        "topic": "The Myth of the Copper-Threaded King",
+        "angle": "A king discovers that his kingdom's prosperity is tied to an underground network of 'conductive' ley lines he must maintain.",
+        "why_trending": "Rare earth firm warnings and energy infrastructure interest.",
+        "format": "animated",
+        "style": "animated_myth",
+        "score": 7.0,
+        "used": false
+      },
+      {
+        "topic": "The Glitch in the Fairy Ring",
+        "angle": "An urban explorer finds a digital 'glitch' in an ancient forest, proving that the supernatural has upgraded its stealth technology.",
+        "why_trending": "Urban legends mixed with modern tech anxiety.",
+        "format": "story",
         "style": "horror",
-        "target_audience": "horror",
-        "score": 10,
+        "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Little Star Who Forgot How to Glow",
-        "angle": "An enchanting tale of a tiny baby star learning that sharing warmth is what creates true starlight",
-        "why_trending": "kids bedtime fables and animated shorts success",
-        "format": "short",
+        "topic": "The Sky-Sailors of the Monsoon",
+        "angle": "A fantasy epic following nomadic pilots who harvest energy from atmospheric storms to power floating cities.",
+        "why_trending": "Atmospheric phenomena curiosity and epic fantasy visual appetites.",
+        "format": "long",
+        "style": "animated_anime",
+        "score": 9.0,
+        "used": false
+      },
+      {
+        "topic": "The Great Migration of the Data-Clouds",
+        "angle": "A whimsical look at the internet as a living ecosystem where data bits are butterflies migrating to warmer servers.",
+        "why_trending": "AI and cloud infrastructure metaphors.",
+        "format": "animated",
         "style": "fable",
-        "target_audience": "children",
-        "score": 10,
+        "score": 7.0,
         "used": false
       },
       {
-        "topic": "The Signal from 12 Hours Ahead",
-        "angle": "An isolated radio telescope picks up an evacuation broadcast in the astronomer's own voice dated tomorrow morning",
-        "why_trending": "sci-fi thriller and time paradox fiction spike",
-        "format": "short",
-        "style": "scifi",
-        "target_audience": "adults",
-        "score": 10,
-        "used": false
-      },
-      {
-        "topic": "The Reflection With A Delay",
-        "angle": "A college student notices that an antique mirror in an inherited Victorian house blinks half a second late",
-        "why_trending": "supernatural urban legend and ghost story trends",
-        "format": "short",
-        "style": "horror",
-        "target_audience": "horror",
-        "score": 9,
-        "used": false
-      },
-      {
-        "topic": "The Whispering Mushroom Forest",
-        "angle": "A curious fox cub discovers that the glowing underground mushroom roots are carrying secret messages for the trees",
-        "why_trending": "nature science transformed into children fantasy stories",
-        "format": "short",
-        "style": "fable",
-        "target_audience": "children",
-        "score": 9,
-        "used": false
-      },
-      {
-        "topic": "The Architect Who Erased a Floor",
-        "angle": "An urban explorer finds an elevator button that only appears when the clock strikes 3:33 AM",
-        "why_trending": "psychological mystery and architectural thriller reels",
-        "format": "short",
+        "topic": "The Archive of Unseen Horizons",
+        "angle": "A deep-dive into a fictional vault holding the 'missing' history of the world, protected by the laws of quantum probability.",
+        "why_trending": "Post-quantum security news and historical research interest.",
+        "format": "long",
         "style": "thriller",
-        "target_audience": "adults",
-        "score": 9,
-        "used": false
-      },
-      {
-        "topic": "The Clockwork Titan of Alexandria",
-        "angle": "The legendary tale of an ancient Hellenistic mathematician who built a brass sentinel that outlived an empire",
-        "why_trending": "ancient history and mythological epics momentum",
-        "format": "long",
-        "style": "legend",
-        "target_audience": "all_ages",
-        "score": 9,
-        "used": false
-      },
-      {
-        "topic": "The Black Hole at the End of the Hall",
-        "angle": "A quantum physics laboratory anomaly turns an apartment hallway into an event horizon where lost things whisper",
-        "why_trending": "cosmic horror and speculative sci-fi storytelling",
-        "format": "long",
-        "style": "scifi",
-        "target_audience": "adults",
-        "score": 9,
-        "used": false
-      },
-      {
-        "topic": "The Village That Froze in Autumn",
-        "angle": "A dark folklore legend about a mountain town where leaves never fell and the clocktower bells began ringing backwards",
-        "why_trending": "dark folklore and eerie atmospheric tales",
-        "format": "long",
-        "style": "horror",
-        "target_audience": "horror",
-        "score": 9,
-        "used": false
-      },
-      {
-        "topic": "The Brave Little Cloud Who Wanted to Paint",
-        "angle": "A young cumulus cloud learns how raindrops refract sunlight to paint the world's very first rainbow",
-        "why_trending": "children educational storybook illustrated reels",
-        "format": "story",
-        "style": "fable",
-        "target_audience": "children",
-        "score": 10,
-        "used": false
-      },
-      {
-        "topic": "The Cabin with Two Front Doors",
-        "angle": "A hunter lost in a blizzard finds a warm cabin where opening the left door shows summer, and the right door shows nothingness",
-        "why_trending": "illustrated suspense and eerie mystery story shorts",
-        "format": "story",
-        "style": "horror",
-        "target_audience": "horror",
-        "score": 9,
-        "used": false
-      },
-      {
-        "topic": "The Mapmaker Who Drew Tomorrow",
-        "angle": "An imperial cartographer draws coastlines that don't exist yet, only for islands to rise from the sea months later",
-        "why_trending": "fantasy storytelling and fictional narrative shorts",
-        "format": "story",
-        "style": "legend",
-        "target_audience": "all_ages",
-        "score": 9,
+        "score": 8.0,
         "used": false
       }
     ],
     "format_trends": [
-      "1.5-second scroll-stopping narrative hook with immediate story stakes",
-      "3D Pixar-style animated mythological & buddy-comedy character visuals",
-      "Kinetic multilingual subtitles with dynamic color accents"
+      "High-contrast ambient lighting transitions",
+      "Looping 3-second 'satisfying' mechanical or magical physics",
+      "POV camera movement mimicking handheld investigation",
+      "Rapid-cut information density (24-30s duration)",
+      "Atmospheric sound-design-first storytelling"
     ],
     "title_patterns": [
-      "The Story Of The [Character/Place] That [Shocking Action] 👁️📖",
-      "Every Grain Holds [Symbol]: The Untold Legend ✨🐿️",
-      "[Hero 1] Meets [Hero 2]: The Funniest Twist 😂🔥"
+      "What they aren't telling you about [X]",
+      "The 1-minute secret to [X] that changed my [Routine]",
+      "Why [X] is actually a [Metaphorical Event]",
+      "The [Adjective] mystery of the [Noun] in 2026",
+      "If you have [Device], watch this before it's too late"
     ]
   },
   "videos": [
@@ -186,8 +150,12 @@
       "category": "world records",
       "style": "whatif",
       "source": "category",
-      "title": "Swimming In Your Own Spit 🤯 #worldrecord #shorts",
-      "ts": "2026-11-06T15:00:01+00:00"
+      "title": "Swimming In Your Own Spit \ud83e\udd2f #worldrecord #shorts",
+      "ts": "2026-11-06T15:00:01+00:00",
+      "views": 1312,
+      "likes": 20,
+      "comments": 0,
+      "engagement_score": 31.1131
     },
     {
       "id": "bPcaEwMYerA",
@@ -195,14 +163,33 @@
       "category": null,
       "style": "fact",
       "source": "trend",
-      "title": "Rivers in the Sky Are Real 🤯 #AtmosphericRiver #shorts",
-      "ts": "2026-11-06T15:35:53+00:00"
+      "title": "Rivers in the Sky Are Real \ud83e\udd2f #AtmosphericRiver #shorts",
+      "ts": "2026-11-06T15:35:53+00:00",
+      "views": 1,
+      "likes": 0,
+      "comments": 0,
+      "engagement_score": 0.0217
+    },
+    {
+      "id": "uQ92puU9rZs",
+      "fmt": "story",
+      "language": "hi",
+      "category": null,
+      "style": "horror",
+      "hook_type": "relatable_dilemma",
+      "series_name": "Midnight Spine-Chillers",
+      "duration_sec": 73.47,
+      "duration_bucket": "short_46_75",
+      "source": "trend",
+      "title": "\u0938\u0930\u094d\u0935\u0930 \u092b\u093e\u0930\u094d\u092e \u0915\u0940 \u0935\u0939 \u0921\u0930\u093e\u0935\u0928\u0940 \u0917\u0942\u0902\u091c: \u0915\u094d\u092f\u093e \u090f\u0906\u0908 \u0938\u091a \u092c\u094b\u0932 \u0930\u0939\u093e \u0939\u0948?",
+      "ts": "2026-12-22T15:43:16+00:00"
     }
   ],
   "ig_posts": [
-    "2026-11-06T16:09:06+00:00"
+    "2026-11-06T16:09:06+00:00",
+    "2026-12-22T15:45:19+00:00"
   ],
-  "lang_index": 0,
+  "lang_index": 3,
   "weights": {
     "category": {
       "3D Animated Mythological & Cultural Epics": 2,
@@ -229,5 +216,25 @@
       "story": 1.88,
       "allure": 1.2
     }
-  }
+  },
+  "last_lang_slot": "2026-12-22-s5",
+  "yt_metrics_synced_date": "2026-12-22",
+  "last_hook_type": "relatable_dilemma",
+  "playlists": {},
+  "ig_videos": [
+    {
+      "media_id": "18177426574458885",
+      "permalink": "https://www.instagram.com/reel/DhQZ0quPJTI/",
+      "language": "hi",
+      "category": null,
+      "style": "horror",
+      "hook_type": "relatable_dilemma",
+      "series_name": "Midnight Spine-Chillers",
+      "duration_sec": 73.47,
+      "duration_bucket": "short_46_75",
+      "source": "trend",
+      "title": "\u0938\u0930\u094d\u0935\u0930 \u092b\u093e\u0930\u094d\u092e \u0915\u0940 \u0935\u0939 \u0921\u0930\u093e\u0935\u0928\u0940 \u0917\u0942\u0902\u091c: \u0915\u094d\u092f\u093e \u090f\u0906\u0908 \u0938\u091a \u092c\u094b\u0932 \u0930\u0939\u093e \u0939\u0948?",
+      "ts": "2026-12-22T15:45:19+00:00"
+    }
+  ]
 }

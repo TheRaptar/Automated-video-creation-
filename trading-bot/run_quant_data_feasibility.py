@@ -41,20 +41,61 @@ def normalized_history(h):
     return h.sort_index()
 
 
+REQUIRED_PRICE_COLUMNS = ["Open", "High", "Low", "Close", "Adj Close", "Volume"]
+
+
+def history_defects(h):
+    """Overlapping defect flags for every observation, never repair or fill a row.
+
+    Missing columns are unavailable evidence, not zero defects. The tight
+    OHLC check is deliberately unchanged; tiny breaches are separately labelled
+    for diagnosis, not silently accepted.
+    """
+    if h.empty or not set(REQUIRED_PRICE_COLUMNS).issubset(h):
+        return None
+    v = h[REQUIRED_PRICE_COLUMNS].apply(pd.to_numeric, errors="coerce")
+    price = v[REQUIRED_PRICE_COLUMNS[:-1]]
+    finite = np.isfinite(price).all(axis=1)
+    high = v[["Open", "Low", "Close"]].max(axis=1)
+    low = v[["Open", "High", "Close"]].min(axis=1)
+    flags = pd.DataFrame({
+        "price_nonfinite": ~finite,
+        "price_nonpositive": (price <= 0).any(axis=1),
+        "volume_invalid": ~np.isfinite(v.Volume) | v.Volume.lt(0),
+        "high_below_ohlc": ~v.High.ge(high),
+        "low_above_ohlc": ~v.Low.le(low),
+    }, index=h.index)
+    invalid = flags.any(axis=1)
+    # Information only: does NOT change the original invalid-row predicate.
+    tiny = finite & price.gt(0).all(axis=1) & ~flags.volume_invalid & invalid
+    tiny &= (high - v.High).clip(lower=0).le(high.abs() * 1e-6)
+    tiny &= (v.Low - low).clip(lower=0).le(low.abs() * 1e-6)
+    flags["invalid"] = invalid
+    flags["tiny_ohlc_only"] = tiny
+    return flags
+
+
+def reference_gap_rows(h, reference, inception, cutoff):
+    """Label omissions relative to the fixed provider reference (not exchange calendar)."""
+    target = reference[(reference >= pd.Timestamp(inception)) & (reference < pd.Timestamp(cutoff))]
+    gaps = target.difference(h.index)
+    return [(str(day.date()), "no_data" if h.empty else
+             "before_first" if day < h.index.min() else
+             "after_last" if day > h.index.max() else "internal") for day in gaps]
+
+
 def inspect_history(h, reference):
     """Report defects, don't drop them or use missing adjusted prices."""
-    required = ["Open", "High", "Low", "Close", "Adj Close", "Volume"]
+    required = REQUIRED_PRICE_COLUMNS
     if h.empty or not set(required).issubset(h):
         return dict(rows=len(h), first="", last="", invalid_rows=None, duplicates=None,
                     reference_missing=None, distributions=None, splits=None, adjusted_diff=None,
                     source_sha256=hashlib.sha256(h.to_csv().encode()).hexdigest())
     values = h[required].apply(pd.to_numeric, errors="coerce")
-    valid = np.isfinite(values).all(axis=1) & (values[required[:-1]] > 0).all(axis=1) & (values["Volume"] >= 0)
-    valid &= values["High"].ge(values[["Open", "Low", "Close"]].max(axis=1))
-    valid &= values["Low"].le(values[["Open", "High", "Close"]].min(axis=1))
+    defects = history_defects(h)
     dates = reference[(reference >= h.index.min()) & (reference <= h.index.max())]
     return dict(rows=len(h), first=str(h.index.min().date()), last=str(h.index.max().date()),
-                invalid_rows=int((~valid).sum()), duplicates=int(h.index.duplicated().sum()),
+                invalid_rows=int(defects.invalid.sum()), duplicates=int(h.index.duplicated().sum()),
                 reference_missing=len(dates.difference(h.index)),
                 distributions=int(h["Dividends"].fillna(0).ne(0).sum()) if "Dividends" in h else None,
                 splits=int(h["Stock Splits"].fillna(0).ne(0).sum()) if "Stock Splits" in h else None,
@@ -99,7 +140,7 @@ def q1_audit(out):
     except Exception:
         india_ref = pd.DatetimeIndex([])
     us_ref = history["SPY"].index if len(history["SPY"]) else pd.DatetimeIndex([])
-    rows = []
+    rows, defect_rows, gap_rows, diagnostic_dates, flags_by_ticker = [], [], [], set(), {}
     for ticker, h in history.items():
         ref = india_ref if ticker in INDIA else us_ref
         stats = inspect_history(h, ref)
@@ -112,8 +153,28 @@ def q1_audit(out):
         stats["missing_from_intended_reference"] = len(intended.difference(h.index)) if len(intended) else None
         stats["outside_requested_range"] = int(((h.index < pd.Timestamp(TICKERS[ticker])) | (h.index >= pd.Timestamp(CUTOFF))).sum()) if len(h) else None
         rows.append({"ticker": ticker, "status": status[ticker], **stats})
+        defects = history_defects(h)
+        flags_by_ticker[ticker] = defects
+        if defects is not None:
+            for name in defects.columns:
+                marked = defects.index[defects[name]]
+                defect_rows.append((ticker, name, len(marked), str(marked.min().date()) if len(marked) else "", str(marked.max().date()) if len(marked) else ""))
+            if ticker in INDIA:
+                # A deterministic, bounded diagnostic sample: first and last
+                # invalid date for each instrument; no price/return selection.
+                invalid = defects.index[defects.invalid]
+                if len(invalid):
+                    diagnostic_dates.update((invalid.min(), invalid.max()))
+        for day, kind in reference_gap_rows(h, ref, inception, CUTOFF):
+            gap_rows.append((ticker, day, kind))
+            if ticker in INDIA and kind == "internal":
+                diagnostic_dates.add(pd.Timestamp(day))
     checks = pd.DataFrame(rows)
     checks.to_csv(out / "q1_coverage.csv", index=False)
+    defects_df = pd.DataFrame(defect_rows, columns=["ticker", "reason", "count", "first", "last"])
+    defects_df.to_csv(out / "q1_defect_reasons.csv", index=False)
+    gaps_df = pd.DataFrame(gap_rows, columns=["ticker", "date", "kind"])
+    gaps_df.to_csv(out / "q1_reference_gaps.csv", index=False)
     common = []
     for market, assets, reference in (("India", INDIA, india_ref), ("USA", US, us_ref)):
         overlap = pd.DatetimeIndex(history[assets[0]].index) if len(history[assets[0]]) else pd.DatetimeIndex([])
@@ -131,6 +192,11 @@ def q1_audit(out):
     # splits; differences are evidence to investigate, not automatically bad trades.
     days = [d for y in (2008, 2012, 2016, 2020, 2024) for d in pd.bdate_range(f"{y}-01-01", f"{y}-01-15")[:5]]
     days += list(pd.bdate_range("2026-12-14", "2026-12-18"))
+    # NSE/CML/42873: confirmed NIFTYBEES 10:1 and GOLDBEES 100:1
+    # subdivisions effective 2019-12-19. Inspect both sides, not just ratios.
+    days += list(pd.bdate_range("2019-12-18", "2019-12-20"))
+    # Bound diagnostics to at most 12 new dates; gaps are still all listed.
+    days = sorted(set(days).union(sorted(diagnostic_dates)[:12]))
 
     def official(day):
         if day.year < 2025:
@@ -153,14 +219,19 @@ def q1_audit(out):
                                 (frame["SERIES"].astype(str).str.strip() == "EQ")] if frame is not None else pd.DataFrame()
                 y = history[t]
                 yc = float(y.at[day, "Close"]) if "Close" in y and y.index.is_unique and day in y.index else np.nan
+                flags = flags_by_ticker[t]
+                provider_invalid = bool(flags.at[day, "invalid"]) if flags is not None and flags.index.is_unique and day in flags.index else None
                 if len(matches) == 1:
                     row = matches.iloc[0]
                     raw = float(row["CLOSE"])
+                    o, hi, lo, cl, vol = [float(row[c]) for c in ("OPEN", "HIGH", "LOW", "CLOSE", "TOTTRDQTY")]
+                    raw_valid = bool(np.isfinite([o, hi, lo, cl, vol]).all() and min(o, hi, lo, cl) > 0 and vol >= 0
+                                     and hi >= max(o, lo, cl) and lo <= min(o, hi, cl))
                     official_rows.append((str(day.date()), t, state, raw, row["TOTTRDQTY"], row["TOTTRDVAL"], yc,
-                                          yc / raw if raw > 0 else np.nan))
+                                          yc / raw if raw > 0 else np.nan, raw_valid, provider_invalid))
                 else:
-                    official_rows.append((str(day.date()), t, state if frame is None else "absent_or_ambiguous", np.nan, np.nan, np.nan, yc, np.nan))
-    sample = pd.DataFrame(official_rows, columns=["date", "ticker", "nse_status", "nse_raw_close", "nse_raw_volume", "nse_raw_value", "yahoo_close", "yahoo_to_nse_ratio"])
+                    official_rows.append((str(day.date()), t, state if frame is None else "absent_or_ambiguous", np.nan, np.nan, np.nan, yc, np.nan, None, provider_invalid))
+    sample = pd.DataFrame(official_rows, columns=["date", "ticker", "nse_status", "nse_raw_close", "nse_raw_volume", "nse_raw_value", "yahoo_close", "yahoo_to_nse_ratio", "nse_raw_ohlc_valid", "yahoo_row_invalid"])
     sample.to_csv(out / "q1_nse_sample.csv", index=False)
     # AMFI's current NAV file is used only for scheme identity, not a total-return proxy.
     nav_message = "AMFI unavailable"
@@ -179,6 +250,11 @@ def q1_audit(out):
     return ["## Q1: instrument data feasibility, not a strategy trial", "",
             f"Fixed cutoff (exclusive): {CUTOFF}. Yahoo raw-provider OHLCV/adjusted close/events only, hashes retained; no return or strategy selection. Reference dates use Yahoo Nifty 50 and SPY and are not official exchange calendars. reference_missing counts gaps inside observed coverage; missing_from_intended_reference also counts missing edges from the fixed common-inception dates.",
             "", checks.drop(columns="source_sha256").to_markdown(index=False), "", common_df.to_markdown(index=False), "",
+            "### Defect diagnosis (overlapping flags; no repairs)", "",
+            defects_df.loc[defects_df['count'] > 0].to_markdown(index=False), "",
+            "Provider-reference gaps by location (not proof of exchange holidays):", "",
+            gaps_df.groupby(["ticker", "kind"]).size().rename("count").reset_index().to_markdown(index=False), "",
+            "The exact omitted dates are in q1_reference_gaps.csv. Tiny OHLC-only violations are informational and still invalid. Raw NSE samples include the 2019-12-19 unit subdivisions and up to 12 deterministic defect/gap dates. No data is automatically repaired.", "",
             f"- Official NSE raw close/volume/value sample: {len(sample)} instrument/date attempts; {int(sample.nse_raw_close.notna().sum())} unambiguous raw close rows; {int(sample.yahoo_to_nse_ratio.notna().sum())} provider comparisons.",
             f"- {nav_message}.",
             f"- LIQUIDBEES provider distribution rows: {liquid.distributions}; issuer states daily IDCW is compulsorily reinvested. A close or ordinary NAV is not proof of total return. Source: https://etf.nipponindiaim.com/Funds/details/11 .",

@@ -1,0 +1,7 @@
+ticker,status,rows,first,last,invalid_rows,duplicates,reference_missing,distributions,splits,adjusted_diff,source_sha256,missing_from_intended_reference,outside_requested_range
+NIFTYBEES.NS,downloaded,4426,2009-01-02,2026-12-17,1,0,1,0,1,0,4dacc71721f7f757b1c543c989a5b92836be7925511406e959eaaac51a537d4a,319,0
+GOLDBEES.NS,downloaded,4425,2009-01-02,2026-12-17,247,0,1,0,1,0,93fd2f2267e6d311e440ee61508855b0a68e7de7dd9c5883cc526c6640fe077d,319,0
+LIQUIDBEES.NS,downloaded,4426,2009-01-02,2026-12-17,247,0,1,153,0,4127,01b2096e534e32cb1f4a7fcd2e7e35b3dc6d704e1c7d655d4562916872804988,319,0
+SPY,downloaded,8531,1993-01-29,2026-12-18,0,0,0,137,0,8530,b83ffce3a2f76be56acef04a01a7dcd33ececff96b2b8e0e762ea7becf553c04,0,0
+GLD,downloaded,5556,2004-11-18,2026-12-18,0,0,0,0,0,0,412ef557cdc4a02b74df7de531a3d9673ba7a09d16d02ea80d073b396cd9e1d2,0,0
+BIL,downloaded,4922,2007-05-30,2026-12-18,0,0,0,130,1,4908,9bce0d9abee61886f95f4094b3aeb03e863a821de58bd8cfa9bad2791da3804b,2,0

@@ -36,8 +36,20 @@ jobs:
         run: |
           python run_paper.py ${{ inputs.rehearsal_from != '' && format('--rehearsal-from {0} --out reports/paper_rehearsal', inputs.rehearsal_from) || '' }} > paper.log 2>&1 || { tail -n 40 paper.log; exit 1; }
           tail -n 12 paper.log
+      # Manual runs on feature branches validate the exact registered paper runner,
+      # but can never publish a forward record or overwrite a production error.
+      - name: Retain pre-merge validation evidence (not a forward record)
+        if: ${{ always() && github.ref != 'refs/heads/main' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: paper-validation-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            trading-bot/reports/paper/
+            trading-bot/reports/paper_rehearsal/
+            trading-bot/paper.log
+          retention-days: 30
       - name: Publish the record
-        if: ${{ success() }}
+        if: ${{ success() && github.ref == 'refs/heads/main' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -45,7 +57,7 @@ jobs:
           (cd reports/$D && find . -type f | sed 's|^\./||' | while read f; do bash ../../../.github/scripts/publish_report.sh "$f" "$D/$f"; done)
           cp reports/$D/summary.md "$GITHUB_STEP_SUMMARY"
       - name: Publish the error text of a failed day
-        if: ${{ failure() }}
+        if: ${{ failure() && github.ref == 'refs/heads/main' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

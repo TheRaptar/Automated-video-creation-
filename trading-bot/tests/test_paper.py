@@ -108,7 +108,7 @@ def test_runner_refuses_stale_data_missing_list_and_changed_settings(monkeypatch
 
 
 def test_runner_does_nothing_before_the_forward_start(monkeypatch, tmp_path):
-    monkeypatch.setattr(run_paper, "date", type("D", (), {"today": staticmethod(lambda: pd.Timestamp("2026-12-19").date())}))
+    monkeypatch.setattr(run_paper, "market_now", lambda: pd.Timestamp("2026-12-19 18:30", tz="Asia/Kolkata"))
     run_paper.main(["--out", str(tmp_path)])
     assert "Not started" in (tmp_path / "summary.md").read_text()
 
@@ -169,8 +169,9 @@ def test_runner_writes_primary_and_shadow_records_separately(monkeypatch, tmp_pa
         (out / "members.csv").write_text("Symbol,Industry\n" + "\n".join(f"{str(s).split('.')[0]},S{i % 3}" for i, s in enumerate(p.symbols)) + "\n")
         return set(p.symbols), "test"
     monkeypatch.setattr(run_paper, "load_members", members)
-    monkeypatch.setattr(run_paper, "load_panel", lambda reg, m, w, t: (p, {s: 0 for s in p.symbols}))
-    monkeypatch.setattr(run_paper, "fetch_close", lambda tk, w: None)
+    monkeypatch.setattr(run_paper, "market_now", lambda: p.dates[-1].tz_localize("Asia/Kolkata") + pd.Timedelta(hours=19))
+    monkeypatch.setattr(run_paper, "load_panel", lambda reg, m, w, t, **kwargs: (p, {s: 0 for s in p.symbols}))
+    monkeypatch.setattr(run_paper, "fetch_close", lambda tk, w: p.benchmark)
     monkeypatch.setattr(run_paper, "urlopen", lambda *a, **k: (_ for _ in ()).throw(OSError("offline")))
     run_paper.main(["--out", str(tmp_path), "--rehearsal-from", str(p.dates[260].date())])
     for sub in ("", "shadow/rsi2_timestop", "shadow/rsi2_sectorcap"):
@@ -183,3 +184,94 @@ def test_runner_writes_primary_and_shadow_records_separately(monkeypatch, tmp_pa
     alone = run_backtest(p, RSI2Pullback(), Config(capital=1_000_000, max_positions=10, start=p.dates[260], sectors=run_paper.read_sectors(tmp_path / "members.csv")))
     pd.testing.assert_frame_equal(pd.read_csv(tmp_path / "trades.csv", parse_dates=["entry_date", "exit_date"]).reset_index(drop=True),
                                   alone.trades.reset_index(drop=True), check_dtype=False, atol=1e-6)      # the shadows leave the registered record untouched
+
+
+def _first_session_fixture(monkeypatch, end="2026-12-21", now="2026-12-22 14:00", omit=(), regime_missing=False):
+    """Real runner/engine, synthetic inputs, exact frozen registration dates."""
+    dates = pd.bdate_range(end=end, periods=300)
+    dates = dates.difference(pd.to_datetime(list(omit)))
+    p = synthetic_panel(3, 2, seed=71)
+    frames = {s: pd.DataFrame({c: getattr(p, c)[s].to_numpy()[-len(dates):]
+                              for c in ("open", "high", "low", "close", "volume")}, index=dates)
+              for s in p.symbols}
+    benchmark = pd.Series(p.benchmark.to_numpy()[-len(dates):], index=dates)
+    bench_df = pd.DataFrame({"close": benchmark})
+    if regime_missing:
+        bench_df = bench_df.drop(pd.Timestamp("2026-12-21"), errors="ignore")
+
+    def members(index, out):
+        (out / "members.csv").write_text("Symbol,Industry\n" + "\n".join(f"{s},Test" for s in frames) + "\n")
+        return set(frames), "synthetic test"
+
+    monkeypatch.setattr(run_paper, "market_now", lambda: pd.Timestamp(now, tz="Asia/Kolkata"))
+    monkeypatch.setattr(run_paper, "load_members", members)
+    monkeypatch.setattr(run_paper, "download_frames", lambda s, w: (frames, bench_df))
+    monkeypatch.setattr(run_paper, "load_known_actions", lambda: pd.DataFrame(columns=["symbol", "date", "type", "note"]))
+    monkeypatch.setattr(run_paper, "fetch_close", lambda tk, w: benchmark)
+    monkeypatch.setattr(run_paper, "urlopen", lambda *a, **k: (_ for _ in ()).throw(OSError("offline")))
+    return benchmark
+
+
+def test_first_forward_session_rejects_old_prices_even_within_five_days(monkeypatch, tmp_path):
+    _first_session_fixture(monkeypatch, end="2026-12-18")
+    with pytest.raises(SystemExit, match="No forward-period prices.*2026-12-18"):
+        run_paper.main(["--out", str(tmp_path)])
+    assert not list(tmp_path.rglob("equity.csv"))
+    assert not list(tmp_path.rglob("next_orders.csv"))
+
+
+def test_first_forward_session_generates_all_three_ledgers_and_excludes_partial_day(monkeypatch, tmp_path):
+    # The next day's partial bar is already present, but it is only 14:00 IST.
+    _first_session_fixture(monkeypatch, end="2026-12-22")
+    run_paper.main(["--out", str(tmp_path)])
+    for sub in ("", "shadow/rsi2_timestop", "shadow/rsi2_sectorcap"):
+        d = tmp_path / sub
+        eq = pd.read_csv(d / "equity.csv", index_col=0)
+        assert list(eq.index) == ["2026-12-21"]
+        assert eq.iloc[0, 0] == pytest.approx(1_000_000)
+        assert (d / "orders/2026-12-21.csv").is_file()
+        assert not (d / "orders/2026-12-22.csv").exists()
+        assert "no substitution or forward filling" in (d / "summary.md").read_text()
+    assert (tmp_path / "comparison.md").is_file()
+
+
+@pytest.mark.parametrize("defect", ["none", "stale", "nan", "zero", "inf"])
+def test_invalid_nifty500_blocks_all_ledgers(monkeypatch, tmp_path, defect):
+    idx = _first_session_fixture(monkeypatch)
+    if defect == "none":
+        bad = None
+    elif defect == "stale":
+        bad = idx.iloc[:-1]
+    else:
+        bad = idx.copy()
+        bad.iloc[-1] = {"nan": np.nan, "zero": 0, "inf": np.inf}[defect]
+    monkeypatch.setattr(run_paper, "fetch_close", lambda tk, w: bad)
+    with pytest.raises(SystemExit, match="Nifty 500"):
+        run_paper.main(["--out", str(tmp_path)])
+    assert not list(tmp_path.rglob("equity.csv"))
+
+
+def test_missing_regime_index_does_not_use_forward_fill(monkeypatch, tmp_path):
+    _first_session_fixture(monkeypatch, regime_missing=True)
+    with pytest.raises(SystemExit, match="Nifty 50 regime index missing/invalid close"):
+        run_paper.main(["--out", str(tmp_path)])
+    assert not list(tmp_path.rglob("equity.csv"))
+
+
+def test_missing_registered_initial_session_cannot_shift_start(monkeypatch, tmp_path):
+    _first_session_fixture(monkeypatch, end="2026-12-22", now="2026-12-22 19:00", omit=("2026-12-21",))
+    with pytest.raises(SystemExit, match="Missing registered first session 2026-12-21"):
+        run_paper.main(["--out", str(tmp_path)])
+    assert not list(tmp_path.rglob("equity.csv"))
+
+
+@pytest.mark.parametrize(("now", "expected"), [
+    ("2026-12-21 12:29+00:00", "2026-12-18"),
+    ("2026-12-21 12:30+00:00", "2026-12-21"),
+    ("2026-12-21 21:13+00:00", "2026-12-21"),
+    ("2026-12-22 12:30+00:00", "2026-12-22"),
+    ("2026-12-25 12:30+00:00", "2026-12-24"),
+    ("2026-12-27 12:30+00:00", "2026-12-24"),
+])
+def test_expected_session_uses_ist_cutoff_and_verified_2026_holidays(now, expected):
+    assert run_paper.expected_session(pd.Timestamp(now)) == pd.Timestamp(expected)

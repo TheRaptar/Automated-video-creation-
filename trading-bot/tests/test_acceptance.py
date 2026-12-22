@@ -60,7 +60,10 @@ def test_gate_6_and_7_and_8():
     sweep = pd.DataFrame({"oos_excess_cagr": [0.01] * 9 + [-0.01]})
     assert gates_for(res, bench, price, cut, sweep_df=sweep)[7].status == "PASS"
     assert gates_for(res, bench, price, cut, sweep_df=pd.DataFrame({"oos_excess_cagr": [0.01, -0.01]}))[7].status == "FAIL"
-    assert g[8].status == "FAIL" and gates_for(res, bench, price, cut, paper_months=6)[8].status == "PASS"
+    assert g[8].status == "FAIL"
+    assert gates_for(res, bench, price, cut, paper_months=6)[8].status == "FAIL"
+    assert gates_for(res, bench, price, cut, paper_months=6, paper_rebalances=6)[8].status == "NOT_EVALUATED"
+    assert gates_for(res, bench, price, cut, paper_months=6, paper_rebalances=6, paper_tracking_ok=True)[8].status == "PASS"
 
 
 def test_no_edge_can_be_claimed_in_phase_2():

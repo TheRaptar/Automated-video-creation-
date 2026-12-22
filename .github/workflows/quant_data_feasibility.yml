@@ -1,0 +1,58 @@
+name: "Quant research: R1 follow-up and Q1 data feasibility (no strategy tests)"
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "trading-bot/run_quant_data_feasibility.py"
+      - ".github/workflows/quant_data_feasibility.yml"
+  push:
+    branches: [main]
+    paths:
+      - "trading-bot/run_quant_data_feasibility.py"
+      - ".github/workflows/quant_data_feasibility.yml"
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: quant-data-feasibility
+  cancel-in-progress: false
+defaults:
+  run:
+    working-directory: trading-bot
+jobs:
+  data-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Obtain frozen R1 evidence (never reselect cohort)
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: pre2006-audit-50655808952-1
+          run-id: '50655808952'
+          github-token: ${{ github.token }}
+          path: trading-bot/r1_frozen_evidence
+      - name: Run data-only feasibility
+        run: python run_quant_data_feasibility.py --prior-r1 r1_frozen_evidence --out "reports/quant_data/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+      - name: Publish new data-only summary and compact evidence
+        if: ${{ success() && github.ref == 'refs/heads/main' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          dir="reports/quant_data/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          for f in "$dir"/*; do
+            bash ../.github/scripts/publish_report.sh "$f" "quant_data/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}/$(basename "$f")"
+          done
+      - name: Retain evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: quant-data-${{ github.run_id }}-${{ github.run_attempt }}
+          path: trading-bot/reports/quant_data/${{ github.run_id }}-${{ github.run_attempt }}/
+          retention-days: 90

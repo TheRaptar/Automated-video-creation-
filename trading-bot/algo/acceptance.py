@@ -6,6 +6,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+import math
+
 import numpy as np
 import pandas as pd
 
@@ -48,9 +50,23 @@ def rolling_excess_share(strat: pd.Series, bench: pd.Series, window: int = 756, 
     return (float(np.mean(wins)), len(wins)) if wins else (np.nan, 0)
 
 
+def paper_gate(months, rebalances=0, tracking_ok=None) -> Gate:
+    """Charter gate 8. Unknown tracking evidence can never satisfy this gate."""
+    if (isinstance(months, bool) or not isinstance(months, (int, float)) or
+            not math.isfinite(months) or months < 0 or type(rebalances) is not int or rebalances < 0):
+        return Gate(8, GATE_NAMES[8], "NOT_EVALUATED", "invalid paper evidence")
+    status = "FAIL"
+    if months >= 6 and rebalances >= 6:
+        status = ("PASS" if tracking_ok is True else
+                  "FAIL" if tracking_ok is False else "NOT_EVALUATED")
+    return Gate(8, GATE_NAMES[8], status,
+                f"{months:g} months, {rebalances} verified rebalances, within tracking band {tracking_ok}")
+
+
 def evaluate_gates(res, bench_eq: pd.Series, price_index: pd.Series, cfg, cut, sweep_df=None, null_p=None, n_null=0,
                    ic_t=None, n_variants: int = 1, rationale_registered: bool = False, paper_months: float = 0.0,
-                   sector_limits_ok=None, rf: float = 0.06, sector_evidence: str = "") -> list:
+                   sector_limits_ok=None, rf: float = 0.06, sector_evidence: str = "",
+                   paper_rebalances: int = 0, paper_tracking_ok: bool | None = None) -> list:
     eq = res.equity
     bench = bench_eq.reindex(eq.index).ffill()
     gates = []
@@ -124,12 +140,13 @@ def evaluate_gates(res, bench_eq: pd.Series, price_index: pd.Series, cfg, cut, s
                           f"{frac:.0%} of {len(sweep_df)} neighbouring settings keep positive out-of-sample excess return over TRI (need >= 80%)"))
 
     # 8. paper trading
-    gates.append(Gate(8, GATE_NAMES[8], "PASS" if paper_months >= 6 else "FAIL", f"paper trading: {paper_months:g} of 6 required months"))
+    gates.append(paper_gate(paper_months, paper_rebalances, paper_tracking_ok))
     return gates
 
 
 def edge_claim_allowed(gates: list) -> bool:
-    return len(gates) == 8 and all(g.status == "PASS" for g in gates)
+    return (len(gates) == 8 and {g.id for g in gates} == set(GATE_NAMES)
+            and all(type(g.id) is int and g.status == "PASS" for g in gates))
 
 
 def verdict(gates: list) -> str:

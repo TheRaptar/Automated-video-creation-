@@ -71,21 +71,39 @@ class Decision:
 
 
 def check_order(order: Order, pf: Portfolio, mkt: Market, lim: Limits, now: time, kill_switch: bool = False) -> Decision:
+    decision = check_exposure(order, pf, mkt, lim, kill_switch)
+    if not (lim.window_start <= now <= lim.window_end):
+        decision.reasons.append(f"outside the trading window {lim.window_start:%H:%M}-{lim.window_end:%H:%M} IST")
+        decision.allowed = False
+    return decision
+
+
+def check_exposure(order: Order, pf: Portfolio, mkt: Market, lim: Limits, kill_switch: bool = False) -> Decision:
+    """Exposure only. Close estimates have no execution timestamp or permission to trade."""
     why, notes = [], []
+    values = [order.price, mkt.last_price, pf.equity, pf.cash, pf.day_start_equity]
+    if order.stop is not None:
+        values.append(order.stop)
+    if order.side.upper() == "BUY":
+        values.append(mkt.adv_value)
+    if any(isinstance(x, bool) or not isinstance(x, (int, float)) or not math.isfinite(x) for x in values):
+        return Decision(False, ["invalid or non-finite price, liquidity or account value"], [])
+    if type(order.qty) is not int or order.qty <= 0:
+        return Decision(False, ["quantity must be a positive whole number"], [])
+    if order.price <= 0 or mkt.last_price <= 0:
+        return Decision(False, ["invalid price"], [])
+    if order.side.upper() == "BUY" and (pf.day_start_equity <= 0 or pf.cash < 0):
+        why.append("invalid starting equity or cash")
     value = order.qty * order.price
     side = order.side.upper()
 
     # ---- sanity checks (apply to every order)
     if side not in ("BUY", "SELL"):
         why.append("side must be BUY or SELL")
-    if not (isinstance(order.qty, int) and order.qty > 0):
-        why.append("quantity must be a positive whole number")
     if order.product not in lim.allowed_products:
         why.append(f"product {order.product} not allowed (allowed: {', '.join(lim.allowed_products)})")
     if lim.allowed_symbols is not None and order.symbol not in lim.allowed_symbols:
         why.append(f"{order.symbol} is not on the whitelist")
-    if not (lim.window_start <= now <= lim.window_end):
-        why.append(f"outside the trading window {lim.window_start:%H:%M}-{lim.window_end:%H:%M} IST")
     if mkt.last_price <= 0 or abs(order.price / mkt.last_price - 1) > lim.max_price_deviation_pct:
         why.append(f"limit price {order.price:g} is more than {lim.max_price_deviation_pct:.0%} away from the last price {mkt.last_price:g}")
     if pf.orders_today >= lim.max_orders_per_day:

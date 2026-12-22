@@ -1,0 +1,81 @@
+name: Raptar integrated paper and research review
+
+on:
+  workflow_dispatch:
+    inputs:
+      stop:
+        description: "Suspend exposure increases in the read-only preview"
+        type: boolean
+        default: false
+  workflow_run:
+    workflows: ["Paper trading (no broker, no orders)"]
+    branches: [main]
+    types: [completed]
+  pull_request:
+    paths:
+      - "trading-bot/run_platform.py"
+      - "trading-bot/algo/paper_control.py"
+      - "trading-bot/algo/acceptance.py"
+      - "trading-bot/algo/risk_gate.py"
+      - ".github/workflows/raptar.yml"
+  push:
+    branches: [main]
+    paths:
+      - "trading-bot/run_platform.py"
+      - "trading-bot/algo/paper_control.py"
+      - "trading-bot/algo/acceptance.py"
+      - "trading-bot/algo/risk_gate.py"
+      - ".github/workflows/raptar.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: workflow-reports
+          path: evidence
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r trading-bot/requirements.txt
+      - name: Reconcile paper and research evidence
+        working-directory: trading-bot
+        env:
+          STOP: ${{ inputs.stop }}
+          UPSTREAM: ${{ github.event.workflow_run.conclusion }}
+        run: |
+          set -euo pipefail
+          flags=()
+          if [[ "$STOP" == "true" || ( -n "$UPSTREAM" && "$UPSTREAM" != "success" ) ]]; then
+            flags+=(--stop)
+          fi
+          python run_platform.py --reports-repo ../evidence --refresh --out review "${flags[@]}"
+          if [[ -n "$UPSTREAM" && "$UPSTREAM" != "success" ]]; then
+            echo "::error::Upstream paper run did not succeed. Check the retained review."
+            exit 1
+          fi
+      - name: Show operational summary
+        if: always()
+        run: |
+          if [[ -f trading-bot/review/summary.md ]]; then
+            cat trading-bot/review/summary.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Paper review failed before reconciliation. No promotion." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raptar-review-${{ github.run_id }}-${{ github.run_attempt }}
+          path: trading-bot/review/
+          if-no-files-found: error
+          retention-days: 90

@@ -6,7 +6,7 @@
     "world records",
     "space and astronomy"
   ],
-  "last_style": "animated_comedy",
+  "last_style": "fitness_glamour",
   "uploads": [
     "2026-11-06T08:48:56+00:00",
     "2026-11-06T12:09:20+00:00",
@@ -14,132 +14,133 @@
     "2026-11-06T15:00:01+00:00",
     "2026-11-06T15:35:53+00:00",
     "2026-12-22T15:43:16+00:00",
-    "2026-12-22T18:10:50+00:00"
+    "2026-12-22T18:10:50+00:00",
+    "2026-12-22T20:48:06+00:00"
   ],
   "trends": {
     "date": "2026-12-22",
-    "geo_key": "FR,US,IN",
+    "geo_key": "MX,ES,US",
     "ideas": [
       {
-        "topic": "The Architect of the Sand-Tomb",
-        "angle": "A young scribe discovers that the hieroglyphs in a newly found tomb move to reveal architectural blueprints for an afterlife palace.",
-        "why_trending": "Discovery of Ramses II family tomb",
-        "format": "animated",
-        "style": "animated_myth",
+        "topic": "The Last Keeper of the Starship Relay",
+        "angle": "A lone robotic archivist on a decommissioned orbital station discovers a transmission from the first Starship booster, realizing the machines have begun to dream.",
+        "why_trending": "SpaceX Starship recovery success and AI evolution discourse.",
+        "format": "long",
+        "style": "scifi",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The AI That Learned to Dance",
-        "angle": "An abandoned industrial robotic arm in a warehouse discovers a love for music and starts reconfiguring its servos to mimic human dance moves.",
-        "why_trending": "AI and robotics innovation trends",
+        "topic": "The Kitsune's Lost Holiday Token",
+        "angle": "A playful forest fox spirit accidentally steals a traveler's train ticket, leading to a magical adventure across a snow-covered landscape to return it before midnight.",
+        "why_trending": "Winter solstice trends and Japanese folklore interest.",
         "format": "animated",
-        "style": "animated_comedy",
+        "style": "animated_anime",
         "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "Leila's Solstice Strength Routine",
+        "angle": "An AI influencer demonstrates a 'Winter Solstice' workout using kinetic energy-harvesting equipment, turning gym struggle into a glowing, ethereal light show.",
+        "why_trending": "AI influencer popularity and winter solstice peak searches.",
+        "format": "short",
+        "style": "fitness_glamour",
+        "score": 7.0,
         "used": true
       },
       {
-        "topic": "Whispers of the Northern Lights",
-        "angle": "Folklore explains that the aurora borealis is a giant celestial loom weaving the forgotten dreams of children into the night sky.",
-        "why_trending": "Northern Lights search interest",
-        "format": "animated",
-        "style": "animated_anime",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "The Forest of Lost Echoes",
-        "angle": "A fable about a squirrel who collects sounds instead of nuts to save his friends from the silence of a magical winter frost.",
-        "why_trending": "Whimsical fable trend/winter solstice",
-        "format": "animated",
-        "style": "fable",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "The Glitch in the Simulation",
-        "angle": "A short horror piece about a person who realizes their smart home is repeating the same ten seconds of reality to cover up a supernatural entity in the walls.",
-        "why_trending": "AI security and cyberattack concerns",
+        "topic": "The Server Room Echo",
+        "angle": "A facility maintenance worker finds a 'ghost' in the machine where old, deleted childhood memories of users are being replayed as flickering, haunting light patterns in the cooling fans.",
+        "why_trending": "Data center heat/efficiency videos and AI incident discussions.",
         "format": "short",
         "style": "horror",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Weight of Gold",
-        "angle": "A thriller set in a future where currency is pegged to personal human energy output; one woman discovers her 'balance' is being stolen by a government algorithm.",
-        "why_trending": "Gold price fluctuations and economic anxiety",
-        "format": "short",
-        "style": "thriller",
+        "topic": "The Mouse Who Wanted to Touch the Moon",
+        "angle": "A small field mouse uses a discarded soda can lid as a shield to build a 'lunar-landing' rocket made of autumn leaves and sheer determination.",
+        "why_trending": "Whimsical children's animation trends.",
+        "format": "animated",
+        "style": "fable",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "Leila's Morning Calibration",
-        "angle": "A morning routine video where the AI fitness influencer performs impossible gravity-defying stretches while explaining the science of hyper-elastic tendons.",
-        "why_trending": "Fitness influencers and AI aesthetics",
-        "format": "short",
-        "style": "fitness_glamour",
+        "topic": "The Algorithm of the Ancient Forest",
+        "angle": "An animated retelling of a mythic hero navigating a labyrinthine forest that shifts based on the 'logic' of the trees, mirroring modern recursive algorithm problems.",
+        "why_trending": "Tech debt/logic code viral trends.",
+        "format": "animated",
+        "style": "animated_myth",
+        "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "The Great Cloud Migration",
+        "angle": "A comedy about a group of adventurous 'Data Clouds' that decide to stop storing files and instead start a band to play during the solar eclipse.",
+        "why_trending": "Trending YouTube video about data center heating.",
+        "format": "animated",
+        "style": "animated_comedy",
         "score": 7.0,
         "used": false
       },
       {
-        "topic": "The Ocean\u2019s Archive",
-        "angle": "Deep-sea divers find a sunken library that stores the history of civilizations lost to climate changes thousands of years ago.",
-        "why_trending": "El Ni\u00f1o/flood impacts",
+        "topic": "The Library of Forgotten Dreams",
+        "angle": "A psychological journey into a surreal library where the books are written in a language that shifts as you read, reflecting the fear of losing human creativity to machines.",
+        "why_trending": "Claude/AI security audit discussions.",
         "format": "story",
-        "style": "scifi",
+        "style": "thriller",
+        "score": 9.0,
+        "used": false
+      },
+      {
+        "topic": "The Copper Pen Legend",
+        "angle": "A legendary artisan discovers that his copper stylus makes his drawings move, but he realizes he is actually sketching a world that is consuming his own reality.",
+        "why_trending": "How a pencil made CPUs faster (viral tech/history quirk).",
+        "format": "story",
+        "style": "legend",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Ghost in the Code",
-        "angle": "A psychological drama about an IT specialist who finds a digital 'soul' buried within 30-year-old legacy software.",
-        "why_trending": "Legacy code and software engineering trends",
-        "format": "story",
-        "style": "scifi",
+        "topic": "Tale of the Whispering Blade",
+        "angle": "An ancient warrior's sword contains the 'code' of the battlefield; the animation visualizes the combat strategy as shifting ink-style anime patterns.",
+        "why_trending": "Anime fantasy short trends.",
+        "format": "short",
+        "style": "animated_anime",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "Legend of the Celestial Archer",
-        "angle": "A retelling of a cosmic warrior whose arrows created the stars; an epic about balance, duty, and the preservation of light in a dark universe.",
-        "why_trending": "Mythological epics popularity",
+        "topic": "The Penguin Who Found the Lost Remote",
+        "angle": "A slapstick comedy about a colony of penguins convinced a discarded TV remote is a holy totem that controls the ocean currents.",
+        "why_trending": "PS2/Retro tech and gadget curiosity.",
+        "format": "animated",
+        "style": "animated_comedy",
+        "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "Chronicles of the Iron Gate",
+        "angle": "An epic saga set in a mountain kingdom where the gates only open when the protagonist sings an ancient, forgotten melody of the seasons.",
+        "why_trending": "Epic mythological/folklore interest.",
         "format": "long",
         "style": "animated_myth",
         "score": 9.0,
         "used": false
-      },
-      {
-        "topic": "The Great Migration of the Clouds",
-        "angle": "A high-concept exploration of a world where cloud formations are living, sentient beings migrating across the globe, and how humanity survives their storms.",
-        "why_trending": "Winter storm travel disruptions",
-        "format": "long",
-        "style": "scifi",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "Endometriosis: The Silent Weaver",
-        "angle": "A deep dive into the biological mystery of why cells travel to wrong locations, presented as a biological thriller where the body is the battleground.",
-        "why_trending": "Medical science breakthroughs (HN)",
-        "format": "long",
-        "style": "scifi",
-        "score": 10.0,
-        "used": false
       }
     ],
     "format_trends": [
-      "Fast-paced sensory transitions",
-      "POV 'hidden truth' narratives",
-      "Looping animation loops for retention",
-      "High-contrast color palettes"
+      "ASMR-adjacent visual pacing (micro-movements)",
+      "Frame-breaking transitions where the subject touches the screen edge",
+      "High-contrast color palettes emphasizing ambient light sources",
+      "Layered sound design featuring subtle analog noise (crackle, hum)"
     ],
     "title_patterns": [
-      "What they didn't tell you about...",
-      "The secret logic of...",
-      "Why [Event] is actually a glitch in reality",
-      "The 3D discovery that changes everything"
+      "What the [Subject] didn't tell you about [Topic]",
+      "I tried [Action] for 24 hours to see if [Myth] was real",
+      "The secret [Object] hiding in your [Daily Routine]",
+      "Why [Subject] is the most dangerous thing you've never heard of"
     ]
   },
   "videos": [
@@ -196,14 +197,29 @@
       "source": "trend",
       "title": "Ce robot cache un secret incroyable !",
       "ts": "2026-12-22T18:10:50+00:00"
+    },
+    {
+      "id": "tYDvZNbg9MU",
+      "fmt": "short",
+      "language": "es",
+      "category": null,
+      "style": "fitness_glamour",
+      "hook_type": "secret_reveal",
+      "series_name": "Daily Glow Routine",
+      "duration_sec": 43.6,
+      "duration_bucket": "short_28_45",
+      "source": "trend",
+      "title": "El secreto detr\u00e1s de mi rutina del solsticio \u2744\ufe0f\u26a1",
+      "ts": "2026-12-22T20:48:06+00:00"
     }
   ],
   "ig_posts": [
     "2026-11-06T16:09:06+00:00",
     "2026-12-22T15:45:19+00:00",
-    "2026-12-22T18:12:54+00:00"
+    "2026-12-22T18:12:54+00:00",
+    "2026-12-22T20:48:55+00:00"
   ],
-  "lang_index": 5,
+  "lang_index": 4,
   "weights": {
     "category": {
       "3D Animated Mythological & Cultural Epics": 2,
@@ -233,7 +249,7 @@
   },
   "last_lang_slot": "2026-12-22-s6",
   "yt_metrics_synced_date": "2026-12-22",
-  "last_hook_type": "what_if",
+  "last_hook_type": "secret_reveal",
   "playlists": {},
   "ig_videos": [
     {
@@ -270,6 +286,20 @@
       "source": "trend",
       "title": "Ce robot cache un secret incroyable !",
       "ts": "2026-12-22T18:12:54+00:00"
+    },
+    {
+      "media_id": "18002238582028165",
+      "permalink": "https://www.instagram.com/reel/DhQ8nujumS5/",
+      "language": "es",
+      "category": null,
+      "style": "fitness_glamour",
+      "hook_type": "secret_reveal",
+      "series_name": "Daily Glow Routine",
+      "duration_sec": 43.6,
+      "duration_bucket": "short_28_45",
+      "source": "trend",
+      "title": "El secreto detr\u00e1s de mi rutina del solsticio \u2744\ufe0f\u26a1",
+      "ts": "2026-12-22T20:48:55+00:00"
     }
   ],
   "ig_metrics_synced_date": "2026-12-22"

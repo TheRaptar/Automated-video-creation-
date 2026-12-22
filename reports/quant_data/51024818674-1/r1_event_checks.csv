@@ -1,0 +1,7 @@
+symbol,yahoo_event_date,yahoo_factor,before,after,nse_raw_ratio,status
+RELIANCE,1997-10-27,0.5,1997-10-24,1997-10-27,0.9556762217451699,gap not consistent / not adjacent
+TISCO,2004-08-11,0.6666666666666666,2004-08-10,2004-08-11,0.6363188976377954,consistent price gap; event unverified
+THERMAX,2003-09-08,0.3333333333333333,2003-09-05,2003-09-08,0.9771889805228987,gap not consistent / not adjacent
+FEDERALBNK,2004-11-29,0.3333333333333333,2004-11-25,2004-11-29,0.3490899567893152,consistent price gap; event unverified
+EIHOTEL,1996-11-04,0.6666666666666666,1996-11-01,1996-11-04,0.9870997255260751,gap not consistent / not adjacent
+ZODIACLOTH,2005-10-24,0.5,2005-10-21,2005-10-24,0.49719755109079933,consistent price gap; event unverified

@@ -6,141 +6,140 @@
     "world records",
     "space and astronomy"
   ],
-  "last_style": "horror",
+  "last_style": "animated_comedy",
   "uploads": [
     "2026-11-06T08:48:56+00:00",
     "2026-11-06T12:09:20+00:00",
     "2026-11-06T12:26:02+00:00",
     "2026-11-06T15:00:01+00:00",
     "2026-11-06T15:35:53+00:00",
-    "2026-12-22T15:43:16+00:00"
+    "2026-12-22T15:43:16+00:00",
+    "2026-12-22T18:10:50+00:00"
   ],
   "trends": {
     "date": "2026-12-22",
-    "geo_key": "IN,US,GB",
+    "geo_key": "FR,US,IN",
     "ideas": [
       {
-        "topic": "The Ocean's Forgotten Loom",
-        "angle": "A deep-sea weaver crab crafts intricate tapestries from thermal vent minerals, unintentionally encoding the history of the ocean floor.",
-        "why_trending": "Inspired by curiosity around data centers, deep-sea mysteries, and the 'Dune' aesthetic popularity.",
+        "topic": "The Architect of the Sand-Tomb",
+        "angle": "A young scribe discovers that the hieroglyphs in a newly found tomb move to reveal architectural blueprints for an afterlife palace.",
+        "why_trending": "Discovery of Ramses II family tomb",
         "format": "animated",
         "style": "animated_myth",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Last Analog Clockwork Guardian",
-        "angle": "In a world of fully digital consciousness, a lonely clockwork automaton keeps the 'physical rhythm' of a town alive.",
-        "why_trending": "Contrasts with the massive backlash against disc-free/digital-only media shifts.",
+        "topic": "The AI That Learned to Dance",
+        "angle": "An abandoned industrial robotic arm in a warehouse discovers a love for music and starts reconfiguring its servos to mimic human dance moves.",
+        "why_trending": "AI and robotics innovation trends",
         "format": "animated",
         "style": "animated_comedy",
         "score": 8.0,
-        "used": false
+        "used": true
       },
       {
-        "topic": "Whispers of the Winter Solstice",
-        "angle": "A spirit of the longest night tries to convince a bustling, high-tech city to pause for a single minute of darkness.",
-        "why_trending": "Winter Solstice Wikipedia trending and festive sentiment.",
-        "format": "short",
+        "topic": "Whispers of the Northern Lights",
+        "angle": "Folklore explains that the aurora borealis is a giant celestial loom weaving the forgotten dreams of children into the night sky.",
+        "why_trending": "Northern Lights search interest",
+        "format": "animated",
         "style": "animated_anime",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Infinite Library of Lost Pencils",
-        "angle": "A whimsical detective discovers where every lost pencil goes, using them to rewrite the boring parts of reality.",
-        "why_trending": "Based on the trending 'Pencil making CPUs faster' engineering quirk turned into a magic system.",
-        "format": "short",
+        "topic": "The Forest of Lost Echoes",
+        "angle": "A fable about a squirrel who collects sounds instead of nuts to save his friends from the silence of a magical winter frost.",
+        "why_trending": "Whimsical fable trend/winter solstice",
+        "format": "animated",
         "style": "fable",
+        "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "The Glitch in the Simulation",
+        "angle": "A short horror piece about a person who realizes their smart home is repeating the same ten seconds of reality to cover up a supernatural entity in the walls.",
+        "why_trending": "AI security and cyberattack concerns",
+        "format": "short",
+        "style": "horror",
+        "score": 9.0,
+        "used": false
+      },
+      {
+        "topic": "The Weight of Gold",
+        "angle": "A thriller set in a future where currency is pegged to personal human energy output; one woman discovers her 'balance' is being stolen by a government algorithm.",
+        "why_trending": "Gold price fluctuations and economic anxiety",
+        "format": "short",
+        "style": "thriller",
+        "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "Leila's Morning Calibration",
+        "angle": "A morning routine video where the AI fitness influencer performs impossible gravity-defying stretches while explaining the science of hyper-elastic tendons.",
+        "why_trending": "Fitness influencers and AI aesthetics",
+        "format": "short",
+        "style": "fitness_glamour",
         "score": 7.0,
         "used": false
       },
       {
-        "topic": "The Echo in the Server Farm",
-        "angle": "An AI researcher realizes the hum of the cooling fans in a massive data center is actually a rhythmic code from a forgotten signal.",
-        "why_trending": "Combining AI/data center cooling trends with psychological thriller tropes.",
+        "topic": "The Ocean\u2019s Archive",
+        "angle": "Deep-sea divers find a sunken library that stores the history of civilizations lost to climate changes thousands of years ago.",
+        "why_trending": "El Ni\u00f1o/flood impacts",
         "format": "story",
-        "style": "horror",
-        "score": 9.0,
-        "used": true
+        "style": "scifi",
+        "score": 8.0,
+        "used": false
       },
       {
-        "topic": "Neuro-Sync: The Price of Efficiency",
-        "angle": "In 2026, a tech upgrade promises instant learning, but it starts overwriting childhood memories with corporate data.",
-        "why_trending": "Rising anxiety over AI tech, tokenizer limits, and information ethics.",
+        "topic": "The Ghost in the Code",
+        "angle": "A psychological drama about an IT specialist who finds a digital 'soul' buried within 30-year-old legacy software.",
+        "why_trending": "Legacy code and software engineering trends",
+        "format": "story",
+        "style": "scifi",
+        "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "Legend of the Celestial Archer",
+        "angle": "A retelling of a cosmic warrior whose arrows created the stars; an epic about balance, duty, and the preservation of light in a dark universe.",
+        "why_trending": "Mythological epics popularity",
+        "format": "long",
+        "style": "animated_myth",
+        "score": 9.0,
+        "used": false
+      },
+      {
+        "topic": "The Great Migration of the Clouds",
+        "angle": "A high-concept exploration of a world where cloud formations are living, sentient beings migrating across the globe, and how humanity survives their storms.",
+        "why_trending": "Winter storm travel disruptions",
         "format": "long",
         "style": "scifi",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "Leila's Solstice Sunlight Session",
-        "angle": "Leila demonstrates a 'sunlight-synced' morning routine designed to reset the circadian rhythm after the longest night of the year.",
-        "why_trending": "Fitness trends and winter seasonal wellness.",
-        "format": "short",
-        "style": "fitness_glamour",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "The Myth of the Copper-Threaded King",
-        "angle": "A king discovers that his kingdom's prosperity is tied to an underground network of 'conductive' ley lines he must maintain.",
-        "why_trending": "Rare earth firm warnings and energy infrastructure interest.",
-        "format": "animated",
-        "style": "animated_myth",
-        "score": 7.0,
-        "used": false
-      },
-      {
-        "topic": "The Glitch in the Fairy Ring",
-        "angle": "An urban explorer finds a digital 'glitch' in an ancient forest, proving that the supernatural has upgraded its stealth technology.",
-        "why_trending": "Urban legends mixed with modern tech anxiety.",
-        "format": "story",
-        "style": "horror",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "The Sky-Sailors of the Monsoon",
-        "angle": "A fantasy epic following nomadic pilots who harvest energy from atmospheric storms to power floating cities.",
-        "why_trending": "Atmospheric phenomena curiosity and epic fantasy visual appetites.",
+        "topic": "Endometriosis: The Silent Weaver",
+        "angle": "A deep dive into the biological mystery of why cells travel to wrong locations, presented as a biological thriller where the body is the battleground.",
+        "why_trending": "Medical science breakthroughs (HN)",
         "format": "long",
-        "style": "animated_anime",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "The Great Migration of the Data-Clouds",
-        "angle": "A whimsical look at the internet as a living ecosystem where data bits are butterflies migrating to warmer servers.",
-        "why_trending": "AI and cloud infrastructure metaphors.",
-        "format": "animated",
-        "style": "fable",
-        "score": 7.0,
-        "used": false
-      },
-      {
-        "topic": "The Archive of Unseen Horizons",
-        "angle": "A deep-dive into a fictional vault holding the 'missing' history of the world, protected by the laws of quantum probability.",
-        "why_trending": "Post-quantum security news and historical research interest.",
-        "format": "long",
-        "style": "thriller",
-        "score": 8.0,
+        "style": "scifi",
+        "score": 10.0,
         "used": false
       }
     ],
     "format_trends": [
-      "High-contrast ambient lighting transitions",
-      "Looping 3-second 'satisfying' mechanical or magical physics",
-      "POV camera movement mimicking handheld investigation",
-      "Rapid-cut information density (24-30s duration)",
-      "Atmospheric sound-design-first storytelling"
+      "Fast-paced sensory transitions",
+      "POV 'hidden truth' narratives",
+      "Looping animation loops for retention",
+      "High-contrast color palettes"
     ],
     "title_patterns": [
-      "What they aren't telling you about [X]",
-      "The 1-minute secret to [X] that changed my [Routine]",
-      "Why [X] is actually a [Metaphorical Event]",
-      "The [Adjective] mystery of the [Noun] in 2026",
-      "If you have [Device], watch this before it's too late"
+      "What they didn't tell you about...",
+      "The secret logic of...",
+      "Why [Event] is actually a glitch in reality",
+      "The 3D discovery that changes everything"
     ]
   },
   "videos": [
@@ -183,13 +182,28 @@
       "source": "trend",
       "title": "\u0938\u0930\u094d\u0935\u0930 \u092b\u093e\u0930\u094d\u092e \u0915\u0940 \u0935\u0939 \u0921\u0930\u093e\u0935\u0928\u0940 \u0917\u0942\u0902\u091c: \u0915\u094d\u092f\u093e \u090f\u0906\u0908 \u0938\u091a \u092c\u094b\u0932 \u0930\u0939\u093e \u0939\u0948?",
       "ts": "2026-12-22T15:43:16+00:00"
+    },
+    {
+      "id": "bm7yHf9p-HU",
+      "fmt": "animated",
+      "language": "fr",
+      "category": null,
+      "style": "animated_comedy",
+      "hook_type": "what_if",
+      "series_name": "Toon Buddy Chaos",
+      "duration_sec": 44.13,
+      "duration_bucket": "short_28_45",
+      "source": "trend",
+      "title": "Ce robot cache un secret incroyable !",
+      "ts": "2026-12-22T18:10:50+00:00"
     }
   ],
   "ig_posts": [
     "2026-11-06T16:09:06+00:00",
-    "2026-12-22T15:45:19+00:00"
+    "2026-12-22T15:45:19+00:00",
+    "2026-12-22T18:12:54+00:00"
   ],
-  "lang_index": 3,
+  "lang_index": 5,
   "weights": {
     "category": {
       "3D Animated Mythological & Cultural Epics": 2,
@@ -217,9 +231,9 @@
       "allure": 1.2
     }
   },
-  "last_lang_slot": "2026-12-22-s5",
+  "last_lang_slot": "2026-12-22-s6",
   "yt_metrics_synced_date": "2026-12-22",
-  "last_hook_type": "relatable_dilemma",
+  "last_hook_type": "what_if",
   "playlists": {},
   "ig_videos": [
     {
@@ -234,7 +248,29 @@
       "duration_bucket": "short_46_75",
       "source": "trend",
       "title": "\u0938\u0930\u094d\u0935\u0930 \u092b\u093e\u0930\u094d\u092e \u0915\u0940 \u0935\u0939 \u0921\u0930\u093e\u0935\u0928\u0940 \u0917\u0942\u0902\u091c: \u0915\u094d\u092f\u093e \u090f\u0906\u0908 \u0938\u091a \u092c\u094b\u0932 \u0930\u0939\u093e \u0939\u0948?",
-      "ts": "2026-12-22T15:45:19+00:00"
+      "ts": "2026-12-22T15:45:19+00:00",
+      "plays": 0,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saves": 0,
+      "avg_watch_ms": 0,
+      "engagement_score": 0.0
+    },
+    {
+      "media_id": "18000555363052068",
+      "permalink": "https://www.instagram.com/reel/DhQqu8QR-QX/",
+      "language": "fr",
+      "category": null,
+      "style": "animated_comedy",
+      "hook_type": "what_if",
+      "series_name": "Toon Buddy Chaos",
+      "duration_sec": 44.13,
+      "duration_bucket": "short_28_45",
+      "source": "trend",
+      "title": "Ce robot cache un secret incroyable !",
+      "ts": "2026-12-22T18:12:54+00:00"
     }
-  ]
+  ],
+  "ig_metrics_synced_date": "2026-12-22"
 }

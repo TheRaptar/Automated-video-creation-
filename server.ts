@@ -834,6 +834,9 @@ app.get('/api/media/*', (req, res) => {
   const relativePath = (req.params as Record<string, any>)[0] || req.url.replace('/api/media/', '');
   const safePath = path.normalize(relativePath).replace(/^(\.\.[\/\\])+/, '');
   const filePath = path.join(SCRIPT_DIR, safePath);
+  if (![OUTPUT_DIR, ARCHIVE_DIR].some((dir) => filePath.startsWith(dir + path.sep))) {
+    return res.status(404).send('Media file not found');
+  }
 
   if (!fs.existsSync(filePath)) {
     return res.status(404).send('Media file not found');

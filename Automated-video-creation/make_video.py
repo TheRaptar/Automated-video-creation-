@@ -602,7 +602,7 @@ Rules:
                   hook_type=hook_type,
                   engagement_cta=str(data.get("engagement_cta") or "").strip(),
                   target_audience=profile["target_audience"],
-                  voice_profile=script.get("voice_profile", {"voice": profile["voice"], "rate": profile["rate"]}),
+                  voice_profile={"voice": profile["voice"], "rate": profile["rate"]},
                   subtitle_color=profile.get("subtitle_color", "0x00E5FF"),
                   art_style=script.get("art_style", profile["art_style"]))
     return script
@@ -703,7 +703,7 @@ Rules:
                   hook_type=hook_type,
                   engagement_cta=str(data.get("engagement_cta") or "").strip(),
                   target_audience=profile["target_audience"],
-                  voice_profile=script.get("voice_profile", {"voice": profile["voice"], "rate": profile["rate"]}),
+                  voice_profile={"voice": profile["voice"], "rate": profile["rate"]},
                   subtitle_color=profile.get("subtitle_color", "0x00E5FF"),
                   art_style=STORY["art_style"])
     return script
@@ -948,7 +948,8 @@ def make_voice(text: str, path: Path, voice_profile: dict = None) -> float:
         except Exception as e:
             print(f"TTS attempt {attempt + 1} failed ({voice}): {e}")
             # Fallback to default English voice if localized voice transient failure occurs
-            if attempt == 1 and voice and voice != TTS_VOICE:
+            same_language = bool(voice) and voice.split("-")[0] == TTS_VOICE.split("-")[0]
+            if attempt == 1 and same_language and voice != TTS_VOICE:
                 print(f"  Falling back to {TTS_VOICE} after retry...")
                 voice = TTS_VOICE
             time.sleep(2)
@@ -1928,7 +1929,7 @@ def build_scene(idx: int, text: str, visual: Path, audio: Path, dur: float, font
 
 def make_thumbnail(video: Path, title: str, font: str, peak_info: dict = None, hook_text: str = "") -> Path:
     """1280x720 high-CTR thumbnail rendered from the visual peak frame with 3-4 word curiosity text."""
-    out = OUT / "thumbnail.jpg"
+    out = video.parent / "thumbnail.jpg"
     if growth_optimizer is not None:
         try:
             return growth_optimizer.render_ctr_thumbnail(
@@ -2237,12 +2238,20 @@ def main() -> None:
         agent = RaptarAgent()
         for dlang in dub_langs:
             print(f"    Dubbing localized version -> {dlang}...")
-            loc_script = script if OFFLINE else agent.translate_script(script, dlang)
-            loc_script["language"] = dlang
-            if OFFLINE:
-                prof = _get_profile(script_style, lang=dlang)
-                loc_script["voice_profile"] = {"voice": prof["voice"], "rate": prof["rate"]}
-            _render_language_variant(loc_script, fmt, visual_tracks, OUT / f"lang_{dlang}", dlang, bool(idea))
+            lang_dir = OUT / f"lang_{dlang}"
+            try:
+                loc_script = dict(script) if OFFLINE else agent.translate_script(script, dlang)
+                if loc_script.pop("_translation_failed", False):
+                    print(f"    Skipping {dlang} dub: translation failed.")
+                    continue
+                loc_script["language"] = dlang
+                if OFFLINE:
+                    prof = _get_profile(script_style, lang=dlang)
+                    loc_script["voice_profile"] = {"voice": prof["voice"], "rate": prof["rate"]}
+                _render_language_variant(loc_script, fmt, visual_tracks, lang_dir, dlang, bool(idea))
+            except (Exception, SystemExit) as e:  # run() and make_voice() exit via sys.exit
+                print(f"    Skipping {dlang} dub: {e}")
+                shutil.rmtree(lang_dir, ignore_errors=True)
 
     if not OFFLINE:
         save_history(history + [script["topic"]])

@@ -173,3 +173,33 @@ def test_refresh_never_substitutes_a_missing_day(monkeypatch):
     monkeypatch.setattr(review,"download_frames",lambda *a, **kw: ({"A":ref},ref))
     quotes, missing = review.load_quotes({"A"}, f.BOOT)
     assert quotes == {} and "calendar mismatch" in missing[-1]
+
+
+def test_independent_price_indices_require_exact_valid_rows():
+    head = b"Index Name,Index Date,Open Index Value,High Index Value,Low Index Value,Closing Index Value\n"
+    a = b"Nifty 50,23-12-2026,200,203,198,202\n"
+    b = b"Nifty 500,23-12-2026,300,305,295,301\n"
+    assert review.exchange_indices(head+a+b, DAY) == {"NIFTY 50":202., "NIFTY 500":301.}
+    for bad in [a, a+a+b, (a+b).replace(b"23-12", b"22-12"), a+b.replace(b"301",b"306")]:
+        with pytest.raises(ValueError):
+            review.exchange_indices(head+bad, DAY)
+
+
+def test_bhavcopy_crosscheck_needs_twenty_distinct_bars(monkeypatch):
+    import run_quant_data_feasibility as audit
+    class Response:
+        content = b"fixture"
+        def raise_for_status(self):
+            pass
+    monkeypatch.setattr(review.requests, "get", lambda *a, **kw:Response())
+    monkeypatch.setattr(review, "exchange_indices", lambda *a:{"NIFTY 50":1,"NIFTY 500":1})
+    dates = set()
+    def read(raw, day):
+        dates.add(day)
+        return pd.DataFrame([dict(SYMBOL="A",SERIES="EQ",OPEN=200,HIGH=203,LOW=199,CLOSE=202,TOTTRDQTY=1e6)])
+    monkeypatch.setattr(audit, "parse_udiff", read)
+    quotes, evidence = review.exchange_quotes({"A"}, DAY)
+    assert len(dates) == len(evidence["bhavcopies"]) == 20 and max(dates)==DAY
+    assert quotes["A"].open_price == 200
+    with pytest.raises(ValueError,match="missing or duplicate"):
+        review.exchange_quotes({"A", "B"}, DAY)

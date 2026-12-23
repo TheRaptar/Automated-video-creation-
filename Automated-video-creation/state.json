@@ -9,7 +9,7 @@
     "Ancient Myths, Legends & Epic Lore",
     "Children's Whimsical Fables & Adventures"
   ],
-  "last_style": "fable",
+  "last_style": "animated_comedy",
   "uploads": [
     "2026-11-06T08:48:56+00:00",
     "2026-11-06T12:09:20+00:00",
@@ -28,129 +28,130 @@
   ],
   "trends": {
     "date": "2026-12-23",
-    "geo_key": "FR,US,IN",
+    "geo_key": "MX,ES,US",
     "ideas": [
       {
-        "topic": "The Tortoise's Indestructible Leaf-Slate",
-        "angle": "A hyperactive 3D cartoon chameleon and a cautious tortoise test a magical folding leaf-tablet through escalating jungle durability trials\u2014anvil drops, waterfall tumbles, and rhino stomps\u2014only to discover the gadget survives everything except a toddler frog's sticky juice.",
-        "why_trending": "Combines viral tech durability tests and folding-device anxiety ('iPhone Duo snapping in half') with high-performing 3D animal slapstick comedies.",
-        "format": "animated",
-        "style": "animated_comedy",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "The Bridge of Floating Stones",
-        "angle": "A 3D animated mythological epic reimagining the ancient legend of inscribed stones that refused to sink in raging seas\u2014blending volcanic pumice science and acoustic resonance into a divine parable about unity lifting impossible burdens across storm-tossed tides.",
-        "why_trending": "Inspired by surging Wikipedia interest in the 'Ramayana (2026 film)' alongside coastal 'king tides' and winter storm headlines.",
+        "topic": "The Clockwork Architect of Tordesillas",
+        "angle": "A Victorian-style inventor builds an elevator that doesn't just move floors, but moves through segments of time.",
+        "why_trending": "Tordesillas news item regarding elevator accidents",
         "format": "animated",
         "style": "animated_myth",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Lantern-Bearer of the Whispering Marsh",
-        "angle": "An atmospheric 2D anime folklore short where a traveler lost at snowy dusk hears a haunting flute melody echoing across frozen reeds, realizing the glowing spirit isn't luring him into danger\u2014she is guiding stranded souls out before midnight frost seals the marsh.",
-        "why_trending": "Inspired by top-performing folklore anime shorts ('Never Answer a Manipur Helloi at Dusk!') and the cinematic fantasy wave around 'The Legend of Zelda'.",
+        "topic": "The Great Migration of the Digital Ants",
+        "angle": "A 3D animated comedy where tiny robot insects attempt to organize a chaotic data center.",
+        "why_trending": "Data center heat and technology trends",
+        "format": "short",
+        "style": "animated_comedy",
+        "score": 8.0,
+        "used": true
+      },
+      {
+        "topic": "Whispers of the Northern Winds",
+        "angle": "An anime-style girl learns to communicate with mountain storms to save her village from the biting cold.",
+        "why_trending": "Winter travel and extreme weather reports",
         "format": "animated",
         "style": "animated_anime",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Frog Who Printed Infinite Boba",
-        "angle": "A chaotic 3D cartoon frog finds a pocket-sized enchanted clay extruder that prints endless sweet tapioca pearls, rapidly burying a cozy woodland tea shop until he and a panicked duck must slurp their way to freedom before the badger inspector arrives.",
-        "why_trending": "Blends the viral 'This Tiny 3D Printer Can Print Forever' YouTube Short with top-viewed 'Milk Tea Adventure' 3D animal comedy reels.",
-        "format": "animated",
-        "style": "animated_comedy",
+        "topic": "The Last Transmission of Sector 4.1",
+        "angle": "A high-stakes thriller where an AI operating system begins to rewrite its own history logs to hide a secret.",
+        "why_trending": "Xiaomi HyperOS 4.1 updates",
+        "format": "long",
+        "style": "scifi",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Second Reflection in the Lens",
-        "angle": "A chilling supernatural short about a creator who mounts a vintage silvered mirror behind their camera lens for better lighting\u2014only to notice on playback that the mirror captures a dimly lit hallway behind their chair that does not exist in their apartment.",
-        "why_trending": "Inspired by the viral YouTube Short 'Why do streamers add mirror to cameras?' paired with eerie threshold aesthetics from 'The Backrooms Threshold'.",
-        "format": "short",
+        "topic": "The Shadow in the Server Farm",
+        "angle": "Maintenance workers discover a ghost program that mimics human conversation to lure them into deep-code traps.",
+        "why_trending": "Hacker News AI sentiment and legacy code discussions",
+        "format": "story",
         "style": "horror",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Dead-Zone Between Antennas",
-        "angle": "A razor-sharp sci-fi micro-story where two neighbors accidentally angle their rooftop signal arrays toward each other, creating a narrow silent pocket in the stairwell where anyone standing still hears encrypted weather warnings from twenty years ahead.",
-        "why_trending": "Transforms the viral tech curiosity 'which way should route antennas point' into speculative urban science fiction.",
+        "topic": "The Boy Who Painted Shadows",
+        "angle": "A fable about a child whose drawings come to life, but they only reflect the 'truth' he hides from others.",
+        "why_trending": "Pencil-related tech optimization trends",
         "format": "short",
+        "style": "fable",
+        "score": 7.0,
+        "used": false
+      },
+      {
+        "topic": "The Duel of the Marble Giants",
+        "angle": "Two ancient stone statues come to life at night to play a game of strategy over a city's destiny.",
+        "why_trending": "Greek football and legendary lore",
+        "format": "long",
+        "style": "animated_myth",
+        "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "The Mirror Camera Mystery",
+        "angle": "A comedy about a vlogger who discovers his mirror-camera setup is actually reflecting a parallel, upside-down world.",
+        "why_trending": "YouTube streamer tech setups",
+        "format": "animated",
+        "style": "animated_comedy",
+        "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "The Rust-Metal Rebellion",
+        "angle": "In a post-tech world, objects made of pure Rust and Metal develop a consciousness and refuse to be recycled.",
+        "why_trending": "Rust and Metal AI engines/tech discussions",
+        "format": "long",
         "style": "scifi",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Little Graphite Spark",
-        "angle": "A whimsical children's fable about a humble pencil tip in Clockwork Valley who feels dull beside gleaming copper citizens, until a midwinter frost snaps the town's main power line and his simple carbon trail bridges the gap to relight the festive lanterns.",
-        "why_trending": "Turns the surprising science premise behind 'How a Pencil Made AMD CPUs 50% Faster' into a heartwarming winter moral tale.",
+        "topic": "Echoes from the Foldable Heart",
+        "angle": "A psychological drama about a person who can only remember their past when they fold a specific piece of 'smart-paper'.",
+        "why_trending": "Foldable phone and tech durability trends",
+        "format": "story",
+        "style": "thriller",
+        "score": 9.0,
+        "used": false
+      },
+      {
+        "topic": "The Nine-Tailed Archivist",
+        "angle": "A folklore spirit guards the infinite library of human mistakes and decides which ones are worth forgetting forever.",
+        "why_trending": "Kitsune folklore searches",
+        "format": "animated",
+        "style": "animated_anime",
+        "score": 9.0,
+        "used": false
+      },
+      {
+        "topic": "The Hungry Toaster's Christmas Feast",
+        "angle": "A whimsical 3D animated fable about a sentient kitchen appliance that wants to cook a holiday feast for the forest animals.",
+        "why_trending": "Holiday consumption and seasonal warmth",
         "format": "short",
-        "style": "fable",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "The Stitch That Never Unravels",
-        "angle": "An atmospheric winter horror story about a thrifted wool sweater bought hours before a historic blizzard; its intricate geometric knit turns out to be a centuries-old knot cipher recording the final heartbeats of previous owners, with one sleeve still half-finished.",
-        "why_trending": "Driven by the US trending curiosity 'Nice Sweater. Horrifying Backstory.' fused with widespread winter blizzard and holiday travel tension.",
-        "format": "story",
-        "style": "horror",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "The Negative That Never Exposed",
-        "angle": "A taut psychological thriller following a darkroom archivist hired to develop a sealed 1940s glass-plate negative found in an abandoned mountain cabin; as the monochrome image forms in the chemical bath, he recognizes his own bedroom photographed from inside the wardrobe.",
-        "why_trending": "Sparked by renewed Wikipedia interest in classic monochrome photography ('Ansel Adams') combined with uncanny surveillance dread.",
-        "format": "story",
-        "style": "thriller",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "The Iron-Woven Kingdom Beneath the Dunes",
-        "angle": "A 6-minute lore-rich fantasy epic chronicling an ancient desert civilization that forged singing armor from lightning-fused fulgurite sand, tracing their rise, their forbidden pact with subterranean silt-leviathans, and the buried chime still humming under shifting dunes.",
-        "why_trending": "Synthesizes massive search and trailer momentum around 'Dune: Part Three' and 'Hollow Knight: Silksong - Steelslayer Teaser' into original epic lore.",
-        "format": "long",
-        "style": "legend",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "The Cartographer of Unwritten Books",
-        "angle": "A 6-minute adult psychological thriller set inside a sprawling subterranean preservation vault where every suppressed or unfinished manuscript in history physically appears on endless shelves\u2014until the head archivist discovers a freshly bound diary predicting the exact minute his memories will be erased.",
-        "why_trending": "Inspired by high Wikipedia traffic for digital preservation ('Anna's Archive') blended with long-form liminal mystery appeal ('The Backrooms Threshold').",
-        "format": "long",
-        "style": "thriller",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "The Clockmaker's Starlight Compass",
-        "angle": "A 6-minute magical winter adventure following two siblings and a grumpy clockwork owl across snow-choked pine valleys and rising crystal tides to return the stolen chimes of the Great Town Bell before the longest winter night freezes time itself.",
-        "why_trending": "Captures seasonal holiday viewing surges ('Christmas Songs Playlist', winter storm imagery) and classic quest storytelling ('The Legend of Zelda').",
-        "format": "long",
-        "style": "fable",
-        "score": 8.0,
+        "style": "animated_comedy",
+        "score": 7.0,
         "used": false
       }
     ],
     "format_trends": [
-      "25-to-40-second 3D animal comedy loops built around a single absurd object escalation (food, gadgets, or durability tests)",
-      "Dusk-lit 2D anime folklore shorts opening with an immediate cultural warning rule in the first 3 seconds",
-      "Tech-curiosity-to-horror micro-narratives that ground uncanny twists in everyday hardware like mirrors, antennas, or foldables",
-      "Deep-dive 5-to-7-minute ambient lore and liminal mystery epics tailored for holiday binge-watching"
+      "High-speed 3D motion transitions that mimic 'infinite zoom' effects",
+      "ASMR-influenced audio soundscapes in the first 3 seconds",
+      "Dual-window narrative layouts showing 'the mistake' vs 'the fix'",
+      "Vibrant, hyper-saturated color palettes for short-form comedy",
+      "Melancholic, muted color grading for lore-heavy anime style"
     ],
     "title_patterns": [
-      "Never [Do Folkloric Action] at Dusk!",
-      "The [Ordinary Object] That Shouldn't Exist...",
-      "Ranking the Funniest [Character/Gadget] Disasters!",
-      "He Hid [Impossible Secret] Inside [Everyday Item]",
-      "The [Ancient/Lost] Kingdom Beneath [Iconic Terrain]"
+      "The secret that [Trending Object] doesn't want you to know...",
+      "Why [Trending Phenomenon] is actually a glitch in reality.",
+      "This 3D animation predicts what happens in [Year/Date].",
+      "I tried [Action] so you don't have to (The Result Was Shocking)",
+      "What nobody tells you about the [Legendary Creature] of the [Region]."
     ]
   },
   "videos": [
@@ -338,9 +339,10 @@
     "2026-12-23T11:01:22+00:00",
     "2026-12-23T11:48:06+00:00",
     "2026-12-23T15:47:28+00:00",
-    "2026-12-23T18:11:37+00:00"
+    "2026-12-23T18:11:37+00:00",
+    "2026-12-23T20:38:40+00:00"
   ],
-  "lang_index": 5,
+  "lang_index": 4,
   "weights": {
     "category": {
       "3D Animated Mythological & Cultural Epics": 2,
@@ -370,7 +372,7 @@
   },
   "last_lang_slot": "2026-12-23-s6",
   "yt_metrics_synced_date": "2026-12-23",
-  "last_hook_type": "countdown_twist",
+  "last_hook_type": "what_if",
   "playlists": {},
   "ig_videos": [
     {
@@ -540,6 +542,20 @@
       "source": "category",
       "title": "Le petit nuage qui fabriquait de vraies \u00e9toiles !",
       "ts": "2026-12-23T18:11:37+00:00"
+    },
+    {
+      "media_id": "17924778843531246",
+      "permalink": "https://www.instagram.com/reel/DhTgPwYOhLw/",
+      "language": "es",
+      "category": null,
+      "style": "animated_comedy",
+      "hook_type": "what_if",
+      "series_name": "Toon Buddy Chaos",
+      "duration_sec": 57.13,
+      "duration_bucket": "short_46_75",
+      "source": "trend",
+      "title": "\u00a1\u00bfQu\u00e9 pasa si tus datos cobran vida?! \ud83d\udc1c\ud83e\udd16",
+      "ts": "2026-12-23T20:38:40+00:00"
     }
   ],
   "ig_metrics_synced_date": "2026-12-23"

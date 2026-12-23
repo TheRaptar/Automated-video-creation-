@@ -93,3 +93,39 @@ freeze new risk. Record every transition and reconcile end-of-day statements.
 Require a tested persistent emergency stop, independent monitoring, restart drills,
 broker authorization and explicit approval for real capital. These controls remain
 future work. There is no live switch or credential path in the review.
+
+## Paper controls effective 23 December 2026
+
+The main paper workflow now advances each account from its own last statement and frozen
+basket through the existing engine. This supersedes daily reconstruction from changing
+signals. The standalone replay and the historical research engine defaults remain available.
+The registered indicators, ranking, time stop, sector shadow and charter are unchanged.
+
+The [unaltered 22 December replay](https://github.com/TheRaptar/Automated-video-creation-/tree/70f9668d8af00492bd5cc6d5b8190924d2a85411/reports/paper)
+had three Financial Services entries in two accounts. The first decisions were late.
+The one-time correction checks the hash of every paper CSV, processes entries in their
+original ranking and excludes the third purchase in the primary and time-stop accounts.
+It reverses that purchase, its charge and its unrealised result. This is an opening
+balance correction only. It earns no forward credit and creates no exit. The original
+historical breach remains on record. The two timely baskets for INDIGO and the shadow
+basket for LALPATHLAB retain their original files, quantities and publication times.
+
+All three accounts enforce the 25% sector cap on both cost and market value. Reserve the
+whole basket with expenses at decision time. No new commitment relies on a pending sale.
+Check again after actual simulated exits at the following open, before each purchase.
+A frozen buy quantity is a ceiling. A gap can reduce or prevent a fill. Exact quantities
+are required for verification. Missing prices, revisions or missing classifications cannot
+qualify. A decline in equity or price change can still create a breach between observations.
+At the close record any excess, suppress additions and target the last-ranked excess
+holdings for sale at the next open. Never manufacture a same-close disposal.
+
+The workflow checks the exchange session at multiple times after 18:00 IST, publishes
+all accounts together in one Git commit, and refuses to replace a dated basket.
+Runs of the same session have no effect. A late or missed session needs recovery and
+cannot receive credit. GitHub scheduling by itself cannot guarantee a publication time.
+Keep the calendar verified before extending into a new year. The review distinguishes
+current sector risk, the last publication, execution of the preceding basket and Gate 8.
+Compare side, symbol, quantity, session and price with the frozen file and a refreshed
+open from the same provider. Costs, cash and closing values must also reconcile.
+Use NSE Bhavcopy separately for an independent check. An empty basket, pending evidence
+or a late decision cannot establish successful execution. Only the paper environment is in scope.

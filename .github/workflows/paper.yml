@@ -1,13 +1,17 @@
 name: "Paper trading (no broker, no orders)"
 
-# 12:30 UTC = 18:00 IST on weekdays, after the NSE close and the Yahoo update.
 on:
   schedule:
-    - cron: "30 12 * * 1-5"
+    # 18:07, 20:07, 23:07, 03:07 and 06:47 IST. A committed session is a no-op.
+    - cron: "37 12,14,17,21 * * 1-5"
+    - cron: "17 1 * * 2-6"
+  push:
+    branches: [main]
+    paths: [".github/workflows/paper.yml", "trading-bot/paper_forward.py"]
   workflow_dispatch:
     inputs:
       rehearsal_from:
-        description: "TEST ONLY: replay from this date (e.g. 2026-11-02); published under paper_rehearsal, never as evidence"
+        description: "Optional rehearsal start date, never forward evidence"
         type: string
         default: ""
 
@@ -26,40 +30,76 @@ jobs:
   paper:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    env:
+      REHEARSAL: ${{ inputs.rehearsal_from }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: workflow-reports
+          path: evidence
+          fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -r requirements.txt
-      - name: Paper-trade the registered forward test
+      - run: python -m pip install -r requirements.txt
+      - name: Advance once from frozen decisions or run a separate rehearsal
         run: |
-          python run_paper.py ${{ inputs.rehearsal_from != '' && format('--rehearsal-from {0} --out reports/paper_rehearsal', inputs.rehearsal_from) || '' }} > paper.log 2>&1 || { tail -n 40 paper.log; exit 1; }
-          tail -n 12 paper.log
-      # Manual runs on feature branches validate the exact registered paper runner,
-      # but can never publish a forward record or overwrite a production error.
-      - name: Retain pre-merge validation evidence (not a forward record)
-        if: ${{ always() && github.ref != 'refs/heads/main' }}
+          set -euo pipefail
+          if [[ -n "$REHEARSAL" ]]; then
+            python run_paper.py --rehearsal-from "$REHEARSAL" --out reports/paper_rehearsal | tee paper.log
+          else
+            python paper_forward.py ../evidence | tee paper.log
+            cat ../evidence/reports/paper/comparison.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Retain validation output
+        if: always() && (failure() || github.ref != 'refs/heads/main' || env.REHEARSAL != '')
         uses: actions/upload-artifact@v4
         with:
           name: paper-validation-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
-            trading-bot/reports/paper/
             trading-bot/reports/paper_rehearsal/
             trading-bot/paper.log
           retention-days: 30
-      - name: Publish the record
-        if: ${{ success() && github.ref == 'refs/heads/main' }}
+      - name: Publish complete accounts atomically on main
+        if: success() && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          D=paper; [ -d reports/paper_rehearsal ] && D=paper_rehearsal
-          (cd reports/$D && find . -type f | sed 's|^\./||' | while read f; do bash ../../../.github/scripts/publish_report.sh "$f" "$D/$f"; done)
-          cp reports/$D/summary.md "$GITHUB_STEP_SUMMARY"
-      - name: Publish the error text of a failed day
-        if: ${{ failure() && github.ref == 'refs/heads/main' }}
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          { echo "# Paper run failed $(date -u +%F)"; echo '```'; tail -n 40 paper.log | cut -c1-400; echo '```'; } > paper_error.md
-          bash ../.github/scripts/publish_report.sh paper_error.md paper/error.md
+          set -euo pipefail
+          if [[ -n "$REHEARSAL" ]]; then
+            cd reports/paper_rehearsal
+            find . -type f | while read -r f; do bash ../../../.github/scripts/publish_report.sh "$f" "paper_rehearsal/${f#./}"; done
+            exit 0
+          fi
+          git -C ../evidence add -- reports/paper
+          if git -C ../evidence diff --cached --quiet; then
+            echo "Published already. Frozen decisions preserved."
+            exit 0
+          fi
+          # Never amend or remove a dated decision, execution proof or opening adjustment.
+          if git -C ../evidence diff --cached --no-renames --name-only --diff-filter=MDT | grep -E '/(orders|execution)/|/opening_adjustment.json$'; then
+            echo "Immutable evidence changed"
+            exit 1
+          fi
+          python - <<'PY'
+          from pathlib import Path
+          import run_paper
+          from paper_forward import window
+          import pandas as pd
+          import subprocess
+          paths = subprocess.check_output(["git","-C","../evidence","diff","--cached","--name-only"], text=True)
+          orders = [Path(p) for p in paths.splitlines() if "/orders/" in p]
+          if orders:
+              assert len(orders) == 3 and len({p.stem for p in orders}) == 1
+              window(pd.Timestamp(orders[0].stem), run_paper.market_now())
+          PY
+          cd ../evidence
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Record Raptar paper accounts and immutable session evidence"
+          gh auth setup-git
+          git push origin HEAD:refs/heads/workflow-reports

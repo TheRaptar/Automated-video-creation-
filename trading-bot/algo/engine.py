@@ -18,6 +18,7 @@ from .data import Panel
 from .execution import impact_bps
 from .indicators import atr as atr_fn
 from .strategies import Strategy
+from .risk_limits import SECTOR_CAP, STOCK_CAP
 
 
 @dataclass
@@ -42,6 +43,8 @@ class Config:
     delist_after: int = 20                # held stock with no price for this many sessions is written off (0 = never)
     delist_loss: float = 0.30             # assumed loss against its last price; an assumption, not measured
     start: pd.Timestamp | None = None     # first day traded and measured; earlier rows only warm up the signals
+    # Only the registered daily runner supplies an opening statement and frozen decisions.
+    paper_state: dict | None = None
 
 
 @dataclass
@@ -57,6 +60,7 @@ class Result:
     total_costs: float
     min_cash: float
     interest: float = 0.0
+    blocked_symbols: tuple = ()
     next_orders: pd.DataFrame = field(default_factory=pd.DataFrame)   # orders decided at the last close, for the next open
 
 
@@ -97,7 +101,9 @@ def run_backtest(panel: Panel, strategy: Strategy, cfg: Config | None = None) ->
     blocked: set[int] = set()
     max_hold = getattr(strategy, "max_hold_sessions", None)        # optional time stop (None for the registered RSI(2))
     max_sector = getattr(strategy, "max_per_sector", None)         # optional cap on positions per sector (None for the registered RSI(2))
-    sec = [(cfg.sectors or {}).get(str(s).split(".")[0].upper()) for s in syms] if max_sector else None
+    book = cfg.paper_state
+    controlled = book is not None
+    sec = [(cfg.sectors or {}).get(str(s).split(".")[0].upper()) for s in syms] if max_sector or controlled else None
     pending_sell: list[tuple[int, str]] = []
     pending_buy: list[tuple[int, float, float]] = []
     equity, exposure, npos, trades = [], [], [], []
@@ -119,6 +125,43 @@ def run_backtest(panel: Panel, strategy: Strategy, cfg: Config | None = None) ->
             "days_held": (dates[i] - p["entry_date"]).days, "reason": reason})
 
     first = int(dates.searchsorted(cfg.start)) if cfg.start is not None else 0
+    ceiling = {}
+    if controlled:
+        if first != n_days - 1 or first < 20 or mult or cfg.slippage_model != "flat":
+            raise ValueError("paper advance requires one session, warmup and registered fill model")
+        cash = book["cash"]
+        for row in book["positions"].itertuples():
+            j = syms.index(row.symbol)
+            if not sec[j] or not np.isfinite(O[first,j]) or O[first,j] <= 0 or not np.isfinite(C[first,j]) or C[first,j] <= 0:
+                raise ValueError(f"missing classification or mark for {row.symbol}")
+            entry = pd.Timestamp(row.entry_date)
+            pos[j] = dict(shares=int(row.shares), entry=row.entry_price, entry_date=entry,
+                          entry_idx=dates.get_loc(entry), stop=-np.inf,
+                          buy_charges=cfg.costs.charges("BUY", row.entry_price * row.shares))
+        blocked = {syms.index(sym) for sym in book["blocked"]}
+        for row in book["orders"].itertuples():
+            j = syms.index(row.symbol)
+            if row.side == "SELL":
+                if j not in pos or pos[j]["shares"] != row.est_shares:
+                    raise ValueError("frozen exit differs from holdings")
+                pending_sell.append((j, row.reason))
+            elif row.est_shares > 0:
+                ceiling[j] = int(row.est_shares)
+                pending_buy.append((j, atr[first-1,j], adv[first-1,j]))
+
+    def within_caps(marks, nav, extra=None):
+        # Include all existing positions. A fall in NAV can lift another sector over its cap.
+        costs, marked = {}, {}
+        for k, p in pos.items():
+            sector = sec[k]
+            costs[sector] = costs.get(sector, 0.) + p["entry"] * p["shares"]
+            marked[sector] = marked.get(sector, 0.) + marks[k] * p["shares"]
+        if extra:
+            k, shares, price = extra
+            costs[sec[k]] = costs.get(sec[k], 0.) + shares * price
+            marked[sec[k]] = marked.get(sec[k], 0.) + shares * marks[k]
+        return all(max(costs[k], marked[k]) <= SECTOR_CAP * nav for k in costs)
+
     for i in range(first, n_days):
         o, l, c = O[i], L[i], C[i]
         if cash_ret is not None or daily_y:
@@ -140,18 +183,29 @@ def run_backtest(panel: Panel, strategy: Strategy, cfg: Config | None = None) ->
             for j, atr_sig, adv_sig in pending_buy:
                 if j in pos or len(pos) >= cfg.max_positions or not np.isfinite(o[j]):
                     continue
+                if controlled and (not sec[j] or not np.isfinite(adv_sig) or adv_sig < cfg.min_adv
+                                   or o[j] <= 0 or not np.isfinite(c[j]) or c[j] <= 0):
+                    raise ValueError("missing classification, liquidity or price for a frozen purchase")
                 if max_sector and sec[j] is not None and sum(1 for k in pos if sec[k] == sec[j]) >= max_sector:
                     continue
                 fill = o[j] * (1 + slip_for(j, i, target))
                 budget = min(target, cash - cfg.cash_buffer * equity_open,
                              adv_sig * cfg.max_adv_pct if np.isfinite(adv_sig) else np.inf)
                 shares = int(budget / (fill * 1.0015)) if budget > 0 else 0   # 0.15% headroom for charges
+                if controlled:
+                    shares = min(shares, ceiling[j], int(STOCK_CAP * book["equity"] / fill))
                 if shares < 1:
                     continue
                 value = shares * fill
                 ch = cfg.costs.charges("BUY", value)
                 if value + ch > cash:
                     continue
+                if controlled:
+                    nav = cash + sum(p["shares"] * o[k] for k, p in pos.items())
+                    after = nav - ch - shares * (fill - o[j])
+                    if (nav <= .98 * book["equity"] or cash-value-ch < cfg.cash_buffer * after
+                            or not within_caps(o, after, (j, shares, fill))):
+                        continue
                 cash -= value + ch
                 total_costs += ch
                 stop = fill - mult * atr_sig if (mult and np.isfinite(atr_sig)) else -np.inf
@@ -195,16 +249,31 @@ def run_backtest(panel: Panel, strategy: Strategy, cfg: Config | None = None) ->
                     if des[j] and i - p["entry_idx"] >= max_hold - 1:
                         sells.append((j, "time stop"))
                         blocked.add(j)                     # and do not re-enter until the signal resets
+            if controlled and not within_caps(c, eq):
+                # A close cannot be traded retroactively. Freeze additions and reduce at the next open.
+                gone = {j for j, _ in sells}
+                for sector in sorted({sec[j] for j in pos}):
+                    group = [j for j in pos if sec[j] == sector and j not in gone]
+                    while group and max(sum(pos[j]["shares"] * pos[j]["entry"] for j in group),
+                                        sum(pos[j]["shares"] * c[j] for j in group)) > SECTOR_CAP * eq:
+                        sells.append((group.pop(), "sector risk"))
             pending_sell = sells
             for j in list(blocked):
                 if not des[j]:
                     blocked.discard(j)               # a stopped-out stock may re-enter only after its signal resets
             free = cfg.max_positions - (len(pos) - len(sells))
             pending_buy = []
+            if controlled:
+                # No prospective sale is funding or capacity until its fill is confirmed.
+                free = cfg.max_positions - len(pos)
+                if not within_caps(c, eq) or eq <= .98 * book["equity"]:
+                    free = 0
             if free > 0:
                 cand = [j for j in np.flatnonzero(des)
                         if j not in pos and j not in blocked and np.isfinite(c[j])
                         and (cfg.min_adv <= 0 or adv[i, j] >= cfg.min_adv)]
+                if controlled:
+                    cand = [j for j in cand if sec[j] and c[j] >= 50 and np.isfinite(adv[i,j])]
                 cand.sort(key=lambda j: -(score[i, j] if np.isfinite(score[i, j]) else -np.inf))
                 if max_sector:
                     counts: dict = {}
@@ -228,10 +297,28 @@ def run_backtest(panel: Panel, strategy: Strategy, cfg: Config | None = None) ->
               for j, reason in pending_sell if j in pos]
     eq_last = equity[-1] if equity else cfg.capital
     cash_est = cash + sum(pos[j]["shares"] * Cff[-1, j] * (1 - slip) for j, _ in pending_sell if j in pos)   # the sells fill first, at the open
+    if controlled:
+        cash_est = cash
+        reserved = {}
+        for k, p in pos.items():
+            cost, mark = reserved.get(sec[k], (0., 0.))
+            reserved[sec[k]] = cost + p["shares"] * p["entry"], mark + p["shares"] * c[k]
+        nav_est = eq_last
     for j, _atr, adv_sig in pending_buy:
         px = Cff[-1, j] * (1 + slip)
         budget = min(eq_last / cfg.max_positions, cash_est - cfg.cash_buffer * eq_last, adv_sig * cfg.max_adv_pct if np.isfinite(adv_sig) else np.inf)
         sh = int(budget / (px * 1.0015)) if budget > 0 and px > 0 else 0
+        if controlled:
+            value = sh * px
+            charge = cfg.costs.charges("BUY", value)
+            after = nav_est - charge - sh * (px - c[j])
+            cost, mark = reserved.get(sec[j], (0., 0.))
+            planned = {**reserved, sec[j]: (cost + value, mark + sh*c[j])}
+            if (not sh or any(max(pair) > SECTOR_CAP * after for pair in planned.values())
+                    or cash_est - value - charge < cfg.cash_buffer * eq_last):
+                continue
+            reserved, nav_est = planned, after
+            cash_est -= charge
         cash_est -= sh * px
         orders.append({"side": "BUY", "symbol": syms[j], "reason": "signal", "score": float(score[-1, j]), "est_price": Cff[-1, j], "est_shares": sh})
     open_rows = [{"symbol": syms[j], "entry_date": p["entry_date"], "shares": p["shares"], "entry_price": p["entry"],
@@ -240,4 +327,4 @@ def run_backtest(panel: Panel, strategy: Strategy, cfg: Config | None = None) ->
     return Result(strategy.name, strategy.params(), cfg,
                   pd.Series(equity, index=dates[first:], name="equity"), pd.Series(exposure, index=dates[first:]),
                   pd.Series(npos, index=dates[first:]), pd.DataFrame(trades), pd.DataFrame(open_rows),
-                  total_costs, min_cash, interest=total_interest, next_orders=pd.DataFrame(orders, columns=["side", "symbol", "reason", "score", "est_price", "est_shares"]))
+                  total_costs, min_cash, interest=total_interest, blocked_symbols=tuple(sorted(syms[j] for j in blocked)), next_orders=pd.DataFrame(orders, columns=["side", "symbol", "reason", "score", "est_price", "est_shares"]))

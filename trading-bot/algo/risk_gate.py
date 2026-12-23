@@ -59,6 +59,9 @@ class Market:
     adv_value: float                         # average daily traded value in rupees
 
 
+    open_price: float | None = None
+
+
 @dataclass
 class Decision:
     allowed: bool

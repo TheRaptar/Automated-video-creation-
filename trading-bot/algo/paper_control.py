@@ -82,8 +82,8 @@ def account_state(equity, trades, positions, cfg: Config):
                 match_money(proceeds - cost - buy_fee - sell_fee, row.net_pnl, "net profit")
                 cash += proceeds - sell_fee
                 fees += sell_fee
-                require(row.reason in {"signal", "time stop", "stop", "delisted"}, "unknown exit")
-                if row.reason in {"signal", "time stop"}:
+                require(row.reason in {"signal", "time stop", "sector risk", "stop", "delisted"}, "unknown exit")
+                if row.reason in {"signal", "time stop", "sector risk"}:
                     add_fill(end, "SELL", symbol, qty)
                 else:
                     breaches.append(f"{end.date()} {symbol} {row.reason} needs separate exit review")
@@ -139,7 +139,7 @@ def market_observation(frame, sessions):
     require(np.isfinite(x.values).all() and (x.values > 0).all()
             and (x.high >= x[["open", "close", "low"]].max(axis=1)).all()
             and (x.low <= x[["open", "close", "high"]].min(axis=1)).all(), "invalid market bar")
-    return Market(float(x.close.iloc[-1]), positive((x.close * x.volume).mean()))
+    return Market(float(x.close.iloc[-1]), positive((x.close * x.volume).mean()), float(x.open.iloc[-1]))
 
 
 def review_basket(orders, pf, basis, sectors, quotes, cfg: Config, *, freeze=False):
@@ -198,3 +198,45 @@ def review_basket(orders, pf, basis, sectors, quotes, cfg: Config, *, freeze=Fal
                          disposition="HOLD" if reasons else "REVIEW_ONLY", reasons=reasons))
     return dict(issues=issues, orders=rows, remaining_cash=projected.cash, sector_weights=sector_weights,
                 held_for_review=sum(r["disposition"] == "HOLD" for r in rows))
+
+
+def sector_status(positions, sectors, equity):
+    """Any unclassified holding or excess on either basis fails the current sector check."""
+    cost, marked = defaultdict(float), defaultdict(float)
+    unknown = []
+    for row in positions.itertuples():
+        sector = sectors.get(row.symbol)
+        if not sector or sector.strip().lower() in {"nan", "unknown", "none"}:
+            unknown.append(row.symbol)
+            continue
+        cost[sector] += row.entry_price * row.shares / equity
+        marked[sector] += row.last_price * row.shares / equity
+    excess = sorted(s for s in cost if max(cost[s], marked[s]) > SECTOR_CAP)
+    return dict(cost=dict(cost), marked=dict(marked), unknown=unknown, excess=excess,
+                status="FAIL" if unknown or excess else "PASS")
+
+
+def verify_execution(path, day, following, commit, frozen, actual, prices, quotes, cfg, current):
+    """Strict next-session proof. Compare actual ledger prices to the captured open plus slippage."""
+    import hashlib
+    import json
+    if not path.is_file():
+        return "MISSING_PROOF"
+    proof = json.loads(path.read_text())
+    if (proof["session"] != str(following.date()) or proof["decision"] != str(day.date())
+            or proof["commit"] != commit or
+            proof["sha256"] != hashlib.sha256(frozen.read_bytes()).hexdigest()):
+        return "WRONG_EVIDENCE"
+    for key in actual:
+        side, sym = key
+        raw = positive(proof["prices"][sym]["open"])
+        expected = raw * (1 + (1 if side == "BUY" else -1) * cfg.slippage_bps / 1e4)
+        if key not in prices or abs(prices[key] - expected) > .005:
+            return "PRICE_MISMATCH"
+        if current:
+            q = quotes.get(sym)
+            if not q or q.open_price is None or not math.isfinite(q.open_price):
+                return "UNVERIFIED_OPEN"
+            if abs(q.open_price - raw) > .005:
+                return "OPEN_MISMATCH"
+    return "PASS" if actual else "NO_TRADES"

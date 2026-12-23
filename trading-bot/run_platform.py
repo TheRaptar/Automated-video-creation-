@@ -14,7 +14,7 @@ from algo.data import download_frames
 from algo.engine import Config
 from algo.ledger import trial_count
 from algo.paper_control import (account_state, market_observation, orders_for,
-                                reconcile, require, review_basket)
+                                reconcile, require, review_basket, sector_status, verify_execution)
 from algo.snapshot import snapshot
 from run_paper import HOLIDAYS_2026, expected_session, load_registrations, market_now
 
@@ -105,6 +105,15 @@ def account(root, reg, history, as_of, sectors, quotes, stop):
     cfg = Config(capital=1_000_000., max_positions=10, start=start)
     positions, trades = table(folder / "positions.csv"), table(folder / "trades.csv")
     pf, basis, fees, fills, issues = account_state(equity, trades, positions, cfg)
+    risk = sector_status(positions, sectors, pf.equity)
+    if risk["status"] != "PASS":
+        issues.append("sector compliance failed on cost, marked value or missing classification")
+    prices = {}
+    for frame in (positions, trades):
+        for row in frame.itertuples():
+            prices.setdefault(pd.Timestamp(row.entry_date), {})["BUY", row.symbol] = row.entry_price
+            if hasattr(row, "exit_date"):
+                prices.setdefault(pd.Timestamp(row.exit_date), {})["SELL", row.symbol] = row.exit_price
     if last != target:
         issues.append(f"stale record through {last.date()}, expected {target.date()}")
     sessions = pd.bdate_range(start, last).difference(pd.DatetimeIndex(HOLIDAYS_2026))
@@ -113,6 +122,10 @@ def account(root, reg, history, as_of, sectors, quotes, stop):
         issues.append("calendar coverage unverified")
     freeze = stop or bool(issues)
     evidence, count = [], 0
+    forward = "PENDING" if last <= pd.Timestamp("2026-12-22") else "MISSING"
+    adjusted = (root / "reports/paper/opening_adjustment.json").exists()
+    if adjusted:
+        issues.append("22 Dec opening replay corrected, no forward credit")
     latest = folder / "next_orders.csv"
     orders = orders_for(pd.read_csv(latest), last)
     for i, day in enumerate(equity.index):
@@ -132,8 +145,26 @@ def account(root, reg, history, as_of, sectors, quotes, stop):
                 record.update(comparison)
                 if comparison["unexpected"] or comparison["unfilled"] or comparison["quantity_drift"]:
                     issues.append(f"{day.date()} fill differences")
-                if calendar_ok and status == "TIMELY" and comparison["exact_nonempty"]:
-                    count += 1
+                following = equity.index[i + 1]
+                if not calendar_ok or status != "TIMELY":
+                    outcome = "INELIGIBLE"
+                elif not planned and not fills.get(following):
+                    outcome = "NO_TRADES"
+                elif not comparison["exact_nonempty"]:
+                    outcome = "FILL_MISMATCH"
+                else:
+                    outcome = verify_execution(folder / "execution" / f"{following.date()}.json",
+                              day, following, revisions[0][0], path, fills[following],
+                              prices.get(following, {}), quotes, cfg, following == last)
+                    # Keep the original exact-match diagnostic for legacy reports only.
+                    if outcome == "PASS" or (not adjusted and day < pd.Timestamp("2026-12-22")):
+                        count += 1
+                record["execution"] = outcome
+                if following == last and day >= pd.Timestamp("2026-12-22"):
+                    forward = outcome
+                    if forward not in ("PASS", "NO_TRADES"):
+                        issues.append(f"next-session execution {forward}")
+                        freeze = True
         evidence.append(record)
     for row in positions.itertuples(index=False):
         q = quotes.get(row.symbol)
@@ -148,6 +179,7 @@ def account(root, reg, history, as_of, sectors, quotes, stop):
     return dict(strategy=name, role="shadow" if reg.get("shadow_of") else "primary",
                 through=str(last.date()), equity=pf.equity, cash=pf.cash, fees=fees,
                 positions=pf.positions, issues=issues, publications=evidence,
+                sector_check=risk, publication=evidence[-1]["status"], execution=forward,
                 verified_rebalances=count, gate8=vars(gate), basket=preview)
 
 
@@ -186,12 +218,18 @@ def build(root, as_of, *, refresh=False, stop=False):
     sectors = {row.Symbol: str(row.Industry).strip() for row in members.itertuples()
                if pd.notna(row.Industry) and str(row.Industry).strip().lower() not in ("", "nan", "unknown")}
     paths, active = [Path("paper/members.csv")], set()
+    if (reports / "paper/opening_adjustment.json").exists():
+        paths.append(Path("paper/opening_adjustment.json"))
     for reg, strategy in regs:
         require(strategy.params() == reg["params"] and reg["universe"] == "nifty500"
                 and bool(reg.get("shadow_of")) == (strategy.name != "rsi2"), "registration mismatch")
         rel = Path("paper") if not reg.get("shadow_of") else Path("paper/shadow") / strategy.name
         paths.extend(rel / f for f in ("equity.csv", "positions.csv", "trades.csv", "next_orders.csv"))
         paths.extend(p.relative_to(reports) for p in (reports / rel / "orders").glob("*.csv"))
+        paths.extend(p.relative_to(reports) for p in (reports / rel / "execution").glob("*.json"))
+        trades = table(reports / rel / "trades.csv")
+        if len(trades):
+            active.update(trades.loc[trades.exit_date.eq(str(expected_session(as_of).date())), "symbol"])
         for f in ("positions.csv", "next_orders.csv"):
             active.update(table(reports / rel / f).get("symbol", []))
     require(len(active) <= 60 and active <= set(members.Symbol), "unknown or excessive active universe")
@@ -220,6 +258,13 @@ def summary(result):
     for a in result["accounts"]:
         lines.append(f"| {a['strategy']} | {a['through']} | {len(a['positions'])} | {a['cash']:.2f} | "
                      f"{a['fees']:.2f} | {a['verified_rebalances']} | {a['gate8']['status']} |")
+    lines += ["", "| Account | Financials at cost | Financials marked | All sectors | Publication | Last execution |",
+              "|---|---:|---:|---|---|---|"]
+    for a in result["accounts"]:
+        r = a["sector_check"]
+        lines.append(f"| {a['strategy']} | {r['cost'].get('Financial Services', 0):.3%} | "
+                     f"{r['marked'].get('Financial Services', 0):.3%} | {r['status']} | "
+                     f"{a['publication']} | {a['execution']} |")
     for a in result["accounts"]:
         issues = a["issues"] + a["basket"]["issues"]
         lines.extend(["", f"**{a['strategy']}** • {a['basket']['held_for_review']} of "
@@ -249,6 +294,12 @@ def main():
     print(md)
     if any(a["through"] != result["expected_session"] for a in result["accounts"]):
         raise SystemExit("Stale paper session. Review retained. No promotion.")
+    if args.refresh and (result["market_checks"]["unavailable"] or
+                         any("mark differs" in issue for a in result["accounts"] for issue in a["issues"])):
+        raise SystemExit("Missing or inconsistent market data. Review retained.")
+    if any(a["sector_check"]["status"] != "PASS" or a["publication"] != "TIMELY"
+           or a["execution"] not in {"PENDING", "PASS", "NO_TRADES"} for a in result["accounts"]):
+        raise SystemExit("Paper control exception. Review retained. No promotion.")
 
 
 if __name__ == "__main__":

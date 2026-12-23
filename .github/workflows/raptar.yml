@@ -13,14 +13,9 @@ on:
     types: [completed]
   pull_request:
     paths:
-      - "trading-bot/run_platform.py"
-      - "trading-bot/algo/paper_control.py"
-      - "trading-bot/algo/acceptance.py"
-      - "trading-bot/algo/risk_gate.py"
-      - ".github/workflows/raptar.yml"
-  push:
-    branches: [main]
-    paths:
+      - "trading-bot/paper_forward.py"
+      - "trading-bot/algo/engine.py"
+      - ".github/workflows/paper.yml"
       - "trading-bot/run_platform.py"
       - "trading-bot/algo/paper_control.py"
       - "trading-bot/algo/acceptance.py"
@@ -48,6 +43,22 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m pip install -r trading-bot/requirements.txt
+      - name: Preview the pinned opening adjustment on a disposable checkout
+        if: github.event_name == 'pull_request'
+        working-directory: trading-bot
+        run: |
+          echo "PR preview only. Source reports $(git -C ../evidence rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+          python - <<'PY'
+          from paper_forward import rebase, compare
+          from pathlib import Path
+          paper = Path("../evidence/reports/paper")
+          if rebase(paper):
+              compare(paper)
+          PY
+          git -C ../evidence add reports/paper
+          if ! git -C ../evidence diff --cached --quiet; then
+            git -C ../evidence -c user.name=Preview -c user.email=preview@example.invalid commit -m "Local adjustment preview only"
+          fi
       - name: Reconcile paper and research evidence
         working-directory: trading-bot
         env:

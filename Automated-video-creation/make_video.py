@@ -135,7 +135,6 @@ DEFAULT_CATEGORIES = [
     "Children's Whimsical Fables & Adventures",
     "Adult Psychological Thrillers & Sci-Fi",
     "Ancient Myths, Legends & Epic Lore",
-    "Photorealistic AI Influencer & Fitness Routines",
 ]
 CATEGORIES = [c.strip() for c in os.environ.get("CATEGORIES", "").split(",") if c.strip()] or DEFAULT_CATEGORIES
 
@@ -422,6 +421,13 @@ def _groq_json(prompt: str, rounds: int, valid):
     return None
 
 
+QUALITY_RULES = """Quality bar (a viewer decides in 2 seconds):
+- The first sentence is under 12 words and drops the viewer into a specific person, problem or impossible moment. No greetings, no "did you know", no scene-setting.
+- Every following sentence adds new information or raises the stakes; cut anything that does not.
+- Pay off exactly what the opening promised, with one concrete detail worth sharing.
+- The title matches the story. Never claim something real happened if it is fiction, and give no health, medical or money advice."""
+
+
 def llm_json(prompt: str, rounds: int, valid):
     """Try Gemini first, then Groq. Returns a dict or None."""
     return _gemini_json(prompt, rounds, valid) or _groq_json(prompt, rounds, valid)
@@ -509,6 +515,15 @@ def _get_profile(category_or_style: str, lang: str = "en") -> dict:
     }
 
 
+def _winners_hint(state: dict) -> str:
+    """Show the writer which of our own videos people actually watched."""
+    seen = [v for v in state.get("videos", []) if (v.get("mature_views") or v.get("views") or 0) > 0 and v.get("title")]
+    best = sorted(seen, key=lambda v: -(v.get("mature_views") or v.get("views")))[:3]
+    if len(seen) < 6:
+        return ""
+    return "\nOur best performers so far (learn why they worked, do not copy them): " + "; ".join(v["title"] for v in best)
+
+
 def generate_short(topic, history, state, lang: str = "en") -> dict:
     total = pick_seconds("VIDEO_SECONDS", "40-60")
     lang_meta = LANGUAGES.get(lang, LANGUAGES["en"])
@@ -587,6 +602,7 @@ Rules:
 - Put a localized debate/opinion question in "engagement_cta" to spark comments, saves, and shares.
 - No text, watermarks, or letters requested inside image_prompt."""
 
+    prompt += "\n" + QUALITY_RULES + _winners_hint(state)
     data = llm_json(prompt, rounds=2, valid=_valid_scenes)
     if not data:
         if RaptarAgent:
@@ -687,6 +703,7 @@ Rules:
 - Include an optional "engagement_cta" field with a short debate/opinion question in {lang_meta['name']} to drive comments & saves.
 - Keep image_prompt strictly free of any text, words, letters, logos, or watermarks."""
 
+    prompt += "\n" + QUALITY_RULES + _winners_hint(state)
     data = llm_json(prompt, rounds=2, valid=lambda d: _valid_scenes(d, 5))
     if not data:
         if RaptarAgent:
@@ -942,7 +959,7 @@ def make_voice(text: str, path: Path, voice_profile: dict = None) -> float:
         return media_duration(path)
     voice = (voice_profile or {}).get("voice") if isinstance(voice_profile, dict) else None
     rate = (voice_profile or {}).get("rate") if isinstance(voice_profile, dict) else None
-    for attempt in range(3):
+    for attempt in range(5):
         try:
             asyncio.run(_tts(text, path, voice=voice, rate=rate))
             if path.exists() and path.stat().st_size > 200:
@@ -951,10 +968,10 @@ def make_voice(text: str, path: Path, voice_profile: dict = None) -> float:
             print(f"TTS attempt {attempt + 1} failed ({voice}): {e}")
             # Fallback to default English voice if localized voice transient failure occurs
             same_language = bool(voice) and voice.split("-")[0] == TTS_VOICE.split("-")[0]
-            if attempt == 1 and same_language and voice != TTS_VOICE:
+            if attempt == 2 and same_language and voice != TTS_VOICE:
                 print(f"  Falling back to {TTS_VOICE} after retry...")
                 voice = TTS_VOICE
-            time.sleep(2)
+            time.sleep(3 * (attempt + 1))  # the free voice service throttles in bursts
     sys.exit("Voice generation failed (edge-tts).")
 
 
@@ -2077,7 +2094,7 @@ def _render_language_variant(
     meta = {
         "format": fmt, "language": lang, "topic": script["topic"], "title": script["title"],
         "description": desc, "hashtags": (seo_pkg.get("instagram_seo") or {}).get("hashtags") or script["hashtags"],
-        "category": script.get("category"), "style": script.get("style"),
+        "category": script.get("category") or (idea or {}).get("category"), "style": script.get("style"),
         "hook_type": script.get("hook_type") or "contradiction",
         "series_name": seo_pkg.get("series_name"),
         "duration_sec": actual_dur,
@@ -2226,7 +2243,7 @@ def main() -> None:
     meta = {
         "format": fmt, "language": primary_lang, "topic": script["topic"], "title": script["title"],
         "description": desc, "hashtags": (seo_pkg.get("instagram_seo") or {}).get("hashtags") or script["hashtags"],
-        "category": script.get("category"), "style": script.get("style"),
+        "category": script.get("category") or (idea or {}).get("category"), "style": script.get("style"),
         "hook_type": script.get("hook_type") or "contradiction",
         "series_name": seo_pkg.get("series_name"),
         "duration_sec": actual_dur,

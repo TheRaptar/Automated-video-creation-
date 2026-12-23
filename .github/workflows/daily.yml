@@ -192,9 +192,11 @@ jobs:
 
       # 8. Upload to YouTube
       - name: Upload to YouTube
+        id: youtube
         if: steps.generate.outcome == 'success'
         continue-on-error: true
         env:
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
@@ -206,11 +208,13 @@ jobs:
 
       # 9. Publish Animated Reels, Shorts, and Stories to Instagram
       - name: Post to Instagram
+        id: instagram
         if: steps.generate.outcome == 'success' && env.EFFECTIVE_FORMAT != 'long'
         continue-on-error: true
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_TOKEN_PASSPHRASE: ${{ secrets.IG_TOKEN_PASSPHRASE }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
           DUB_PUBLISH: ${{ vars.DUB_PUBLISH }}
 
           CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
@@ -237,3 +241,13 @@ jobs:
           else
             echo "No history or state changes to commit."
           fi
+
+      - name: Fail the run if publishing failed
+        if: always() && steps.generate.outcome == 'success'
+        env:
+          YOUTUBE: ${{ steps.youtube.outcome }}
+          INSTAGRAM: ${{ steps.instagram.outcome }}
+        run: |
+          [ "$YOUTUBE" = failure ] && echo "::error title=YouTube::Upload failed, see the Upload to YouTube step"
+          [ "$INSTAGRAM" = failure ] && echo "::error title=Instagram::Publishing failed, see the Post to Instagram step"
+          [ "$YOUTUBE" != failure ] && [ "$INSTAGRAM" != failure ]

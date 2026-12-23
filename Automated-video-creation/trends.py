@@ -169,13 +169,12 @@ Transform real-world scientific phenomena, mysteries, cultural queries, and tren
 4. Children (style: fable — whimsical fables, magical adventures, positive lessons)
 5. Horror (style: horror — supernatural creepypastas, eerie urban legends, psychological dread)
 6. Adults (style: thriller|scifi — psychological thrillers, dark sci-fi speculative fiction)
-7. AI Influencer & Fitness Lifestyle (style: fitness_glamour — photorealistic AI influencer Leila daily morning gym routine)
 
 Return ONLY JSON:
 {{"ideas": [{{"topic": "creative story topic", "angle": "the narrative twist, wonder, or comedy beat",
   "why_trending": "which signal(s) inspired it", "format": "short|long|story|animated",
-  "style": "animated_myth|animated_comedy|animated_anime|horror|fable|thriller|scifi|legend|mystery|fitness_glamour",
-  "target_audience": "children|adults|horror|all_ages|fitness_lifestyle", "score": 1-10}}],
+  "style": "animated_myth|animated_comedy|animated_anime|horror|fable|thriller|scifi|legend|mystery",
+  "target_audience": "children|adults|horror|all_ages", "score": 1-10}}],
  "format_trends": ["animated hooks, pacing, or visual styles that generate viral retention"],
  "title_patterns": ["high-CTR curiosity title patterns seen in top animated and storytelling reels"]}}
 

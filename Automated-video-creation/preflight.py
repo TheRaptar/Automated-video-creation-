@@ -36,6 +36,17 @@ def youtube():
     return f"token ok; scopes=[{scopes}]; {channel}"
 
 
+def youtube_public():
+    """Channel totals through the API key, which works without extra OAuth scopes."""
+    state = json.loads(Path("state.json").read_text(encoding="utf-8"))
+    base, key = "https://www.googleapis.com/youtube/v3", os.environ["YT_API_KEY"]
+    video = requests.get(f"{base}/videos", params={"part": "snippet", "id": state["videos"][-1]["id"], "key": key}, timeout=30).json()
+    channel = video["items"][0]["snippet"]["channelId"]
+    c = requests.get(f"{base}/channels", params={"part": "snippet,statistics", "id": channel, "key": key}, timeout=30).json()["items"][0]
+    s = c["statistics"]
+    return f"{c['snippet']['title']}: subscribers={s.get('subscriberCount')} total_views={s.get('viewCount')} videos={s.get('videoCount')}"
+
+
 def instagram():
     import upload_instagram as ig
     import analytics_optimizer as an
@@ -86,5 +97,6 @@ if __name__ == "__main__":
         check("Render with dub", render)
     else:
         check("YouTube", youtube)
+        check("YouTube channel", youtube_public)
         check("Instagram", instagram)
         check("Cloudinary", cloudinary)

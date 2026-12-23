@@ -599,7 +599,6 @@ class RaptarAgent:
             "Horror Stories & Supernatural Thrillers",
             "Adult Psychological Thrillers & Noir Fiction",
             "Mind-Bending Sci-Fi & Speculative Tales",
-            "Photorealistic AI Influencer & Fitness Routines",
         ]
         active_categories = categories or story_default_niches
 
@@ -625,7 +624,6 @@ Audience Guidelines:
 - animated_anime: High-stakes anime motion tales with vivid skyscapes and emotional twists.
 - children (fable): Whimsical animated adventures and heartwarming bedtime fables.
 - horror: Eerie supernatural creepypastas and psychological dread without gore.
-- fitness_lifestyle: Aesthetic first-person morning workout routines featuring AI influencer Leila.
 - adults: Sophisticated psychological thrillers and mind-bending sci-fi mysteries.
 
 Avoid repeating or closely resembling: {avoid_topics}
@@ -651,7 +649,6 @@ Return ONLY JSON:
                 ("Sheru The Lion & Bheem's Midnight Chai Mission", "Sheru Bhai Meets Bheem: The Ultimate Adventure 🦁😂", "animated_comedy", "3D Cartoon Character Comedies & Adventures", "all_ages"),
                 ("The Sky Lantern Keeper's Secret", "The Boy Who Caught A Falling Star In Tokyo 🏮🌌", "animated_anime", "Anime Fantasy & Folklore Shorts", "adults"),
                 ("The Little Star Who Forgot How to Glow", "The Little Star Who Made Her Own Light ✨⭐", "fable", "Children's Whimsical Fables & Bedtime Tales", "children"),
-                ("Morning Workout Routine with Leila", "6 AM Gym Routine with Leila 🏃‍♀️⚡", "fitness_glamour", "Photorealistic AI Influencer & Fitness Routines", "fitness_lifestyle"),
                 ("The Trench That Knocked Back", "Something Tapped Back Seven Miles Underwater 🌊👁️", "horror", "Horror Stories & Supernatural Thrillers", "horror"),
                 ("The Signal from 12 Hours Ahead", "The Telescope Receiving Tomorrow's Broadcast 📡⏳", "scifi", "Mind-Bending Sci-Fi & Speculative Tales", "adults"),
             ]

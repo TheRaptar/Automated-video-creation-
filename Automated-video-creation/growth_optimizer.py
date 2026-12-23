@@ -127,17 +127,23 @@ def resolve_slot_language(
     if raw == "auto":
         slot = get_slot_info(utc_hour=utc_hour)
         chosen = slot["lang"]
+        # once languages have real results, half the slots go to the ones viewers respond to
+        learned = ((state or {}).get("weights") or {}).get("language") or {}
+        if learned and utc_hour is None and random.random() < 0.5:
+            chosen = select_bandit_choice([c for c in SUPPORTED_ROTATION_LANGS if c in valid_set], learned, 0.0)
+        elif float(learned.get(chosen, 1.0)) <= 0.5:
+            chosen = "en"
         if isinstance(state, dict):
             now_key = (
                 f"{datetime.now(timezone.utc).strftime('%Y-%m-%d')}-s{slot['slot']}"
                 if utc_hour is None
                 else f"explicit-h{int(utc_hour) % 24}"
             )
-            if utc_hour is None and state.get("last_lang_slot") == now_key:
+            if utc_hour is None and state.get("last_lang_slot") == now_key and chosen in SUPPORTED_ROTATION_LANGS:
                 idx = (SUPPORTED_ROTATION_LANGS.index(chosen) + int(state.get("lang_index", 0)) + 1) % len(SUPPORTED_ROTATION_LANGS)
                 chosen = SUPPORTED_ROTATION_LANGS[idx]
             state["last_lang_slot"] = now_key
-            state["lang_index"] = (SUPPORTED_ROTATION_LANGS.index(chosen) + 1) % len(SUPPORTED_ROTATION_LANGS)
+            state["lang_index"] = (SUPPORTED_ROTATION_LANGS.index(chosen) + 1 if chosen in SUPPORTED_ROTATION_LANGS else 0) % len(SUPPORTED_ROTATION_LANGS)
         return chosen if chosen in valid_set else "en"
     if "," in raw:
         pool = [c.strip() for c in raw.split(",") if c.strip() in valid_set] or ["en"]
@@ -210,9 +216,11 @@ def select_bandit_choice(
     if not options:
         return ""
     r = rng or random
+    w_map = weights or {}
+    # 0.5 is only given to groups with 6+ clearly poor results: stop repeating them
+    options = [o for o in options if float(w_map.get(o, 1.0)) > 0.5] or options
     if len(options) == 1:
         return options[0]
-    w_map = weights or {}
     if not w_map or r.random() < max(0.0, min(1.0, explore_rate)):
         return r.choice(options)
     w_vals = [max(0.2, float(w_map.get(opt, 1.0))) for opt in options]

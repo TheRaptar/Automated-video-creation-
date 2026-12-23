@@ -151,7 +151,7 @@ def _upload_one(video_path: Path, meta_path: Path, token: str, synthetic: bool, 
         return False
     if not r.ok:
         summary(f"### YouTube upload refused: {r.status_code}\n{r.text[:400]}")
-        return False
+        sys.exit(f"YouTube upload refused: {r.status_code}")
     session_url = r.headers["Location"]
 
     for attempt in range(3):

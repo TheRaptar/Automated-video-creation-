@@ -17,6 +17,7 @@ Dual-Platform YouTube & Instagram Closed-Loop Analytics & Engagement Booster.
 from __future__ import annotations
 
 import os
+from statistics import median
 from datetime import datetime, timezone
 from typing import Any, Callable, Dict, List, Optional
 
@@ -139,10 +140,10 @@ def sync_youtube_metrics(
         ids = ",".join(str(v["id"]) for v in vids[i:i + 50])
         params: Dict[str, str] = {"part": "statistics", "id": ids}
         headers: Dict[str, str] = {}
-        if token:
-            headers["Authorization"] = f"Bearer {token}"
-        else:
+        if key:
             params["key"] = key
+        else:
+            headers["Authorization"] = f"Bearer {token}"
         try:
             r = getter(f"{YT_API_BASE}/videos", params=params, headers=headers, timeout=20)
             if not getattr(r, "ok", False):
@@ -306,77 +307,60 @@ def sync_instagram_metrics(
 # ---------------------------------------------------------------------------
 def update_growth_weights(
     state: Dict[str, Any],
-    min_age_days: float = 1.0,
+    min_age_days: float = 3.0,
     min_samples: int = 4,
 ) -> Dict[str, Dict[str, float]]:
     """
-    Aggregates matured engagement scores from BOTH YouTube (`videos`) and Instagram
-    (`ig_videos`) to compute bounded weights (0.5..2.2) across:
-    category, style, source, hook_type, duration_bucket.
-    Preserves existing weights when fewer than `min_samples` scored videos exist.
+    Learns weights (0.5..2.2) per category, style, language, source, hook_type and duration.
+
+    Fairness rules:
+      - a video is scored once, on its numbers when first seen at `min_age_days` or older,
+        so old videos do not win just by having had longer to collect views;
+      - each platform is compared only with its own median, never YouTube against Instagram;
+      - a group needs 3 scored videos; 6+ well below median gets the 0.5 "stop repeating" weight.
     """
     now = datetime.now(timezone.utc)
     rows: List[tuple[Dict[str, Any], float]] = []
-
-    for v in (state.get("videos") or [])[-120:]:
-        if not isinstance(v, dict):
+    for key, metric in (("videos", "views"), ("ig_videos", "plays")):
+        scored = []
+        for rec in (state.get(key) or [])[-150:]:
+            if not isinstance(rec, dict):
+                continue
+            age = _age_days(rec.get("ts", ""), now=now)
+            if "mature_views" not in rec:
+                if age is None or age < min_age_days or metric not in rec:
+                    continue
+                views = int(rec.get(metric) or 0)
+                reactions = sum(int(rec.get(k) or 0) for k in ("likes", "comments", "shares", "saves"))
+                rec["mature_views"] = views
+                rec["mature_reaction_rate"] = round(min(1.0, reactions / views), 4) if views else 0.0
+            scored.append(rec)
+        if not scored:
             continue
-        age = _age_days(v.get("ts", ""), now=now)
-        if age is None or age < min_age_days:
-            continue
-        score = v.get("engagement_score")
-        if score is None and "views" in v:
-            score = compute_youtube_engagement_score(
-                int(v.get("views", 0) or 0),
-                int(v.get("likes", 0) or 0),
-                int(v.get("comments", 0) or 0),
-                age,
-            )
-            v["engagement_score"] = score
-        if score is not None and float(score) >= 0:
-            rows.append((v, float(score)))
-
-    for r in (state.get("ig_videos") or [])[-80:]:
-        if not isinstance(r, dict):
-            continue
-        age = _age_days(r.get("ts", ""), now=now)
-        if age is None or age < min_age_days:
-            continue
-        score = r.get("engagement_score")
-        if score is None and any(k in r for k in ("plays", "likes", "shares", "saves")):
-            score = compute_instagram_engagement_score(
-                int(r.get("plays", 0) or 0),
-                int(r.get("likes", 0) or 0),
-                int(r.get("comments", 0) or 0),
-                int(r.get("shares", 0) or 0),
-                int(r.get("saves", 0) or 0),
-                int(r.get("avg_watch_ms", 0) or 0),
-                age,
-            )
-            r["engagement_score"] = score
-        if score is not None and float(score) >= 0:
-            rows.append((r, float(score)))
+        middle = median(r["mature_views"] for r in scored) or 1
+        for rec in scored:
+            # views relative to the platform median, plus up to +1 for viewers who reacted
+            rows.append((rec, min(3.0, rec["mature_views"] / middle) + min(1.0, 10 * rec["mature_reaction_rate"])))
 
     if len(rows) < min_samples:
         return state.get("weights") or {}
 
     overall = (sum(s for _, s in rows) / len(rows)) or 1.0
-    existing = state.get("weights") if isinstance(state.get("weights"), dict) else {}
-    weights: Dict[str, Dict[str, float]] = {k: dict(v) for k, v in existing.items() if isinstance(v, dict)}
-
-    for dim in ("category", "style", "source", "hook_type", "duration_bucket"):
+    weights: Dict[str, Dict[str, float]] = {}
+    for dim in ("category", "style", "language", "source", "hook_type", "duration_bucket"):
         groups: Dict[str, List[float]] = {}
-        for rec, sc in rows:
-            val = rec.get(dim)
-            if val:
-                groups.setdefault(str(val), []).append(sc)
-        dim_weights = dict(weights.get(dim, {}))
-        for k, vals in groups.items():
-            if len(vals) >= 2:
-                rel = (sum(vals) / len(vals)) / overall
-                dim_weights[k] = round(min(2.2, max(0.5, rel)), 2)
-        if dim_weights:
-            weights[dim] = dim_weights
+        for rec, score in rows:
+            if rec.get(dim):
+                groups.setdefault(str(rec[dim]), []).append(score)
+        learned = {}
+        for name, values in groups.items():
+            if len(values) < 3:
+                continue
+            relative = (sum(values) / len(values)) / overall
+            floor = 0.5 if len(values) >= 6 and relative < 0.5 else 0.6
+            learned[name] = round(min(2.2, max(floor, relative)), 2)
+        if learned:
+            weights[dim] = learned
 
     state["weights"] = weights
     return weights

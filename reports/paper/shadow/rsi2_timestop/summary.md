@@ -1,5 +1,5 @@
-# rsi2_timestop corrected paper opening balance
+# rsi2_timestop paper statement for 2026-12-23
 
-22 December 2026 • 9 holdings • INR 987,052.10 equity • INR 109,029.48 cash.
+INR 997,463.42 equity, INR 111,998.71 cash, 9 holdings, 2 estimates for the next session.
 
-Excluded PNBHOUSING from the late replay under the sector limit. No sale, performance credit or change to published orders. See opening_adjustment.json.
+Frozen prior decisions, simulated open with 5 bps slippage and delivery charges. No tax deduction or live orders. Check the integrated review for execution status.

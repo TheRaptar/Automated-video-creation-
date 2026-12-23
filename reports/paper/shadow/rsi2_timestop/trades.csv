@@ -1,1 +1,2 @@
-
+symbol,entry_date,exit_date,shares,entry_price,exit_price,gross_pnl,costs,net_pnl,return,days_held,reason
+CEATLTD,2026-12-22,2026-12-23,28,3481.74,3400.299,-2280.3479999999945,229.64104485479203,-2509.9890448547867,-0.025746456050041343,1,signal

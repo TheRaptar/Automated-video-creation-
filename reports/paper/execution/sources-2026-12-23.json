@@ -1,0 +1,36 @@
+{
+  "files": {
+    "2026-12-22": {
+      "index": {
+        "url": "https://nsearchives.nseindia.com/content/indices/ind_close_all_22122026.csv",
+        "sha256": "53878c7b0f82a1ae5850bce47b30fcdb41ef381955dd59457c9536e5358899bf"
+      },
+      "equity": {
+        "url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20261222_F_0000.csv.zip",
+        "sha256": "2404cb8ba73cccc1ba7258f96da76a6465035739f9a7614c8d3b891241ad251e"
+      },
+      "prices": {
+        "NIFTY 50": 25465.2,
+        "NIFTY 500": 23789.2
+      }
+    },
+    "2026-12-23": {
+      "index": {
+        "url": "https://nsearchives.nseindia.com/content/indices/ind_close_all_23122026.csv",
+        "sha256": "1ce8818240e941f4cf9de536b2e6b5f539e502871c533a5f112c588186f52720"
+      },
+      "equity": {
+        "url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20261223_F_0000.csv.zip",
+        "sha256": "87143fed8d1f0cfdc44fe97ddb7cc4d231dd5696ee14af0c7dbf75589e0a197f"
+      },
+      "prices": {
+        "NIFTY 50": 25526.0,
+        "NIFTY 500": 23878.25
+      }
+    }
+  },
+  "restored": {
+    "2026-12-22": [],
+    "2026-12-23": []
+  }
+}

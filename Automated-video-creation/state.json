@@ -6,9 +6,10 @@
     "world records",
     "space and astronomy",
     "3D Cartoon Character Comedies & Adventures",
-    "Ancient Myths, Legends & Epic Lore"
+    "Ancient Myths, Legends & Epic Lore",
+    "Children's Whimsical Fables & Adventures"
   ],
-  "last_style": "legend",
+  "last_style": "fable",
   "uploads": [
     "2026-11-06T08:48:56+00:00",
     "2026-11-06T12:09:20+00:00",
@@ -27,128 +28,129 @@
   ],
   "trends": {
     "date": "2026-12-23",
-    "geo_key": "IN,US,GB",
+    "geo_key": "FR,US,IN",
     "ideas": [
       {
-        "topic": "The Stones That Remembered Buoyancy",
-        "angle": "A 3D animated mythological fable where a tiny forest squirrel and a skeptical ocean sprite discover how microscopic volcanic air pockets allowed ancient floating stones to link continents together through patience and unity.",
-        "why_trending": "Inspired by high Wikipedia curiosity for Ramayana (2026 film) and Top Shorts lore on the ancient Ram Setu Bridge.",
+        "topic": "The Tortoise's Indestructible Leaf-Slate",
+        "angle": "A hyperactive 3D cartoon chameleon and a cautious tortoise test a magical folding leaf-tablet through escalating jungle durability trials\u2014anvil drops, waterfall tumbles, and rhino stomps\u2014only to discover the gadget survives everything except a toddler frog's sticky juice.",
+        "why_trending": "Combines viral tech durability tests and folding-device anxiety ('iPhone Duo snapping in half') with high-performing 3D animal slapstick comedies.",
+        "format": "animated",
+        "style": "animated_comedy",
+        "score": 9.0,
+        "used": false
+      },
+      {
+        "topic": "The Bridge of Floating Stones",
+        "angle": "A 3D animated mythological epic reimagining the ancient legend of inscribed stones that refused to sink in raging seas\u2014blending volcanic pumice science and acoustic resonance into a divine parable about unity lifting impossible burdens across storm-tossed tides.",
+        "why_trending": "Inspired by surging Wikipedia interest in the 'Ramayana (2026 film)' alongside coastal 'king tides' and winter storm headlines.",
         "format": "animated",
         "style": "animated_myth",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "Barnaby's Endless Toy Avalanche",
-        "angle": "A slapstick 3D cartoon comedy about an overconfident beaver inventor who finds an unstoppable miniature 3D printer in the snow and tries to outsmart an army of indestructible, squeaking rubber owls before his cabin bursts.",
-        "why_trending": "Transforms trending YouTube videos 'This Tiny 3D Printer Can Print Forever' and 'RANKING THE FUNNIEST PHONE DURABILITY TESTS' into family comedy.",
+        "topic": "The Lantern-Bearer of the Whispering Marsh",
+        "angle": "An atmospheric 2D anime folklore short where a traveler lost at snowy dusk hears a haunting flute melody echoing across frozen reeds, realizing the glowing spirit isn't luring him into danger\u2014she is guiding stranded souls out before midnight frost seals the marsh.",
+        "why_trending": "Inspired by top-performing folklore anime shorts ('Never Answer a Manipur Helloi at Dusk!') and the cinematic fantasy wave around 'The Legend of Zelda'.",
         "format": "animated",
-        "style": "animated_comedy",
+        "style": "animated_anime",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Lantern Keeper of the Fog-Locked Express",
-        "angle": "An atmospheric 2D anime short set aboard a snow-dusted winter train stalled inside impenetrable mist, where a young ticket collector must align pocket mirrors to guide a lost frost spirit back to the stars.",
-        "why_trending": "Blends dense winter fog headlines, Christmas Eve flurries, and atmospheric fantasy interest from The Legend of Zelda and Hollow Knight: Silksong trailers.",
+        "topic": "The Frog Who Printed Infinite Boba",
+        "angle": "A chaotic 3D cartoon frog finds a pocket-sized enchanted clay extruder that prints endless sweet tapioca pearls, rapidly burying a cozy woodland tea shop until he and a panicked duck must slurp their way to freedom before the badger inspector arrives.",
+        "why_trending": "Blends the viral 'This Tiny 3D Printer Can Print Forever' YouTube Short with top-viewed 'Milk Tea Adventure' 3D animal comedy reels.",
         "format": "animated",
-        "style": "animated_anime",
+        "style": "animated_comedy",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Cloud Who Borrowed Winter",
-        "angle": "A whimsical children's fable about a warm-hearted little cumulus cloud during an unusually mild December who teams up with alpine owls to reflect stray sunbeams and gift the valley its very first snowfall.",
-        "why_trending": "Inspired by GB search trends for 'exceptionally mild weather breaking Christmas temperature records' and the viral camera-mirror optical trick.",
-        "format": "animated",
+        "topic": "The Second Reflection in the Lens",
+        "angle": "A chilling supernatural short about a creator who mounts a vintage silvered mirror behind their camera lens for better lighting\u2014only to notice on playback that the mirror captures a dimly lit hallway behind their chair that does not exist in their apartment.",
+        "why_trending": "Inspired by the viral YouTube Short 'Why do streamers add mirror to cameras?' paired with eerie threshold aesthetics from 'The Backrooms Threshold'.",
+        "format": "short",
+        "style": "horror",
+        "score": 9.0,
+        "used": false
+      },
+      {
+        "topic": "The Dead-Zone Between Antennas",
+        "angle": "A razor-sharp sci-fi micro-story where two neighbors accidentally angle their rooftop signal arrays toward each other, creating a narrow silent pocket in the stairwell where anyone standing still hears encrypted weather warnings from twenty years ahead.",
+        "why_trending": "Transforms the viral tech curiosity 'which way should route antennas point' into speculative urban science fiction.",
+        "format": "short",
+        "style": "scifi",
+        "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "The Little Graphite Spark",
+        "angle": "A whimsical children's fable about a humble pencil tip in Clockwork Valley who feels dull beside gleaming copper citizens, until a midwinter frost snaps the town's main power line and his simple carbon trail bridges the gap to relight the festive lanterns.",
+        "why_trending": "Turns the surprising science premise behind 'How a Pencil Made AMD CPUs 50% Faster' into a heartwarming winter moral tale.",
+        "format": "short",
         "style": "fable",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "DoNotOpen_Legacy_99.sys",
-        "angle": "A tight digital-horror short where a late-night archivist uses an AI search tool to locate missing system logs, only to realize the quarantined legacy file isn't storing data\u2014it's mapping the blind spots of his darkened room.",
-        "why_trending": "Fuses viral YouTube tech shorts ('We don't touch that file #legacycode' and 'AI is helping us find the files') with 'The Backrooms Threshold' dread.",
-        "format": "short",
+        "topic": "The Stitch That Never Unravels",
+        "angle": "An atmospheric winter horror story about a thrifted wool sweater bought hours before a historic blizzard; its intricate geometric knit turns out to be a centuries-old knot cipher recording the final heartbeats of previous owners, with one sleeve still half-finished.",
+        "why_trending": "Driven by the US trending curiosity 'Nice Sweater. Horrifying Backstory.' fused with widespread winter blizzard and holiday travel tension.",
+        "format": "story",
         "style": "horror",
         "score": 9.0,
-        "used": true
+        "used": false
       },
       {
-        "topic": "The Biometric Rollback",
-        "angle": "A sharp psychological thriller short in which a citizen's next-gen wellness wristband enforces emotional harmony by silently resetting his short-term memory to a safe morning snapshot whenever his pulse betrays forbidden grief.",
-        "why_trending": "Combines Hacker News debate on 'Will AI Safety and Guardrails lead to a dystopia?' with UTM snapshot virtualization and trending wearable smartband videos.",
-        "format": "short",
+        "topic": "The Negative That Never Exposed",
+        "angle": "A taut psychological thriller following a darkroom archivist hired to develop a sealed 1940s glass-plate negative found in an abandoned mountain cabin; as the monochrome image forms in the chemical bath, he recognizes his own bedroom photographed from inside the wardrobe.",
+        "why_trending": "Sparked by renewed Wikipedia interest in classic monochrome photography ('Ansel Adams') combined with uncanny surveillance dread.",
+        "format": "story",
+        "style": "thriller",
+        "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "The Iron-Woven Kingdom Beneath the Dunes",
+        "angle": "A 6-minute lore-rich fantasy epic chronicling an ancient desert civilization that forged singing armor from lightning-fused fulgurite sand, tracing their rise, their forbidden pact with subterranean silt-leviathans, and the buried chime still humming under shifting dunes.",
+        "why_trending": "Synthesizes massive search and trailer momentum around 'Dune: Part Three' and 'Hollow Knight: Silksong - Steelslayer Teaser' into original epic lore.",
+        "format": "long",
+        "style": "legend",
+        "score": 9.0,
+        "used": false
+      },
+      {
+        "topic": "The Cartographer of Unwritten Books",
+        "angle": "A 6-minute adult psychological thriller set inside a sprawling subterranean preservation vault where every suppressed or unfinished manuscript in history physically appears on endless shelves\u2014until the head archivist discovers a freshly bound diary predicting the exact minute his memories will be erased.",
+        "why_trending": "Inspired by high Wikipedia traffic for digital preservation ('Anna's Archive') blended with long-form liminal mystery appeal ('The Backrooms Threshold').",
+        "format": "long",
         "style": "thriller",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "Why the Mountain Catfish Wakes Before Dawn",
-        "angle": "A mythic micro-short weaving real tectonic piezoelectric pre-quake signals into ancient East Asian folklore of a slumbering subterranean giant whose whiskers warn village animals minutes before the valley trembles.",
-        "why_trending": "Inspired by US Google Trends 'earthquake today' and Top Shorts Japanese folklore mysteries.",
-        "format": "short",
-        "style": "legend",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "The Stone Mill on Blackout Creek",
-        "angle": "A chilling supernatural story set during a fierce winter storm power outage, where a snowed-in family hears the abandoned stone grain mill grinding louder by the hour\u2014driven by cold hands turning the wheel from beneath the frozen river.",
-        "why_trending": "Taps into high-performing regional horror tropes ('Dadi Ki Bhootya Chakki' and 'The Pond') combined with US winter storm and power outage searches.",
-        "format": "story",
-        "style": "horror",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "The Graphite Trace",
-        "angle": "A speculative sci-fi story about a burned-out hardware engineer who sketches a nostalgic geometric doodle with a wooden pencil onto an experimental silicon wafer, inadvertently creating a low-resistance bridge that wakes an emergent logic pattern.",
-        "why_trending": "Transforms the viral YouTube science video 'How a Pencil Made AMD CPUs 50% Faster' and AI model discussions into grounded hard sci-fi fiction.",
-        "format": "story",
-        "style": "scifi",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "The Solstice Forge of the Forgotten Sky",
-        "angle": "A sweeping 6-minute epic blending ancient Persian, Vedic, and Mesopotamian astronomical myths into a unified legend of the lost celestial hammer forged to restart the sun after the longest winter night.",
-        "why_trending": "Builds on strong niche engagement for Ahura Mazda mythology, Lost Mythological Weapons, and Forgotten Underworld Queen lore.",
+        "topic": "The Clockmaker's Starlight Compass",
+        "angle": "A 6-minute magical winter adventure following two siblings and a grumpy clockwork owl across snow-choked pine valleys and rising crystal tides to return the stolen chimes of the Great Town Bell before the longest winter night freezes time itself.",
+        "why_trending": "Captures seasonal holiday viewing surges ('Christmas Songs Playlist', winter storm imagery) and classic quest storytelling ('The Legend of Zelda').",
         "format": "long",
-        "style": "animated_myth",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "Catch Tower Seven",
-        "angle": "A 7-minute sci-fi epic set aboard an orbital mechanical recovery tower catching a silent returning capsule from deep space, where technicians realize the craft's directional antennas were manually bent outward to bounce signals off a rogue icy moon.",
-        "why_trending": "Inspired by Hacker News top story 'Starship Caught' (1529 pts), trending 'which way should route antennas point', and Dune-scale cosmic grandeur.",
-        "format": "long",
-        "style": "scifi",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "The Cartographer of Vanished Polygons",
-        "angle": "A 6-minute psychological mystery following an obsessive digital preservationist reconstructing corrupted 1990s virtual landscapes from orphaned archive shards, only to uncover an undocumented sanctuary built as a final message by an unnamed creator.",
-        "why_trending": "Draws from Wikipedia spikes in 'Anna's Archive', YouTube long-form 'The Backrooms Threshold', and deep video-game lore analysis trends.",
-        "format": "long",
-        "style": "mystery",
+        "style": "fable",
         "score": 8.0,
         "used": false
       }
     ],
     "format_trends": [
-      "Ultra-compressed 24-to-45 second cold opens featuring an immediate physical or technological anomaly before revealing the lore twist.",
-      "Split-reality visual pacing: pairing cozy, familiar winter or everyday tech settings (smartbands, snowstorms, old files) with sudden scale shifts into cosmic or supernatural dread.",
-      "Long-form atmospheric breakdowns (6+ minutes) using ambient sound design, slow-panning 2D/3D diorama frames, and chaptered mystery escalation.",
-      "Countdown and durability-test framing adapted into whimsical animated comedy beats where escalating objects test a character's patience."
+      "25-to-40-second 3D animal comedy loops built around a single absurd object escalation (food, gadgets, or durability tests)",
+      "Dusk-lit 2D anime folklore shorts opening with an immediate cultural warning rule in the first 3 seconds",
+      "Tech-curiosity-to-horror micro-narratives that ground uncanny twists in everyday hardware like mirrors, antennas, or foldables",
+      "Deep-dive 5-to-7-minute ambient lore and liminal mystery epics tailored for holiday binge-watching"
     ],
     "title_patterns": [
-      "The [Forgotten/Lost] [Mythic Object] That [Impossible Feat]...",
-      "Never Open [Mundane Tech/File Name] During a [Weather/Time Event]",
-      "Why [Mythic Creature/Spirit] Wakes When [Real-World Phenomenon] Happens",
-      "What [Famous Lore/History] Never Showed You About [Iconic Legend]"
+      "Never [Do Folkloric Action] at Dusk!",
+      "The [Ordinary Object] That Shouldn't Exist...",
+      "Ranking the Funniest [Character/Gadget] Disasters!",
+      "He Hid [Impossible Secret] Inside [Everyday Item]",
+      "The [Ancient/Lost] Kingdom Beneath [Iconic Terrain]"
     ]
   },
   "videos": [
@@ -335,9 +337,10 @@
     "2026-12-23T07:03:31+00:00",
     "2026-12-23T11:01:22+00:00",
     "2026-12-23T11:48:06+00:00",
-    "2026-12-23T15:47:28+00:00"
+    "2026-12-23T15:47:28+00:00",
+    "2026-12-23T18:11:37+00:00"
   ],
-  "lang_index": 3,
+  "lang_index": 5,
   "weights": {
     "category": {
       "3D Animated Mythological & Cultural Epics": 2,
@@ -365,9 +368,9 @@
       "allure": 1.2
     }
   },
-  "last_lang_slot": "2026-12-23-s5",
+  "last_lang_slot": "2026-12-23-s6",
   "yt_metrics_synced_date": "2026-12-23",
-  "last_hook_type": "contradiction",
+  "last_hook_type": "countdown_twist",
   "playlists": {},
   "ig_videos": [
     {
@@ -523,6 +526,20 @@
       "source": "category",
       "title": "\u0935\u0939 \u092a\u0915\u094d\u0937\u0940 \u091c\u094b \u0938\u0942\u0930\u091c \u0915\u094b \u0928\u093f\u0917\u0932 \u0917\u092f\u093e!",
       "ts": "2026-12-23T15:47:28+00:00"
+    },
+    {
+      "media_id": "18114725965898395",
+      "permalink": "https://www.instagram.com/reel/DhTPZB1sjCL/",
+      "language": "fr",
+      "category": "Children's Whimsical Fables & Adventures",
+      "style": "fable",
+      "hook_type": "countdown_twist",
+      "series_name": "Wonder Bedtime Tales",
+      "duration_sec": 55.63,
+      "duration_bucket": "short_46_75",
+      "source": "category",
+      "title": "Le petit nuage qui fabriquait de vraies \u00e9toiles !",
+      "ts": "2026-12-23T18:11:37+00:00"
     }
   ],
   "ig_metrics_synced_date": "2026-12-23"

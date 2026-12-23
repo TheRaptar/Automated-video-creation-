@@ -1,0 +1,78 @@
+name: Preflight (publishes nothing)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["preflight/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: Automated-video-creation
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Check accounts
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_TOKEN_PASSPHRASE: ${{ secrets.IG_TOKEN_PASSPHRASE }}
+          DUB_PUBLISH: ${{ vars.DUB_PUBLISH }}
+
+          CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
+          CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
+          CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
+
+          MAX_IG_POSTS_PER_DAY: "10"
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python preflight.py accounts
+      - name: Install FFmpeg and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            ffmpeg \
+            fonts-dejavu-core \
+            fonts-liberation \
+            fonts-noto-core \
+            fonts-noto-cjk
+          ffmpeg -version
+      - name: Render a real video with live services
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          # Optional free Hugging Face read token (zero billing) for dedicated ZeroGPU daily quota
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+
+          # Optional YouTube API key for trend research/performance feedback
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+
+          # Enable trend research & free AI animated pipelines (Wan 2.2 I2V -> LTX-Video -> Ken Burns)
+          TRENDS: "1"
+          ANIMATED_MODE: "auto"
+          FREE_VIDEO_PROVIDER: "auto"
+          VIDEO_AI_CLIPS_MAX: "8"
+
+          # Video duration settings
+          VIDEO_SECONDS: "40-60"
+          LONG_SECONDS: "300-420"
+
+        run: python preflight.py render
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: preflight-video
+          path: Automated-video-creation/output/
+          retention-days: 3
+          if-no-files-found: ignore

@@ -6,7 +6,7 @@
     "world records",
     "space and astronomy"
   ],
-  "last_style": "animated_myth",
+  "last_style": "animated_comedy",
   "uploads": [
     "2026-11-06T08:48:56+00:00",
     "2026-11-06T12:09:20+00:00",
@@ -17,132 +17,133 @@
     "2026-12-22T18:10:50+00:00",
     "2026-12-22T20:48:06+00:00",
     "2026-12-22T23:30:18+00:00",
-    "2026-12-23T01:58:40+00:00"
+    "2026-12-23T01:58:40+00:00",
+    "2026-12-23T07:02:31+00:00"
   ],
   "trends": {
     "date": "2026-12-23",
-    "geo_key": "MX,ES,US",
+    "geo_key": "JP,US,IN",
     "ideas": [
       {
-        "topic": "The Lunar Tide Archive",
-        "angle": "A moon-gazing explorer discovers that the December Supermoon's gravity pull acts like a giant data-erasing magnet for human memories.",
-        "why_trending": "Superluna del 23 de diciembre, California king tides",
+        "topic": "The Celestial Ledger's Audit",
+        "angle": "A bumbling celestial clerk tries to reconcile the universe's 'tax' of entropy against human dreams, inspired by the complexity of financial debt.",
+        "why_trending": "\u6642\u4fa1\u7dcf\u984d (market cap) and debt discussions",
         "format": "animated",
         "style": "animated_myth",
         "score": 9.0,
-        "used": true
-      },
-      {
-        "topic": "The Forest That Remembers Silence",
-        "angle": "A young traveler enters a forest where speaking is forbidden, discovering that the trees grow taller when people stay silent to preserve their peace.",
-        "why_trending": "Deva Cassel silence retreat, Winter solstice folklore",
-        "format": "short",
-        "style": "animated_anime",
-        "score": 8.0,
         "used": false
       },
       {
-        "topic": "Glitch in the Holiday Code",
-        "angle": "Two rival toy-making robots must team up when a 'legacy code' bug makes every gift in the factory behave like a prankster.",
-        "why_trending": "Software engineering 'legacy code' viral trend",
+        "topic": "The Forest Guardian's Commute",
+        "angle": "A grumpy, giant forest spirit tries to navigate a modern human 'super-height' compact car to reach a remote mountain shrine.",
+        "why_trending": "\u8efd\u30b9\u30fc\u30d1\u30fc\u30cf\u30a4\u30c8\u30ef\u30b4\u30f3 (super-height wagons)",
         "format": "animated",
         "style": "animated_comedy",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Last Signal from Sector 7",
-        "angle": "A deep-space salvage crew finds a transmission from a planet where technology evolved through bioluminescence rather than electricity.",
-        "why_trending": "AI chips/data center energy discussions",
-        "format": "long",
-        "style": "scifi",
+        "topic": "The Moon's Christmas Clockwork",
+        "angle": "On the night of the Supermoon, a lonely clockmaker discovers the moon is a gear in a grander mechanism requiring a unique 'key' to keep time spinning.",
+        "why_trending": "christmas eve cold supermoon",
+        "format": "animated",
+        "style": "animated_anime",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Mirror in the Camera",
-        "angle": "A content creator realizes that every time they use a mirror to check their angle, they are actually glimpsing a parallel dimension.",
-        "why_trending": "Why streamers add mirror to cameras trend",
-        "format": "short",
-        "style": "horror",
-        "score": 7.0,
-        "used": false
-      },
-      {
-        "topic": "Leila's Gravity-Defying Solstice Strength",
-        "angle": "Leila demonstrates a high-intensity resistance routine designed to build muscle efficiency in low-gravity simulated conditions.",
-        "why_trending": "Fitness glamour, extreme figure skating athleticism",
-        "format": "short",
-        "style": "fitness_glamour",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "The Clockmaker's Moon-Dial",
-        "angle": "A forgotten myth about a clockmaker who built a device to stop the moon in its tracks to ensure the winter festivities lasted forever.",
-        "why_trending": "Winter solstice, legend/lore",
+        "topic": "The Library of Lost Echoes",
+        "angle": "In a town where libraries are closed, a child finds a magical book that lets them visit the memories of the stories inside.",
+        "why_trending": "Opposition Coalition dropping library closures",
         "format": "animated",
         "style": "fable",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Algorithm of Lost Things",
-        "angle": "A psychological journey into a digital void where all deleted browser history and discarded files take physical form as a labyrinth.",
-        "why_trending": "AI finding files, data centers",
-        "format": "long",
+        "topic": "Glitch in the Holiday Simulation",
+        "angle": "A gift-giving bot develops a personality flaw, leading it to 'protect' the household from 'security vulnerabilities' like wrapping paper.",
+        "why_trending": "apple security flaw",
+        "format": "short",
+        "style": "animated_comedy",
+        "score": 7.0,
+        "used": true
+      },
+      {
+        "topic": "The 10-Turnover Trial",
+        "angle": "A young aspiring athlete learns that true mastery isn't winning the game, but analyzing the data of one's own failures.",
+        "why_trending": "\u30af\u30fc\u30d1\u30fc\u30fb\u30d5\u30e9\u30c3\u30b0 (Cooper Flagg's triple-double/turnover reflection)",
+        "format": "short",
+        "style": "animated_anime",
+        "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "The Fossilized Sound",
+        "angle": "Scientists discover an ancient radio signal embedded in a meteorite that hums the soundtrack of a planet that never existed.",
+        "why_trending": "meteorite discovery",
+        "format": "short",
+        "style": "horror",
+        "score": 9.0,
+        "used": false
+      },
+      {
+        "topic": "The Algorithm of Regret",
+        "angle": "A man living in a high-tech society discovers his 'AI assistant' has been subtly manipulating his life choices to maximize his efficiency at the cost of his happiness.",
+        "why_trending": "AI security/data training concerns",
+        "format": "story",
         "style": "thriller",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Winter Storm Architect",
-        "angle": "An animated look at a mythical creature whose job is to weave the patterns of snowflakes to ensure 'White Christmas' conditions occur perfectly.",
-        "why_trending": "White Christmas forecast",
-        "format": "animated",
-        "style": "animated_myth",
-        "score": 7.0,
-        "used": false
-      },
-      {
-        "topic": "The Silent Archive of the Sky",
-        "angle": "A deep dive into how ancient civilizations used the alignment of stars during the solstice to write 'invisible' messages in stone.",
-        "why_trending": "Winter solstice, ancient myths/legends",
-        "format": "long",
-        "style": "legend",
+        "topic": "The Last Train to Nowhere",
+        "angle": "A supernatural thriller about a commuter train that enters a tunnel in 2026 and emerges in a world where modern technology has completely collapsed.",
+        "why_trending": "\u092d\u093e\u0930\u0924\u0940\u092f \u0930\u0947\u0932 (Indian Railways) new fines/regulations",
+        "format": "story",
+        "style": "scifi",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Pencil That Rewrote Reality",
-        "angle": "In a whimsical world, a boy finds a pencil that makes any object it draws 50% faster, causing chaos in his small town.",
-        "why_trending": "How a Pencil Made AMD CPUs Faster trend",
-        "format": "story",
-        "style": "animated_comedy",
-        "score": 9.0,
+        "topic": "Leila's Gravity-Defying HIIT",
+        "angle": "Leila utilizes 'resistance-loading' visual effects to demonstrate how smartband data syncing optimizes her morning movement routine.",
+        "why_trending": "introducing the vitawear smartband",
+        "format": "long",
+        "style": "fitness_glamour",
+        "score": 7.0,
         "used": false
       },
       {
-        "topic": "The Echo in the Server Farm",
-        "angle": "A haunting mystery where a server room begins to mimic the voices of employees who left years ago, driven by residual data pulses.",
-        "why_trending": "They\u2019re using data centers to heat your show, AI incident",
-        "format": "story",
-        "style": "horror",
+        "topic": "The Myth of the Iron Horse",
+        "angle": "A deep-dive look at the 'steel-layer' mythology where the trains were once living beasts, blending history with fantasy epic lore.",
+        "why_trending": "Silksong Steelslayer",
+        "format": "long",
+        "style": "animated_myth",
+        "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "Architects of the Cold Moon",
+        "angle": "A speculative sci-fi look at a future society that builds cities on the dark side of the moon, relying on the 'supermoon' as a battery source.",
+        "why_trending": "Cold Moon 2026",
+        "format": "long",
+        "style": "scifi",
         "score": 9.0,
         "used": false
       }
     ],
     "format_trends": [
-      "ASMR-adjacent sound design combined with fast-cut visual glitches",
-      "POV camera transitions to immerse the viewer in the environment",
-      "Looping narrative hooks at the 3-second mark",
-      "High-contrast color palettes (Cobalt Violet/Neon) for visual retention"
+      "Fast-paced jump cuts on dialogue beats",
+      "Subtitles highlighting keywords in red or yellow",
+      "Surreal opening hooks that explain the 'weird science' in under 5 seconds",
+      "Atmospheric lo-fi background audio mixed with high-fidelity sound effects"
     ],
     "title_patterns": [
-      "What They Didn't Tell You About...",
-      "The Secret Science of [Topic]...",
-      "I Tried [Action] and Everything Changed...",
-      "Why [Object] is Actually a [Mystery]..."
+      "What They Didn't Tell You About [Trending Topic]...",
+      "Why [Trending Topic] is Actually a [Metaphorical Concept]...",
+      "The 2026 Mystery That [Audience Group] Can't Ignore",
+      "I Tried [Action] for 24 Hours, Here's What Happened"
     ]
   },
   "videos": [
@@ -257,6 +258,20 @@
       "source": "trend",
       "title": "La Luna no brilla: La Luna borra tus recuerdos",
       "ts": "2026-12-23T01:58:40+00:00"
+    },
+    {
+      "id": "Apo4khrlqC4",
+      "fmt": "short",
+      "language": "ja",
+      "category": null,
+      "style": "animated_comedy",
+      "hook_type": "secret_reveal",
+      "series_name": "Toon Buddy Chaos",
+      "duration_sec": 61.17,
+      "duration_bucket": "short_46_75",
+      "source": "trend",
+      "title": "\u30d7\u30ec\u30bc\u30f3\u30c8\u7528AI\u30ed\u30dc\u304c\u58ca\u308c\u305f\u7d50\u679c\u304c\u30e4\u30d0\u3059\u304e\u308b\ud83d\ude02\ud83e\udd16",
+      "ts": "2026-12-23T07:02:31+00:00"
     }
   ],
   "ig_posts": [
@@ -265,9 +280,10 @@
     "2026-12-22T18:12:54+00:00",
     "2026-12-22T20:48:55+00:00",
     "2026-12-22T23:31:14+00:00",
-    "2026-12-23T02:00:40+00:00"
+    "2026-12-23T02:00:40+00:00",
+    "2026-12-23T07:03:31+00:00"
   ],
-  "lang_index": 4,
+  "lang_index": 0,
   "weights": {
     "category": {
       "3D Animated Mythological & Cultural Epics": 2,
@@ -295,9 +311,9 @@
       "allure": 1.2
     }
   },
-  "last_lang_slot": "2026-12-23-s1",
+  "last_lang_slot": "2026-12-23-s2",
   "yt_metrics_synced_date": "2026-12-23",
-  "last_hook_type": "contradiction",
+  "last_hook_type": "secret_reveal",
   "playlists": {},
   "ig_videos": [
     {
@@ -397,6 +413,20 @@
       "source": "trend",
       "title": "La Luna no brilla: La Luna borra tus recuerdos",
       "ts": "2026-12-23T02:00:40+00:00"
+    },
+    {
+      "media_id": "18115378325282114",
+      "permalink": "https://www.instagram.com/reel/DhSC7yYxVly/",
+      "language": "ja",
+      "category": null,
+      "style": "animated_comedy",
+      "hook_type": "secret_reveal",
+      "series_name": "Toon Buddy Chaos",
+      "duration_sec": 61.17,
+      "duration_bucket": "short_46_75",
+      "source": "trend",
+      "title": "\u30d7\u30ec\u30bc\u30f3\u30c8\u7528AI\u30ed\u30dc\u304c\u58ca\u308c\u305f\u7d50\u679c\u304c\u30e4\u30d0\u3059\u304e\u308b\ud83d\ude02\ud83e\udd16",
+      "ts": "2026-12-23T07:03:31+00:00"
     }
   ],
   "ig_metrics_synced_date": "2026-12-23"

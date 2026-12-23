@@ -203,3 +203,31 @@ def test_bhavcopy_crosscheck_needs_twenty_distinct_bars(monkeypatch):
     assert quotes["A"].open_price == 200
     with pytest.raises(ValueError,match="missing or duplicate"):
         review.exchange_quotes({"A", "B"}, DAY)
+
+
+@pytest.mark.parametrize("defect", ["none", "stale_index", "changed_basis", "duplicate", "bad_bar", "active_conflict"])
+def test_paper_recovers_only_verified_missing_rows(monkeypatch, defect):
+    previous = f.BOOT - pd.Timedelta(days=1)
+    df = pd.DataFrame(dict(open=100.,high=101.,low=98.,close=100.,volume=1e6),
+                      index=pd.DatetimeIndex([previous,DAY]))
+    idx = pd.DataFrame(dict(close=[120.,120.]),index=df.index)
+    if defect=="stale_index":
+        idx.at[DAY,"close"]=119.
+    if defect=="active_conflict":
+        df.at[DAY,"open"] = 99.
+    monkeypatch.setattr(runner,"download_frames",lambda *a:({"A":df.copy()}, idx))
+    monkeypatch.setattr(f,"archive_index",lambda day:({"NIFTY 50":120., "NIFTY 500":200.}, {}))
+    def exchange(day):
+        close = 50. if day==previous and defect=="changed_basis" else 100.
+        vol = 0 if day==f.BOOT and defect=="bad_bar" else 1e6
+        row = dict(SYMBOL="A",OPEN=100.,HIGH=101.,LOW=98.,CLOSE=close,TOTTRDQTY=vol)
+        return pd.DataFrame([row]*(2 if defect=="duplicate" else 1)), {}
+    monkeypatch.setattr(f,"archive_equities",exchange)
+    if defect != "none":
+        with pytest.raises(ValueError):
+            f.completed_inputs({"A"}, DAY, {"A"})
+        return
+    (data, ref), index, provenance = f.completed_inputs({"A"}, DAY, {"A"})
+    assert data["A"].index.tolist()==[previous,f.BOOT,DAY]
+    assert ref.at[f.BOOT,"close"]==120. and index.at[f.BOOT]==200.
+    assert provenance["restored"]=={"2026-12-22":["A"], "2026-12-23":[]}

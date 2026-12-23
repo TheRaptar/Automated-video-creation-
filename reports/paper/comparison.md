@@ -1,9 +1,9 @@
-# Registered RSI(2) and its shadow variants (paper accounts, no real orders)
+# Raptar paper accounts
 
-| Strategy | Role | Account now | Return | Nifty 500 | Largest fall | Closed trades | Open | Charges |
-|---|---|---|---|---|---|---|---|---|
-| rsi2 | registered | 985,364 | -1.46% | -0.53% | -1.5% | 0 | 10 | 0 |
-| rsi2_timestop | shadow | 985,364 | -1.46% | -0.53% | -1.5% | 0 | 10 | 0 |
-| rsi2_sectorcap | shadow | 985,734 | -1.43% | -0.53% | -1.4% | 0 | 10 | 0 |
+Separate paper ledgers. No broker or live orders. The corrected opening replay does not count as forward execution. See opening_adjustment.json.
 
-The shadows are exploratory side tests. They never feed into the registered RSI(2) record (see the Charter amendment of 2026-12-20).
+| Strategy | Through | Holdings | Cash (INR) | Equity (INR) |
+|---|---|---:|---:|---:|
+| rsi2 | 2026-12-22 | 9 | 109029.48 | 987052.10 |
+| rsi2_timestop | 2026-12-22 | 9 | 109029.48 | 987052.10 |
+| rsi2_sectorcap | 2026-12-22 | 10 | 20143.80 | 985734.42 |

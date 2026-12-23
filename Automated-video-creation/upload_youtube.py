@@ -19,6 +19,8 @@ from pathlib import Path
 
 import requests
 
+import publish_ledger
+
 TOKEN_URL = os.environ.get("YT_TOKEN_URL", "https://oauth2.googleapis.com/token")
 UPLOAD_URL = os.environ.get("YT_UPLOAD_URL", "https://www.googleapis.com/upload/youtube/v3/videos")
 THUMB_URL = os.environ.get("YT_THUMB_URL", "https://www.googleapis.com/upload/youtube/v3/thumbnails/set")
@@ -119,6 +121,9 @@ def set_thumbnail(token: str, video_id: str, thumb: Path = THUMB) -> None:
 
 
 def _upload_one(video_path: Path, meta_path: Path, token: str, synthetic: bool, state: dict, cap: int) -> bool:
+    if publish_ledger.published(video_path, "youtube"):
+        print(f"Already on YouTube, not uploading again: {video_path}")
+        return True
     uploads = state.get("uploads", [])
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     if sum(1 for u in uploads if str(u).startswith(today)) >= cap:
@@ -147,6 +152,7 @@ def _upload_one(video_path: Path, meta_path: Path, token: str, synthetic: bool, 
             if up.ok:
                 res = up.json()
                 vid = res["id"]
+                publish_ledger.record(video_path, "youtube", vid)
                 wanted = os.environ.get("YT_PRIVACY", "private")
                 actual = res.get("status", {}).get("privacyStatus", wanted)
                 kind = "long-form video" if meta.get("format") == "long" else "Short"

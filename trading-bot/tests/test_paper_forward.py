@@ -96,7 +96,7 @@ def test_three_accounts_exact_fills_and_tamper_detection(tmp_path, reg, strat):
     initial = old.read_bytes()
     (d/"next_orders.csv").write_bytes(initial)
     key = old.relative_to(tmp_path).as_posix()
-    history = {key:STAMP}
+    history = {key:STAMP, "reports/paper/opening_adjustment.json":STAMP}
     data = panel()
     def advance():
         f.step(tmp_path,d,reg,strat,data,SEC,history,NOW,data.benchmark)
@@ -107,12 +107,21 @@ def test_three_accounts_exact_fills_and_tamper_detection(tmp_path, reg, strat):
     advance()
     assert old.read_bytes() == initial
     history[key.replace("22.csv","23.csv")] = [("new","2026-12-23T12:45Z")]
+    proof_key = (d / "execution/2026-12-23.json").relative_to(tmp_path).as_posix()
+    history[proof_key] = history[key.replace("22.csv","23.csv")]
     def inspect(price=100.):
         return review.account(tmp_path,reg,history,NOW,SEC,
                               {s:Market(100.,1e8,price) for s in SEC},False)
     a = inspect()
     assert (a["sector_check"]["status"], a["publication"], a["execution"]) == ("PASS","TIMELY","PASS")
     assert a["verified_rebalances"] == 1 and a["gate8"]["status"] == "FAIL"
+    history["reports/paper/opening_adjustment.json"] = [("adjust","2026-12-23T06:35:02Z")]
+    assert inspect()["execution"] == "TRANSITION"
+    assert inspect()["verified_rebalances"] == 0
+    history["reports/paper/opening_adjustment.json"] = STAMP
+    history[proof_key] = STAMP
+    assert inspect()["execution"] == "UNVERIFIED_PUBLICATION"
+    history[proof_key] = history[key.replace("22.csv","23.csv")]
     assert inspect(101.)["execution"] == "OPEN_MISMATCH"
     proof_path = d/"execution/2026-12-23.json"
     proof = json.loads(proof_path.read_text())
@@ -130,3 +139,37 @@ def test_adjustment_rejects_unrelated_or_changed_inputs(tmp_path):
     (tmp_path/"positions.csv").write_text("invalid")
     with pytest.raises(ValueError,match="exact 22 Dec"):
         f.rebase(tmp_path)
+
+
+@pytest.mark.parametrize("first", ["partial", "stale", "missing", "invalid", "duplicate"])
+def test_refresh_is_as_of_the_required_close(monkeypatch, first):
+    dates = pd.bdate_range(end=DAY, periods=21)
+    bars = pd.DataFrame(dict(open=100.,high=105.,low=95.,close=101.,volume=1000000.),index=dates)
+    bars.loc[DAY, "close"] = 999.  # unusable next-day row must never reach the prior close
+    calls = []
+    def download(symbols, start, end, cache_dir):
+        calls.append((end,cache_dir))
+        ref = bars.copy()
+        if end is not None:
+            if first == "stale":
+                ref = ref.iloc[:-2]
+            if first == "missing":
+                ref = None
+            if first == "invalid":
+                ref.loc[f.BOOT,"close"] = float("inf")
+            if first == "duplicate":
+                ref = pd.concat([ref, ref.tail(1)])
+        return {"A":bars}, ref
+    monkeypatch.setattr(review,"download_frames",download)
+    quotes, missing = review.load_quotes({"A"}, f.BOOT)
+    assert not missing and quotes["A"].last_price == 101.
+    assert len(calls) == (1 if first == "partial" else 2)
+    assert len(set(i[1] for i in calls)) == len(calls)
+
+
+def test_refresh_never_substitutes_a_missing_day(monkeypatch):
+    dates = pd.bdate_range(end=DAY, periods=23).drop(f.BOOT)
+    ref = pd.DataFrame({"close":100.}, index=dates)
+    monkeypatch.setattr(review,"download_frames",lambda *a, **kw: ({"A":ref},ref))
+    quotes, missing = review.load_quotes({"A"}, f.BOOT)
+    assert quotes == {} and "calendar mismatch" in missing[-1]

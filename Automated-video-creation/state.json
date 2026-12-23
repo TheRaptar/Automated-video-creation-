@@ -7,9 +7,10 @@
     "space and astronomy",
     "3D Cartoon Character Comedies & Adventures",
     "Ancient Myths, Legends & Epic Lore",
-    "Children's Whimsical Fables & Adventures"
+    "Children's Whimsical Fables & Adventures",
+    "Horror & Supernatural Thrillers"
   ],
-  "last_style": "animated_comedy",
+  "last_style": "horror",
   "uploads": [
     "2026-11-06T08:48:56+00:00",
     "2026-11-06T12:09:20+00:00",
@@ -28,130 +29,129 @@
   ],
   "trends": {
     "date": "2026-12-23",
-    "geo_key": "MX,ES,US",
+    "geo_key": "BR,US,IN",
     "ideas": [
       {
-        "topic": "The Clockwork Architect of Tordesillas",
-        "angle": "A Victorian-style inventor builds an elevator that doesn't just move floors, but moves through segments of time.",
-        "why_trending": "Tordesillas news item regarding elevator accidents",
-        "format": "animated",
+        "topic": "The Floating Stones of the Cosmic Causeway",
+        "angle": "Two young vanara architects discover that stones carved with sacred vibrational geometric patterns vibrate at ocean frequency, causing boulders to float and forming an ancient glowing sea bridge.",
+        "why_trending": "Spike in Indian box office hype for Ramayana cinematic epics and YouTube shorts exploring the engineering lore of the ancient Ram Setu bridge.",
+        "format": "long",
         "style": "animated_myth",
-        "score": 9.0,
+        "score": 9.4,
         "used": false
       },
       {
-        "topic": "The Great Migration of the Digital Ants",
-        "angle": "A 3D animated comedy where tiny robot insects attempt to organize a chaotic data center.",
-        "why_trending": "Data center heat and technology trends",
+        "topic": "The Weaver of the Solstice Aurora",
+        "angle": "A spectral celestial fox sprints along the ionosphere during the winter solstice, its nine tails acting like magnetic prisms that deflect solar wind into emerald ribbons to protect dreamers below.",
+        "why_trending": "Massive global search spike for the winter Northern Lights forecast and solstice night sky viewings.",
         "format": "short",
-        "style": "animated_comedy",
-        "score": 8.0,
-        "used": true
-      },
-      {
-        "topic": "Whispers of the Northern Winds",
-        "angle": "An anime-style girl learns to communicate with mountain storms to save her village from the biting cold.",
-        "why_trending": "Winter travel and extreme weather reports",
-        "format": "animated",
         "style": "animated_anime",
-        "score": 8.0,
+        "score": 9.1,
         "used": false
       },
       {
-        "topic": "The Last Transmission of Sector 4.1",
-        "angle": "A high-stakes thriller where an AI operating system begins to rewrite its own history logs to hide a secret.",
-        "why_trending": "Xiaomi HyperOS 4.1 updates",
+        "topic": "Barnaby's Runaway Waffle Machine",
+        "angle": "An ambitious woodland badger tweaks a tiny steam-powered pastry press to heat his burrow, accidentally triggering an infinite pancake loop that turns the entire snowy forest into a maple-syrup bobsled track.",
+        "why_trending": "Viral YouTube trends around infinite looping micro-3D printers and data center heat capture systems.",
+        "format": "animated",
+        "style": "animated_comedy",
+        "score": 8.7,
+        "used": false
+      },
+      {
+        "topic": "Echoes of Memory Sector 4",
+        "angle": "When deep space flight controllers transmit a 45-year-old software patch to a silent probe past Pluto, the craft wakes up and transmits back audio of an uncharted megastructure tailing it in the dark.",
+        "why_trending": "Global news cycle around Voyager 1 successfully transmitting science telemetry again after technicians applied a legacy memory fix from 1980.",
         "format": "long",
         "style": "scifi",
-        "score": 9.0,
+        "score": 9.6,
         "used": false
       },
       {
-        "topic": "The Shadow in the Server Farm",
-        "angle": "Maintenance workers discover a ghost program that mimics human conversation to lure them into deep-code traps.",
-        "why_trending": "Hacker News AI sentiment and legacy code discussions",
+        "topic": "The Commented-Out Sanctuary",
+        "angle": "A night-shift archivist digitizing 1980s microcode ignores the developer warning '// DO NOT COMPILE' and accidentally manifests a lost town preserved inside a looping digital blizzard.",
+        "why_trending": "Hacker News and tech-humor virality around legacy code ('We don't touch that file') and reverse-engineering 1980s microchips.",
         "format": "story",
         "style": "horror",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Boy Who Painted Shadows",
-        "angle": "A fable about a child whose drawings come to life, but they only reflect the 'truth' he hides from others.",
-        "why_trending": "Pencil-related tech optimization trends",
-        "format": "short",
+        "topic": "The Clockwork Cricket's Solstice Carol",
+        "angle": "Inside an antique mantel clock during a freezing blizzard, a discarded brass cricket must re-tune three bent brass gears to play a forgotten chime that coaxes the morning sun above the horizon.",
+        "why_trending": "Holiday search surges for classic winter tunes, antique music box restorations, and cozy festive animation.",
+        "format": "animated",
         "style": "fable",
-        "score": 7.0,
+        "score": 8.8,
         "used": false
       },
       {
-        "topic": "The Duel of the Marble Giants",
-        "angle": "Two ancient stone statues come to life at night to play a game of strategy over a city's destiny.",
-        "why_trending": "Greek football and legendary lore",
+        "topic": "The Trials of the Simurgh Peak",
+        "angle": "An exiled warrior ascends the mythical frost-capped Mount Damavand, solving ancient riddles of light and shadow posed by a colossal feather-beast to rekindle the realm's eternal flame.",
+        "why_trending": "Audience interest surge in Persian mythology shorts (Ahura Mazda, Rostam lore) and ancient world mythology deep-dives.",
         "format": "long",
-        "style": "animated_myth",
-        "score": 8.0,
+        "style": "legend",
+        "score": 9.3,
         "used": false
       },
       {
-        "topic": "The Mirror Camera Mystery",
-        "angle": "A comedy about a vlogger who discovers his mirror-camera setup is actually reflecting a parallel, upside-down world.",
-        "why_trending": "YouTube streamer tech setups",
+        "topic": "The Boomerang of Unintended Consequences",
+        "angle": "A self-proclaimed master rogue attempts to defeat a goblin cave troll with an enchanted returning boomerang, triggering an escalating chain reaction of cartoon slapstick traps he cannot dodge.",
+        "why_trending": "Record-breaking engagement on fantasy trailers (The Legend of Zelda, Hollow Knight Silksong) highlighting acrobatic fantasy combat.",
         "format": "animated",
         "style": "animated_comedy",
-        "score": 8.0,
+        "score": 8.5,
         "used": false
       },
       {
-        "topic": "The Rust-Metal Rebellion",
-        "angle": "In a post-tech world, objects made of pure Rust and Metal develop a consciousness and refuse to be recycled.",
-        "why_trending": "Rust and Metal AI engines/tech discussions",
-        "format": "long",
-        "style": "scifi",
-        "score": 8.0,
+        "topic": "The Silk-Smith of the Luminescent Abyss",
+        "angle": "In an underground grotto lit by bio-moss, a tiny needle-knight spins falling star-spores into glowing armor to mend a crack in the subterranean reservoir before the ceiling collapses.",
+        "why_trending": "Explosion of interest around the Hollow Knight Silksong teaser and subterranean insect fantasy aesthetics.",
+        "format": "short",
+        "style": "animated_anime",
+        "score": 9.2,
         "used": false
       },
       {
-        "topic": "Echoes from the Foldable Heart",
-        "angle": "A psychological drama about a person who can only remember their past when they fold a specific piece of 'smart-paper'.",
-        "why_trending": "Foldable phone and tech durability trends",
+        "topic": "The Phantom Exit on Route 0",
+        "angle": "During a sudden midnight freeze, a delivery driver's dashcam records an extra highway exit where every illuminated billboard displays an accurate snapshot of crimes that haven't occurred yet.",
+        "why_trending": "Trending viral highway blizzard emergency alerts and search spikes for eerie roadside thriller trailers.",
+        "format": "short",
+        "style": "horror",
+        "score": 8.9,
+        "used": false
+      },
+      {
+        "topic": "Sub-Thermal District Nine",
+        "angle": "An infrastructure auditor investigates why a residential complex stays eighty degrees during a sub-zero storm, only to find the municipal heating conduits are powered by an unauthorized underground neural network simulating human history.",
+        "why_trending": "Trending YouTube tech deep-dives on server farms being repurposed for district heating and public anxiety over AI data centers.",
         "format": "story",
         "style": "thriller",
-        "score": 9.0,
+        "score": 9.5,
         "used": false
       },
       {
-        "topic": "The Nine-Tailed Archivist",
-        "angle": "A folklore spirit guards the infinite library of human mistakes and decides which ones are worth forgetting forever.",
-        "why_trending": "Kitsune folklore searches",
+        "topic": "The Churning of the Nebula Sea",
+        "angle": "Celestial guardians and astral shadow-lords bind a cosmic serpent around a spinning quasar, turning a dying star into a fountain of immortal starlight to renew the dying galaxy.",
+        "why_trending": "High view retention on 3D mythological epics showcasing the Samudra Manthan cosmic churning lore.",
         "format": "animated",
-        "style": "animated_anime",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "The Hungry Toaster's Christmas Feast",
-        "angle": "A whimsical 3D animated fable about a sentient kitchen appliance that wants to cook a holiday feast for the forest animals.",
-        "why_trending": "Holiday consumption and seasonal warmth",
-        "format": "short",
-        "style": "animated_comedy",
-        "score": 7.0,
+        "style": "animated_myth",
+        "score": 9.4,
         "used": false
       }
     ],
     "format_trends": [
-      "High-speed 3D motion transitions that mimic 'infinite zoom' effects",
-      "ASMR-influenced audio soundscapes in the first 3 seconds",
-      "Dual-window narrative layouts showing 'the mistake' vs 'the fix'",
-      "Vibrant, hyper-saturated color palettes for short-form comedy",
-      "Melancholic, muted color grading for lore-heavy anime style"
+      "First 1.5-second visual contrast whip: transitioning from dark/cold palette to blazing celestial bioluminescence",
+      "Micro-story arcs paced for 50-second shorts: Hook (impossible physics), Escalation (slapstick or high-stakes clash), Climax, Lingering poetic twist",
+      "Retro-tech sound design: blending 1980s low-fi telemetry beeps with cinematic orchestral swells to trigger instant auditory nostalgia",
+      "Isometric 3D diorama framing: showcasing miniature intricate mechanics (clockwork gears, burrow heating pipes, glowing runes) that trigger tactile satisfaction"
     ],
     "title_patterns": [
-      "The secret that [Trending Object] doesn't want you to know...",
-      "Why [Trending Phenomenon] is actually a glitch in reality.",
-      "This 3D animation predicts what happens in [Year/Date].",
-      "I tried [Action] so you don't have to (The Result Was Shocking)",
-      "What nobody tells you about the [Legendary Creature] of the [Region]."
+      "The Ancient Myth Science Never Dared Explain: [Concept]",
+      "Why Nobody Was Allowed to Touch File [Number]...",
+      "The 45-Year-Old Signal That Just Woke Up",
+      "What Happens When You Break the Solstice Rule?",
+      "The Forgotten Legend of [Mythological Weapon or Artifact]"
     ]
   },
   "videos": [
@@ -340,9 +340,10 @@
     "2026-12-23T11:48:06+00:00",
     "2026-12-23T15:47:28+00:00",
     "2026-12-23T18:11:37+00:00",
-    "2026-12-23T20:38:40+00:00"
+    "2026-12-23T20:38:40+00:00",
+    "2026-12-23T23:28:27+00:00"
   ],
-  "lang_index": 4,
+  "lang_index": 6,
   "weights": {
     "category": {
       "3D Animated Mythological & Cultural Epics": 2,
@@ -370,9 +371,9 @@
       "allure": 1.2
     }
   },
-  "last_lang_slot": "2026-12-23-s6",
+  "last_lang_slot": "2026-12-23-s7",
   "yt_metrics_synced_date": "2026-12-23",
-  "last_hook_type": "what_if",
+  "last_hook_type": "secret_reveal",
   "playlists": {},
   "ig_videos": [
     {
@@ -556,6 +557,20 @@
       "source": "trend",
       "title": "\u00a1\u00bfQu\u00e9 pasa si tus datos cobran vida?! \ud83d\udc1c\ud83e\udd16",
       "ts": "2026-12-23T20:38:40+00:00"
+    },
+    {
+      "media_id": "18003731018824830",
+      "permalink": "https://www.instagram.com/reel/DhTzrhhAsUz/",
+      "language": "pt",
+      "category": "Horror & Supernatural Thrillers",
+      "style": "horror",
+      "hook_type": "secret_reveal",
+      "series_name": "Midnight Spine-Chillers",
+      "duration_sec": 52.33,
+      "duration_bucket": "short_46_75",
+      "source": "category",
+      "title": "O som que n\u00e3o deveria existir no rel\u00f3gio \u23f3\ud83d\udc80",
+      "ts": "2026-12-23T23:28:27+00:00"
     }
   ],
   "ig_metrics_synced_date": "2026-12-23"

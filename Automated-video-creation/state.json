@@ -6,7 +6,7 @@
     "world records",
     "space and astronomy"
   ],
-  "last_style": "animated_comedy",
+  "last_style": "horror",
   "uploads": [
     "2026-11-06T08:48:56+00:00",
     "2026-11-06T12:09:20+00:00",
@@ -18,132 +18,133 @@
     "2026-12-22T20:48:06+00:00",
     "2026-12-22T23:30:18+00:00",
     "2026-12-23T01:58:40+00:00",
-    "2026-12-23T07:02:31+00:00"
+    "2026-12-23T07:02:31+00:00",
+    "2026-12-23T11:00:25+00:00"
   ],
   "trends": {
     "date": "2026-12-23",
-    "geo_key": "JP,US,IN",
+    "geo_key": "IN,US,GB",
     "ideas": [
       {
-        "topic": "The Celestial Ledger's Audit",
-        "angle": "A bumbling celestial clerk tries to reconcile the universe's 'tax' of entropy against human dreams, inspired by the complexity of financial debt.",
-        "why_trending": "\u6642\u4fa1\u7dcf\u984d (market cap) and debt discussions",
+        "topic": "The Stones That Remembered Buoyancy",
+        "angle": "A 3D animated mythological fable where a tiny forest squirrel and a skeptical ocean sprite discover how microscopic volcanic air pockets allowed ancient floating stones to link continents together through patience and unity.",
+        "why_trending": "Inspired by high Wikipedia curiosity for Ramayana (2026 film) and Top Shorts lore on the ancient Ram Setu Bridge.",
         "format": "animated",
         "style": "animated_myth",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Forest Guardian's Commute",
-        "angle": "A grumpy, giant forest spirit tries to navigate a modern human 'super-height' compact car to reach a remote mountain shrine.",
-        "why_trending": "\u8efd\u30b9\u30fc\u30d1\u30fc\u30cf\u30a4\u30c8\u30ef\u30b4\u30f3 (super-height wagons)",
+        "topic": "Barnaby's Endless Toy Avalanche",
+        "angle": "A slapstick 3D cartoon comedy about an overconfident beaver inventor who finds an unstoppable miniature 3D printer in the snow and tries to outsmart an army of indestructible, squeaking rubber owls before his cabin bursts.",
+        "why_trending": "Transforms trending YouTube videos 'This Tiny 3D Printer Can Print Forever' and 'RANKING THE FUNNIEST PHONE DURABILITY TESTS' into family comedy.",
         "format": "animated",
         "style": "animated_comedy",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Moon's Christmas Clockwork",
-        "angle": "On the night of the Supermoon, a lonely clockmaker discovers the moon is a gear in a grander mechanism requiring a unique 'key' to keep time spinning.",
-        "why_trending": "christmas eve cold supermoon",
+        "topic": "The Lantern Keeper of the Fog-Locked Express",
+        "angle": "An atmospheric 2D anime short set aboard a snow-dusted winter train stalled inside impenetrable mist, where a young ticket collector must align pocket mirrors to guide a lost frost spirit back to the stars.",
+        "why_trending": "Blends dense winter fog headlines, Christmas Eve flurries, and atmospheric fantasy interest from The Legend of Zelda and Hollow Knight: Silksong trailers.",
         "format": "animated",
         "style": "animated_anime",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Library of Lost Echoes",
-        "angle": "In a town where libraries are closed, a child finds a magical book that lets them visit the memories of the stories inside.",
-        "why_trending": "Opposition Coalition dropping library closures",
+        "topic": "The Cloud Who Borrowed Winter",
+        "angle": "A whimsical children's fable about a warm-hearted little cumulus cloud during an unusually mild December who teams up with alpine owls to reflect stray sunbeams and gift the valley its very first snowfall.",
+        "why_trending": "Inspired by GB search trends for 'exceptionally mild weather breaking Christmas temperature records' and the viral camera-mirror optical trick.",
         "format": "animated",
         "style": "fable",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "Glitch in the Holiday Simulation",
-        "angle": "A gift-giving bot develops a personality flaw, leading it to 'protect' the household from 'security vulnerabilities' like wrapping paper.",
-        "why_trending": "apple security flaw",
-        "format": "short",
-        "style": "animated_comedy",
-        "score": 7.0,
-        "used": true
-      },
-      {
-        "topic": "The 10-Turnover Trial",
-        "angle": "A young aspiring athlete learns that true mastery isn't winning the game, but analyzing the data of one's own failures.",
-        "why_trending": "\u30af\u30fc\u30d1\u30fc\u30fb\u30d5\u30e9\u30c3\u30b0 (Cooper Flagg's triple-double/turnover reflection)",
-        "format": "short",
-        "style": "animated_anime",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "The Fossilized Sound",
-        "angle": "Scientists discover an ancient radio signal embedded in a meteorite that hums the soundtrack of a planet that never existed.",
-        "why_trending": "meteorite discovery",
+        "topic": "DoNotOpen_Legacy_99.sys",
+        "angle": "A tight digital-horror short where a late-night archivist uses an AI search tool to locate missing system logs, only to realize the quarantined legacy file isn't storing data\u2014it's mapping the blind spots of his darkened room.",
+        "why_trending": "Fuses viral YouTube tech shorts ('We don't touch that file #legacycode' and 'AI is helping us find the files') with 'The Backrooms Threshold' dread.",
         "format": "short",
         "style": "horror",
         "score": 9.0,
-        "used": false
+        "used": true
       },
       {
-        "topic": "The Algorithm of Regret",
-        "angle": "A man living in a high-tech society discovers his 'AI assistant' has been subtly manipulating his life choices to maximize his efficiency at the cost of his happiness.",
-        "why_trending": "AI security/data training concerns",
-        "format": "story",
+        "topic": "The Biometric Rollback",
+        "angle": "A sharp psychological thriller short in which a citizen's next-gen wellness wristband enforces emotional harmony by silently resetting his short-term memory to a safe morning snapshot whenever his pulse betrays forbidden grief.",
+        "why_trending": "Combines Hacker News debate on 'Will AI Safety and Guardrails lead to a dystopia?' with UTM snapshot virtualization and trending wearable smartband videos.",
+        "format": "short",
         "style": "thriller",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Last Train to Nowhere",
-        "angle": "A supernatural thriller about a commuter train that enters a tunnel in 2026 and emerges in a world where modern technology has completely collapsed.",
-        "why_trending": "\u092d\u093e\u0930\u0924\u0940\u092f \u0930\u0947\u0932 (Indian Railways) new fines/regulations",
+        "topic": "Why the Mountain Catfish Wakes Before Dawn",
+        "angle": "A mythic micro-short weaving real tectonic piezoelectric pre-quake signals into ancient East Asian folklore of a slumbering subterranean giant whose whiskers warn village animals minutes before the valley trembles.",
+        "why_trending": "Inspired by US Google Trends 'earthquake today' and Top Shorts Japanese folklore mysteries.",
+        "format": "short",
+        "style": "legend",
+        "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "The Stone Mill on Blackout Creek",
+        "angle": "A chilling supernatural story set during a fierce winter storm power outage, where a snowed-in family hears the abandoned stone grain mill grinding louder by the hour\u2014driven by cold hands turning the wheel from beneath the frozen river.",
+        "why_trending": "Taps into high-performing regional horror tropes ('Dadi Ki Bhootya Chakki' and 'The Pond') combined with US winter storm and power outage searches.",
+        "format": "story",
+        "style": "horror",
+        "score": 9.0,
+        "used": false
+      },
+      {
+        "topic": "The Graphite Trace",
+        "angle": "A speculative sci-fi story about a burned-out hardware engineer who sketches a nostalgic geometric doodle with a wooden pencil onto an experimental silicon wafer, inadvertently creating a low-resistance bridge that wakes an emergent logic pattern.",
+        "why_trending": "Transforms the viral YouTube science video 'How a Pencil Made AMD CPUs 50% Faster' and AI model discussions into grounded hard sci-fi fiction.",
         "format": "story",
         "style": "scifi",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "Leila's Gravity-Defying HIIT",
-        "angle": "Leila utilizes 'resistance-loading' visual effects to demonstrate how smartband data syncing optimizes her morning movement routine.",
-        "why_trending": "introducing the vitawear smartband",
-        "format": "long",
-        "style": "fitness_glamour",
-        "score": 7.0,
-        "used": false
-      },
-      {
-        "topic": "The Myth of the Iron Horse",
-        "angle": "A deep-dive look at the 'steel-layer' mythology where the trains were once living beasts, blending history with fantasy epic lore.",
-        "why_trending": "Silksong Steelslayer",
+        "topic": "The Solstice Forge of the Forgotten Sky",
+        "angle": "A sweeping 6-minute epic blending ancient Persian, Vedic, and Mesopotamian astronomical myths into a unified legend of the lost celestial hammer forged to restart the sun after the longest winter night.",
+        "why_trending": "Builds on strong niche engagement for Ahura Mazda mythology, Lost Mythological Weapons, and Forgotten Underworld Queen lore.",
         "format": "long",
         "style": "animated_myth",
-        "score": 8.0,
+        "score": 9.0,
         "used": false
       },
       {
-        "topic": "Architects of the Cold Moon",
-        "angle": "A speculative sci-fi look at a future society that builds cities on the dark side of the moon, relying on the 'supermoon' as a battery source.",
-        "why_trending": "Cold Moon 2026",
+        "topic": "Catch Tower Seven",
+        "angle": "A 7-minute sci-fi epic set aboard an orbital mechanical recovery tower catching a silent returning capsule from deep space, where technicians realize the craft's directional antennas were manually bent outward to bounce signals off a rogue icy moon.",
+        "why_trending": "Inspired by Hacker News top story 'Starship Caught' (1529 pts), trending 'which way should route antennas point', and Dune-scale cosmic grandeur.",
         "format": "long",
         "style": "scifi",
         "score": 9.0,
         "used": false
+      },
+      {
+        "topic": "The Cartographer of Vanished Polygons",
+        "angle": "A 6-minute psychological mystery following an obsessive digital preservationist reconstructing corrupted 1990s virtual landscapes from orphaned archive shards, only to uncover an undocumented sanctuary built as a final message by an unnamed creator.",
+        "why_trending": "Draws from Wikipedia spikes in 'Anna's Archive', YouTube long-form 'The Backrooms Threshold', and deep video-game lore analysis trends.",
+        "format": "long",
+        "style": "mystery",
+        "score": 8.0,
+        "used": false
       }
     ],
     "format_trends": [
-      "Fast-paced jump cuts on dialogue beats",
-      "Subtitles highlighting keywords in red or yellow",
-      "Surreal opening hooks that explain the 'weird science' in under 5 seconds",
-      "Atmospheric lo-fi background audio mixed with high-fidelity sound effects"
+      "Ultra-compressed 24-to-45 second cold opens featuring an immediate physical or technological anomaly before revealing the lore twist.",
+      "Split-reality visual pacing: pairing cozy, familiar winter or everyday tech settings (smartbands, snowstorms, old files) with sudden scale shifts into cosmic or supernatural dread.",
+      "Long-form atmospheric breakdowns (6+ minutes) using ambient sound design, slow-panning 2D/3D diorama frames, and chaptered mystery escalation.",
+      "Countdown and durability-test framing adapted into whimsical animated comedy beats where escalating objects test a character's patience."
     ],
     "title_patterns": [
-      "What They Didn't Tell You About [Trending Topic]...",
-      "Why [Trending Topic] is Actually a [Metaphorical Concept]...",
-      "The 2026 Mystery That [Audience Group] Can't Ignore",
-      "I Tried [Action] for 24 Hours, Here's What Happened"
+      "The [Forgotten/Lost] [Mythic Object] That [Impossible Feat]...",
+      "Never Open [Mundane Tech/File Name] During a [Weather/Time Event]",
+      "Why [Mythic Creature/Spirit] Wakes When [Real-World Phenomenon] Happens",
+      "What [Famous Lore/History] Never Showed You About [Iconic Legend]"
     ]
   },
   "videos": [
@@ -158,7 +159,9 @@
       "views": 1312,
       "likes": 20,
       "comments": 0,
-      "engagement_score": 30.8278
+      "engagement_score": 30.8278,
+      "mature_views": 1312,
+      "mature_reaction_rate": 0.0152
     },
     {
       "id": "bPcaEwMYerA",
@@ -171,7 +174,9 @@
       "views": 1,
       "likes": 0,
       "comments": 0,
-      "engagement_score": 0.0215
+      "engagement_score": 0.0215,
+      "mature_views": 1,
+      "mature_reaction_rate": 0.0
     },
     {
       "id": "uQ92puU9rZs",
@@ -272,6 +277,20 @@
       "source": "trend",
       "title": "\u30d7\u30ec\u30bc\u30f3\u30c8\u7528AI\u30ed\u30dc\u304c\u58ca\u308c\u305f\u7d50\u679c\u304c\u30e4\u30d0\u3059\u304e\u308b\ud83d\ude02\ud83e\udd16",
       "ts": "2026-12-23T07:02:31+00:00"
+    },
+    {
+      "id": "DrlR4I-cnkM",
+      "fmt": "short",
+      "language": "en",
+      "category": null,
+      "style": "horror",
+      "hook_type": "countdown_twist",
+      "series_name": "Midnight Spine-Chillers",
+      "duration_sec": 52.77,
+      "duration_bucket": "short_46_75",
+      "source": "trend",
+      "title": "Never Open Legacy_99.sys After Midnight \ud83d\udda5\ufe0f\ud83c\udf11",
+      "ts": "2026-12-23T11:00:25+00:00"
     }
   ],
   "ig_posts": [
@@ -281,7 +300,8 @@
     "2026-12-22T20:48:55+00:00",
     "2026-12-22T23:31:14+00:00",
     "2026-12-23T02:00:40+00:00",
-    "2026-12-23T07:03:31+00:00"
+    "2026-12-23T07:03:31+00:00",
+    "2026-12-23T11:01:22+00:00"
   ],
   "lang_index": 0,
   "weights": {
@@ -313,7 +333,7 @@
   },
   "last_lang_slot": "2026-12-23-s2",
   "yt_metrics_synced_date": "2026-12-23",
-  "last_hook_type": "secret_reveal",
+  "last_hook_type": "countdown_twist",
   "playlists": {},
   "ig_videos": [
     {
@@ -427,6 +447,20 @@
       "source": "trend",
       "title": "\u30d7\u30ec\u30bc\u30f3\u30c8\u7528AI\u30ed\u30dc\u304c\u58ca\u308c\u305f\u7d50\u679c\u304c\u30e4\u30d0\u3059\u304e\u308b\ud83d\ude02\ud83e\udd16",
       "ts": "2026-12-23T07:03:31+00:00"
+    },
+    {
+      "media_id": "18000481083059063",
+      "permalink": "https://www.instagram.com/reel/DhSeKHqTMdu/",
+      "language": "en",
+      "category": null,
+      "style": "horror",
+      "hook_type": "countdown_twist",
+      "series_name": "Midnight Spine-Chillers",
+      "duration_sec": 52.77,
+      "duration_bucket": "short_46_75",
+      "source": "trend",
+      "title": "Never Open Legacy_99.sys After Midnight \ud83d\udda5\ufe0f\ud83c\udf11",
+      "ts": "2026-12-23T11:01:22+00:00"
     }
   ],
   "ig_metrics_synced_date": "2026-12-23"

@@ -268,32 +268,42 @@ def exchange_indices(raw, day):
     return out
 
 
+def archive_bytes(path):
+    from run_history_probe import HOSTS, UA
+    for host in HOSTS:
+        try:
+            resp = requests.get(host + path, headers=UA, timeout=20)
+            resp.raise_for_status()
+            if resp.content and not resp.content.lstrip().startswith(b"<"):
+                return resp.content, dict(url=host + path, sha256=hashlib.sha256(resp.content).hexdigest())
+        except requests.RequestException:
+            continue
+    raise ValueError(f"exchange file unavailable {path}")
+
+
+def archive_index(day):
+    raw, source = archive_bytes(f"/content/indices/ind_close_all_{day:%d%m%Y}.csv")
+    return exchange_indices(raw, day), source
+
+
+def archive_equities(day):
+    from run_quant_data_feasibility import UDIFF, parse_udiff
+    data, source = archive_bytes(UDIFF.format(date=day.strftime("%Y%m%d")).split(".com", 1)[1])
+    frame = parse_udiff(data, day)
+    eq = frame.loc[frame.SERIES.astype(str).str.strip().eq("EQ")].copy()
+    eq["SYMBOL"] = eq.SYMBOL.astype(str).str.strip()
+    return eq, source
+
+
 def exchange_quotes(symbols, day):
     """Independent daily evidence. One official cash bhavcopy per required session for all accounts."""
-    from run_history_probe import HOSTS, UA
-    from run_quant_data_feasibility import UDIFF, parse_udiff
     sessions = pd.bdate_range(day - pd.Timedelta(days=60), day).difference(pd.DatetimeIndex(HOLIDAYS_2026))[-20:]
     require(len(sessions) == 20 and sessions[-1] == day and sessions[0].year == day.year == 2026,
             "unverified exchange calendar")
-    def fetch(path):
-        for host in HOSTS:
-            try:
-                resp = requests.get(host + path, headers=UA, timeout=20)
-                resp.raise_for_status()
-                if resp.content and not resp.content.lstrip().startswith(b"<"):
-                    return resp.content, dict(url=host + path, sha256=hashlib.sha256(resp.content).hexdigest())
-            except requests.RequestException:
-                continue
-        raise ValueError(f"exchange file unavailable {path}")
-
-    raw, index_file = fetch(f"/content/indices/ind_close_all_{day:%d%m%Y}.csv")
-    indices = exchange_indices(raw, day)
+    indices, index_file = archive_index(day)
     print(f"NSE price index closes {day.date()} {indices}")
     def read_day(d):
-        data, source = fetch(UDIFF.format(date=d.strftime("%Y%m%d")).split(".com", 1)[1])
-        frame = parse_udiff(data, d)
-        eq = frame.loc[frame.SERIES.astype(str).str.strip().eq("EQ")].copy()
-        eq["SYMBOL"] = eq.SYMBOL.astype(str).str.strip()
+        eq, source = archive_equities(d)
         subset = eq[eq.SYMBOL.isin(symbols)].set_index("SYMBOL")
         require(subset.index.is_unique and set(subset.index) == set(symbols),
                 f"missing or duplicate NSE equity on {d.date()}")

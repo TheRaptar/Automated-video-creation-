@@ -120,8 +120,8 @@ def load_members(index: str, out: Path) -> tuple[set, str]:
         raise SystemExit(f"No constituent list available (NSE failed, no saved copy: {e}). Nothing was changed.")
 
 
-def load_panel(reg: dict, members: set, warmup_from: str, today: pd.Timestamp, *, start=None, target=None):
-    frames, bench_df = download_frames(sorted(members), warmup_from)
+def load_panel(reg: dict, members: set, warmup_from: str, today: pd.Timestamp, *, start=None, target=None, source=None):
+    frames, bench_df = download_frames(sorted(members), warmup_from) if source is None else source
     if bench_df is None or not frames:
         raise SystemExit("Prices unavailable (Yahoo). Nothing was changed.")
     if target is not None:

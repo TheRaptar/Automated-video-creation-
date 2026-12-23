@@ -2,6 +2,11 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
+import io
+import math
+from concurrent.futures import ThreadPoolExecutor
+import requests
 import json
 from pathlib import Path
 import subprocess
@@ -60,12 +65,14 @@ def publication_history(root):
     require(git(root, "rev-parse", "--is-shallow-repository") == "false", "full report history required")
     require(not git(root, "status", "--porcelain", "--", "reports/paper"), "dirty paper inputs")
     log = git(root, "log", "--reverse", "--format=@%H %cI", "--name-only", "--",
-              "reports/paper/orders", "reports/paper/shadow")
+              "reports/paper")
     history = {}
     for line in log.splitlines():
         if line.startswith("@"):
             revision, stamp = line[1:].split()
-        elif "/orders/" in line and line.endswith(".csv"):
+        elif (("/orders/" in line and line.endswith(".csv"))
+              or ("/execution/" in line and line.endswith(".json"))
+              or line == "reports/paper/opening_adjustment.json"):
             history.setdefault(line, []).append((revision, stamp))
     return history
 
@@ -124,8 +131,12 @@ def account(root, reg, history, as_of, sectors, quotes, stop):
     evidence, count = [], 0
     forward = "PENDING" if last <= pd.Timestamp("2026-12-22") else "MISSING"
     adjusted = (root / "reports/paper/opening_adjustment.json").exists()
+    adjustment = history.get("reports/paper/opening_adjustment.json", [])
+    transition = timing(pd.Timestamp("2026-12-22"), adjustment, as_of) if adjusted else "ABSENT"
     if adjusted:
         issues.append("22 Dec opening replay corrected, no forward credit")
+        if transition != "TIMELY":
+            issues.append(f"22 Dec opening balance {transition}, 23 Dec transition only")
     latest = folder / "next_orders.csv"
     orders = orders_for(pd.read_csv(latest), last)
     for i, day in enumerate(equity.index):
@@ -156,13 +167,24 @@ def account(root, reg, history, as_of, sectors, quotes, stop):
                     outcome = verify_execution(folder / "execution" / f"{following.date()}.json",
                               day, following, revisions[0][0], path, fills[following],
                               prices.get(following, {}), quotes, cfg, following == last)
+                    if outcome == "PASS" and adjusted:
+                        # Frozen instructions by themselves cannot certify the opening statement.
+                        execution = folder / "execution" / f"{following.date()}.json"
+                        next_file = folder / "orders" / f"{following.date()}.csv"
+                        proof_changes = history.get(execution.relative_to(root).as_posix(), [])
+                        basket_changes = history.get(next_file.relative_to(root).as_posix(), [])
+                        if (len(proof_changes) != 1 or proof_changes != basket_changes
+                                or timing(following, proof_changes, as_of) != "TIMELY"):
+                            outcome = "UNVERIFIED_PUBLICATION"
+                        elif day == pd.Timestamp("2026-12-22") and transition != "TIMELY":
+                            outcome = "TRANSITION"
                     # Keep the original exact-match diagnostic for legacy reports only.
                     if outcome == "PASS" or (not adjusted and day < pd.Timestamp("2026-12-22")):
                         count += 1
                 record["execution"] = outcome
                 if following == last and day >= pd.Timestamp("2026-12-22"):
                     forward = outcome
-                    if forward not in ("PASS", "NO_TRADES"):
+                    if forward not in ("PASS", "NO_TRADES", "TRANSITION"):
                         issues.append(f"next-session execution {forward}")
                         freeze = True
         evidence.append(record)
@@ -179,30 +201,124 @@ def account(root, reg, history, as_of, sectors, quotes, stop):
     return dict(strategy=name, role="shadow" if reg.get("shadow_of") else "primary",
                 through=str(last.date()), equity=pf.equity, cash=pf.cash, fees=fees,
                 positions=pf.positions, issues=issues, publications=evidence,
-                sector_check=risk, publication=evidence[-1]["status"], execution=forward,
+                opening_adjustment_timing=transition, sector_check=risk, publication=evidence[-1]["status"], execution=forward,
                 verified_rebalances=count, gate8=vars(gate), basket=preview)
 
 
 def load_quotes(symbols, day):
-    """Repeat the existing data-provider measurement for active names only, without stale cache."""
+    """Use exactly the last 20 completed sessions, never a newer intraday row."""
     if not symbols:
         return {}, []
-    with tempfile.TemporaryDirectory() as cache:
-        frames, ref = download_frames(sorted(symbols), str((day - pd.Timedelta(days=60)).date()),
-                                      end=str((day + pd.Timedelta(days=1)).date()), cache_dir=cache)
-    if ref is None or ref.empty or ref.index[-1] != day:
-        return {}, ["missing current Nifty 50 session"]
-    sessions = ref.index[-20:]
-    if len(sessions) != 20 or day.year != 2026 or not sessions.equals(
-            pd.bdate_range(sessions[0], day).difference(pd.DatetimeIndex(HOLIDAYS_2026))):
+    if day.year != 2026 or day.weekday() >= 5 or day in HOLIDAYS_2026:
+        return {}, ["unverified target session"]
+    start = day - pd.Timedelta(days=60)
+    sessions = pd.bdate_range(start, day).difference(pd.DatetimeIndex(HOLIDAYS_2026))[-20:]
+    if len(sessions) != 20 or sessions[0].year != 2026:
         return {}, ["unverified 20-session calendar"]
-    quotes, missing = {}, []
-    for sym in sorted(symbols):
+    # A separate fresh request avoids reusing an incomplete bounded response.
+    # Both attempts must contain the exact requested index and equity dates.
+    problems = []
+    for end in (str((day + pd.Timedelta(days=1)).date()), None):
+        with tempfile.TemporaryDirectory() as cache:
+            frames, ref = download_frames(sorted(symbols), str(start.date()), end=end, cache_dir=cache)
+        span = "empty" if ref is None or ref.empty else str(ref.index[-1].date())
+        print(f"Market refresh end={end}, required={day.date()}, last index row={span}")
+        if ref is None or ref.empty or not ref.index.is_unique or not ref.index.is_monotonic_increasing:
+            problems.append("missing or ambiguous Nifty 50 history")
+            continue
+        ref = ref.loc[sessions[0]:day]
+        if not ref.index.equals(sessions):
+            diff = [str(t.date()) for t in sessions.symmetric_difference(ref.index)]
+            problems.append(f"Nifty 50 calendar mismatch through {span} {diff}")
+            print(problems[-1])
+            continue
+        closes = pd.to_numeric(ref["close"], errors="coerce")
+        if not (closes.gt(0) & closes.lt(float("inf"))).fillna(False).all():
+            problems.append("invalid Nifty 50 close")
+            continue
+        quotes, missing = {}, []
+        for sym in sorted(symbols):
+            try:
+                quotes[sym] = market_observation(frames[sym].loc[:day], sessions)
+            except (KeyError, ValueError, TypeError):
+                missing.append(sym)
+        if not missing or end is None:
+            return quotes, missing
+        problems.extend(missing)
+    return {}, problems
+
+
+def exchange_indices(raw, day):
+    """Require the exact NSE cash-market price index rows. These are not total returns."""
+    rows = pd.read_csv(io.BytesIO(raw), encoding="utf-8-sig")
+    rows.columns = rows.columns.str.strip()
+    out = {}
+    for name in ("NIFTY 50", "NIFTY 500"):
+        matched = rows.loc[rows["Index Name"].astype(str).str.strip().str.upper().eq(name)]
+        require(len(matched) == 1, f"missing or duplicate {name}")
+        row = matched.iloc[0]
+        stamp = str(row["Index Date"]).strip().upper()
+        require(stamp in {day.strftime(fmt).upper() for fmt in
+                          ("%d-%m-%Y", "%d-%b-%Y", "%d/%m/%Y", "%Y-%m-%d")}, f"wrong index date {stamp}")
+        op, hi, lo, close = [float(row[field]) for field in
+                             ("Open Index Value", "High Index Value", "Low Index Value", "Closing Index Value")]
+        require(0 < lo <= min(op, close) <= max(op, close) <= hi < math.inf
+                and all(map(math.isfinite, [op, hi, lo, close])), f"invalid {name}")
+        out[name] = close
+    return out
+
+
+def archive_bytes(path):
+    from run_history_probe import HOSTS, UA
+    for host in HOSTS:
         try:
-            quotes[sym] = market_observation(frames[sym], sessions)
-        except (KeyError, ValueError, TypeError):
-            missing.append(sym)
-    return quotes, missing
+            resp = requests.get(host + path, headers=UA, timeout=20)
+            resp.raise_for_status()
+            if resp.content and not resp.content.lstrip().startswith(b"<"):
+                return resp.content, dict(url=host + path, sha256=hashlib.sha256(resp.content).hexdigest())
+        except requests.RequestException:
+            continue
+    raise ValueError(f"exchange file unavailable {path}")
+
+
+def archive_index(day):
+    raw, source = archive_bytes(f"/content/indices/ind_close_all_{day:%d%m%Y}.csv")
+    return exchange_indices(raw, day), source
+
+
+def archive_equities(day):
+    from run_quant_data_feasibility import UDIFF, parse_udiff
+    data, source = archive_bytes(UDIFF.format(date=day.strftime("%Y%m%d")).split(".com", 1)[1])
+    frame = parse_udiff(data, day)
+    eq = frame.loc[frame.SERIES.astype(str).str.strip().eq("EQ")].copy()
+    eq["SYMBOL"] = eq.SYMBOL.astype(str).str.strip()
+    return eq, source
+
+
+def exchange_quotes(symbols, day):
+    """Independent daily evidence. One official cash bhavcopy per required session for all accounts."""
+    sessions = pd.bdate_range(day - pd.Timedelta(days=60), day).difference(pd.DatetimeIndex(HOLIDAYS_2026))[-20:]
+    require(len(sessions) == 20 and sessions[-1] == day and sessions[0].year == day.year == 2026,
+            "unverified exchange calendar")
+    indices, index_file = archive_index(day)
+    print(f"NSE price index closes {day.date()} {indices}")
+    def read_day(d):
+        eq, source = archive_equities(d)
+        subset = eq[eq.SYMBOL.isin(symbols)].set_index("SYMBOL")
+        require(subset.index.is_unique and set(subset.index) == set(symbols),
+                f"missing or duplicate NSE equity on {d.date()}")
+        return subset, source
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        records = list(pool.map(read_day, sessions))
+    quotes = {}
+    for name in sorted(symbols):
+        bars = pd.DataFrame([frame.loc[name, ["OPEN", "HIGH", "LOW", "CLOSE", "TOTTRDQTY"]].tolist()
+                             for frame, _ in records], index=sessions,
+                            columns=["open", "high", "low", "close", "volume"])
+        quotes[name] = market_observation(bars, sessions)
+    print(f"Verified {len(quotes)} NSE equities on all {len(sessions)} sessions")
+    return quotes, dict(indices=indices, index_file=index_file,
+                        bhavcopies={str(d.date()):row[1] for d,row in zip(sessions,records)})
 
 
 def build(root, as_of, *, refresh=False, stop=False):
@@ -234,11 +350,24 @@ def build(root, as_of, *, refresh=False, stop=False):
             active.update(table(reports / rel / f).get("symbol", []))
     require(len(active) <= 60 and active <= set(members.Symbol), "unknown or excessive active universe")
     quotes, missing = {}, sorted(active)
+    source, secondary = {}, []
     if refresh:
+        # Source of record is the dated exchange archive. Never combine bars or fill a missing date.
+        import zipfile
+        day = expected_session(as_of)
         try:
-            quotes, missing = load_quotes(active, expected_session(as_of))
+            quotes, source = exchange_quotes(active, day)
+            missing = []
+        except (OSError, ValueError, KeyError, TypeError, zipfile.BadZipFile) as exc:
+            missing.append(f"NSE archive unavailable ({type(exc).__name__} {str(exc)[:150]})")
+        try:
+            check, secondary = load_quotes(active, day)
+            for sym in sorted(quotes.keys() & check.keys()):
+                if (abs(quotes[sym].open_price-check[sym].open_price) > .01 or
+                        abs(quotes[sym].last_price-check[sym].last_price) > .01):
+                    missing.append(f"{sym} provider disagreement")
         except (OSError, ValueError, KeyError, TypeError) as exc:
-            missing.append(f"quote check unavailable ({type(exc).__name__})")
+            secondary = [f"secondary check unavailable ({type(exc).__name__})"]
     accounts = [account(root, r, history, as_of, sectors, quotes, stop) for r, _ in regs]
     require(len({a["through"] for a in accounts}) == 1, "inconsistent account sessions")
     return dict(schema=1, mode="PAPER_REVIEW_ONLY", live_enabled=False, new_exposure_stop=stop,
@@ -247,7 +376,7 @@ def build(root, as_of, *, refresh=False, stop=False):
                 code_commit=git(ROOT, "rev-parse", "HEAD"),
                 rules=snapshot(ROOT, ["registry/hypotheses.json", "research/ledger.csv", "RESEARCH_CHARTER.md"]),
                 research=research, accounts=accounts, market_checks=dict(requested=refresh,
-                unavailable=missing, observations={s: vars(q) for s, q in quotes.items()}))
+                nse=source, secondary_gaps=secondary, unavailable=missing, observations={s: vars(q) for s, q in quotes.items()}))
 
 
 def summary(result):
@@ -274,7 +403,8 @@ def summary(result):
               f"split-window exceptions. Q2 blocked with {r['Q2']['unresolved_event_candidates']} "
               "unresolved candidates. Q3 awaits Q1.", "",
               "Evidence gaps remain visible. No tracking band has been verified. No capital allocation or orders.",
-              f"Market checks unavailable for {len(result['market_checks']['unavailable'])} inputs."]
+              "Secondary provider gaps • " + (", ".join(result["market_checks"]["secondary_gaps"]) or "none"),
+              "Market checks pending or unavailable • " + (", ".join(result["market_checks"]["unavailable"]) or "none")]
     return "\n".join(lines) + "\n"
 
 
@@ -298,7 +428,7 @@ def main():
                          any("mark differs" in issue for a in result["accounts"] for issue in a["issues"])):
         raise SystemExit("Missing or inconsistent market data. Review retained.")
     if any(a["sector_check"]["status"] != "PASS" or a["publication"] != "TIMELY"
-           or a["execution"] not in {"PENDING", "PASS", "NO_TRADES"} for a in result["accounts"]):
+           or a["execution"] not in {"PENDING", "PASS", "NO_TRADES", "TRANSITION"} for a in result["accounts"]):
         raise SystemExit("Paper control exception. Review retained. No promotion.")
 
 

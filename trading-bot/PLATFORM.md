@@ -129,3 +129,23 @@ Compare side, symbol, quantity, session and price with the frozen file and a ref
 open from the same provider. Costs, cash and closing values must also reconcile.
 Use NSE Bhavcopy separately for an independent check. An empty basket, pending evidence
 or a late decision cannot establish successful execution. Only the paper environment is in scope.
+
+## Evidence update on 23 December 2026
+
+The secondary data provider omitted 22 December even in a response that included
+23 December. The review uses the official NSE index close file and 20 dated UDiFF
+equity files. It records archive URLs and SHA-256 digests. Secondary gaps are explicit.
+Missing NSE sessions, invalid prices, conflicting observed marks or a mismatched
+execution prevent a clean review. The index closes are price indexes only.
+
+The registered runner retains the existing signal history. From 22 December it checks
+active positions and decisions against NSE, validates the Nifty 50 close and uses the
+dated Nifty 500 closing index value. A missing equity bar needs an actual traded
+exchange row and a matching previous close on the same price basis. Each daily run
+records the source files and recovered symbols. Unresolved active events halt publication.
+
+The opening adjustment was committed at 12:05:02 IST on 23 December. Even if the
+frozen quantities and opens match that day, the initial session is a transition.
+None of the three accounts earns forward credit for it. Later sessions require
+unchanged proof published in the same timely commit as the following decision.
+A session without trades earns no rebalance credit. Existing charter gates still apply.

@@ -14,7 +14,7 @@ from algo.engine import Config, run_backtest
 from algo.paper_control import account_state, orders_for, require
 from algo.risk_limits import SECTOR_CAP
 from algo.snapshot import snapshot
-from run_platform import publication_history, table, timing
+from run_platform import archive_equities, archive_index, publication_history, table, timing
 
 BOOT = pd.Timestamp("2026-12-22")
 # Every CSV in the original three-account statement, including both dated baskets.
@@ -158,6 +158,71 @@ def step(root, d, reg, strategy, panel, sectors, history, now, index):
         "No tax deduction or live orders. Check the integrated review for execution status.\n")
 
 
+def completed_inputs(members, today, active):
+    """Keep signal history and recover missing dated exchange rows without forward filling."""
+    frames, benchmark = runner.download_frames(sorted(members), "2025-01-01")
+    require(benchmark is not None and not benchmark.empty and active <= set(frames),
+            "missing historical benchmark or active securities")
+    sessions = calendar(BOOT, today)
+    require(len(sessions) and sessions[-1] == today and benchmark.index.is_unique, "invalid history")
+    benchmark = benchmark.loc[:today].copy()
+    # Price indexes only. Retain daily source hashes alongside each frozen execution proof.
+    records, values, restored, earlier = {}, {}, {}, {}
+    columns = ["open", "high", "low", "close", "volume"]
+    for day in sessions:
+        indices, index_source = archive_index(day)
+        values[day] = indices["NIFTY 500"]
+        if day in benchmark.index:
+            require(abs(float(benchmark.at[day, "close"]) - indices["NIFTY 50"]) <= .01,
+                    f"Nifty 50 close differs from NSE on {day.date()}")
+        else:
+            benchmark.loc[day, "close"] = indices["NIFTY 50"]
+        eq, stock_source = archive_equities(day)
+        eq = eq.loc[eq.SYMBOL.isin(members)].set_index("SYMBOL")
+        require(eq.index.is_unique and active <= set(eq.index), f"incomplete NSE rows on {day.date()}")
+        records[str(day.date())] = dict(index=index_source, equity=stock_source, prices=indices)
+        restored[str(day.date())] = []
+        for symbol in sorted(set(frames) & set(eq.index)):
+            frame = frames[symbol]
+            require(frame.index.is_unique, "duplicate stock history")
+            row = eq.loc[symbol]
+            op, hi, lo, close, vol = [float(row[k]) for k in
+                                     ("OPEN","HIGH","LOW","CLOSE","TOTTRDQTY")]
+            if day in frame.index:
+                if symbol in active and day in sessions[-2:]:
+                    require(abs(float(frame.at[day,"close"])-close) <= .01 and
+                            abs(float(frame.at[day,"open"])-op) <= .01,
+                            f"unresolved active price or corporate action {day.date()} {symbol}")
+                continue
+            # Never infer an untraded row or splice missing historical data across
+            # a price adjustment. Only add a traded bar on a verified matching basis.
+            if not (np.isfinite([op,hi,lo,close,vol]).all() and
+                    0 < lo <= min(op,close) <= max(op,close) <= hi and vol > 0):
+                require(symbol not in active, f"unusable NSE bar {symbol}")
+                continue
+            prev = day - pd.offsets.BDay(1)
+            while prev in runner.HOLIDAYS_2026:
+                prev -= pd.offsets.BDay(1)
+            if prev not in frame.index:
+                require(symbol not in active, f"no reference price for {symbol}")
+                continue
+            if prev not in earlier:
+                raw, src = archive_equities(prev)
+                earlier[prev] = raw.set_index("SYMBOL")
+                records[str(day.date())]["reference"] = src
+            ref = earlier[prev]
+            if (symbol not in ref.index or not ref.index.is_unique or
+                    not abs(float(ref.at[symbol, "CLOSE"])-float(frame.at[prev, "close"])) <= .01):
+                require(symbol not in active, f"unresolved adjustment for {symbol}")
+                continue
+            frame.loc[day, columns] = [op, hi, lo, close, vol]
+            frames[symbol] = frame.sort_index()
+            restored[str(day.date())].append(symbol)
+        earlier[day] = eq
+    print("Verified NSE sessions and restored equity counts", {k:len(v) for k,v in restored.items()})
+    return (frames, benchmark.sort_index()), pd.Series(values).sort_index(), dict(files=records, restored=restored)
+
+
 def main(root):
     paper = root / "reports/paper"
     now = runner.market_now()
@@ -178,9 +243,18 @@ def main(root):
     sectors = {s:v for s,v in runner.read_sectors(paper / "members.csv").items()
                if v.lower() not in ("unknown", "nan", "none")}
     require(len(members) == len(sectors) == 500, "incomplete or ambiguous sector map")
-    panel, _ = runner.load_panel(reg, members, "2025-01-01", today, start=BOOT, target=today)
+    active = set()
+    for d, _, _ in folders(paper):
+        active.update(statement(d)[4])
+        active.update(pd.read_csv(d / "next_orders.csv").symbol)
+    source, official_index, provenance = completed_inputs(members, today, active)
+    panel, _ = runner.load_panel(reg, members, "2025-01-01", today, start=BOOT, target=today, source=source)
     dates = runner.forward_dates(panel, BOOT, today)
-    idx = runner.valid_index(runner.fetch_close("^CRSLDX", "2025-01-01"), dates, "Nifty 500")
+    idx = runner.valid_index(official_index, dates, "Nifty 500")
+    audit = paper / "execution"
+    audit.mkdir(exist_ok=True)
+    with (audit / f"sources-{today.date()}.json").open("x") as out:
+        json.dump(provenance, out, indent=2, allow_nan=False)
     for d, r, strategy in folders(paper):
         step(root, d, r, strategy, panel, sectors, history, now, idx)
     compare(paper)

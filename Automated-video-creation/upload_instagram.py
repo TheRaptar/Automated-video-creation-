@@ -43,6 +43,8 @@ from pathlib import Path
 
 import requests
 
+import publish_ledger
+
 
 # ------------------------------------------------------------
 # CONFIGURATION
@@ -607,6 +609,9 @@ def get_permalink(
 # ------------------------------------------------------------
 
 def _publish_single_reel(video_path: Path, meta_path: Path, ig_id: str, token: str, state: dict, daily_limit: int) -> bool:
+    if publish_ledger.published(Path(video_path), "instagram"):
+        print(f"Already on Instagram, not posting again: {video_path}")
+        return True
     posts = state.get("ig_posts", [])
     if not isinstance(posts, list):
         posts = []
@@ -636,6 +641,7 @@ def _publish_single_reel(video_path: Path, meta_path: Path, ig_id: str, token: s
         container_id = create_reel(ig_id, token, video_url, caption, thumb_offset=thumb_offset)
         wait_for_processing(container_id, token)
         media_id = publish_reel(ig_id, container_id, token)
+        publish_ledger.record(Path(video_path), "instagram", media_id)
     finally:
         cloud_delete(public_id)
 

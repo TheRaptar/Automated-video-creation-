@@ -2,7 +2,7 @@ import express from 'express';
 import path from 'path';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
-import { spawn } from 'child_process';
+import { spawn, spawnSync } from 'child_process';
 import { GoogleGenAI } from '@google/genai';
 import dotenv from 'dotenv';
 
@@ -207,6 +207,32 @@ refreshPlatformStats();
 // Autonomous Video Pipeline Runner
 // -------------------------------------------------------------
 let isRunningPipeline = false;
+let isPublishing = false; // uploads read output/, so nothing may overwrite it or publish it twice
+
+// Operator settings survive a restart (state.json and history.json are left to the Python engine)
+try {
+  const saved = JSON.parse(fs.readFileSync(STATUS_FILE, 'utf-8'));
+  if (saved.mode === 'autonomous' || saved.mode === 'approval') agentState.mode = saved.mode;
+  if (saved.isPaused) {
+    agentState.isPaused = true;
+    agentState.status = 'paused';
+    agentState.currentTask = 'Agent paused by operator.';
+  }
+  if (saved.lastRun) agentState.dailyProduction.lastRun = saved.lastRun;
+  if (Date.parse(saved.nextRun) > Date.now()) agentState.dailyProduction.nextRun = saved.nextRun;
+} catch (e) {
+  // first start: keep the safe defaults
+}
+
+function persistAgentStatus() {
+  const { mode, isPaused, dailyProduction } = agentState;
+  const { lastRun, nextRun } = dailyProduction;
+  try {
+    fs.writeFileSync(STATUS_FILE, JSON.stringify({ mode, isPaused, lastRun, nextRun }, null, 2));
+  } catch (err) {
+    console.error('Error writing agent status:', err);
+  }
+}
 
 async function runAutonomousPipeline(
   customTopic?: string,
@@ -214,7 +240,7 @@ async function runAutonomousPipeline(
   lang?: string,
   dub?: string
 ) {
-  if (isRunningPipeline) {
+  if (isRunningPipeline || isPublishing) {
     throw new Error('Pipeline is already actively executing.');
   }
   if (agentState.isPaused) {
@@ -327,7 +353,6 @@ async function runAutonomousPipeline(
       // Read resulting metadata
       let meta: any = {};
       const metaPath = path.join(OUTPUT_DIR, 'metadata.json');
-      const videoPath = path.join(OUTPUT_DIR, 'video.mp4');
 
       if (fs.existsSync(metaPath)) {
         try {
@@ -337,24 +362,13 @@ async function runAutonomousPipeline(
         }
       }
 
-      // Check if thumbnail exists, if not generate frame
-      const thumbPath = path.join(OUTPUT_DIR, 'thumbnail.jpg');
-      if (!fs.existsSync(thumbPath) && fs.existsSync(videoPath)) {
-        try {
-          spawn('ffmpeg', [
-            '-y',
-            '-ss',
-            '00:00:02',
-            '-i',
-            videoPath,
-            '-vframes',
-            '1',
-            '-q:v',
-            '2',
-            thumbPath,
-          ]);
-        } catch (e) {
-          // ignore
+      // Give the primary and every dub a thumbnail from its own video
+      const dubDirs = fs.readdirSync(OUTPUT_DIR).filter((name) => name.startsWith('lang_'));
+      for (const sub of ['', ...dubDirs]) {
+        const video = path.join(OUTPUT_DIR, sub, 'video.mp4');
+        const thumb = path.join(OUTPUT_DIR, sub, 'thumbnail.jpg');
+        if (!fs.existsSync(thumb) && fs.existsSync(video)) {
+          spawnSync('ffmpeg', ['-y', '-ss', '00:00:02', '-i', video, '-vframes', '1', '-q:v', '2', thumb]);
         }
       }
 
@@ -362,20 +376,14 @@ async function runAutonomousPipeline(
       const archiveId = `vid_${Date.now()}`;
       const itemArchiveDir = path.join(ARCHIVE_DIR, archiveId);
       fs.mkdirSync(itemArchiveDir, { recursive: true });
-      if (fs.existsSync(videoPath)) {
-        fs.copyFileSync(videoPath, path.join(itemArchiveDir, 'video.mp4'));
-      }
-      if (fs.existsSync(metaPath)) {
-        fs.copyFileSync(metaPath, path.join(itemArchiveDir, 'metadata.json'));
-      }
-      if (fs.existsSync(thumbPath)) {
-        fs.copyFileSync(thumbPath, path.join(itemArchiveDir, 'thumbnail.jpg'));
-      }
+      fs.cpSync(OUTPUT_DIR, itemArchiveDir, { recursive: true });
 
       agentState.dailyProduction.createdToday += 1;
       agentState.dailyProduction.lastRun = new Date().toISOString();
+      persistAgentStatus();
 
       if (agentState.mode === 'autonomous') {
+        isPublishing = true;
         agentState.status = 'publishing';
         agentState.currentTask = 'Autonomous mode active: executing social media distribution...';
         addLog('agent', 'AUTONOMOUS_PUBLISH', 'Auto-publishing to connected social platforms...');
@@ -400,6 +408,7 @@ async function runAutonomousPipeline(
           addLog('error', 'PUBLISHING_ERROR', pubErr.message || 'Error uploading video');
         }
 
+        isPublishing = false;
         agentState.status = 'idle';
         agentState.progress = 100;
         agentState.currentTask = 'Cycle complete. Standing by for next scheduled automation.';
@@ -452,6 +461,7 @@ app.post('/api/agent/mode', (req, res) => {
   const { mode } = req.body;
   if (mode === 'autonomous' || mode === 'approval') {
     agentState.mode = mode;
+    persistAgentStatus();
     addLog('info', 'CONFIG', `Agent operating mode changed to: ${mode.toUpperCase()}`);
     res.json({ success: true, mode: agentState.mode });
   } else {
@@ -464,12 +474,14 @@ app.post('/api/agent/pause', (req, res) => {
   agentState.isPaused = true;
   agentState.status = 'paused';
   agentState.currentTask = 'Agent paused by operator.';
+  persistAgentStatus();
   addLog('warn', 'AGENT_CONTROL', 'Autonomous execution loop paused.');
   res.json({ success: true, isPaused: true });
 });
 
 app.post('/api/agent/resume', (req, res) => {
   agentState.isPaused = false;
+  persistAgentStatus();
   if (agentState.status === 'paused') {
     agentState.status = 'idle';
     agentState.currentTask = 'Agent resumed. Monitoring schedule & trend signals.';
@@ -483,7 +495,7 @@ app.post('/api/agent/trigger', async (req, res) => {
   const { topic, format = 'short', lang, dub } = req.body || {};
   const validFormats = ['short', 'long', 'story', 'animated'];
   const selectedFormat = validFormats.includes(format) ? format : 'short';
-  if (isRunningPipeline) {
+  if (isRunningPipeline || isPublishing) {
     return res.status(409).json({ error: 'A production pipeline is already running.' });
   }
 
@@ -503,25 +515,37 @@ app.post('/api/agent/trigger', async (req, res) => {
 });
 
 // 5. Video Catalog
-app.get('/api/videos', (req, res) => {
-  const list: any[] = [];
+function downloadName(filePath: string): string {
+  let meta: any = {};
+  try {
+    meta = JSON.parse(fs.readFileSync(path.join(path.dirname(filePath), 'metadata.json'), 'utf-8'));
+  } catch (e) {
+    return path.basename(filePath);
+  }
+  const title = String(meta.title || 'video').replace(/[\\/:*?"<>|#\s]+/g, '_').slice(0, 60);
+  return `${title}_${meta.language || 'en'}_${meta.format || 'short'}${path.extname(filePath)}`;
+}
 
-  // Check main output/
-  const mainVideo = path.join(OUTPUT_DIR, 'video.mp4');
-  const mainMeta = path.join(OUTPUT_DIR, 'metadata.json');
-  const mainThumb = path.join(OUTPUT_DIR, 'thumbnail.jpg');
-
-  if (fs.existsSync(mainVideo)) {
+// The video in `dir` plus each dubbed version in dir/lang_*
+function videoEntries(dir: string, id: string, isCurrent: boolean): any[] {
+  if (!fs.existsSync(dir) || !fs.statSync(dir).isDirectory()) return [];
+  const subdirs = fs.readdirSync(dir).filter((name) => name.startsWith('lang_'));
+  return ['', ...subdirs].flatMap((sub) => {
+    const folder = path.join(dir, sub);
+    const video = path.join(folder, 'video.mp4');
+    if (!fs.existsSync(video)) return [];
     let meta: any = {};
     try {
-      meta = JSON.parse(fs.readFileSync(mainMeta, 'utf-8'));
+      meta = JSON.parse(fs.readFileSync(path.join(folder, 'metadata.json'), 'utf-8'));
     } catch (e) {
-      meta = { title: 'Recent Output Video' };
+      meta = { title: isCurrent ? 'Recent Output Video' : id };
     }
-    const stat = fs.statSync(mainVideo);
-    list.push({
-      id: 'current_output',
-      isCurrent: true,
+    const url = `/api/media/${path.relative(SCRIPT_DIR, folder).split(path.sep).join('/')}`;
+    const stat = fs.statSync(video);
+    return [{
+      id: sub ? `${id}:${sub.slice(5)}` : id,
+      isCurrent,
+      language: meta.language || (sub ? sub.slice(5) : 'en'),
       title: meta.title || 'Current Video',
       topic: meta.topic || 'Auto Topic',
       format: meta.format || 'short',
@@ -531,56 +555,36 @@ app.get('/api/videos', (req, res) => {
       style: meta.style || 'fact',
       sizeBytes: stat.size,
       createdAt: stat.mtime.toISOString(),
-      videoUrl: '/api/media/output/video.mp4',
-      thumbnailUrl: fs.existsSync(mainThumb) ? '/api/media/output/thumbnail.jpg' : null,
-      status: agentState.status === 'ready_for_approval' ? 'ready_for_review' : 'completed',
-    });
-  }
+      videoUrl: `${url}/video.mp4`,
+      downloadUrl: `${url}/video.mp4?download=1`,
+      thumbnailUrl: fs.existsSync(path.join(folder, 'thumbnail.jpg')) ? `${url}/thumbnail.jpg` : null,
+      status: !isCurrent ? 'archived' : agentState.status === 'ready_for_approval' ? 'ready_for_review' : 'completed',
+    }];
+  });
+}
 
-  // Check archive/
-  if (fs.existsSync(ARCHIVE_DIR)) {
-    const archives = fs.readdirSync(ARCHIVE_DIR);
-    for (const arc of archives) {
-      const arcDir = path.join(ARCHIVE_DIR, arc);
-      const arcVid = path.join(arcDir, 'video.mp4');
-      const arcMeta = path.join(arcDir, 'metadata.json');
-      const arcThumb = path.join(arcDir, 'thumbnail.jpg');
-
-      if (fs.existsSync(arcVid)) {
-        let meta: any = {};
-        try {
-          meta = JSON.parse(fs.readFileSync(arcMeta, 'utf-8'));
-        } catch (e) {
-          meta = { title: arc };
-        }
-        const stat = fs.statSync(arcVid);
-        list.push({
-          id: arc,
-          isCurrent: false,
-          title: meta.title || arc,
-          topic: meta.topic || 'Educational Explainer',
-          format: meta.format || 'short',
-          description: meta.description || '',
-          hashtags: meta.hashtags || [],
-          category: meta.category || 'Science & Tech',
-          style: meta.style || 'fact',
-          sizeBytes: stat.size,
-          createdAt: stat.mtime.toISOString(),
-          videoUrl: `/api/media/archive/${arc}/video.mp4`,
-          thumbnailUrl: fs.existsSync(arcThumb) ? `/api/media/archive/${arc}/thumbnail.jpg` : null,
-          status: 'archived',
-        });
-      }
-    }
-  }
-
-  // Sort newest first
+app.get('/api/videos', (req, res) => {
+  // output/ is half-written while the pipeline runs
+  const current = isRunningPipeline ? [] : videoEntries(OUTPUT_DIR, 'current_output', true);
+  const shown = new Set(current.map((v) => `${v.title}|${v.language}|${v.sizeBytes}`));
+  const archived = (fs.existsSync(ARCHIVE_DIR) ? fs.readdirSync(ARCHIVE_DIR) : [])
+    .flatMap((name) => videoEntries(path.join(ARCHIVE_DIR, name), name, false))
+    .filter((v) => !shown.has(`${v.title}|${v.language}|${v.sizeBytes}`));
+  const list = [...current, ...archived];
   list.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
   res.json({ videos: list });
 });
 
 // 6. Manual Approve & Publish
 app.post('/api/videos/:id/approve', async (req, res) => {
+  // the upload scripts publish output/ (the primary video and its dubs), never an archived copy
+  if (req.params.id.split(':')[0] !== 'current_output') {
+    return res.status(409).json({ error: 'Only the current output can be published.' });
+  }
+  if (isRunningPipeline || isPublishing) {
+    return res.status(409).json({ error: 'A production or publishing job is already running.' });
+  }
+  isPublishing = true;
   addLog('agent', 'APPROVAL', `Operator approved video: ${req.params.id}. Dispatching publishing jobs.`);
   agentState.status = 'publishing';
 
@@ -599,6 +603,8 @@ app.post('/api/videos/:id/approve', async (req, res) => {
     agentState.status = 'error';
     addLog('error', 'PUBLISH_FAIL', err.message);
     res.status(500).json({ error: err.message });
+  } finally {
+    isPublishing = false;
   }
 });
 
@@ -842,44 +848,10 @@ app.get('/api/media/*', (req, res) => {
     return res.status(404).send('Media file not found');
   }
 
-  const stat = fs.statSync(filePath);
-  const fileSize = stat.size;
-  const range = req.headers.range;
-
-  const ext = path.extname(filePath).toLowerCase();
-  const contentType =
-    ext === '.mp4'
-      ? 'video/mp4'
-      : ext === '.jpg' || ext === '.jpeg'
-      ? 'image/jpeg'
-      : ext === '.png'
-      ? 'image/png'
-      : ext === '.mp3'
-      ? 'audio/mpeg'
-      : 'application/octet-stream';
-
-  if (range && contentType.startsWith('video/')) {
-    const parts = range.replace(/bytes=/, '').split('-');
-    const start = parseInt(parts[0], 10);
-    const end = parts[1] ? parseInt(parts[1], 10) : fileSize - 1;
-    const chunksize = end - start + 1;
-    const file = fs.createReadStream(filePath, { start, end });
-    const head = {
-      'Content-Range': `bytes ${start}-${end}/${fileSize}`,
-      'Accept-Ranges': 'bytes',
-      'Content-Length': chunksize,
-      'Content-Type': contentType,
-    };
-    res.writeHead(206, head);
-    file.pipe(res);
-  } else {
-    const head = {
-      'Content-Length': fileSize,
-      'Content-Type': contentType,
-    };
-    res.writeHead(200, head);
-    fs.createReadStream(filePath).pipe(res);
+  if (req.query.download) {
+    return res.download(filePath, downloadName(filePath));
   }
+  res.sendFile(filePath);
 });
 
 // 12. Project ZIP download endpoint for manual GitHub synchronization
@@ -912,6 +884,7 @@ setInterval(() => {
   if (nextTarget && now >= nextTarget) {
     addLog('agent', 'SCHEDULER', 'Autonomous daily production window reached. Initiating scheduled workflow.');
     agentState.dailyProduction.nextRun = new Date(now + 24 * 3600 * 1000).toISOString();
+    persistAgentStatus();
     runAutonomousPipeline(undefined, 'short').catch((err) => {
       addLog('error', 'SCHEDULE_ERROR', err.message);
     });

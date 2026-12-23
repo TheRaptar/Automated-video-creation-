@@ -414,7 +414,7 @@ def _topic_keywords_to_tags(topic: str, title: str, limit: int = 3) -> List[str]
         "what", "when", "where", "who", "why", "how", "your", "their", "they",
         "was", "were", "are", "you", "our", "not", "but", "all", "one", "two",
     }
-    words = re.findall(r"[A-Za-z0-9]{3,}", f"{topic} {title}")
+    words = re.findall(r"[A-Za-zÀ-ÖØ-öø-ÿ0-9]{3,}", f"{topic} {title}")
     kept = [w for w in words if w.lower() not in stop]
     out: List[str] = []
     if len(kept) >= 2:
@@ -456,7 +456,7 @@ def clean_niche_hashtags(
     }
     candidates: List[str] = []
     # 1. Topic-specific tags first (highest search relevance)
-    candidates.extend(_topic_keywords_to_tags(topic, title, limit=2))
+    candidates.extend(_topic_keywords_to_tags(topic, title, limit=1))
     # 2. Clean raw script hashtags (filtering out spam)
     for rt in (raw_tags or []):
         ht = _to_hashtag(rt)

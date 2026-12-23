@@ -230,6 +230,7 @@ def sync_instagram_metrics(
         saves = int(rec.get("saves", 0) or 0)
         avg_watch_ms = int(rec.get("avg_watch_ms", 0) or 0)
         touched = False
+        got_views = False
 
         # 1. Public engagement counts on the media node
         try:
@@ -260,6 +261,7 @@ def sync_instagram_metrics(
                 )
                 if getattr(r_ins, "ok", False):
                     parsed = _parse_ig_insights(r_ins.json())
+                    got_views = got_views or "views" in parsed or "plays" in parsed
                     plays = parsed.get("views", parsed.get("plays", plays))
                     likes = parsed.get("likes", likes)
                     comments = parsed.get("comments", comments)
@@ -268,13 +270,18 @@ def sync_instagram_metrics(
                     avg_watch_ms = parsed.get("ig_reels_avg_watch_time", avg_watch_ms)
                     touched = True
                     break
+                print(f"  [analytics] Instagram insights refused ({r_ins.status_code}): {r_ins.text[:200]}")
             except Exception:
                 continue
 
+        # no view count and no interactions means "unknown", not a video that scored zero
+        if not got_views and not (likes or comments or shares or saves):
+            continue
         if not touched:
             continue
 
-        rec["plays"] = plays
+        if got_views:
+            rec["plays"] = plays
         rec["likes"] = likes
         rec["comments"] = comments
         rec["shares"] = shares

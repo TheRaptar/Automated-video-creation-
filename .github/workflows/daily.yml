@@ -198,6 +198,18 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          # optional per-language channels (see accounts.py); unset = main channel
+          YT_REFRESH_TOKEN_EN: ${{ secrets.YT_REFRESH_TOKEN_EN }}
+          YT_REFRESH_TOKEN_TA: ${{ secrets.YT_REFRESH_TOKEN_TA }}
+          YT_REFRESH_TOKEN_HI: ${{ secrets.YT_REFRESH_TOKEN_HI }}
+          YT_REFRESH_TOKEN_ES: ${{ secrets.YT_REFRESH_TOKEN_ES }}
+          YT_REFRESH_TOKEN_FR: ${{ secrets.YT_REFRESH_TOKEN_FR }}
+          YT_REFRESH_TOKEN_PT: ${{ secrets.YT_REFRESH_TOKEN_PT }}
+          YT_REFRESH_TOKEN_DE: ${{ secrets.YT_REFRESH_TOKEN_DE }}
+          YT_REFRESH_TOKEN_JA: ${{ secrets.YT_REFRESH_TOKEN_JA }}
+          YT_REFRESH_TOKEN_KO: ${{ secrets.YT_REFRESH_TOKEN_KO }}
+          YT_REFRESH_TOKEN_AR: ${{ secrets.YT_REFRESH_TOKEN_AR }}
+          YT_REFRESH_TOKEN_ID: ${{ secrets.YT_REFRESH_TOKEN_ID }}
           YT_PRIVACY: public
           MAX_UPLOADS_PER_DAY: "5"   # YouTube API quota allows ~6 uploads/day (1,600 units each); 7 schedules x "10" meant the last uploads failed silently
         run: |
@@ -210,6 +222,29 @@ jobs:
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_TOKEN_PASSPHRASE: ${{ secrets.IG_TOKEN_PASSPHRASE }}
+          # optional per-language accounts (see accounts.py); unset = main account
+          IG_USER_ID_EN: ${{ secrets.IG_USER_ID_EN }}
+          IG_ACCESS_TOKEN_EN: ${{ secrets.IG_ACCESS_TOKEN_EN }}
+          IG_USER_ID_TA: ${{ secrets.IG_USER_ID_TA }}
+          IG_ACCESS_TOKEN_TA: ${{ secrets.IG_ACCESS_TOKEN_TA }}
+          IG_USER_ID_HI: ${{ secrets.IG_USER_ID_HI }}
+          IG_ACCESS_TOKEN_HI: ${{ secrets.IG_ACCESS_TOKEN_HI }}
+          IG_USER_ID_ES: ${{ secrets.IG_USER_ID_ES }}
+          IG_ACCESS_TOKEN_ES: ${{ secrets.IG_ACCESS_TOKEN_ES }}
+          IG_USER_ID_FR: ${{ secrets.IG_USER_ID_FR }}
+          IG_ACCESS_TOKEN_FR: ${{ secrets.IG_ACCESS_TOKEN_FR }}
+          IG_USER_ID_PT: ${{ secrets.IG_USER_ID_PT }}
+          IG_ACCESS_TOKEN_PT: ${{ secrets.IG_ACCESS_TOKEN_PT }}
+          IG_USER_ID_DE: ${{ secrets.IG_USER_ID_DE }}
+          IG_ACCESS_TOKEN_DE: ${{ secrets.IG_ACCESS_TOKEN_DE }}
+          IG_USER_ID_JA: ${{ secrets.IG_USER_ID_JA }}
+          IG_ACCESS_TOKEN_JA: ${{ secrets.IG_ACCESS_TOKEN_JA }}
+          IG_USER_ID_KO: ${{ secrets.IG_USER_ID_KO }}
+          IG_ACCESS_TOKEN_KO: ${{ secrets.IG_ACCESS_TOKEN_KO }}
+          IG_USER_ID_AR: ${{ secrets.IG_USER_ID_AR }}
+          IG_ACCESS_TOKEN_AR: ${{ secrets.IG_ACCESS_TOKEN_AR }}
+          IG_USER_ID_ID: ${{ secrets.IG_USER_ID_ID }}
+          IG_ACCESS_TOKEN_ID: ${{ secrets.IG_ACCESS_TOKEN_ID }}
 
           CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
           CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}

@@ -572,7 +572,8 @@ app.get('/api/videos', (req, res) => {
     .filter((v) => !shown.has(`${v.title}|${v.language}|${v.sizeBytes}`));
   const list = [...current, ...archived];
   list.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
-  res.json({ videos: list });
+  const { language } = req.query;
+  res.json({ videos: language ? list.filter((v) => v.language === language) : list });
 });
 
 // 6. Manual Approve & Publish

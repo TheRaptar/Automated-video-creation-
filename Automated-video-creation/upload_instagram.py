@@ -43,6 +43,7 @@ from pathlib import Path
 
 import requests
 
+import accounts
 import publish_ledger
 
 
@@ -221,7 +222,7 @@ def api(method: str, path: str, token: str, **params) -> dict:
 # INSTAGRAM ACCOUNT VALIDATION
 # ------------------------------------------------------------
 
-def get_instagram_account(token: str) -> str:
+def get_instagram_account(token: str, user_id: str = None) -> str:
 
     print("\nChecking Unified Login account access...")
 
@@ -263,10 +264,15 @@ def get_instagram_account(token: str) -> str:
         (
             account
             for account in account_list
-            if str(account.get("id")) == str(IG_USER_ID)
+            if str(account.get("id")) == str(user_id or IG_USER_ID)
         ),
         None
     )
+
+    # never guess when another language's account could be picked by mistake
+    others = accounts.configured_instagram_ids()
+    if not selected and (user_id or (others and len(account_list) > 1)):
+        sys.exit(f"Instagram ID {user_id or IG_USER_ID} is not available to this token.")
 
     if not selected:
         # Graceful auto-selection instead of crash:
@@ -608,7 +614,7 @@ def get_permalink(
 # MAIN
 # ------------------------------------------------------------
 
-def _publish_single_reel(video_path: Path, meta_path: Path, ig_id: str, token: str, state: dict, daily_limit: int) -> bool:
+def _publish_single_reel(video_path: Path, meta_path: Path, ig_id: str, token: str, state: dict, daily_limit: int, account: str = accounts.MAIN) -> bool:
     if publish_ledger.published(Path(video_path), "instagram"):
         print(f"Already on Instagram, not posting again: {video_path}")
         return True
@@ -660,6 +666,7 @@ def _publish_single_reel(video_path: Path, meta_path: Path, ig_id: str, token: s
     state["ig_videos"] = (ig_vids + [{
         "media_id": media_id,
         "permalink": permalink,
+        "account": account,
         "language": metadata.get("language", "en"),
         "category": metadata.get("category"),
         "style": metadata.get("style"),
@@ -718,13 +725,19 @@ def main():
 
     state = load_state()
     token = get_token()
-    try:
-        import analytics_optimizer
-        if analytics_optimizer.sync_instagram_metrics(state, token=token) > 0:
-            save_state(state)
-    except Exception as exc:
-        print(f"  (Instagram Reels insights sync skipped: {type(exc).__name__})")
-    ig_id = get_instagram_account(token)
+    ready, failed = {}, []
+
+    def connect(account: str, account_token: str, user_id: str) -> str:
+        """Once per account: refresh its insights, then confirm we can post to it."""
+        if account not in ready:
+            try:
+                import analytics_optimizer
+                if analytics_optimizer.sync_instagram_metrics(state, token=account_token, account=account) > 0:
+                    save_state(state)
+            except Exception as exc:
+                print(f"  (Instagram Reels insights sync skipped: {type(exc).__name__})")
+            ready[account] = get_instagram_account(account_token, user_id)
+        return ready[account]
 
     targets = [(VIDEO, META)]
     for lang_dir in sorted(Path("output").glob("lang_*")):
@@ -733,8 +746,18 @@ def main():
             targets.append((lv, lm))
 
     for vpath, mpath in targets:
-        if not _publish_single_reel(vpath, mpath, ig_id, token, state, daily_limit):
-            break
+        language = json.loads(mpath.read_text(encoding="utf-8")).get("language", "en")
+        try:
+            account, account_token, user_id = accounts.instagram_route(language)
+            ig_id = connect(account, account_token or token, user_id)
+            # the daily limit stays one total across all accounts
+            _publish_single_reel(vpath, mpath, ig_id, account_token or token, state, daily_limit, account)
+        except (Exception, SystemExit) as exc:  # one broken account must not stop the other languages
+            print(f"  Instagram [{language}] failed: {exc}")
+            failed.append(language)
+
+    if failed:
+        sys.exit(f"Instagram publishing failed for: {', '.join(failed)}")
 
     print("\n" + "=" * 60)
     print("INSTAGRAM REEL PUBLISHING COMPLETED")

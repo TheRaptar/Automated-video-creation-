@@ -19,6 +19,7 @@ from pathlib import Path
 
 import requests
 
+import accounts
 import publish_ledger
 
 TOKEN_URL = os.environ.get("YT_TOKEN_URL", "https://oauth2.googleapis.com/token")
@@ -44,11 +45,12 @@ def load_state() -> dict:
         return {}
 
 
-def get_access_token() -> str:
+def get_access_token(creds: dict = None) -> str:
+    creds = creds or accounts.youtube_route("")[1]  # main channel
     r = requests.post(TOKEN_URL, data={
-        "client_id": os.environ["YT_CLIENT_ID"],
-        "client_secret": os.environ["YT_CLIENT_SECRET"],
-        "refresh_token": os.environ["YT_REFRESH_TOKEN"],
+        "client_id": creds["client_id"],
+        "client_secret": creds["client_secret"],
+        "refresh_token": creds["refresh_token"],
         "grant_type": "refresh_token",
     }, timeout=30)
     if not r.ok:
@@ -120,7 +122,7 @@ def set_thumbnail(token: str, video_id: str, thumb: Path = THUMB) -> None:
         print(f"Thumbnail upload error (non-fatal): {e}")
 
 
-def _upload_one(video_path: Path, meta_path: Path, token: str, synthetic: bool, state: dict, cap: int) -> bool:
+def _upload_one(video_path: Path, meta_path: Path, token: str, synthetic: bool, state: dict, cap: int, account: str = accounts.MAIN) -> bool:
     if publish_ledger.published(video_path, "youtube"):
         print(f"Already on YouTube, not uploading again: {video_path}")
         return True
@@ -165,7 +167,9 @@ def _upload_one(video_path: Path, meta_path: Path, token: str, synthetic: bool, 
                 try:
                     import analytics_optimizer
                     if yt_seo.get("playlist_name"):
-                        analytics_optimizer.maybe_assign_youtube_playlist(token, vid, yt_seo["playlist_name"], state)
+                        # playlist ids belong to one channel, so each account keeps its own cache
+                        cache = state if account == accounts.MAIN else state.setdefault("account_playlists", {}).setdefault(account, {})
+                        analytics_optimizer.maybe_assign_youtube_playlist(token, vid, yt_seo["playlist_name"], cache)
                     if yt_seo.get("first_comment"):
                         analytics_optimizer.maybe_post_youtube_first_comment(token, vid, yt_seo["first_comment"])
                 except Exception as exc:
@@ -173,7 +177,7 @@ def _upload_one(video_path: Path, meta_path: Path, token: str, synthetic: bool, 
                 now = datetime.now(timezone.utc).isoformat(timespec="seconds")
                 state["uploads"] = (uploads + [now])[-40:]
                 state["videos"] = (state.get("videos", []) + [{
-                    "id": vid, "fmt": meta.get("format", "short"), "language": lang,
+                    "id": vid, "fmt": meta.get("format", "short"), "language": lang, "account": account,
                     "category": meta.get("category"), "style": meta.get("style"),
                     "hook_type": meta.get("hook_type"), "series_name": meta.get("series_name"),
                     "duration_sec": meta.get("duration_sec"), "duration_bucket": meta.get("duration_bucket"),
@@ -212,9 +216,20 @@ def main() -> None:
         if lv.exists() and lm.exists():
             targets.append((lv, lm))
 
+    tokens, failed = {accounts.MAIN: token}, []
     for vpath, mpath in targets:
-        if not _upload_one(vpath, mpath, token, synthetic, state, cap):
-            break
+        language = json.loads(mpath.read_text(encoding="utf-8")).get("language", "en")
+        account, creds = accounts.youtube_route(language)
+        try:
+            if account not in tokens:
+                tokens[account] = get_access_token(creds)
+            # the daily cap stays one total across all channels
+            _upload_one(vpath, mpath, tokens[account], synthetic, state, cap, account)
+        except SystemExit as exc:  # one broken channel must not stop the other languages
+            print(f"  YouTube [{account}/{language}] failed: {exc}")
+            failed.append(language)
+    if failed:
+        sys.exit(f"YouTube upload failed for: {', '.join(failed)}")
 
 
 if __name__ == "__main__":

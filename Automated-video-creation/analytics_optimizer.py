@@ -205,16 +205,20 @@ def sync_instagram_metrics(
     token: str = "",
     http_get: Optional[Callable[..., Any]] = None,
     force: bool = False,
+    account: str = "main",
 ) -> int:
     """
     Fetches Instagram Reels engagement & insights (views/plays, likes, comments,
     shares, saved, ig_reels_avg_watch_time) for recent entries in state["ig_videos"].
     Degrades gracefully per metric if Meta changes metric availability or scopes.
     """
-    reels = [r for r in (state.get("ig_videos") or [])[-40:] if isinstance(r, dict) and r.get("media_id")]
+    # insights can only be read with the owning account's token
+    reels = [r for r in (state.get("ig_videos") or []) if isinstance(r, dict) and r.get("media_id")
+             and r.get("account", "main") == account][-40:]
+    synced_key = "ig_metrics_synced_date" if account == "main" else f"ig_metrics_synced_date_{account}"
     if not reels or not (token or "").strip():
         return 0
-    if not force and state.get("ig_metrics_synced_date") == _today_utc():
+    if not force and state.get(synced_key) == _today_utc():
         return 0
 
     getter = http_get or requests.get
@@ -295,7 +299,7 @@ def sync_instagram_metrics(
         updated += 1
 
     if updated > 0:
-        state["ig_metrics_synced_date"] = _today_utc()
+        state[synced_key] = _today_utc()
         update_growth_weights(state)
         print(f"  [analytics] Synced Instagram Reels insights for {updated} posts.")
     return updated

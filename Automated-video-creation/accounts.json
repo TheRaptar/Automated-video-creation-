@@ -1,0 +1,15 @@
+{
+  "accounts": {
+    "en": {"languages": ["en"], "audience": "English speakers worldwide"},
+    "ta": {"languages": ["ta"], "audience": "Tamil speakers"},
+    "hi": {"languages": ["hi"], "audience": "Hindi speakers"},
+    "es": {"languages": ["es"], "audience": "Spanish speakers"},
+    "fr": {"languages": ["fr"], "audience": "French speakers"},
+    "pt": {"languages": ["pt"], "audience": "Portuguese speakers"},
+    "de": {"languages": ["de"], "audience": "German speakers"},
+    "ja": {"languages": ["ja"], "audience": "Japanese speakers"},
+    "ko": {"languages": ["ko"], "audience": "Korean speakers"},
+    "ar": {"languages": ["ar"], "audience": "Arabic speakers"},
+    "id": {"languages": ["id"], "audience": "Indonesian speakers"}
+  }
+}

@@ -6,7 +6,7 @@
     "world records",
     "space and astronomy"
   ],
-  "last_style": "fitness_glamour",
+  "last_style": "animated_myth",
   "uploads": [
     "2026-11-06T08:48:56+00:00",
     "2026-11-06T12:09:20+00:00",
@@ -16,133 +16,133 @@
     "2026-12-22T15:43:16+00:00",
     "2026-12-22T18:10:50+00:00",
     "2026-12-22T20:48:06+00:00",
-    "2026-12-22T23:30:18+00:00"
+    "2026-12-22T23:30:18+00:00",
+    "2026-12-23T01:58:40+00:00"
   ],
   "trends": {
-    "date": "2026-12-22",
-    "geo_key": "BR,US,IN",
+    "date": "2026-12-23",
+    "geo_key": "MX,ES,US",
     "ideas": [
       {
-        "topic": "The Squirrel Who Carried One Grain of Sand for the Ocean Bridge",
-        "angle": "In a 3D mythological epic inspired by ancient bridge-building folklore, giant warriors mock a tiny striped squirrel rolling wet pebbles into a raging winter sea\u2014until the divine architect reveals that the tiniest grains lock the colossal boulders together.",
-        "why_trending": "Ramayana (2026 film) trending on Wikipedia (68,028 views) paired with strong all-ages retention in 3D animated moral epics",
+        "topic": "The Lunar Tide Archive",
+        "angle": "A moon-gazing explorer discovers that the December Supermoon's gravity pull acts like a giant data-erasing magnet for human memories.",
+        "why_trending": "Superluna del 23 de diciembre, California king tides",
         "format": "animated",
         "style": "animated_myth",
         "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "Duck and Frog's Unbreakable Origami Phone Test",
-        "angle": "A clumsy 3D frog tries to prove his new folding leaf-phone is indestructible to a skeptical duck through absurd jungle durability tests\u2014only for a tiny ant to fold the device into a paper glider and fly off with their snacks.",
-        "why_trending": "3D Cartoon Character Comedies viral hit 'Crazy Duck & Frog Adventure' (1.3M views) combined with YouTube trending 'RANKING THE FUNNIEST PHONE DURABILITY TESTS' (4.2M) and foldable 'iPhone Duo' buzz (11.1M)",
-        "format": "animated",
-        "style": "animated_comedy",
-        "score": 10.0,
-        "used": false
-      },
-      {
-        "topic": "Lanterns of the Mycelial Sky",
-        "angle": "Beneath a spiraling winter funnel cloud in a mountain village, a quiet girl discovers bioluminescent fungal threads under the snow acting as nature's fiber-optic network, transmitting silent, glowing memories between estranged neighbors.",
-        "why_trending": "YouTube trending 'I'M A MUSHROOM | Mycelarium' (2.3M views), Brazil trending funnel cloud footage ('nuvem em formato de funil'), and Winter solstice atmospheric fascination",
-        "format": "animated",
-        "style": "animated_anime",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "The Pocket 3D Printer That Wouldn't Stop Making Pancakes",
-        "angle": "Two mischievous woodland raccoons find a hiker's miniature continuous 3D food printer in the snow and accidentally jam the repeat button, burying their hollow oak in a slapstick avalanche of blueberry pancakes.",
-        "why_trending": "YouTube trending 'This Tiny 3D Printer Can Print Forever' (1.6M views) merged with high-performing 3D animal breakfast comedy shorts ('The Monkey Stole Breakfast!')",
-        "format": "animated",
-        "style": "animated_comedy",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "Leila's Biometric Morning Cardio & Smartband Flow",
-        "angle": "Photorealistic AI fitness creator Leila wakes up on a frosty December morning, syncs her next-gen wearable smartband, and leads a crisp 20-minute indoor shadowboxing, core, and mobility session designed to boost energy during cold holiday weeks.",
-        "why_trending": "YouTube trending 'introducing the vitawear smartband a next-generation wearable gadget' (374k views) and winter boxing/fitness interest",
-        "format": "short",
-        "style": "fitness_glamour",
-        "score": 8.0,
         "used": true
       },
       {
-        "topic": "The Commented-Out Line That Opened Behind Him",
-        "angle": "A weary software engineer ignores a 1998 warning comment in legacy code\u2014'DO NOT UNCOMMENT ON THE LONGEST NIGHT'\u2014and watches his AI coding assistant autocomplete a live spatial map of the hallway directly behind his chair.",
-        "why_trending": "YouTube trending 'We don't touch that file #legacycode' (980k views), 'AI is helping us find the files' (2.3M views), and US trending 'artificial movie' horror hype",
+        "topic": "The Forest That Remembers Silence",
+        "angle": "A young traveler enters a forest where speaking is forbidden, discovering that the trees grow taller when people stay silent to preserve their peace.",
+        "why_trending": "Deva Cassel silence retreat, Winter solstice folklore",
         "format": "short",
-        "style": "horror",
+        "style": "animated_anime",
+        "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "Glitch in the Holiday Code",
+        "angle": "Two rival toy-making robots must team up when a 'legacy code' bug makes every gift in the factory behave like a prankster.",
+        "why_trending": "Software engineering 'legacy code' viral trend",
+        "format": "animated",
+        "style": "animated_comedy",
+        "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "The Last Signal from Sector 7",
+        "angle": "A deep-space salvage crew finds a transmission from a planet where technology evolved through bioluminescence rather than electricity.",
+        "why_trending": "AI chips/data center energy discussions",
+        "format": "long",
+        "style": "scifi",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Graphite Pencil That Drew Warmth Into Winter",
-        "angle": "A whimsical fable about a humble wooden pencil that discovers its real-world graphite core conducts electricity, helping a shivering clockwork sparrow restart its frozen tiny heart on the coldest morning of December.",
-        "why_trending": "YouTube trending 'How a Pencil Made AMD CPUs 50% Faster' (2.5M views) transformed into a gentle children's winter fable",
+        "topic": "The Mirror in the Camera",
+        "angle": "A content creator realizes that every time they use a mirror to check their angle, they are actually glimpsing a parallel dimension.",
+        "why_trending": "Why streamers add mirror to cameras trend",
         "format": "short",
+        "style": "horror",
+        "score": 7.0,
+        "used": false
+      },
+      {
+        "topic": "Leila's Gravity-Defying Solstice Strength",
+        "angle": "Leila demonstrates a high-intensity resistance routine designed to build muscle efficiency in low-gravity simulated conditions.",
+        "why_trending": "Fitness glamour, extreme figure skating athleticism",
+        "format": "short",
+        "style": "fitness_glamour",
+        "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "The Clockmaker's Moon-Dial",
+        "angle": "A forgotten myth about a clockmaker who built a device to stop the moon in its tracks to ensure the winter festivities lasted forever.",
+        "why_trending": "Winter solstice, legend/lore",
+        "format": "animated",
         "style": "fable",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Archive of Unwritten Alibis",
-        "angle": "A digital archivist uncovers a subterranean mirror library indexing every erased manuscript on Earth\u2014until she realizes the newest catalog entries are word-for-word transcripts of choices she has not made yet.",
-        "why_trending": "Wikipedia trending 'Anna's Archive' (56,452 views) combined with Hacker News AI governance debates and 'Ai tech that will enslave us all' (1.2M views)",
-        "format": "story",
+        "topic": "The Algorithm of Lost Things",
+        "angle": "A psychological journey into a digital void where all deleted browser history and discarded files take physical form as a labyrinth.",
+        "why_trending": "AI finding files, data centers",
+        "format": "long",
         "style": "thriller",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "What the King Tide Left at Zero Exposure",
-        "angle": "Braving a destructive winter king tide with a vintage monochrome film camera, a solitary coastal photographer captures a towering black wave\u2014only to find dozens of pale, motionless silhouettes standing inside the crest when he develops the negatives.",
-        "why_trending": "Google News 'California faces more destructive king tides' combined with Wikipedia surge for classic landscape photographer 'Ansel Adams' (80,250 views)",
+        "topic": "The Winter Storm Architect",
+        "angle": "An animated look at a mythical creature whose job is to weave the patterns of snowflakes to ensure 'White Christmas' conditions occur perfectly.",
+        "why_trending": "White Christmas forecast",
+        "format": "animated",
+        "style": "animated_myth",
+        "score": 7.0,
+        "used": false
+      },
+      {
+        "topic": "The Silent Archive of the Sky",
+        "angle": "A deep dive into how ancient civilizations used the alignment of stars during the solstice to write 'invisible' messages in stone.",
+        "why_trending": "Winter solstice, ancient myths/legends",
+        "format": "long",
+        "style": "legend",
+        "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "The Pencil That Rewrote Reality",
+        "angle": "In a whimsical world, a boy finds a pencil that makes any object it draws 50% faster, causing chaos in his small town.",
+        "why_trending": "How a Pencil Made AMD CPUs Faster trend",
+        "format": "story",
+        "style": "animated_comedy",
+        "score": 9.0,
+        "used": false
+      },
+      {
+        "topic": "The Echo in the Server Farm",
+        "angle": "A haunting mystery where a server room begins to mimic the voices of employees who left years ago, driven by residual data pulses.",
+        "why_trending": "They\u2019re using data centers to heat your show, AI incident",
         "format": "story",
         "style": "horror",
         "score": 9.0,
         "used": false
-      },
-      {
-        "topic": "The Catch Tower at the Edge of the Sand Storm",
-        "angle": "A 6-minute hard sci-fi epic aboard an orbital tether over a desert colony world, where a monumental robotic catching-tower AI has 4.2 seconds to decide whether to snatch a falling ark of frozen embryos out of a hyper-charged dust hurricane.",
-        "why_trending": "Hacker News top discussion 'Starship Caught' (787 pts), Wikipedia surge for 'Dune: Part Three' (299,921 views), and 'Mistral Discovery' scientific AI momentum (1,203 pts)",
-        "format": "long",
-        "style": "scifi",
-        "score": 10.0,
-        "used": false
-      },
-      {
-        "topic": "The Sun-Forger's Blade and the Endless Solstice",
-        "angle": "A 7-minute mythic fantasy epic tracing an ancient blacksmith who sealed the final ember of summer inside a crystal sword, crossing frozen obsidian canyons to rekindle the sky before eternal winter seals the kingdom.",
-        "why_trending": "YouTube trending 'The Legend of Zelda \u2013 Official Trailer' (8.1M views), Wikipedia 'Avengers: Doomsday' (879k) epic scale, and 'Winter solstice' (69,518 views)",
-        "format": "long",
-        "style": "legend",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "The 13th Midnight Express of the Gilded Fog",
-        "angle": "A 6-minute atmospheric mystery aboard a Gilded Age sleeper car that appears on snowbound tracks only when winter storms cancel every scheduled train, trapping seven strangers whose pocket watches refuse to tick past 11:59 PM.",
-        "why_trending": "India trending railway cancellations ('\u0c30\u0c48\u0c32\u0c41' 14 trains cancelled), Wikipedia trending 'The Gilded Age' (58,471 views), and global winter storm disruptions",
-        "format": "long",
-        "style": "mystery",
-        "score": 8.0,
-        "used": false
       }
     ],
     "format_trends": [
-      "Slapstick gadget-meets-animal 3D animation pairing modern tech tropes (foldable phones, pocket 3D printers) with expressive animal reactions",
-      "Atmospheric seasonal contrast: cozy snow/rain anime lighting paired with glowing bioluminescent or supernatural focal points",
-      "High-stakes countdown framing in short-form tech horror (single terminal line, 4-second AI decision, or frozen clock)",
-      "Deep-dive 5-7 minute world-building lore epics combining hard scientific mechanics (orbital catches, graphite conductivity, tidal physics) with mythic quests"
+      "ASMR-adjacent sound design combined with fast-cut visual glitches",
+      "POV camera transitions to immerse the viewer in the environment",
+      "Looping narrative hooks at the 3-second mark",
+      "High-contrast color palettes (Cobalt Violet/Neon) for visual retention"
     ],
     "title_patterns": [
-      "The [Tiny Creature/Object] That [Impossible Heroic Feat]...",
-      "Ranking the Funniest [Animated Character] [Gadget/Challenge] Fails!",
-      "Never [Simple Action] on [Specific Date/Condition] (Horror Story)",
-      "What [Natural Phenomenon] Revealed When [Human Observation Twist]",
-      "How One [Everyday Object] Saved an Entire [Mythic/Sci-Fi World]"
+      "What They Didn't Tell You About...",
+      "The Secret Science of [Topic]...",
+      "I Tried [Action] and Everything Changed...",
+      "Why [Object] is Actually a [Mystery]..."
     ]
   },
   "videos": [
@@ -157,7 +157,7 @@
       "views": 1312,
       "likes": 20,
       "comments": 0,
-      "engagement_score": 31.1131
+      "engagement_score": 30.8278
     },
     {
       "id": "bPcaEwMYerA",
@@ -170,7 +170,7 @@
       "views": 1,
       "likes": 0,
       "comments": 0,
-      "engagement_score": 0.0217
+      "engagement_score": 0.0215
     },
     {
       "id": "uQ92puU9rZs",
@@ -184,7 +184,11 @@
       "duration_bucket": "short_46_75",
       "source": "trend",
       "title": "\u0938\u0930\u094d\u0935\u0930 \u092b\u093e\u0930\u094d\u092e \u0915\u0940 \u0935\u0939 \u0921\u0930\u093e\u0935\u0928\u0940 \u0917\u0942\u0902\u091c: \u0915\u094d\u092f\u093e \u090f\u0906\u0908 \u0938\u091a \u092c\u094b\u0932 \u0930\u0939\u093e \u0939\u0948?",
-      "ts": "2026-12-22T15:43:16+00:00"
+      "ts": "2026-12-22T15:43:16+00:00",
+      "views": 6,
+      "likes": 0,
+      "comments": 0,
+      "engagement_score": 12.0
     },
     {
       "id": "bm7yHf9p-HU",
@@ -198,7 +202,11 @@
       "duration_bucket": "short_28_45",
       "source": "trend",
       "title": "Ce robot cache un secret incroyable !",
-      "ts": "2026-12-22T18:10:50+00:00"
+      "ts": "2026-12-22T18:10:50+00:00",
+      "views": 112,
+      "likes": 0,
+      "comments": 0,
+      "engagement_score": 224.0
     },
     {
       "id": "tYDvZNbg9MU",
@@ -212,7 +220,11 @@
       "duration_bucket": "short_28_45",
       "source": "trend",
       "title": "El secreto detr\u00e1s de mi rutina del solsticio \u2744\ufe0f\u26a1",
-      "ts": "2026-12-22T20:48:06+00:00"
+      "ts": "2026-12-22T20:48:06+00:00",
+      "views": 433,
+      "likes": 6,
+      "comments": 0,
+      "engagement_score": 938.0
     },
     {
       "id": "zRwtRmApgro",
@@ -226,7 +238,25 @@
       "duration_bucket": "short_46_75",
       "source": "trend",
       "title": "Treino Matinal no Frio: 20 Minutos Que Mudam Tudo! \u2744\ufe0f\ud83d\udd25",
-      "ts": "2026-12-22T23:30:18+00:00"
+      "ts": "2026-12-22T23:30:18+00:00",
+      "views": 12,
+      "likes": 0,
+      "comments": 0,
+      "engagement_score": 24.0
+    },
+    {
+      "id": "Keq2y42YE-U",
+      "fmt": "animated",
+      "language": "es",
+      "category": null,
+      "style": "animated_myth",
+      "hook_type": "contradiction",
+      "series_name": "Mythic Legends 3D",
+      "duration_sec": 54.53,
+      "duration_bucket": "short_46_75",
+      "source": "trend",
+      "title": "La Luna no brilla: La Luna borra tus recuerdos",
+      "ts": "2026-12-23T01:58:40+00:00"
     }
   ],
   "ig_posts": [
@@ -234,9 +264,10 @@
     "2026-12-22T15:45:19+00:00",
     "2026-12-22T18:12:54+00:00",
     "2026-12-22T20:48:55+00:00",
-    "2026-12-22T23:31:14+00:00"
+    "2026-12-22T23:31:14+00:00",
+    "2026-12-23T02:00:40+00:00"
   ],
-  "lang_index": 6,
+  "lang_index": 4,
   "weights": {
     "category": {
       "3D Animated Mythological & Cultural Epics": 2,
@@ -264,9 +295,9 @@
       "allure": 1.2
     }
   },
-  "last_lang_slot": "2026-12-22-s7",
-  "yt_metrics_synced_date": "2026-12-22",
-  "last_hook_type": "what_if",
+  "last_lang_slot": "2026-12-23-s1",
+  "yt_metrics_synced_date": "2026-12-23",
+  "last_hook_type": "contradiction",
   "playlists": {},
   "ig_videos": [
     {
@@ -302,7 +333,14 @@
       "duration_bucket": "short_28_45",
       "source": "trend",
       "title": "Ce robot cache un secret incroyable !",
-      "ts": "2026-12-22T18:12:54+00:00"
+      "ts": "2026-12-22T18:12:54+00:00",
+      "plays": 0,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saves": 0,
+      "avg_watch_ms": 0,
+      "engagement_score": 0.0
     },
     {
       "media_id": "18002238582028165",
@@ -316,7 +354,14 @@
       "duration_bucket": "short_28_45",
       "source": "trend",
       "title": "El secreto detr\u00e1s de mi rutina del solsticio \u2744\ufe0f\u26a1",
-      "ts": "2026-12-22T20:48:55+00:00"
+      "ts": "2026-12-22T20:48:55+00:00",
+      "plays": 0,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saves": 0,
+      "avg_watch_ms": 0,
+      "engagement_score": 0.0
     },
     {
       "media_id": "18212536531374141",
@@ -330,8 +375,29 @@
       "duration_bucket": "short_46_75",
       "source": "trend",
       "title": "Treino Matinal no Frio: 20 Minutos Que Mudam Tudo! \u2744\ufe0f\ud83d\udd25",
-      "ts": "2026-12-22T23:31:14+00:00"
+      "ts": "2026-12-22T23:31:14+00:00",
+      "plays": 0,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saves": 0,
+      "avg_watch_ms": 0,
+      "engagement_score": 0.0
+    },
+    {
+      "media_id": "18226087696353432",
+      "permalink": "https://www.instagram.com/reel/DhRgRCCyY72/",
+      "language": "es",
+      "category": null,
+      "style": "animated_myth",
+      "hook_type": "contradiction",
+      "series_name": "Mythic Legends 3D",
+      "duration_sec": 54.53,
+      "duration_bucket": "short_46_75",
+      "source": "trend",
+      "title": "La Luna no brilla: La Luna borra tus recuerdos",
+      "ts": "2026-12-23T02:00:40+00:00"
     }
   ],
-  "ig_metrics_synced_date": "2026-12-22"
+  "ig_metrics_synced_date": "2026-12-23"
 }

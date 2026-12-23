@@ -627,6 +627,8 @@ def handoff_and_publish(
     Existing daily safety caps (MAX_UPLOADS_PER_DAY / MAX_IG_POSTS_PER_DAY) remain
     100% enforced by those unmodified scripts.
     """
+    import publish_ledger  # lives in the parent folder
+
     target = (publish_target or "none").strip().lower()
     if target not in ("youtube", "instagram", "both"):
         return {"published": [], "mode": "dry_run"}
@@ -650,16 +652,17 @@ def handoff_and_publish(
 
     ledger = ProvenanceLedger(ledger_path=ledger_path)
     published: List[str] = []
+    env = dict(os.environ, LICENSE_LEDGER=str(ledger.ledger_path))  # the uploaders' copyright gate reads it
 
     if target in ("youtube", "both"):
-        res = subprocess.run([sys.executable, "upload_youtube.py"], cwd=str(PARENT_DIR), check=False)
-        if res.returncode == 0:
+        res = subprocess.run([sys.executable, "upload_youtube.py"], cwd=str(PARENT_DIR), env=env, check=False)
+        if res.returncode == 0 and publish_ledger.published(out_dir / "video.mp4", "youtube"):
             published.append("youtube")
             ledger.mark_published(production["record_id"], "youtube", "Uploaded via unmodified upload_youtube.py")
 
     if target in ("instagram", "both"):
-        res = subprocess.run([sys.executable, "upload_instagram.py"], cwd=str(PARENT_DIR), check=False)
-        if res.returncode == 0:
+        res = subprocess.run([sys.executable, "upload_instagram.py"], cwd=str(PARENT_DIR), env=env, check=False)
+        if res.returncode == 0 and publish_ledger.published(out_dir / "video.mp4", "instagram"):
             published.append("instagram")
             ledger.mark_published(production["record_id"], "instagram", "Published via unmodified upload_instagram.py")
 

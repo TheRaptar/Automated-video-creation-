@@ -19,6 +19,7 @@ from pathlib import Path
 
 import requests
 
+import publish_gate
 import publish_ledger
 
 TOKEN_URL = os.environ.get("YT_TOKEN_URL", "https://oauth2.googleapis.com/token")
@@ -88,15 +89,20 @@ def build_body(meta: dict, synthetic: bool) -> dict:
               "selfDeclaredMadeForKids": False}
     if synthetic:
         status["containsSyntheticMedia"] = True
-    return {"snippet": {"title": title, "description": desc[:4900], "tags": combined_tags,
+    body = {"snippet": {"title": title, "description": desc[:4900], "tags": combined_tags,
                         "categoryId": str(cat_id),
                         "defaultLanguage": lang, "defaultAudioLanguage": lang},
             "status": status}
+    # viewers see the title and description in their own language on this one video
+    translations = {k: v for k, v in (meta.get("localizations") or {}).items() if k != lang}
+    if translations:
+        body["localizations"] = translations
+    return body
 
 
 def start_session(token: str, body: dict, size: int) -> requests.Response:
     return requests.post(
-        UPLOAD_URL, params={"uploadType": "resumable", "part": "snippet,status"},
+        UPLOAD_URL, params={"uploadType": "resumable", "part": ",".join(body)},
         headers={"Authorization": f"Bearer {token}",
                  "Content-Type": "application/json; charset=UTF-8",
                  "X-Upload-Content-Length": str(size),
@@ -131,6 +137,10 @@ def _upload_one(video_path: Path, meta_path: Path, token: str, synthetic: bool, 
         return False
 
     meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    ok, reason = publish_gate.allowed(video_path, meta)
+    if not ok:
+        summary(f"### Upload blocked by copyright review\n{reason}")
+        return False
     size = video_path.stat().st_size
     r = start_session(token, build_body(meta, synthetic), size)
     if r.status_code == 400 and synthetic:
@@ -207,7 +217,7 @@ def main() -> None:
     synthetic = os.environ.get("YT_SYNTHETIC", "1") == "1"
 
     targets = [(VIDEO, META)]
-    for lang_dir in sorted(Path("output").glob("lang_*")):
+    for lang_dir in sorted(Path("output").glob("lang_*")) if os.environ.get("DUB_PUBLISH") != "tracks" else []:
         lv, lm = lang_dir / "video.mp4", lang_dir / "metadata.json"
         if lv.exists() and lm.exists():
             targets.append((lv, lm))

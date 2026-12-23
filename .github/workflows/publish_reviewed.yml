@@ -1,0 +1,81 @@
+name: Publish reviewed licensed video
+
+# Run this only after watching the artifact of a licensed-media or trending-remaker run.
+# Starting it is your approval; your GitHub username is recorded in approvals.json.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Run ID of the dry run you reviewed"
+        required: true
+      platforms:
+        type: choice
+        options: [both, youtube, instagram]
+        default: both
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: daily-video
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Automated-video-creation
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Fetch the reviewed video
+        uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+          path: Automated-video-creation/reviewed
+      - name: Approve
+        run: |
+          META=$(grep -rl '"licensed_media_addon": true' reviewed --include=metadata.json | head -n 1)
+          if [ -z "$META" ]; then echo "No licensed video in that run"; exit 1; fi
+          rm -rf output && cp -r "$(dirname "$META")" output
+          python publish_gate.py approve output --by "$GITHUB_ACTOR"
+      - name: Upload to YouTube
+        if: ${{ inputs.platforms != 'instagram' }}
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_PRIVACY: public
+          DUB_PUBLISH: ${{ vars.DUB_PUBLISH }}  # "tracks" = do not post dubs as separate videos
+          MAX_UPLOADS_PER_DAY: "5"   # YouTube API quota allows ~6 uploads/day (1,600 units each); 7 schedules x "10" meant the last uploads failed silently
+        run: python upload_youtube.py
+      - name: Post to Instagram
+        if: ${{ !cancelled() && inputs.platforms != 'youtube' }}
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_TOKEN_PASSPHRASE: ${{ secrets.IG_TOKEN_PASSPHRASE }}
+          DUB_PUBLISH: ${{ vars.DUB_PUBLISH }}
+
+          CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
+          CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
+          CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
+
+          MAX_IG_POSTS_PER_DAY: "10"
+        run: python upload_instagram.py
+      - name: Save approval and publishing records
+        if: always()
+        run: |
+          git config user.name "video-bot"
+          git config user.email "video-bot@users.noreply.github.com"
+          for f in approvals.json state.json; do if [ -f "$f" ]; then git add "$f"; fi; done
+          if ! git diff --staged --quiet; then
+            git commit -m "Record approved licensed publish"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi

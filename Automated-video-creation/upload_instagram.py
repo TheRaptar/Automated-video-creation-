@@ -43,6 +43,7 @@ from pathlib import Path
 
 import requests
 
+import publish_gate
 import publish_ledger
 
 
@@ -612,6 +613,10 @@ def _publish_single_reel(video_path: Path, meta_path: Path, ig_id: str, token: s
     if publish_ledger.published(Path(video_path), "instagram"):
         print(f"Already on Instagram, not posting again: {video_path}")
         return True
+    ok, reason = publish_gate.allowed(Path(video_path), json.loads(Path(meta_path).read_text(encoding="utf-8")))
+    if not ok:
+        summary(f"### Instagram post blocked by copyright review\n{reason}")
+        return False
     posts = state.get("ig_posts", [])
     if not isinstance(posts, list):
         posts = []
@@ -727,7 +732,7 @@ def main():
     ig_id = get_instagram_account(token)
 
     targets = [(VIDEO, META)]
-    for lang_dir in sorted(Path("output").glob("lang_*")):
+    for lang_dir in sorted(Path("output").glob("lang_*")) if os.environ.get("DUB_PUBLISH") != "tracks" else []:
         lv, lm = lang_dir / "video.mp4", lang_dir / "metadata.json"
         if lv.exists() and lm.exists():
             targets.append((lv, lm))

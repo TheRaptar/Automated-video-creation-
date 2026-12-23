@@ -33,6 +33,8 @@ import textwrap
 import time
 from pathlib import Path
 
+import multilingual
+
 import requests
 
 try:
@@ -2019,6 +2021,7 @@ def _render_language_variant(
     out_dir: Path,
     lang: str,
     idea_used: bool,
+    captions: dict = None,
 ) -> Path:
     """Renders localized voiceovers and native subtitles onto pre-rendered visual_tracks."""
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -2053,6 +2056,11 @@ def _render_language_variant(
     _polish_short_audio_with_bgm_and_hook_sfx(final, script_style, script.get("category", ""), fmt)
 
     actual_dur = round(media_duration(final), 2)
+    texts = [sc["text"] for sc, _ in zip(script["scenes"], scenes)]
+    durs = [media_duration(p) for p in scenes]
+    multilingual.write_srt(texts, durs, actual_dur, out_dir / "captions.srt")
+    if captions is not None:
+        captions[lang] = (texts, durs, actual_dur)
     peak_cover = growth_optimizer.select_peak_cover_frame(final, WORK) if growth_optimizer is not None else {"thumb_offset_ms": 1500}
     seo_pkg = (
         growth_optimizer.build_platform_seo(
@@ -2106,8 +2114,9 @@ def main() -> None:
     shutil.rmtree(WORK, ignore_errors=True)
     WORK.mkdir()
     OUT.mkdir(exist_ok=True)
-    for stale in ("thumbnail.jpg", "video.mp4", "metadata.json"):
+    for stale in ("thumbnail.jpg", "video.mp4", "metadata.json", "captions.srt"):
         (OUT / stale).unlink(missing_ok=True)
+    shutil.rmtree(OUT / "studio", ignore_errors=True)
     for old_lang_dir in OUT.glob("lang_*"):
         shutil.rmtree(old_lang_dir, ignore_errors=True)
 
@@ -2198,6 +2207,8 @@ def main() -> None:
     polished_audio = _polish_short_audio_with_bgm_and_hook_sfx(final, script_style, script.get("category", ""), fmt)
 
     actual_dur = round(media_duration(final), 2)
+    multilingual.write_srt([sc["text"] for sc, _ in zip(script["scenes"], scenes)],
+                           [media_duration(p) for p in scenes], actual_dur, OUT / "captions.srt")
     peak_cover = growth_optimizer.select_peak_cover_frame(final, WORK) if growth_optimizer is not None else {"thumb_offset_ms": 1500}
     seo_pkg = (
         growth_optimizer.build_platform_seo(
@@ -2230,12 +2241,16 @@ def main() -> None:
         "particle_vfx": bool(ENABLE_PARTICLE_VFX and motion_engine is not None and fmt != "long"),
         "source": "trend" if idea else "category",
     }
+    if not OFFLINE:
+        meta["localizations"] = multilingual.localizations(
+            llm_json, meta["title"], meta["description"], primary_lang, LANGUAGES)
     (OUT / "metadata.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
 
     # Optional multi-language dubbing from the same rendered visual tracks
     dub_langs = [c.strip().lower() for c in (args.dub or "").split(",") if c.strip() and c.strip().lower() != primary_lang and c.strip().lower() in LANGUAGES]
     if dub_langs and RaptarAgent:
         agent = RaptarAgent()
+        captions = {}
         for dlang in dub_langs:
             print(f"    Dubbing localized version -> {dlang}...")
             lang_dir = OUT / f"lang_{dlang}"
@@ -2248,7 +2263,11 @@ def main() -> None:
                 if OFFLINE:
                     prof = _get_profile(script_style, lang=dlang)
                     loc_script["voice_profile"] = {"voice": prof["voice"], "rate": prof["rate"]}
-                _render_language_variant(loc_script, fmt, visual_tracks, lang_dir, dlang, bool(idea))
+                _render_language_variant(loc_script, fmt, visual_tracks, lang_dir, dlang, bool(idea), captions)
+                # audio + subtitles that can be attached to the primary video in YouTube Studio
+                texts, durs, seconds = captions[dlang]
+                if multilingual.studio_track(lang_dir / "video.mp4", seconds, actual_dur, OUT / "studio" / f"{dlang}.m4a"):
+                    multilingual.write_srt(texts, durs, actual_dur, OUT / "studio" / f"{dlang}.srt")
             except (Exception, SystemExit) as e:  # run() and make_voice() exit via sys.exit
                 print(f"    Skipping {dlang} dub: {e}")
                 shutil.rmtree(lang_dir, ignore_errors=True)

@@ -60,12 +60,14 @@ def publication_history(root):
     require(git(root, "rev-parse", "--is-shallow-repository") == "false", "full report history required")
     require(not git(root, "status", "--porcelain", "--", "reports/paper"), "dirty paper inputs")
     log = git(root, "log", "--reverse", "--format=@%H %cI", "--name-only", "--",
-              "reports/paper/orders", "reports/paper/shadow")
+              "reports/paper")
     history = {}
     for line in log.splitlines():
         if line.startswith("@"):
             revision, stamp = line[1:].split()
-        elif "/orders/" in line and line.endswith(".csv"):
+        elif (("/orders/" in line and line.endswith(".csv"))
+              or ("/execution/" in line and line.endswith(".json"))
+              or line == "reports/paper/opening_adjustment.json"):
             history.setdefault(line, []).append((revision, stamp))
     return history
 
@@ -124,8 +126,12 @@ def account(root, reg, history, as_of, sectors, quotes, stop):
     evidence, count = [], 0
     forward = "PENDING" if last <= pd.Timestamp("2026-12-22") else "MISSING"
     adjusted = (root / "reports/paper/opening_adjustment.json").exists()
+    adjustment = history.get("reports/paper/opening_adjustment.json", [])
+    transition = timing(pd.Timestamp("2026-12-22"), adjustment, as_of) if adjusted else "ABSENT"
     if adjusted:
         issues.append("22 Dec opening replay corrected, no forward credit")
+        if transition != "TIMELY":
+            issues.append(f"22 Dec opening balance {transition}, 23 Dec transition only")
     latest = folder / "next_orders.csv"
     orders = orders_for(pd.read_csv(latest), last)
     for i, day in enumerate(equity.index):
@@ -156,13 +162,24 @@ def account(root, reg, history, as_of, sectors, quotes, stop):
                     outcome = verify_execution(folder / "execution" / f"{following.date()}.json",
                               day, following, revisions[0][0], path, fills[following],
                               prices.get(following, {}), quotes, cfg, following == last)
+                    if outcome == "PASS" and adjusted:
+                        # Frozen instructions by themselves cannot certify the opening statement.
+                        execution = folder / "execution" / f"{following.date()}.json"
+                        next_file = folder / "orders" / f"{following.date()}.csv"
+                        proof_changes = history.get(execution.relative_to(root).as_posix(), [])
+                        basket_changes = history.get(next_file.relative_to(root).as_posix(), [])
+                        if (len(proof_changes) != 1 or proof_changes != basket_changes
+                                or timing(following, proof_changes, as_of) != "TIMELY"):
+                            outcome = "UNVERIFIED_PUBLICATION"
+                        elif day == pd.Timestamp("2026-12-22") and transition != "TIMELY":
+                            outcome = "TRANSITION"
                     # Keep the original exact-match diagnostic for legacy reports only.
                     if outcome == "PASS" or (not adjusted and day < pd.Timestamp("2026-12-22")):
                         count += 1
                 record["execution"] = outcome
                 if following == last and day >= pd.Timestamp("2026-12-22"):
                     forward = outcome
-                    if forward not in ("PASS", "NO_TRADES"):
+                    if forward not in ("PASS", "NO_TRADES", "TRANSITION"):
                         issues.append(f"next-session execution {forward}")
                         freeze = True
         evidence.append(record)
@@ -179,30 +196,49 @@ def account(root, reg, history, as_of, sectors, quotes, stop):
     return dict(strategy=name, role="shadow" if reg.get("shadow_of") else "primary",
                 through=str(last.date()), equity=pf.equity, cash=pf.cash, fees=fees,
                 positions=pf.positions, issues=issues, publications=evidence,
-                sector_check=risk, publication=evidence[-1]["status"], execution=forward,
+                opening_adjustment_timing=transition, sector_check=risk, publication=evidence[-1]["status"], execution=forward,
                 verified_rebalances=count, gate8=vars(gate), basket=preview)
 
 
 def load_quotes(symbols, day):
-    """Repeat the existing data-provider measurement for active names only, without stale cache."""
+    """Use exactly the last 20 completed sessions, never a newer intraday row."""
     if not symbols:
         return {}, []
-    with tempfile.TemporaryDirectory() as cache:
-        frames, ref = download_frames(sorted(symbols), str((day - pd.Timedelta(days=60)).date()),
-                                      end=str((day + pd.Timedelta(days=1)).date()), cache_dir=cache)
-    if ref is None or ref.empty or ref.index[-1] != day:
-        return {}, ["missing current Nifty 50 session"]
-    sessions = ref.index[-20:]
-    if len(sessions) != 20 or day.year != 2026 or not sessions.equals(
-            pd.bdate_range(sessions[0], day).difference(pd.DatetimeIndex(HOLIDAYS_2026))):
+    if day.year != 2026 or day.weekday() >= 5 or day in HOLIDAYS_2026:
+        return {}, ["unverified target session"]
+    start = day - pd.Timedelta(days=60)
+    sessions = pd.bdate_range(start, day).difference(pd.DatetimeIndex(HOLIDAYS_2026))[-20:]
+    if len(sessions) != 20 or sessions[0].year != 2026:
         return {}, ["unverified 20-session calendar"]
-    quotes, missing = {}, []
-    for sym in sorted(symbols):
-        try:
-            quotes[sym] = market_observation(frames[sym], sessions)
-        except (KeyError, ValueError, TypeError):
-            missing.append(sym)
-    return quotes, missing
+    # A separate fresh request avoids reusing an incomplete bounded response.
+    # Both attempts must contain the exact requested index and equity dates.
+    problems = []
+    for end in (str((day + pd.Timedelta(days=1)).date()), None):
+        with tempfile.TemporaryDirectory() as cache:
+            frames, ref = download_frames(sorted(symbols), str(start.date()), end=end, cache_dir=cache)
+        span = "empty" if ref is None or ref.empty else str(ref.index[-1].date())
+        print(f"Market refresh end={end}, required={day.date()}, last index row={span}")
+        if ref is None or ref.empty or not ref.index.is_unique or not ref.index.is_monotonic_increasing:
+            problems.append("missing or ambiguous Nifty 50 history")
+            continue
+        ref = ref.loc[sessions[0]:day]
+        if not ref.index.equals(sessions):
+            problems.append(f"Nifty 50 calendar mismatch through {span}")
+            continue
+        closes = pd.to_numeric(ref["close"], errors="coerce")
+        if not (closes.gt(0) & closes.lt(float("inf"))).fillna(False).all():
+            problems.append("invalid Nifty 50 close")
+            continue
+        quotes, missing = {}, []
+        for sym in sorted(symbols):
+            try:
+                quotes[sym] = market_observation(frames[sym].loc[:day], sessions)
+            except (KeyError, ValueError, TypeError):
+                missing.append(sym)
+        if not missing or end is None:
+            return quotes, missing
+        problems.extend(missing)
+    return {}, problems
 
 
 def build(root, as_of, *, refresh=False, stop=False):
@@ -274,7 +310,7 @@ def summary(result):
               f"split-window exceptions. Q2 blocked with {r['Q2']['unresolved_event_candidates']} "
               "unresolved candidates. Q3 awaits Q1.", "",
               "Evidence gaps remain visible. No tracking band has been verified. No capital allocation or orders.",
-              f"Market checks unavailable for {len(result['market_checks']['unavailable'])} inputs."]
+              "Market checks pending or unavailable • " + (", ".join(result["market_checks"]["unavailable"]) or "none")]
     return "\n".join(lines) + "\n"
 
 
@@ -298,7 +334,7 @@ def main():
                          any("mark differs" in issue for a in result["accounts"] for issue in a["issues"])):
         raise SystemExit("Missing or inconsistent market data. Review retained.")
     if any(a["sector_check"]["status"] != "PASS" or a["publication"] != "TIMELY"
-           or a["execution"] not in {"PENDING", "PASS", "NO_TRADES"} for a in result["accounts"]):
+           or a["execution"] not in {"PENDING", "PASS", "NO_TRADES", "TRANSITION"} for a in result["accounts"]):
         raise SystemExit("Paper control exception. Review retained. No promotion.")
 
 

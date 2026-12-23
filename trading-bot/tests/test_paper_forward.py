@@ -1,0 +1,132 @@
+"""Synthetic execution fixtures. No generated prices become forward evidence."""
+import json
+from pathlib import Path
+
+import pandas as pd
+import pytest
+
+from algo.data import Panel
+from algo.engine import Config, run_backtest
+from algo.paper_control import sector_status
+from algo.risk_gate import Market
+from algo.strategies import Signals, Strategy
+import paper_forward as f
+import run_platform as review
+import run_paper as runner
+
+
+DAY = pd.Timestamp("2026-12-23")
+NOW = pd.Timestamp("2026-12-23 19:00", tz="Asia/Kolkata")
+STAMP = [("frozen", "2026-12-22T17:31:07Z")]
+SEC = dict.fromkeys("ABC", "Financial Services")
+
+
+def panel():
+    x = pd.DataFrame(100., index=pd.bdate_range(end=DAY, periods=260), columns=list("ABC"))
+    return Panel(x.copy(), x+1, x-1, x.copy(), x*10000, x.A)
+
+
+def decisions():
+    return pd.DataFrame([dict(side="BUY", symbol=s, est_shares=990, est_price=100.,
+                             reason="signal", for_session_after="2026-12-22") for s in SEC])
+
+
+class All(Strategy):
+    stop_atr_mult = None
+
+    def signals(self, p):
+        return Signals(p.close > 0, p.close)
+
+
+def simulate(prior, sectors=SEC, data=None):
+    seed = dict(cash=1e6, equity=1e6, positions=pd.DataFrame(), blocked=[], orders=prior)
+    return run_backtest(data or panel(), All(), Config(paper_state=seed, sectors=sectors, start=DAY))
+
+
+def test_ranked_sector_guard_before_publication_and_again_at_open():
+    assert simulate(decisions().iloc[:0]).next_orders.symbol.tolist() == ["A", "B"]
+    r = simulate(decisions())
+    assert r.open_positions.symbol.tolist() == ["A", "B"]
+    assert r.next_orders.empty
+    assert sector_status(r.open_positions, SEC, r.equity.iloc[0])["status"] == "PASS"
+    assert sector_status(r.open_positions, {}, r.equity.iloc[0])["status"] == "FAIL"
+    with pytest.raises(ValueError, match="classification"):
+        simulate(decisions(), {})
+
+
+def test_price_drift_triggers_reduction_and_blocks_buys_without_lookahead():
+    p = panel()
+    p.close.loc[DAY, ["A","B"]] = 150.
+    p.high.loc[DAY, ["A","B"]] = 151.
+    r = simulate(decisions(), data=p)
+    assert r.open_positions.symbol.tolist() == ["A","B"]
+    assert sector_status(r.open_positions, SEC, r.equity.iloc[0])["status"] == "FAIL"
+    assert r.next_orders[["side","symbol","reason"]].values.tolist() == [["SELL","B","sector risk"]]
+
+
+def test_price_gap_never_increases_a_frozen_quantity():
+    p = panel()
+    p.open.loc[DAY,"A"] = 90.
+    p.low.loc[DAY,"A"] = 90.
+    r = simulate(decisions().iloc[:1], data=p)
+    assert r.open_positions.iloc[0].shares == 990
+    assert r.open_positions.iloc[0].entry_price == pytest.approx(90*1.0005)
+
+
+def test_no_late_publish_or_unverified_calendar():
+    f.window(f.BOOT, pd.Timestamp("2026-12-23 08:59:59+05:30"))
+    with pytest.raises(ValueError, match="outside publication"):
+        f.window(f.BOOT, pd.Timestamp("2026-12-23 09:00+05:30"))
+    with pytest.raises(ValueError, match="calendar"):
+        f.calendar(f.BOOT, pd.Timestamp("2027-01-01"))
+
+
+@pytest.mark.parametrize("reg,strat", runner.load_registrations())
+def test_three_accounts_exact_fills_and_tamper_detection(tmp_path, reg, strat):
+    paper = tmp_path/"reports/paper"
+    paper.mkdir(parents=True)
+    (paper/"opening_adjustment.json").write_text("{}")
+    d = paper / "shadow" / strat.name if reg.get("shadow_of") else paper
+    (d/"orders").mkdir(parents=True)
+    old = d/"orders/2026-12-22.csv"
+    pd.Series([1e6,1e6], index=pd.to_datetime(["2026-12-21","2026-12-22"]), name="equity").to_csv(d/"equity.csv")
+    for p in ["trades.csv","positions.csv"]:
+        (d/p).write_text("\n")
+    decisions().iloc[:2].to_csv(old,index=False)
+    initial = old.read_bytes()
+    (d/"next_orders.csv").write_bytes(initial)
+    key = old.relative_to(tmp_path).as_posix()
+    history = {key:STAMP}
+    data = panel()
+    def advance():
+        f.step(tmp_path,d,reg,strat,data,SEC,history,NOW,data.benchmark)
+    history[key] = [("late","2026-12-23T03:30Z")]
+    with pytest.raises(ValueError,match="late"):
+        advance()
+    history[key] = STAMP
+    advance()
+    assert old.read_bytes() == initial
+    history[key.replace("22.csv","23.csv")] = [("new","2026-12-23T12:45Z")]
+    def inspect(price=100.):
+        return review.account(tmp_path,reg,history,NOW,SEC,
+                              {s:Market(100.,1e8,price) for s in SEC},False)
+    a = inspect()
+    assert (a["sector_check"]["status"], a["publication"], a["execution"]) == ("PASS","TIMELY","PASS")
+    assert a["verified_rebalances"] == 1 and a["gate8"]["status"] == "FAIL"
+    assert inspect(101.)["execution"] == "OPEN_MISMATCH"
+    proof_path = d/"execution/2026-12-23.json"
+    proof = json.loads(proof_path.read_text())
+    proof["prices"]["A"]["open"] = 99
+    proof_path.write_text(json.dumps(proof))
+    assert inspect()["execution"] == "PRICE_MISMATCH"
+    assert inspect()["verified_rebalances"] == 0
+    proof_path.unlink()
+    assert inspect()["execution"] == "MISSING_PROOF"
+    with pytest.raises(ValueError,match="following"):
+        advance()
+
+
+def test_adjustment_rejects_unrelated_or_changed_inputs(tmp_path):
+    (tmp_path/"positions.csv").write_text("invalid")
+    with pytest.raises(ValueError,match="exact 22 Dec"):
+        f.rebase(tmp_path)

@@ -199,6 +199,7 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           YT_PRIVACY: public
+          DUB_PUBLISH: ${{ vars.DUB_PUBLISH }}  # "tracks" = do not post dubs as separate videos
           MAX_UPLOADS_PER_DAY: "5"   # YouTube API quota allows ~6 uploads/day (1,600 units each); 7 schedules x "10" meant the last uploads failed silently
         run: |
           python upload_youtube.py
@@ -210,6 +211,7 @@ jobs:
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_TOKEN_PASSPHRASE: ${{ secrets.IG_TOKEN_PASSPHRASE }}
+          DUB_PUBLISH: ${{ vars.DUB_PUBLISH }}
 
           CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
           CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}

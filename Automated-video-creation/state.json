@@ -1,6 +1,5 @@
 {
   "recent_categories": [
-    "productivity and study tips",
     "psychology and human behavior",
     "the human body",
     "world records",
@@ -9,9 +8,10 @@
     "Ancient Myths, Legends & Epic Lore",
     "Children's Whimsical Fables & Adventures",
     "Horror & Supernatural Thrillers",
-    "3D Animated Mythological & Cultural Epics"
+    "3D Animated Mythological & Cultural Epics",
+    "3D Cartoon Character Comedies & Adventures"
   ],
-  "last_style": "animated_myth",
+  "last_style": "animated_comedy",
   "uploads": [
     "2026-11-06T08:48:56+00:00",
     "2026-11-06T12:09:20+00:00",
@@ -29,7 +29,8 @@
     "2026-12-23T15:46:29+00:00",
     "2026-12-24T02:03:06+00:00",
     "2026-12-24T07:07:08+00:00",
-    "2026-12-24T12:00:27+00:00"
+    "2026-12-24T12:00:27+00:00",
+    "2026-12-24T15:35:07+00:00"
   ],
   "trends": {
     "date": "2026-12-24",
@@ -391,6 +392,20 @@
       "source": "category",
       "title": "\u0baf\u0bbe\u0ba9\u0bc8 \u0ba8\u0bbf\u0bb2\u0bb5\u0bc8 \u0b9a\u0bc1\u0bae\u0ba8\u0bcd\u0ba4 \u0b95\u0ba4\u0bc8 \u0ba4\u0bc6\u0bb0\u0bbf\u0baf\u0bc1\u0bae\u0bbe? \ud83d\udc18\ud83c\udf15",
       "ts": "2026-12-24T12:00:27+00:00"
+    },
+    {
+      "id": "u205IlGZg2Q",
+      "fmt": "story",
+      "language": "hi",
+      "category": "3D Cartoon Character Comedies & Adventures",
+      "style": "animated_comedy",
+      "hook_type": "secret_reveal",
+      "series_name": "Toon Buddy Chaos",
+      "duration_sec": 43.77,
+      "duration_bucket": "short_28_45",
+      "source": "category",
+      "title": "\u0907\u0938 \u092a\u0924\u094d\u0925\u0930 \u0915\u0947 \u0917\u093f\u0930\u0917\u093f\u091f \u0915\u093e \u0905\u0938\u0932\u0940 \u0938\u091a! \ud83e\udd8e",
+      "ts": "2026-12-24T15:35:07+00:00"
     }
   ],
   "ig_posts": [
@@ -409,9 +424,10 @@
     "2026-12-23T23:28:27+00:00",
     "2026-12-24T02:04:27+00:00",
     "2026-12-24T07:08:05+00:00",
-    "2026-12-24T12:02:30+00:00"
+    "2026-12-24T12:02:30+00:00",
+    "2026-12-24T15:36:48+00:00"
   ],
-  "lang_index": 2,
+  "lang_index": 3,
   "weights": {
     "category": {
       "3D Animated Mythological & Cultural Epics": 2,
@@ -439,9 +455,9 @@
       "allure": 1.2
     }
   },
-  "last_lang_slot": "2026-12-24-s4",
+  "last_lang_slot": "2026-12-24-s5",
   "yt_metrics_synced_date": "2026-12-24",
-  "last_hook_type": "what_if",
+  "last_hook_type": "secret_reveal",
   "playlists": {},
   "ig_videos": [
     {
@@ -681,6 +697,20 @@
       "source": "category",
       "title": "\u0baf\u0bbe\u0ba9\u0bc8 \u0ba8\u0bbf\u0bb2\u0bb5\u0bc8 \u0b9a\u0bc1\u0bae\u0ba8\u0bcd\u0ba4 \u0b95\u0ba4\u0bc8 \u0ba4\u0bc6\u0bb0\u0bbf\u0baf\u0bc1\u0bae\u0bbe? \ud83d\udc18\ud83c\udf15",
       "ts": "2026-12-24T12:02:30+00:00"
+    },
+    {
+      "media_id": "18512119393105108",
+      "permalink": "https://www.instagram.com/reel/DhVidmHhJEt/",
+      "language": "hi",
+      "category": "3D Cartoon Character Comedies & Adventures",
+      "style": "animated_comedy",
+      "hook_type": "secret_reveal",
+      "series_name": "Toon Buddy Chaos",
+      "duration_sec": 43.77,
+      "duration_bucket": "short_28_45",
+      "source": "category",
+      "title": "\u0907\u0938 \u092a\u0924\u094d\u0925\u0930 \u0915\u0947 \u0917\u093f\u0930\u0917\u093f\u091f \u0915\u093e \u0905\u0938\u0932\u0940 \u0938\u091a! \ud83e\udd8e",
+      "ts": "2026-12-24T15:36:48+00:00"
     }
   ],
   "ig_metrics_synced_date": "2026-12-23"

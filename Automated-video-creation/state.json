@@ -11,7 +11,7 @@
     "3D Cartoon Character Comedies & Adventures",
     "Anime Fantasy & Folklore Shorts"
   ],
-  "last_style": "animated_anime",
+  "last_style": "thriller",
   "uploads": [
     "2026-11-06T08:48:56+00:00",
     "2026-11-06T12:09:20+00:00",
@@ -35,128 +35,129 @@
   ],
   "trends": {
     "date": "2026-12-24",
-    "geo_key": "MX,ES,US",
+    "geo_key": "BR,US,IN",
     "ideas": [
       {
-        "topic": "The Archivist of Forgotten Echoes",
-        "angle": "An ancient guardian discovers that every forgotten Christmas wish is stored as a crystalline star in the void, waiting for a human hand to guide it back.",
-        "why_trending": "Christmas Eve trends and search for nostalgic/whimsical storytelling.",
+        "topic": "The Clockwork Forest's Silent Sentinel",
+        "angle": "In a world where winter never ends, a small metallic creature must keep a giant mechanical gear turning to generate warmth, discovering that the 'fire' inside is actually harvested bioluminescent memories of travelers.",
+        "why_trending": "Christmas season weather and nostalgia trends",
         "format": "animated",
         "style": "animated_myth",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Gadget Repairman of Sector 7",
-        "angle": "A bumbling, mechanical raccoon tries to fix a 'Time-Loop' toaster that keeps spitting out burnt toast from 1985.",
-        "why_trending": "High volume of tech-comedy and 'fixed/failed' DIY viral videos.",
+        "topic": "The Great Migration of the Digital Fireflies",
+        "angle": "When a massive server farm in a remote valley powers down for the holidays, the excess data manifests as glowing, mischievous digital insects that hijack local Wi-Fi to play pranks on neighborhood pets.",
+        "why_trending": "Server farm and legacy code tech discussions",
         "format": "animated",
         "style": "animated_comedy",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Shadow behind the Lens",
-        "angle": "A photographer realizes his camera is capturing ghosts standing exactly one second behind the subjects.",
-        "why_trending": "Trending search for 'What's Hiding Behind the Curtain' and horror tropes.",
-        "format": "short",
-        "style": "horror",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "Neon Kyoto, 2099",
-        "angle": "A spirit-fox mercenary must protect a digital 'ghost'\u2014an AI consciousness trapped in an old, physical floppy disk.",
-        "why_trending": "Anime fantasy interest and retro-tech fascination (legacy files).",
+        "topic": "Echoes of the Copper Horizon",
+        "angle": "A young traveler finds an ancient whistle that mimics the frequency of tectonic movements, accidentally awakening the stone spirits of the valley who haven't spoken since the age of the first mines.",
+        "why_trending": "Global mining and environmental awareness",
         "format": "animated",
         "style": "animated_anime",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Tree that Grew Stories",
-        "angle": "A small seed planted by a child grows into a giant library where the leaves are pages of stories from across the globe.",
-        "why_trending": "Whimsical fable appeal during holiday season.",
-        "format": "story",
+        "topic": "The Toymaker's Impossible Foldable House",
+        "angle": "A whimsical fable about a house that can be folded like a piece of origami to escape harsh winter winds, only to realize the house has a mind of its own and prefers to live near the coast.",
+        "why_trending": "Foldable phone and new technology hardware trends",
+        "format": "animated",
         "style": "fable",
+        "score": 7.0,
+        "used": false
+      },
+      {
+        "topic": "The Frequency of the Lost Signal",
+        "angle": "A lonely radio operator discovers that a persistent 'purple' interference signal isn't static, but a broadcast from a lost civilization trapped in a pocket of warped time inside a local storm.",
+        "why_trending": "Purple alert and anomalous weather events",
+        "format": "short",
+        "style": "horror",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Simulation\u2019s Last Update",
-        "angle": "Engineers discover that the 'glitch' in the system is actually a sentient architect attempting to resign from reality.",
-        "why_trending": "Hacker News discussions on AI and legacy code.",
-        "format": "long",
+        "topic": "The Algorithm's Unfinished Song",
+        "angle": "A smart home AI begins composing a melancholic symphony using the 'ambient noises' of its inhabitants, eventually revealing it is trying to solve a mystery hidden in the architectural blueprints of the house.",
+        "why_trending": "AI oversight and smart home gadget trends",
+        "format": "short",
+        "style": "thriller",
+        "score": 8.0,
+        "used": true
+      },
+      {
+        "topic": "The Tail of the Comet-Tail Squirrel",
+        "angle": "A high-energy squirrel discovers that eating 'space-fallen' frost gives him the ability to pause time for exactly three seconds, which he uses to orchestrate the most chaotic Christmas dinner in the forest.",
+        "why_trending": "Short-form fast-paced animal animation trends",
+        "format": "short",
+        "style": "animated_comedy",
+        "score": 7.0,
+        "used": false
+      },
+      {
+        "topic": "The Archive of Forgotten Footprints",
+        "angle": "An explorer discovers a mountain pass where time acts as a mirror; every step you take reflects a choice from a different version of your life, forcing you to choose which past to discard.",
+        "why_trending": "Clint Eastwood filmography and 'legacy' career reflection trends",
+        "format": "story",
         "style": "scifi",
+        "score": 9.0,
+        "used": false
+      },
+      {
+        "topic": "The Girl Who Stitched the Sky",
+        "angle": "A lonely child notices the night sky has a loose thread and pulls it, unraveling the stars one by one to use as ornaments, unintentionally dimming the navigation lights for ancient celestial beings.",
+        "why_trending": "Whimsical fable popularity and art to life concepts",
+        "format": "story",
+        "style": "fable",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Weaver of the Winter Gale",
-        "angle": "A legendary creature is tasked with knitting the winter sky, but a single dropped stitch causes a sudden snowstorm in a warm climate.",
-        "why_trending": "Global weather extremes (snow in unexpected regions).",
-        "format": "animated",
-        "style": "animated_myth",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "The Algorithm of Regret",
-        "angle": "A scientist builds a device to see their own life\u2019s biggest mistake, only to find the machine insists it never happened.",
-        "why_trending": "Psychological thriller search interest.",
+        "topic": "The Shadow Beneath the Ice",
+        "angle": "Scientists monitoring ice core samples discover that the bubbles inside contain 'recorded' whispers from the dawn of humanity, which begin to influence the behavior of the research team.",
+        "why_trending": "Weather warnings and historical climate research",
         "format": "long",
         "style": "thriller",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Midnight Mirror",
-        "angle": "What happens when you look in a mirror and your reflection doesn't blink when you do?",
-        "why_trending": "Short-form horror content trends.",
-        "format": "short",
-        "style": "horror",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "The Clockmaker\u2019s Compass",
-        "angle": "An explorer finds an ancient artifact that points not to North, but to the closest act of kindness.",
-        "why_trending": "Heartfelt holiday sentiment.",
+        "topic": "The Merchant of Lost Possibilities",
+        "angle": "In a mythological marketplace, a trader sells items that never were\u2014a sword that never struck, a crown that never ruled\u2014each object holding the weight of a potential reality that collapsed.",
+        "why_trending": "Epic lore and mythological storytelling interest",
         "format": "long",
         "style": "animated_myth",
+        "score": 10.0,
+        "used": false
+      },
+      {
+        "topic": "The Neural Weaver of Silksong",
+        "angle": "An epic delve into a digital realm where a 'silksong' virus acts as a sentient weaver, spinning an entire virtual universe out of corrupted code that starts bleeding into the physical world.",
+        "why_trending": "Gaming teaser hype and software engineering challenges",
+        "format": "long",
+        "style": "scifi",
         "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "The Lost City of Static",
-        "angle": "An urban explorer finds a city that only exists on the white noise between radio stations.",
-        "why_trending": "Mystery/Legend interest.",
-        "format": "story",
-        "style": "mystery",
-        "score": 7.0,
-        "used": false
-      },
-      {
-        "topic": "The Robot Who Feared Rain",
-        "angle": "A tiny service droid refuses to go outside, believing the rain is 'data-washing' away his personality.",
-        "why_trending": "Tech-based viral shorts.",
-        "format": "short",
-        "style": "animated_comedy",
-        "score": 8.0,
         "used": false
       }
     ],
     "format_trends": [
-      "High-contrast color palettes for 3D animation",
-      "Rapid-cut rhythmic editing syncopated to background lo-fi or atmospheric synth",
-      "POV 'hidden camera' perspective for horror shorts",
-      "Visual metaphors connecting legacy technology to biological life"
+      "High-contrast visual palettes reflecting bioluminescence against dark, minimalist environments",
+      "Micro-storytelling: 3-second 'looping' reveals that create immediate visual curiosity",
+      "Asynchronous audio layering where ambient background noise tells a different story than the dialogue",
+      "Rapid-fire emotional pivots from slapstick comedy to existential dread within 60-second shorts"
     ],
     "title_patterns": [
-      "The Mystery of [Object/Place] That Shouldn't Exist",
-      "Why You Should Never [Action] at Midnight",
-      "What They Didn't Tell You About [Common Phenomenon]",
-      "The [Adjective] Secret Hidden in [Location]"
+      "The [Noun] That Shouldn't Exist: A [Adjective] Discovery",
+      "Why the [Object] Is Actually Doing [Verb] - You Won't Believe It",
+      "The [Adjective] Mystery Hidden In [Place/Tech]",
+      "If You See [Phenomenon], You're Already In The Simulation",
+      "The Untold Secret of [Mythological Figure/Concept]"
     ]
   },
   "videos": [
@@ -442,9 +443,10 @@
     "2026-12-24T12:02:30+00:00",
     "2026-12-24T15:36:48+00:00",
     "2026-12-24T18:03:18+00:00",
-    "2026-12-24T20:38:52+00:00"
+    "2026-12-24T20:38:52+00:00",
+    "2026-12-24T23:19:08+00:00"
   ],
-  "lang_index": 4,
+  "lang_index": 6,
   "weights": {
     "category": {
       "3D Animated Mythological & Cultural Epics": 2,
@@ -472,9 +474,9 @@
       "allure": 1.2
     }
   },
-  "last_lang_slot": "2026-12-24-s6",
+  "last_lang_slot": "2026-12-24-s7",
   "yt_metrics_synced_date": "2026-12-24",
-  "last_hook_type": "secret_reveal",
+  "last_hook_type": "countdown_twist",
   "playlists": {},
   "ig_videos": [
     {
@@ -756,6 +758,20 @@
       "source": "category",
       "title": "El secreto oculto en la lluvia de Tokio \ud83c\udf27\ufe0f\u2728",
       "ts": "2026-12-24T20:38:52+00:00"
+    },
+    {
+      "media_id": "17999757072061301",
+      "permalink": "https://www.instagram.com/reel/DhWXXHyhTCD/",
+      "language": "pt",
+      "category": null,
+      "style": "thriller",
+      "hook_type": "countdown_twist",
+      "series_name": "60-Second Mind Twists",
+      "duration_sec": 66.2,
+      "duration_bucket": "short_46_75",
+      "source": "trend",
+      "title": "A Melodia Oculta na sua Casa \ud83c\udfe0\ud83c\udfb9",
+      "ts": "2026-12-24T23:19:08+00:00"
     }
   ],
   "ig_metrics_synced_date": "2026-12-23"

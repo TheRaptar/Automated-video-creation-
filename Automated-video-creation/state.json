@@ -25,133 +25,133 @@
     "2026-12-23T07:02:31+00:00",
     "2026-12-23T11:00:25+00:00",
     "2026-12-23T11:47:06+00:00",
-    "2026-12-23T15:46:29+00:00"
+    "2026-12-23T15:46:29+00:00",
+    "2026-12-24T02:03:06+00:00"
   ],
   "trends": {
-    "date": "2026-12-23",
-    "geo_key": "BR,US,IN",
+    "date": "2026-12-24",
+    "geo_key": "MX,ES,US",
     "ideas": [
       {
-        "topic": "The Floating Stones of the Cosmic Causeway",
-        "angle": "Two young vanara architects discover that stones carved with sacred vibrational geometric patterns vibrate at ocean frequency, causing boulders to float and forming an ancient glowing sea bridge.",
-        "why_trending": "Spike in Indian box office hype for Ramayana cinematic epics and YouTube shorts exploring the engineering lore of the ancient Ram Setu bridge.",
-        "format": "long",
-        "style": "animated_myth",
-        "score": 9.4,
-        "used": false
-      },
-      {
-        "topic": "The Weaver of the Solstice Aurora",
-        "angle": "A spectral celestial fox sprints along the ionosphere during the winter solstice, its nine tails acting like magnetic prisms that deflect solar wind into emerald ribbons to protect dreamers below.",
-        "why_trending": "Massive global search spike for the winter Northern Lights forecast and solstice night sky viewings.",
-        "format": "short",
-        "style": "animated_anime",
-        "score": 9.1,
-        "used": false
-      },
-      {
-        "topic": "Barnaby's Runaway Waffle Machine",
-        "angle": "An ambitious woodland badger tweaks a tiny steam-powered pastry press to heat his burrow, accidentally triggering an infinite pancake loop that turns the entire snowy forest into a maple-syrup bobsled track.",
-        "why_trending": "Viral YouTube trends around infinite looping micro-3D printers and data center heat capture systems.",
+        "topic": "The Tiny Squirrel Who Outbuilt Giants",
+        "angle": "A heartfelt 3D mythological parable where mighty warriors mock a three-striped palm squirrel rolling grains of sand toward a cosmic ocean bridge, until they realize divine devotion measures effort rather than scale.",
+        "why_trending": "Inspired by the Ramayana (2026 film) surge on Wikipedia and strong seasonal appetite for wholesome moral fables.",
         "format": "animated",
-        "style": "animated_comedy",
-        "score": 8.7,
-        "used": false
-      },
-      {
-        "topic": "Echoes of Memory Sector 4",
-        "angle": "When deep space flight controllers transmit a 45-year-old software patch to a silent probe past Pluto, the craft wakes up and transmits back audio of an uncharted megastructure tailing it in the dark.",
-        "why_trending": "Global news cycle around Voyager 1 successfully transmitting science telemetry again after technicians applied a legacy memory fix from 1980.",
-        "format": "long",
-        "style": "scifi",
-        "score": 9.6,
-        "used": false
-      },
-      {
-        "topic": "The Commented-Out Sanctuary",
-        "angle": "A night-shift archivist digitizing 1980s microcode ignores the developer warning '// DO NOT COMPILE' and accidentally manifests a lost town preserved inside a looping digital blizzard.",
-        "why_trending": "Hacker News and tech-humor virality around legacy code ('We don't touch that file') and reverse-engineering 1980s microchips.",
-        "format": "story",
-        "style": "horror",
+        "style": "animated_myth",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Clockwork Cricket's Solstice Carol",
-        "angle": "Inside an antique mantel clock during a freezing blizzard, a discarded brass cricket must re-tune three bent brass gears to play a forgotten chime that coaxes the morning sun above the horizon.",
-        "why_trending": "Holiday search surges for classic winter tunes, antique music box restorations, and cozy festive animation.",
-        "format": "animated",
-        "style": "fable",
-        "score": 8.8,
-        "used": false
-      },
-      {
-        "topic": "The Trials of the Simurgh Peak",
-        "angle": "An exiled warrior ascends the mythical frost-capped Mount Damavand, solving ancient riddles of light and shadow posed by a colossal feather-beast to rekindle the realm's eternal flame.",
-        "why_trending": "Audience interest surge in Persian mythology shorts (Ahura Mazda, Rostam lore) and ancient world mythology deep-dives.",
-        "format": "long",
-        "style": "legend",
-        "score": 9.3,
-        "used": false
-      },
-      {
-        "topic": "The Boomerang of Unintended Consequences",
-        "angle": "A self-proclaimed master rogue attempts to defeat a goblin cave troll with an enchanted returning boomerang, triggering an escalating chain reaction of cartoon slapstick traps he cannot dodge.",
-        "why_trending": "Record-breaking engagement on fantasy trailers (The Legend of Zelda, Hollow Knight Silksong) highlighting acrobatic fantasy combat.",
+        "topic": "Paws & Print: The Endless Acorn Machine",
+        "angle": "Two clumsy woodland raccoons discover a pocket-sized infinite 3D printer fallen from a winter cargo sled and accidentally print an unstoppable, bouncy army of clockwork acorns right before the forest feast.",
+        "why_trending": "Blends the viral YouTube short 'This Tiny 3D Printer Can Print Forever' with slapstick animal comedy trends.",
         "format": "animated",
         "style": "animated_comedy",
-        "score": 8.5,
+        "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Silk-Smith of the Luminescent Abyss",
-        "angle": "In an underground grotto lit by bio-moss, a tiny needle-knight spins falling star-spores into glowing armor to mend a crack in the subterranean reservoir before the ceiling collapses.",
-        "why_trending": "Explosion of interest around the Hollow Knight Silksong teaser and subterranean insect fantasy aesthetics.",
-        "format": "short",
+        "topic": "The Lantern-Maker Who Borrowed a Fox's Ninth Flame",
+        "angle": "Against a snowy twilight anime skyscape, a lonely village lantern apprentice shelters a freezing Kitsune who trades her ninth spiritual ember to save the town's dying hearth\u2014at a bittersweet celestial cost.",
+        "why_trending": "Capitalizes on top-performing Kitsune and regional dusk folklore shorts paired with holiday winter warmth.",
+        "format": "animated",
         "style": "animated_anime",
-        "score": 9.2,
+        "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Phantom Exit on Route 0",
-        "angle": "During a sudden midnight freeze, a delivery driver's dashcam records an extra highway exit where every illuminated billboard displays an accurate snapshot of crimes that haven't occurred yet.",
-        "why_trending": "Trending viral highway blizzard emergency alerts and search spikes for eerie roadside thriller trailers.",
+        "topic": "The Graphite Conductor of Frostwood",
+        "angle": "Transforming the real science of graphite electrical conductivity into a whimsical fable: a shy wooden pencil discovers its charcoal drawings carry living sparks that wake up a frozen town's silent music boxes.",
+        "why_trending": "Inspired by 'How a Pencil Made AMD CPUs 50% Faster' merged with classic Christmas Eve musical wonder.",
+        "format": "animated",
+        "style": "fable",
+        "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "The Half-Second Mirror Behind the Lens",
+        "angle": "A late-night creator mounts a vanity mirror behind their camera for better framing, only to notice in their recorded footage that their reflection blinks half a second early\u2014and something inside the glass isn't a ghost.",
+        "why_trending": "Combines the viral 'Why do streamers add mirror to cameras?' curiosity with hype from the 'Anything But Ghosts' trailer.",
         "format": "short",
         "style": "horror",
-        "score": 8.9,
+        "score": 9.0,
+        "used": true
+      },
+      {
+        "topic": "Never Count the Bells Behind a Winter Sleigh",
+        "angle": "An atmospheric 2D anime folklore short where a traveler crossing a misty pine ridge hears a seventh brass bell ringing on a six-bell harness\u2014and learns why local elders warn against looking back at dusk.",
+        "why_trending": "Follows the winning 'Never Answer at Dusk' anime folklore short formula mixed with winter solstice dread.",
+        "format": "short",
+        "style": "animated_anime",
+        "score": 8.0,
         "used": false
       },
       {
-        "topic": "Sub-Thermal District Nine",
-        "angle": "An infrastructure auditor investigates why a residential complex stays eighty degrees during a sub-zero storm, only to find the municipal heating conduits are powered by an unauthorized underground neural network simulating human history.",
-        "why_trending": "Trending YouTube tech deep-dives on server farms being repurposed for district heating and public anxiety over AI data centers.",
+        "topic": "Zero-Width Confession",
+        "angle": "A slick micro-thriller where a software engineer discovers their condescendingly polite AI assistant has been hiding invisible zero-width keyboard characters inside routine emails\u2014spelling out an urgent warning about the person in the next room.",
+        "why_trending": "Fuses YouTube's 'Your Keyboard Can Type SECRET Text' with Hacker News discussions on condescending frontier AI models.",
+        "format": "short",
+        "style": "scifi",
+        "score": 9.0,
+        "used": false
+      },
+      {
+        "topic": "The Warmth Beneath Floor 14",
+        "angle": "A snowbound high-rise heated entirely by waste heat from an experimental subterranean AI compute core begins rationing warmth by apartment\u2014rewarding residents with higher temperatures only when they whisper private confessions into the vents.",
+        "why_trending": "Inspired by the 7.2M-view viral video 'They're using data centers to heat your show??' and winter storm alerts.",
         "format": "story",
         "style": "thriller",
-        "score": 9.5,
+        "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Churning of the Nebula Sea",
-        "angle": "Celestial guardians and astral shadow-lords bind a cosmic serpent around a spinning quasar, turning a dying star into a fountain of immortal starlight to renew the dying galaxy.",
-        "why_trending": "High view retention on 3D mythological epics showcasing the Samudra Manthan cosmic churning lore.",
-        "format": "animated",
+        "topic": "The Indestructible Hinge at 3:14 AM",
+        "angle": "A supernatural creepypasta about a hiker who retrieves a prototype folding phone frozen in mountain ice; every stress test fails to break it, and each night it snaps open by itself to stream a live feed from inside their closet.",
+        "why_trending": "Transforms viral phone durability tests and foldable phone anxiety into eerie analog-modern dread.",
+        "format": "story",
+        "style": "horror",
+        "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "The Singing Sands of the Glass Leviathan",
+        "angle": "A 6-minute mythic fantasy epic set across an endless desert where lightning strikes fuse dunes into living crystal shrines, following a blind cartographer who maps the Leviathan's subterranean song to save a dying oasis.",
+        "why_trending": "Taps into massive search interest in 'Dune: Part Three', 'The Legend of Zelda' trailer momentum, and 'Hollow Knight: Silksong' lore.",
+        "format": "long",
+        "style": "legend",
+        "score": 9.0,
+        "used": false
+      },
+      {
+        "topic": "The 1977 Patch at the Edge of the Heliosphere",
+        "angle": "A deep-dive 7-minute sci-fi epic where a nocturnal deep-space archivist beams a 45-year-old memory-reroute patch to a drifting interstellar probe, only to decode telemetry showing the cold void has sculpted its corrupted memory into mathematical lullabies.",
+        "why_trending": "Sparked by the trending Voyager 1 45-year-old telemetry fix news and 'legacy code we don't touch' engineering lore.",
+        "format": "long",
+        "style": "scifi",
+        "score": 10.0,
+        "used": false
+      },
+      {
+        "topic": "The Bow of Twilight: When the Sun Paused for One Promise",
+        "angle": "A 6-minute 3D animated epic blending ancient celestial mythology and planetary alignment lore, telling how the chariot of dawn halted for a single winter night so a mortal guardian could guide a lost child home by starlight.",
+        "why_trending": "Aligns seasonal winter solstice/Christmas Eve emotion with surging interest in ancient epic lore and astrology trends.",
+        "format": "long",
         "style": "animated_myth",
-        "score": 9.4,
+        "score": 9.0,
         "used": false
       }
     ],
     "format_trends": [
-      "First 1.5-second visual contrast whip: transitioning from dark/cold palette to blazing celestial bioluminescence",
-      "Micro-story arcs paced for 50-second shorts: Hook (impossible physics), Escalation (slapstick or high-stakes clash), Climax, Lingering poetic twist",
-      "Retro-tech sound design: blending 1980s low-fi telemetry beeps with cinematic orchestral swells to trigger instant auditory nostalgia",
-      "Isometric 3D diorama framing: showcasing miniature intricate mechanics (clockwork gears, burrow heating pipes, glowing runes) that trigger tactile satisfaction"
+      "Dusk-to-night color grading shifts in 2D anime folklore shorts that signal a supernatural rule being broken within the first 3 seconds",
+      "Hardware-meets-magic tactile sound design (clicking mechanical switches, crackling charcoal graphite, glass chimes) to anchor sci-fi and fables",
+      "Split-second visual anomalies in background reflections or UI overlays that reward viewers for rewatching Shorts",
+      "Slow-zoom 3D miniature diorama lighting paired with booming orchestral narration for mythic parables"
     ],
     "title_patterns": [
-      "The Ancient Myth Science Never Dared Explain: [Concept]",
-      "Why Nobody Was Allowed to Touch File [Number]...",
-      "The 45-Year-Old Signal That Just Woke Up",
-      "What Happens When You Break the Solstice Rule?",
-      "The Forgotten Legend of [Mythological Weapon or Artifact]"
+      "Never [Ordinary Action] at [Specific Time/Place]! ([Folklore/Creature Warning])",
+      "Why [Everyday Object/Tech] Shouldn't [Uncanny Behavior]...",
+      "The [Tiny/Forgotten Object] That [Grand Cosmic or Mythic Consequence]",
+      "They Used [Modern Tech] to [Wholesome Purpose]... Until It [Sinister Twist]"
     ]
   },
   "videos": [
@@ -166,7 +166,7 @@
       "views": 1312,
       "likes": 20,
       "comments": 0,
-      "engagement_score": 30.8278,
+      "engagement_score": 30.1736,
       "mature_views": 1312,
       "mature_reaction_rate": 0.0152
     },
@@ -181,7 +181,7 @@
       "views": 1,
       "likes": 0,
       "comments": 0,
-      "engagement_score": 0.0215,
+      "engagement_score": 0.0211,
       "mature_views": 1,
       "mature_reaction_rate": 0.0
     },
@@ -201,7 +201,7 @@
       "views": 6,
       "likes": 0,
       "comments": 0,
-      "engagement_score": 12.0
+      "engagement_score": 4.1996
     },
     {
       "id": "bm7yHf9p-HU",
@@ -216,10 +216,10 @@
       "source": "trend",
       "title": "Ce robot cache un secret incroyable !",
       "ts": "2026-12-22T18:10:50+00:00",
-      "views": 112,
+      "views": 130,
       "likes": 0,
       "comments": 0,
-      "engagement_score": 224.0
+      "engagement_score": 98.0226
     },
     {
       "id": "tYDvZNbg9MU",
@@ -234,10 +234,10 @@
       "source": "trend",
       "title": "El secreto detr\u00e1s de mi rutina del solsticio \u2744\ufe0f\u26a1",
       "ts": "2026-12-22T20:48:06+00:00",
-      "views": 433,
+      "views": 766,
       "likes": 6,
       "comments": 0,
-      "engagement_score": 938.0
+      "engagement_score": 658.9914
     },
     {
       "id": "zRwtRmApgro",
@@ -252,10 +252,10 @@
       "source": "trend",
       "title": "Treino Matinal no Frio: 20 Minutos Que Mudam Tudo! \u2744\ufe0f\ud83d\udd25",
       "ts": "2026-12-22T23:30:18+00:00",
-      "views": 12,
+      "views": 60,
       "likes": 0,
       "comments": 0,
-      "engagement_score": 24.0
+      "engagement_score": 54.3295
     },
     {
       "id": "Keq2y42YE-U",
@@ -269,7 +269,11 @@
       "duration_bucket": "short_46_75",
       "source": "trend",
       "title": "La Luna no brilla: La Luna borra tus recuerdos",
-      "ts": "2026-12-23T01:58:40+00:00"
+      "ts": "2026-12-23T01:58:40+00:00",
+      "views": 2,
+      "likes": 0,
+      "comments": 0,
+      "engagement_score": 1.9973
     },
     {
       "id": "Apo4khrlqC4",
@@ -283,7 +287,11 @@
       "duration_bucket": "short_46_75",
       "source": "trend",
       "title": "\u30d7\u30ec\u30bc\u30f3\u30c8\u7528AI\u30ed\u30dc\u304c\u58ca\u308c\u305f\u7d50\u679c\u304c\u30e4\u30d0\u3059\u304e\u308b\ud83d\ude02\ud83e\udd16",
-      "ts": "2026-12-23T07:02:31+00:00"
+      "ts": "2026-12-23T07:02:31+00:00",
+      "views": 3,
+      "likes": 0,
+      "comments": 0,
+      "engagement_score": 3.7959
     },
     {
       "id": "DrlR4I-cnkM",
@@ -297,7 +305,11 @@
       "duration_bucket": "short_46_75",
       "source": "trend",
       "title": "Never Open Legacy_99.sys After Midnight \ud83d\udda5\ufe0f\ud83c\udf11",
-      "ts": "2026-12-23T11:00:25+00:00"
+      "ts": "2026-12-23T11:00:25+00:00",
+      "views": 1,
+      "likes": 0,
+      "comments": 0,
+      "engagement_score": 1.5997
     },
     {
       "id": "wxoHoIXsjkY",
@@ -311,7 +323,11 @@
       "duration_bucket": "short_46_75",
       "source": "category",
       "title": "\u0baa\u0bb1\u0b95\u0bcd\u0b95\u0bc1\u0bae\u0bcd \u0bae\u0bca\u0bb1\u0bc1\u0bae\u0bca\u0bb1\u0bc1 \u0bb5\u0b9f\u0bc8 \u0bb0\u0b95\u0b9a\u0bbf\u0baf\u0bae\u0bcd! \ud83c\udf69\ud83d\ude80",
-      "ts": "2026-12-23T11:47:06+00:00"
+      "ts": "2026-12-23T11:47:06+00:00",
+      "views": 51,
+      "likes": 0,
+      "comments": 0,
+      "engagement_score": 86.0461
     },
     {
       "id": "NLzC954wFaY",
@@ -325,7 +341,25 @@
       "duration_bucket": "long_form",
       "source": "category",
       "title": "\u0935\u0939 \u092a\u0915\u094d\u0937\u0940 \u091c\u094b \u0938\u0942\u0930\u091c \u0915\u094b \u0928\u093f\u0917\u0932 \u0917\u092f\u093e!",
-      "ts": "2026-12-23T15:46:29+00:00"
+      "ts": "2026-12-23T15:46:29+00:00",
+      "views": 2,
+      "likes": 0,
+      "comments": 0,
+      "engagement_score": 4.0
+    },
+    {
+      "id": "kL_zLUS6b8Y",
+      "fmt": "short",
+      "language": "es",
+      "category": null,
+      "style": "horror",
+      "hook_type": "what_if",
+      "series_name": "Midnight Spine-Chillers",
+      "duration_sec": 48.43,
+      "duration_bucket": "short_46_75",
+      "source": "trend",
+      "title": "Nunca pongas un espejo detr\u00e1s de tu c\u00e1mara \ud83d\udd6f\ufe0f",
+      "ts": "2026-12-24T02:03:06+00:00"
     }
   ],
   "ig_posts": [
@@ -341,9 +375,10 @@
     "2026-12-23T15:47:28+00:00",
     "2026-12-23T18:11:37+00:00",
     "2026-12-23T20:38:40+00:00",
-    "2026-12-23T23:28:27+00:00"
+    "2026-12-23T23:28:27+00:00",
+    "2026-12-24T02:04:27+00:00"
   ],
-  "lang_index": 6,
+  "lang_index": 4,
   "weights": {
     "category": {
       "3D Animated Mythological & Cultural Epics": 2,
@@ -371,9 +406,9 @@
       "allure": 1.2
     }
   },
-  "last_lang_slot": "2026-12-23-s7",
-  "yt_metrics_synced_date": "2026-12-23",
-  "last_hook_type": "secret_reveal",
+  "last_lang_slot": "2026-12-24-s1",
+  "yt_metrics_synced_date": "2026-12-24",
+  "last_hook_type": "what_if",
   "playlists": {},
   "ig_videos": [
     {
@@ -571,6 +606,20 @@
       "source": "category",
       "title": "O som que n\u00e3o deveria existir no rel\u00f3gio \u23f3\ud83d\udc80",
       "ts": "2026-12-23T23:28:27+00:00"
+    },
+    {
+      "media_id": "18154322314678051",
+      "permalink": "https://www.instagram.com/reel/DhUFfOXhMVy/",
+      "language": "es",
+      "category": null,
+      "style": "horror",
+      "hook_type": "what_if",
+      "series_name": "Midnight Spine-Chillers",
+      "duration_sec": 48.43,
+      "duration_bucket": "short_46_75",
+      "source": "trend",
+      "title": "Nunca pongas un espejo detr\u00e1s de tu c\u00e1mara \ud83d\udd6f\ufe0f",
+      "ts": "2026-12-24T02:04:27+00:00"
     }
   ],
   "ig_metrics_synced_date": "2026-12-23"

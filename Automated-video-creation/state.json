@@ -11,7 +11,7 @@
     "3D Animated Mythological & Cultural Epics",
     "3D Cartoon Character Comedies & Adventures"
   ],
-  "last_style": "animated_comedy",
+  "last_style": "thriller",
   "uploads": [
     "2026-11-06T08:48:56+00:00",
     "2026-11-06T12:09:20+00:00",
@@ -30,132 +30,134 @@
     "2026-12-24T02:03:06+00:00",
     "2026-12-24T07:07:08+00:00",
     "2026-12-24T12:00:27+00:00",
-    "2026-12-24T15:35:07+00:00"
+    "2026-12-24T15:35:07+00:00",
+    "2026-12-24T18:01:28+00:00"
   ],
   "trends": {
     "date": "2026-12-24",
-    "geo_key": "IN,US,GB",
+    "geo_key": "FR,US,IN",
     "ideas": [
       {
-        "topic": "The Great Neural Library Collapse",
-        "angle": "An AI archivist struggles to save the last 'digital human emotion' files before a system-wide deletion, realizing that memories are not data, but poetry.",
-        "why_trending": "Hacker News: We are entering the software singularity",
-        "format": "long",
-        "style": "scifi",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "The Duck Who Mastered Thermodynamics",
-        "angle": "A bumbling 3D cartoon duck accidentally discovers a way to turn bathwater temperature into kinetic energy, turning his tub into a high-speed vessel.",
-        "why_trending": "YouTube: 3D Cartoon Character Comedies",
+        "topic": "The Last Archivist of the Digital Sky",
+        "angle": "An ancient cloud-weaver realizes his threads are actually fiber-optic cables pulsing with global holiday greetings.",
+        "why_trending": "Cloud and internet infrastructure trends/Legacy code discussions",
         "format": "animated",
-        "style": "animated_comedy",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "The Weaver of the Winter Solstice Fog",
-        "angle": "In a village shrouded by unnatural, heavy mist, a young girl discovers the fog is actually made of millions of forgotten, half-finished dreams.",
-        "why_trending": "Google News: Dense fog blankets Delhi",
-        "format": "story",
         "style": "animated_myth",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "Whispers of the Antique Circuitry",
-        "angle": "A restoration expert finds that every vintage device has a ghost of a voice trapped in its copper wiring, begging to be heard one last time.",
-        "why_trending": "Hacker News: The PalmPilot was a software wonderland",
-        "format": "short",
-        "style": "horror",
+        "topic": "The Robot That Tried to Understand 'Christmas Spirit'",
+        "angle": "A high-performance unit tries to calibrate its hardware to the exact warmth of a hug, with hilarious malfunctions.",
+        "why_trending": "Nvidia/AI model news and tech hardware interest",
+        "format": "animated",
+        "style": "animated_comedy",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Forest of the Infinite Loop",
-        "angle": "A fox and a rabbit find a clearing where time repeats every 60 seconds; they must learn to cooperate to break the cycle before they vanish into the static.",
-        "why_trending": "YouTube: Tiny 3D Printer/Tech/Legacy Code",
+        "topic": "The Lantern of the Silent Peaks",
+        "angle": "An anime-style protagonist discovers that the stars are lanterns placed by ancestors to guide souls through snowy storms.",
+        "why_trending": "Winter storms and weather-related search interest",
         "format": "animated",
-        "style": "animated_comedy",
-        "score": 7.0,
-        "used": false
-      },
-      {
-        "topic": "The Last Archivist of the Fallen Kingdom",
-        "angle": "An anime-styled traveler navigates a floating city that records the history of the world in the patterns of falling snow.",
-        "why_trending": "Wikipedia: Dune: Part Three",
-        "format": "long",
         "style": "animated_anime",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Clockwork Christmas Train",
-        "angle": "A fable about a train that only runs on Christmas Eve, collecting the lost wishes of children to power the morning sun.",
-        "why_trending": "YouTube: Christmas Songs Playlist",
+        "topic": "Echoes of the Marble Hall",
+        "angle": "A ghost is trapped in a house where time moves backward, forced to relive the same festive dinner until they find the secret door.",
+        "why_trending": "Horror/Thriller genre surge and 'Anything But Ghosts' trailer buzz",
+        "format": "animated",
+        "style": "horror",
+        "score": 9.0,
+        "used": false
+      },
+      {
+        "topic": "The Mouse Who Wanted to See the Stock Market",
+        "angle": "A tiny creature uses a discarded 3D printer to build a 'market tracker' out of cheese, only to find the market is run by secret kittens.",
+        "why_trending": "Market close/stock market fluctuations",
+        "format": "short",
+        "style": "animated_comedy",
+        "score": 7.0,
+        "used": false
+      },
+      {
+        "topic": "The Glitch in the Neural Link",
+        "angle": "A person realizes their memories are being overwritten by a streaming service's recommendation algorithm in real-time.",
+        "why_trending": "AI and smart device security concerns",
+        "format": "short",
+        "style": "scifi",
+        "score": 8.0,
+        "used": true
+      },
+      {
+        "topic": "The Fisherman and the Earthquake's Song",
+        "angle": "A village legend explains how the earth tremors are actually the ocean giants singing to keep the world balanced.",
+        "why_trending": "Earthquake reports in multiple regions",
+        "format": "short",
+        "style": "animated_myth",
+        "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "The Lost Code of the Ancestors",
+        "angle": "A story about a tribe that preserves their history not in books, but in the specific vibration of hand-woven fabrics.",
+        "why_trending": "Legacy code / tech debt discussions on Hacker News",
         "format": "story",
         "style": "fable",
         "score": 7.0,
         "used": false
       },
       {
-        "topic": "Project: Echo Chamber",
-        "angle": "A thriller set in a bunker where the sounds of the outside world are projected back with a 10-second delay, leading the inhabitants to hallucinate their own pasts.",
-        "why_trending": "Google News: Bunker, \u0930\u0947\u0924 \u0915\u0940 \u092c\u094b\u0930\u093f\u092f\u093e\u0901",
-        "format": "long",
+        "topic": "The Mirror That Reflects the Future",
+        "angle": "An antiques dealer realizes the mirror in their shop shows the reflection of the person who will own it next, not the person standing in front of it.",
+        "why_trending": "Mirror usage in streamer content / visual curiosity",
+        "format": "story",
         "style": "thriller",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Bird of Hidden Keys",
-        "angle": "A whimsical fable about a bird that steals shiny objects\u2014but only the ones that hold a secret, like rusty keys to ancient, locked boxes.",
-        "why_trending": "YouTube: Your Keyboard Can Type SECRET Text",
-        "format": "animated",
-        "style": "fable",
+        "topic": "The Odyssey of the Last Quarterback",
+        "angle": "An epic recounting of a legendary athlete who retired at the height of his power to become a guardian of a hidden, magical glade.",
+        "why_trending": "27-year-old quarterback retiring headline",
+        "format": "long",
+        "style": "legend",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Glitch in the Hero's Shadow",
-        "angle": "A legendary hero realizes his shadow is moving independently, acting out the 'choices' he was too afraid to make in real life.",
-        "why_trending": "Wikipedia: Avengers: Doomsday",
-        "format": "short",
-        "style": "animated_anime",
-        "score": 8.0,
-        "used": true
-      },
-      {
-        "topic": "The Shadow-Maker of the Attic",
-        "angle": "A horror story about a child who realizes their lamp doesn't remove shadows\u2014it creates them, and they are hungry for the light in the room.",
-        "why_trending": "Google Trends: Horror/Supernatural Thrillers",
-        "format": "short",
-        "style": "horror",
+        "topic": "The Architect of the Silent Cities",
+        "angle": "Deep dive into a civilization that lived entirely in underground structures that were perfectly synced with planetary movements.",
+        "why_trending": "Ancient myths/lore interest",
+        "format": "long",
+        "style": "animated_myth",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Robot Who Wanted to Be a Gardener",
-        "angle": "In a world of cold metal, one bot discovers how to grow a single, perfect wildflower using nothing but a leaked water pipe and determination.",
-        "why_trending": "YouTube: Water cooled bed/3D Printing",
-        "format": "animated",
-        "style": "animated_anime",
-        "score": 9.0,
+        "topic": "Simulation Protocol 9: The Holiday Loop",
+        "angle": "A hard sci-fi thriller exploring a society that lives in a 24-hour cycle of 'perfect peace' managed by an invisible AI.",
+        "why_trending": "AI/Tech singularity discussions",
+        "format": "long",
+        "style": "scifi",
+        "score": 10.0,
         "used": false
       }
     ],
     "format_trends": [
-      "ASMR-heavy pacing for horror sequences to build tension",
-      "Micro-loop storytelling: 30-second clips that feel complete but loop perfectly",
-      "High-contrast visual palettes (neon vs. desaturated) to signal 'glitch' moments",
-      "Narrative hooks focused on 'The one thing you didn't know about [Object]'"
+      "High-contrast visual loops of 3D oil-painted textures",
+      "POV camera movements mimicking smartphone durability tests",
+      "Atmospheric lighting shifts (blue hour to sunset gold) for emotional weight",
+      "Rapid-cut 'secret discovery' transitions to build curiosity"
     ],
     "title_patterns": [
-      "What they didn't tell you about [Topic]",
-      "Why [Object] is actually a secret portal to [Place]",
-      "The 60-second rule that changed my [Action]",
-      "Whatever you do, don't look at [Subject]"
+      "What They Didn't Tell You About [Trending Subject]",
+      "The [Mythological Creature] Hidden in Your [Common Tech Device]",
+      "Why [Event] Was Just the Beginning: A 3D Mystery",
+      "Don't Open the [Object] Before You Watch This",
+      "The True Origin of [Phenomenon] (Animation)"
     ]
   },
   "videos": [
@@ -406,6 +408,20 @@
       "source": "category",
       "title": "\u0907\u0938 \u092a\u0924\u094d\u0925\u0930 \u0915\u0947 \u0917\u093f\u0930\u0917\u093f\u091f \u0915\u093e \u0905\u0938\u0932\u0940 \u0938\u091a! \ud83e\udd8e",
       "ts": "2026-12-24T15:35:07+00:00"
+    },
+    {
+      "id": "uHi89kudrr8",
+      "fmt": "short",
+      "language": "fr",
+      "category": null,
+      "style": "thriller",
+      "hook_type": "what_if",
+      "series_name": "60-Second Mind Twists",
+      "duration_sec": 41.67,
+      "duration_bucket": "short_28_45",
+      "source": "trend",
+      "title": "Vos souvenirs vous appartiennent-ils encore ? \ud83e\udde0\u26a0\ufe0f",
+      "ts": "2026-12-24T18:01:28+00:00"
     }
   ],
   "ig_posts": [
@@ -425,9 +441,10 @@
     "2026-12-24T02:04:27+00:00",
     "2026-12-24T07:08:05+00:00",
     "2026-12-24T12:02:30+00:00",
-    "2026-12-24T15:36:48+00:00"
+    "2026-12-24T15:36:48+00:00",
+    "2026-12-24T18:03:18+00:00"
   ],
-  "lang_index": 3,
+  "lang_index": 5,
   "weights": {
     "category": {
       "3D Animated Mythological & Cultural Epics": 2,
@@ -455,9 +472,9 @@
       "allure": 1.2
     }
   },
-  "last_lang_slot": "2026-12-24-s5",
+  "last_lang_slot": "2026-12-24-s6",
   "yt_metrics_synced_date": "2026-12-24",
-  "last_hook_type": "secret_reveal",
+  "last_hook_type": "what_if",
   "playlists": {},
   "ig_videos": [
     {
@@ -711,6 +728,20 @@
       "source": "category",
       "title": "\u0907\u0938 \u092a\u0924\u094d\u0925\u0930 \u0915\u0947 \u0917\u093f\u0930\u0917\u093f\u091f \u0915\u093e \u0905\u0938\u0932\u0940 \u0938\u091a! \ud83e\udd8e",
       "ts": "2026-12-24T15:36:48+00:00"
+    },
+    {
+      "media_id": "18021165929995544",
+      "permalink": "https://www.instagram.com/reel/DhVzRQ-hnYU/",
+      "language": "fr",
+      "category": null,
+      "style": "thriller",
+      "hook_type": "what_if",
+      "series_name": "60-Second Mind Twists",
+      "duration_sec": 41.67,
+      "duration_bucket": "short_28_45",
+      "source": "trend",
+      "title": "Vos souvenirs vous appartiennent-ils encore ? \ud83e\udde0\u26a0\ufe0f",
+      "ts": "2026-12-24T18:03:18+00:00"
     }
   ],
   "ig_metrics_synced_date": "2026-12-23"

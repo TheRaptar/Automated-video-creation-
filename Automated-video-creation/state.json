@@ -10,7 +10,7 @@
     "Children's Whimsical Fables & Adventures",
     "Horror & Supernatural Thrillers"
   ],
-  "last_style": "horror",
+  "last_style": "animated_anime",
   "uploads": [
     "2026-11-06T08:48:56+00:00",
     "2026-11-06T12:09:20+00:00",
@@ -26,132 +26,133 @@
     "2026-12-23T11:00:25+00:00",
     "2026-12-23T11:47:06+00:00",
     "2026-12-23T15:46:29+00:00",
-    "2026-12-24T02:03:06+00:00"
+    "2026-12-24T02:03:06+00:00",
+    "2026-12-24T07:07:08+00:00"
   ],
   "trends": {
     "date": "2026-12-24",
-    "geo_key": "MX,ES,US",
+    "geo_key": "IN,US,GB",
     "ideas": [
       {
-        "topic": "The Tiny Squirrel Who Outbuilt Giants",
-        "angle": "A heartfelt 3D mythological parable where mighty warriors mock a three-striped palm squirrel rolling grains of sand toward a cosmic ocean bridge, until they realize divine devotion measures effort rather than scale.",
-        "why_trending": "Inspired by the Ramayana (2026 film) surge on Wikipedia and strong seasonal appetite for wholesome moral fables.",
-        "format": "animated",
-        "style": "animated_myth",
+        "topic": "The Great Neural Library Collapse",
+        "angle": "An AI archivist struggles to save the last 'digital human emotion' files before a system-wide deletion, realizing that memories are not data, but poetry.",
+        "why_trending": "Hacker News: We are entering the software singularity",
+        "format": "long",
+        "style": "scifi",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "Paws & Print: The Endless Acorn Machine",
-        "angle": "Two clumsy woodland raccoons discover a pocket-sized infinite 3D printer fallen from a winter cargo sled and accidentally print an unstoppable, bouncy army of clockwork acorns right before the forest feast.",
-        "why_trending": "Blends the viral YouTube short 'This Tiny 3D Printer Can Print Forever' with slapstick animal comedy trends.",
+        "topic": "The Duck Who Mastered Thermodynamics",
+        "angle": "A bumbling 3D cartoon duck accidentally discovers a way to turn bathwater temperature into kinetic energy, turning his tub into a high-speed vessel.",
+        "why_trending": "YouTube: 3D Cartoon Character Comedies",
         "format": "animated",
         "style": "animated_comedy",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Lantern-Maker Who Borrowed a Fox's Ninth Flame",
-        "angle": "Against a snowy twilight anime skyscape, a lonely village lantern apprentice shelters a freezing Kitsune who trades her ninth spiritual ember to save the town's dying hearth\u2014at a bittersweet celestial cost.",
-        "why_trending": "Capitalizes on top-performing Kitsune and regional dusk folklore shorts paired with holiday winter warmth.",
+        "topic": "The Weaver of the Winter Solstice Fog",
+        "angle": "In a village shrouded by unnatural, heavy mist, a young girl discovers the fog is actually made of millions of forgotten, half-finished dreams.",
+        "why_trending": "Google News: Dense fog blankets Delhi",
+        "format": "story",
+        "style": "animated_myth",
+        "score": 9.0,
+        "used": false
+      },
+      {
+        "topic": "Whispers of the Antique Circuitry",
+        "angle": "A restoration expert finds that every vintage device has a ghost of a voice trapped in its copper wiring, begging to be heard one last time.",
+        "why_trending": "Hacker News: The PalmPilot was a software wonderland",
+        "format": "short",
+        "style": "horror",
+        "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "The Forest of the Infinite Loop",
+        "angle": "A fox and a rabbit find a clearing where time repeats every 60 seconds; they must learn to cooperate to break the cycle before they vanish into the static.",
+        "why_trending": "YouTube: Tiny 3D Printer/Tech/Legacy Code",
         "format": "animated",
+        "style": "animated_comedy",
+        "score": 7.0,
+        "used": false
+      },
+      {
+        "topic": "The Last Archivist of the Fallen Kingdom",
+        "angle": "An anime-styled traveler navigates a floating city that records the history of the world in the patterns of falling snow.",
+        "why_trending": "Wikipedia: Dune: Part Three",
+        "format": "long",
         "style": "animated_anime",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Graphite Conductor of Frostwood",
-        "angle": "Transforming the real science of graphite electrical conductivity into a whimsical fable: a shy wooden pencil discovers its charcoal drawings carry living sparks that wake up a frozen town's silent music boxes.",
-        "why_trending": "Inspired by 'How a Pencil Made AMD CPUs 50% Faster' merged with classic Christmas Eve musical wonder.",
+        "topic": "The Clockwork Christmas Train",
+        "angle": "A fable about a train that only runs on Christmas Eve, collecting the lost wishes of children to power the morning sun.",
+        "why_trending": "YouTube: Christmas Songs Playlist",
+        "format": "story",
+        "style": "fable",
+        "score": 7.0,
+        "used": false
+      },
+      {
+        "topic": "Project: Echo Chamber",
+        "angle": "A thriller set in a bunker where the sounds of the outside world are projected back with a 10-second delay, leading the inhabitants to hallucinate their own pasts.",
+        "why_trending": "Google News: Bunker, \u0930\u0947\u0924 \u0915\u0940 \u092c\u094b\u0930\u093f\u092f\u093e\u0901",
+        "format": "long",
+        "style": "thriller",
+        "score": 9.0,
+        "used": false
+      },
+      {
+        "topic": "The Bird of Hidden Keys",
+        "angle": "A whimsical fable about a bird that steals shiny objects\u2014but only the ones that hold a secret, like rusty keys to ancient, locked boxes.",
+        "why_trending": "YouTube: Your Keyboard Can Type SECRET Text",
         "format": "animated",
         "style": "fable",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Half-Second Mirror Behind the Lens",
-        "angle": "A late-night creator mounts a vanity mirror behind their camera for better framing, only to notice in their recorded footage that their reflection blinks half a second early\u2014and something inside the glass isn't a ghost.",
-        "why_trending": "Combines the viral 'Why do streamers add mirror to cameras?' curiosity with hype from the 'Anything But Ghosts' trailer.",
-        "format": "short",
-        "style": "horror",
-        "score": 9.0,
-        "used": true
-      },
-      {
-        "topic": "Never Count the Bells Behind a Winter Sleigh",
-        "angle": "An atmospheric 2D anime folklore short where a traveler crossing a misty pine ridge hears a seventh brass bell ringing on a six-bell harness\u2014and learns why local elders warn against looking back at dusk.",
-        "why_trending": "Follows the winning 'Never Answer at Dusk' anime folklore short formula mixed with winter solstice dread.",
+        "topic": "The Glitch in the Hero's Shadow",
+        "angle": "A legendary hero realizes his shadow is moving independently, acting out the 'choices' he was too afraid to make in real life.",
+        "why_trending": "Wikipedia: Avengers: Doomsday",
         "format": "short",
         "style": "animated_anime",
         "score": 8.0,
-        "used": false
+        "used": true
       },
       {
-        "topic": "Zero-Width Confession",
-        "angle": "A slick micro-thriller where a software engineer discovers their condescendingly polite AI assistant has been hiding invisible zero-width keyboard characters inside routine emails\u2014spelling out an urgent warning about the person in the next room.",
-        "why_trending": "Fuses YouTube's 'Your Keyboard Can Type SECRET Text' with Hacker News discussions on condescending frontier AI models.",
+        "topic": "The Shadow-Maker of the Attic",
+        "angle": "A horror story about a child who realizes their lamp doesn't remove shadows\u2014it creates them, and they are hungry for the light in the room.",
+        "why_trending": "Google Trends: Horror/Supernatural Thrillers",
         "format": "short",
-        "style": "scifi",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "The Warmth Beneath Floor 14",
-        "angle": "A snowbound high-rise heated entirely by waste heat from an experimental subterranean AI compute core begins rationing warmth by apartment\u2014rewarding residents with higher temperatures only when they whisper private confessions into the vents.",
-        "why_trending": "Inspired by the 7.2M-view viral video 'They're using data centers to heat your show??' and winter storm alerts.",
-        "format": "story",
-        "style": "thriller",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "The Indestructible Hinge at 3:14 AM",
-        "angle": "A supernatural creepypasta about a hiker who retrieves a prototype folding phone frozen in mountain ice; every stress test fails to break it, and each night it snaps open by itself to stream a live feed from inside their closet.",
-        "why_trending": "Transforms viral phone durability tests and foldable phone anxiety into eerie analog-modern dread.",
-        "format": "story",
         "style": "horror",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Singing Sands of the Glass Leviathan",
-        "angle": "A 6-minute mythic fantasy epic set across an endless desert where lightning strikes fuse dunes into living crystal shrines, following a blind cartographer who maps the Leviathan's subterranean song to save a dying oasis.",
-        "why_trending": "Taps into massive search interest in 'Dune: Part Three', 'The Legend of Zelda' trailer momentum, and 'Hollow Knight: Silksong' lore.",
-        "format": "long",
-        "style": "legend",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "The 1977 Patch at the Edge of the Heliosphere",
-        "angle": "A deep-dive 7-minute sci-fi epic where a nocturnal deep-space archivist beams a 45-year-old memory-reroute patch to a drifting interstellar probe, only to decode telemetry showing the cold void has sculpted its corrupted memory into mathematical lullabies.",
-        "why_trending": "Sparked by the trending Voyager 1 45-year-old telemetry fix news and 'legacy code we don't touch' engineering lore.",
-        "format": "long",
-        "style": "scifi",
-        "score": 10.0,
-        "used": false
-      },
-      {
-        "topic": "The Bow of Twilight: When the Sun Paused for One Promise",
-        "angle": "A 6-minute 3D animated epic blending ancient celestial mythology and planetary alignment lore, telling how the chariot of dawn halted for a single winter night so a mortal guardian could guide a lost child home by starlight.",
-        "why_trending": "Aligns seasonal winter solstice/Christmas Eve emotion with surging interest in ancient epic lore and astrology trends.",
-        "format": "long",
-        "style": "animated_myth",
+        "topic": "The Robot Who Wanted to Be a Gardener",
+        "angle": "In a world of cold metal, one bot discovers how to grow a single, perfect wildflower using nothing but a leaked water pipe and determination.",
+        "why_trending": "YouTube: Water cooled bed/3D Printing",
+        "format": "animated",
+        "style": "animated_anime",
         "score": 9.0,
         "used": false
       }
     ],
     "format_trends": [
-      "Dusk-to-night color grading shifts in 2D anime folklore shorts that signal a supernatural rule being broken within the first 3 seconds",
-      "Hardware-meets-magic tactile sound design (clicking mechanical switches, crackling charcoal graphite, glass chimes) to anchor sci-fi and fables",
-      "Split-second visual anomalies in background reflections or UI overlays that reward viewers for rewatching Shorts",
-      "Slow-zoom 3D miniature diorama lighting paired with booming orchestral narration for mythic parables"
+      "ASMR-heavy pacing for horror sequences to build tension",
+      "Micro-loop storytelling: 30-second clips that feel complete but loop perfectly",
+      "High-contrast visual palettes (neon vs. desaturated) to signal 'glitch' moments",
+      "Narrative hooks focused on 'The one thing you didn't know about [Object]'"
     ],
     "title_patterns": [
-      "Never [Ordinary Action] at [Specific Time/Place]! ([Folklore/Creature Warning])",
-      "Why [Everyday Object/Tech] Shouldn't [Uncanny Behavior]...",
-      "The [Tiny/Forgotten Object] That [Grand Cosmic or Mythic Consequence]",
-      "They Used [Modern Tech] to [Wholesome Purpose]... Until It [Sinister Twist]"
+      "What they didn't tell you about [Topic]",
+      "Why [Object] is actually a secret portal to [Place]",
+      "The 60-second rule that changed my [Action]",
+      "Whatever you do, don't look at [Subject]"
     ]
   },
   "videos": [
@@ -360,6 +361,20 @@
       "source": "trend",
       "title": "Nunca pongas un espejo detr\u00e1s de tu c\u00e1mara \ud83d\udd6f\ufe0f",
       "ts": "2026-12-24T02:03:06+00:00"
+    },
+    {
+      "id": "JmdUOAr-N3U",
+      "fmt": "short",
+      "language": "en",
+      "category": null,
+      "style": "animated_anime",
+      "hook_type": "contradiction",
+      "series_name": "Anime Folklore Chronicles",
+      "duration_sec": 26.03,
+      "duration_bucket": "ultra_short_under_28",
+      "source": "trend",
+      "title": "Your shadow has a secret life. \ud83d\udc64\u2728",
+      "ts": "2026-12-24T07:07:08+00:00"
     }
   ],
   "ig_posts": [
@@ -376,9 +391,10 @@
     "2026-12-23T18:11:37+00:00",
     "2026-12-23T20:38:40+00:00",
     "2026-12-23T23:28:27+00:00",
-    "2026-12-24T02:04:27+00:00"
+    "2026-12-24T02:04:27+00:00",
+    "2026-12-24T07:08:05+00:00"
   ],
-  "lang_index": 4,
+  "lang_index": 1,
   "weights": {
     "category": {
       "3D Animated Mythological & Cultural Epics": 2,
@@ -406,9 +422,9 @@
       "allure": 1.2
     }
   },
-  "last_lang_slot": "2026-12-24-s1",
+  "last_lang_slot": "2026-12-24-s3",
   "yt_metrics_synced_date": "2026-12-24",
-  "last_hook_type": "what_if",
+  "last_hook_type": "contradiction",
   "playlists": {},
   "ig_videos": [
     {
@@ -620,6 +636,20 @@
       "source": "trend",
       "title": "Nunca pongas un espejo detr\u00e1s de tu c\u00e1mara \ud83d\udd6f\ufe0f",
       "ts": "2026-12-24T02:04:27+00:00"
+    },
+    {
+      "media_id": "17885404548632137",
+      "permalink": "https://www.instagram.com/reel/DhUoRmNR74q/",
+      "language": "en",
+      "category": null,
+      "style": "animated_anime",
+      "hook_type": "contradiction",
+      "series_name": "Anime Folklore Chronicles",
+      "duration_sec": 26.03,
+      "duration_bucket": "ultra_short_under_28",
+      "source": "trend",
+      "title": "Your shadow has a secret life. \ud83d\udc64\u2728",
+      "ts": "2026-12-24T07:08:05+00:00"
     }
   ],
   "ig_metrics_synced_date": "2026-12-23"

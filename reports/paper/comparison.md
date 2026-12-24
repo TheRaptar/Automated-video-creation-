@@ -4,6 +4,6 @@ Separate paper ledgers. No broker or live orders. The corrected opening replay d
 
 | Strategy | Through | Holdings | Cash (INR) | Equity (INR) |
 |---|---|---:|---:|---:|
-| rsi2 | 2026-12-23 | 9 | 111998.71 | 997463.42 |
-| rsi2_timestop | 2026-12-23 | 9 | 111998.71 | 997463.42 |
-| rsi2_sectorcap | 2026-12-23 | 10 | 20155.25 | 995257.66 |
+| rsi2 | 2026-12-24 | 9 | 120618.39 | 986549.52 |
+| rsi2_timestop | 2026-12-24 | 9 | 120618.39 | 986549.52 |
+| rsi2_sectorcap | 2026-12-24 | 9 | 120425.67 | 985872.40 |

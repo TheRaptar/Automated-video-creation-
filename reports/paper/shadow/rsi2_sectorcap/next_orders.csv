@@ -1,2 +1,3 @@
 side,symbol,reason,score,est_price,est_shares,for_session_after
-SELL,PRESTIGE,signal,,1677.4000244140625,60,2026-12-23
+SELL,LEMONTREE,signal,,112.8,861,2026-12-24
+BUY,NAUKRI,signal,-0.9359185292908734,1188.2,82,2026-12-24

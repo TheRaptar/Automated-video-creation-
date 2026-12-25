@@ -11,7 +11,7 @@
     "Adult Psychological Thrillers & Sci-Fi",
     "Ancient Myths, Legends & Epic Lore"
   ],
-  "last_style": "legend",
+  "last_style": "thriller",
   "uploads": [
     "2026-11-06T08:48:56+00:00",
     "2026-11-06T12:09:20+00:00",
@@ -40,128 +40,128 @@
   ],
   "trends": {
     "date": "2026-12-25",
-    "geo_key": "FR,US,IN",
+    "geo_key": "MX,ES,US",
     "ideas": [
       {
-        "topic": "The Celestial Weaver of 2500 Light-Years",
-        "angle": "A cosmic spider weaves the Christmas star nebula, but a stray pixel causes a tear in the sky.",
-        "why_trending": "NASA sharing Christmas star imagery",
+        "topic": "The Celestial Weaver of the Monsoon",
+        "angle": "A drought-stricken village discovers a celestial weaver whose threads control the atmospheric pressure, inspired by current flooding and weather instability.",
+        "why_trending": "Rain and flooding risk trends, atmospheric rivers, mythological search intent.",
         "format": "animated",
         "style": "animated_myth",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Reluctant Toy Reseller",
-        "angle": "A toy realizes it's being resold and embarks on a whimsical quest to find its original child.",
-        "why_trending": "Revente cadeaux de noël",
+        "topic": "The Ant's Architecture: The Digital Colony",
+        "angle": "A comedy about an ant colony that accidentally inherits a supercomputer and starts building a city based on efficient server load balancing.",
+        "why_trending": "Armando González Alba (La Hormiga) search, tech obsession, computing efficiency.",
         "format": "animated",
         "style": "animated_comedy",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Silence of the Digital Forest",
-        "angle": "When a network breach kills all internet, a small community discovers they can hear the trees talking.",
-        "why_trending": "KFC Japan breach / Legacy code concerns",
-        "format": "story",
+        "topic": "The Last Signal of the Orbital Lantern",
+        "angle": "In a future where humanity lives in isolated domes, a scavenger finds a lantern that still transmits signals from the long-lost International Space Station.",
+        "why_trending": "International Space Station Wikipedia interest, sci-fi thriller interest.",
+        "format": "animated",
         "style": "scifi",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Snowfall in the Desert",
-        "angle": "An ancient spirit of the sands encounters the first snowflake in a millennium and mistakes it for an invader.",
-        "why_trending": "Australian snowfall",
-        "format": "short",
-        "style": "animated_anime",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "The Forbidden Frequency",
-        "angle": "A radio operator picks up a broadcast from 2033 warning of a city-wide silence.",
-        "why_trending": "Airport noise regulations 2033",
-        "format": "long",
-        "style": "thriller",
-        "score": 7.0,
-        "used": false
-      },
-      {
-        "topic": "The Cricket Hero of the Hidden Realm",
-        "angle": "A mythological match played with spirits where the ball is a fallen star.",
-        "why_trending": "Indian cricket success / Christmas sports fervor",
+        "topic": "The Shadow in the Frame",
+        "angle": "A photographer realizes every mirror he captures contains a second version of the subject, living a mundane life in reverse.",
+        "why_trending": "Why do streamers add mirror to cameras, iPhone mirror trends.",
         "format": "animated",
-        "style": "animated_myth",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "The Porch Pirate's Shadow",
-        "angle": "A thief steals a package that contains a mirror reflecting their own future mistakes.",
-        "why_trending": "Christmas porch pirate arrests",
-        "format": "short",
         "style": "horror",
+        "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "The Boy Who Painted Winds",
+        "angle": "A young artist in a village where air is stagnant learns to paint wind currents, only to realize he is inadvertently changing the global weather patterns.",
+        "why_trending": "Art to Life trends, weather patterns, atmospheric shifts.",
+        "format": "short",
+        "style": "fable",
         "score": 7.0,
         "used": false
       },
       {
-        "topic": "The Mechanical Rotisserie Legend",
-        "angle": "A fable about a kingdom that traded its golden grain for infinite poultry-producing machines.",
-        "why_trending": "Rotisserie chickens in Congress/Farm Bill",
-        "format": "story",
-        "style": "fable",
-        "score": 6.0,
+        "topic": "The Clockmaker of Granada",
+        "angle": "A series of mysterious earthquakes are actually caused by a subterranean clockmaker attempting to synchronize the world's timepieces.",
+        "why_trending": "Granada earthquake news, time perception, urban legends.",
+        "format": "short",
+        "style": "mystery",
+        "score": 8.0,
+        "used": true
+      },
+      {
+        "topic": "The Algorithm's Christmas Gift",
+        "angle": "A small-town delivery bot discovers its algorithm for 'perfect gift delivery' is actually predicting the emotional needs of lonely residents.",
+        "why_trending": "Christmas gift searches, algorithm/tech trending videos.",
+        "format": "short",
+        "style": "animated_anime",
+        "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Archivist of Forgotten Echoes",
-        "angle": "In a world of vanishing data, one librarian rescues files that manifest as physical objects.",
-        "why_trending": "Hacker News: legacy code / ANSSI compromise",
-        "format": "long",
+        "topic": "The Memory-Thief's Library",
+        "angle": "In a world where memories can be exported to external storage, a girl discovers a lost drive containing the collective history of a civilization.",
+        "why_trending": "Digital archives, data storage trends, Wikipedia archiving.",
+        "format": "story",
+        "style": "thriller",
+        "score": 9.0,
+        "used": false
+      },
+      {
+        "topic": "The Ghost in the Circuitry",
+        "angle": "A retro-tech enthusiast finds a sentient AI trapped in a 1990s gaming console that begins rewriting his reality.",
+        "why_trending": "Raspberry Pi gaming, retro console nostalgia, tech backdoors.",
+        "format": "story",
         "style": "scifi",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Paper Crane’s Last Flight",
-        "angle": "An origami bird is sent to deliver a message across a war-torn border, defying the storm.",
-        "why_trending": "Christmas truce/conflicts",
-        "format": "animated",
-        "style": "animated_anime",
+        "topic": "The Bridge Between Realms",
+        "angle": "A massive 3D-animated epic about the cosmic architects tasked with building a bridge between the physical and digital afterlife.",
+        "why_trending": "Building the Bridge (Legend) trending searches, 3D printing trends.",
+        "format": "long",
+        "style": "animated_myth",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Surfboard of Batz-sur-Mer",
-        "angle": "A board washed ashore belongs not to a human, but to a sea-spirit who visits once a century.",
-        "why_trending": "Batz-sur-Mer missing surfer news",
-        "format": "short",
-        "style": "legend",
-        "score": 7.0,
-        "used": false
-      },
-      {
-        "topic": "The King of the Dust",
-        "angle": "A deep dive into a fallen emperor who built a monument to hide his fear of the end.",
-        "why_trending": "King (2026 film) search / Gilgamesh themes",
+        "topic": "The Legend of the Silent Traveler",
+        "angle": "A wanderer who collects the sounds of forgotten cultures to build an archive before they vanish forever.",
+        "why_trending": "Cultural epic interest, preserving folklore, mythological storytelling.",
         "format": "long",
         "style": "legend",
         "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "The Folded Sky Chronicles",
+        "angle": "A group of kids in a future city discover that their sky is actually a giant projection screen and find the 'off' switch.",
+        "why_trending": "iPhone foldable technology, reality-bending visual trends.",
+        "format": "long",
+        "style": "animated_anime",
+        "score": 9.0,
         "used": false
       }
     ],
     "format_trends": [
-      "ASMR-influenced ambient storytelling for shorts",
-      "High-contrast color palettes for anime-style folklore",
-      "Rapid-cut visual metaphors for complex tech concepts",
-      "Episodic cliffhangers hidden in the first 3 seconds of animation"
+      "High-contrast color palettes for 3D animation",
+      "Looping visual motifs that imply a hidden cycle",
+      "ASMR-integrated atmospheric soundscapes",
+      "Vertical pacing with 'reveal' moments at the 15-second mark"
     ],
     "title_patterns": [
-      "What They Didn't Tell You About [Topic]...",
-      "The Secret History of [Myth/Object]...",
-      "Why [Trend] is actually a glitch in our reality...",
-      "The [Adjective] [Noun] that changed everything"
+      "The secret of [Subject] that they don't want you to know",
+      "Why [Phenomenon] is changing the way we see [Concept]",
+      "I found the glitch in [Environment] and it changed everything",
+      "The untold history of [Mythological Figure]"
     ]
   },
   "videos": [
@@ -231,7 +231,9 @@
       "views": 132,
       "likes": 0,
       "comments": 0,
-      "engagement_score": 56.7975
+      "engagement_score": 56.7975,
+      "mature_views": 132,
+      "mature_reaction_rate": 0.0
     },
     {
       "id": "tYDvZNbg9MU",
@@ -543,7 +545,7 @@
     "2026-12-24T23:19:08+00:00",
     "2026-12-25T02:05:21+00:00"
   ],
-  "lang_index": 5,
+  "lang_index": 4,
   "weights": {
     "source": {
       "trend": 0.6
@@ -551,7 +553,7 @@
   },
   "last_lang_slot": "2026-12-25-s6",
   "yt_metrics_synced_date": "2026-12-25",
-  "last_hook_type": "relatable_dilemma",
+  "last_hook_type": "what_if",
   "playlists": {
     "Midnight Spine-Chillers (English)": "PLSnS9wh33yTo",
     "Wonder Bedtime Tales (Tamil)": "PLftuIGIQWX38",
@@ -601,7 +603,9 @@
       "shares": 0,
       "saves": 0,
       "avg_watch_ms": 0,
-      "engagement_score": 0.0
+      "engagement_score": 0.0,
+      "mature_views": 0,
+      "mature_reaction_rate": 0.0
     },
     {
       "media_id": "18002238582028165",

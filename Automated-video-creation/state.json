@@ -11,7 +11,7 @@
     "Anime Fantasy & Folklore Shorts",
     "Adult Psychological Thrillers & Sci-Fi"
   ],
-  "last_style": "fable",
+  "last_style": "thriller",
   "uploads": [
     "2026-11-06T08:48:56+00:00",
     "2026-11-06T12:09:20+00:00",
@@ -34,7 +34,8 @@
     "2026-12-24T18:01:28+00:00",
     "2026-12-25T02:03:50+00:00",
     "2026-12-25T07:30:19+00:00",
-    "2026-12-25T11:51:27+00:00"
+    "2026-12-25T11:51:27+00:00",
+    "2026-12-25T15:39:42+00:00"
   ],
   "trends": {
     "date": "2026-12-25",
@@ -128,7 +129,7 @@
         "format": "story",
         "style": "scifi",
         "score": 8.0,
-        "used": false
+        "used": true
       },
       {
         "topic": "The Fox Spirit’s Winter Strategy",
@@ -486,6 +487,20 @@
       "source": "trend",
       "title": "தண்ணீர் லாரியைத் தட்டி நேரத்தை நிறுத்திய யானை! 🐘✨",
       "ts": "2026-12-25T11:51:27+00:00"
+    },
+    {
+      "id": "MlhPlK2jQQA",
+      "fmt": "story",
+      "language": "hi",
+      "category": null,
+      "style": "thriller",
+      "hook_type": "contradiction",
+      "series_name": "60-Second Mind Twists",
+      "duration_sec": 70.17,
+      "duration_bucket": "short_46_75",
+      "source": "trend",
+      "title": "अपने सपनों को कभी 3D प्रिंट मत करना!",
+      "ts": "2026-12-25T15:39:42+00:00"
     }
   ],
   "ig_posts": [
@@ -511,7 +526,7 @@
     "2026-12-24T23:19:08+00:00",
     "2026-12-25T02:05:21+00:00"
   ],
-  "lang_index": 2,
+  "lang_index": 3,
   "weights": {
     "category": {
       "3D Animated Mythological & Cultural Epics": 2,
@@ -539,12 +554,13 @@
       "allure": 1.2
     }
   },
-  "last_lang_slot": "2026-12-25-s4",
+  "last_lang_slot": "2026-12-25-s5",
   "yt_metrics_synced_date": "2026-12-25",
-  "last_hook_type": "relatable_dilemma",
+  "last_hook_type": "contradiction",
   "playlists": {
     "Midnight Spine-Chillers (English)": "PLSnS9wh33yTo",
-    "Wonder Bedtime Tales (Tamil)": "PLftuIGIQWX38"
+    "Wonder Bedtime Tales (Tamil)": "PLftuIGIQWX38",
+    "60-Second Mind Twists (Hindi)": "PLSAMxB6-E9tY"
   },
   "ig_videos": [
     {

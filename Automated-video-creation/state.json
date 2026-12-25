@@ -11,7 +11,7 @@
     "Adult Psychological Thrillers & Sci-Fi",
     "Ancient Myths, Legends & Epic Lore"
   ],
-  "last_style": "thriller",
+  "last_style": "animated_comedy",
   "uploads": [
     "2026-11-06T08:48:56+00:00",
     "2026-11-06T12:09:20+00:00",
@@ -40,128 +40,129 @@
   ],
   "trends": {
     "date": "2026-12-25",
-    "geo_key": "MX,ES,US",
+    "geo_key": "BR,US,IN",
     "ideas": [
       {
-        "topic": "The Celestial Weaver of the Monsoon",
-        "angle": "A drought-stricken village discovers a celestial weaver whose threads control the atmospheric pressure, inspired by current flooding and weather instability.",
-        "why_trending": "Rain and flooding risk trends, atmospheric rivers, mythological search intent.",
-        "format": "animated",
+        "topic": "The Weaver of Scarlet Sprites",
+        "angle": "High above violent winter squalls, an immortal celestial weaver must gather fleeting crimson lightning threads to mend the fraying veil of the upper atmosphere before the sun disappears.",
+        "why_trending": "Surge in viral fascination and searches for rare red sprite lightning ('raios vermelhos') captured during extreme winter storms.",
+        "format": "long",
         "style": "animated_myth",
+        "score": 9.2,
+        "used": false
+      },
+      {
+        "topic": "The Tethered Watchman",
+        "angle": "An orbital engineer performing a solo Christmas spacewalk to seal a station coolant leak hears rhythmical, biological knuckles knocking against the exterior visor from empty vacuum.",
+        "why_trending": "Trending reports on ISS Christmas Eve spacewalk repairs coupled with deep-space isolation tech discussions.",
+        "format": "long",
+        "style": "scifi",
+        "score": 8.9,
+        "used": false
+      },
+      {
+        "topic": "Tide-Caller of the Mist Islands",
+        "angle": "An apprentice sea-scout uncovers that the terrifying howling gale preceding winter rogue waves is actually a pod of migrating astral cetaceans trapped between oceanic dimensions.",
+        "why_trending": "High breakout interest in wind-and-wave maritime fantasy gameplay leaks and storm swell tracking.",
+        "format": "long",
+        "style": "animated_anime",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Ant's Architecture: The Digital Colony",
-        "angle": "A comedy about an ant colony that accidentally inherits a supercomputer and starts building a city based on efficient server load balancing.",
-        "why_trending": "Armando González Alba (La Hormiga) search, tech obsession, computing efficiency.",
+        "topic": "Barnaby & Pip: The Zero-Degree Dumpling Heist",
+        "angle": "A flamboyant scarf-wearing duck and an anxious tree frog attempt a multi-stage slapstick infiltration of a guarded, whistling street cart to steal the last steaming sweet bun.",
+        "why_trending": "Viral dominance of slapstick 3D animal duo heists (Duck & Frog, orange cat snacks) dominating short-form comedy.",
         "format": "animated",
         "style": "animated_comedy",
-        "score": 8.0,
+        "score": 8.7,
         "used": false
       },
       {
-        "topic": "The Last Signal of the Orbital Lantern",
-        "angle": "In a future where humanity lives in isolated domes, a scavenger finds a lantern that still transmits signals from the long-lost International Space Station.",
-        "why_trending": "International Space Station Wikipedia interest, sci-fi thriller interest.",
+        "topic": "The Squirrel Who Bottled the North Wind",
+        "angle": "A clumsy red squirrel mistakenly corks an energetic baby blizzard inside a hollow golden acorn, having to teach the tempestuous breeze how to hum lullabies instead of snapping branches.",
+        "why_trending": "Sub-zero holiday freezes inspiring cozy winter fables and forest animal adventure formats.",
         "format": "animated",
-        "style": "scifi",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "The Shadow in the Frame",
-        "angle": "A photographer realizes every mirror he captures contains a second version of the subject, living a mundane life in reverse.",
-        "why_trending": "Why do streamers add mirror to cameras, iPhone mirror trends.",
-        "format": "animated",
-        "style": "horror",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "The Boy Who Painted Winds",
-        "angle": "A young artist in a village where air is stagnant learns to paint wind currents, only to realize he is inadvertently changing the global weather patterns.",
-        "why_trending": "Art to Life trends, weather patterns, atmospheric shifts.",
-        "format": "short",
         "style": "fable",
-        "score": 7.0,
+        "score": 8.8,
         "used": false
       },
       {
-        "topic": "The Clockmaker of Granada",
-        "angle": "A series of mysterious earthquakes are actually caused by a subterranean clockmaker attempting to synchronize the world's timepieces.",
-        "why_trending": "Granada earthquake news, time perception, urban legends.",
+        "topic": "The Sun Chariot's Seventh Wheel",
+        "angle": "When the celestial solar chariot stalls during the winter solstice, a young divine artisan must re-forge a broken radiant spoke using glacial starlight before the mortal world freezes forever.",
+        "why_trending": "Global curiosity around winter solstice folklore and cultural solar myths.",
+        "format": "animated",
+        "style": "animated_myth",
+        "score": 9.4,
+        "used": false
+      },
+      {
+        "topic": "The Lantern Bell of the First Frost",
+        "angle": "A lonely temple orphan tolls a forbidden bell on the coldest night, awakening an ancient serpentine frost spirit who desperately wants to touch fire without melting into vapor.",
+        "why_trending": "Spike in atmospheric Japanese folklore anime aesthetics and seasonal spirit encounters.",
+        "format": "animated",
+        "style": "animated_anime",
+        "score": 9.1,
+        "used": false
+      },
+      {
+        "topic": "The Hinge of the World",
+        "angle": "A tech collector tests an unreleased dual-screen folding device, only to realize opening it past 180 degrees folds the physical space of his room, trapping him in the crease between realities.",
+        "why_trending": "Massive YouTube viral loop around folding screen snaps, stress testing, and dual-hinge durability anxieties.",
         "format": "short",
-        "style": "mystery",
-        "score": 8.0,
+        "style": "thriller",
+        "score": 8.6,
+        "used": false
+      },
+      {
+        "topic": "The Ice-Goblin's Overflowing Engine",
+        "angle": "A manic tinkerer goblin hooks a glacial river directly into his overclocked gaming console to prevent overheating, accidentally creating an indoor winter wonderland with living frost gremlins.",
+        "why_trending": "Viral tech shorts parodying extreme PC liquid-cooling setups and melting components.",
+        "format": "short",
+        "style": "animated_comedy",
+        "score": 8.5,
         "used": true
       },
       {
-        "topic": "The Algorithm's Christmas Gift",
-        "angle": "A small-town delivery bot discovers its algorithm for 'perfect gift delivery' is actually predicting the emotional needs of lonely residents.",
-        "why_trending": "Christmas gift searches, algorithm/tech trending videos.",
+        "topic": "The Knock at 00:01",
+        "angle": "During a massive sub-zero blackout, a home power monitor logs an unregistered 400-watt biological entity drawing electricity from inside the sealed crawlspace.",
+        "why_trending": "Widespread winter storm blackout reports paired with domestic smart-home creepypasta trends.",
         "format": "short",
-        "style": "animated_anime",
-        "score": 8.0,
+        "style": "horror",
+        "score": 9.3,
         "used": false
       },
       {
-        "topic": "The Memory-Thief's Library",
-        "angle": "In a world where memories can be exported to external storage, a girl discovers a lost drive containing the collective history of a civilization.",
-        "why_trending": "Digital archives, data storage trends, Wikipedia archiving.",
+        "topic": "The Salt Circle of Blackwood Priory",
+        "angle": "During an unforgiving 14th-century winter blizzard, a cloistered monastery takes in a silent wolfhound whose shadow stands upright on two feet whenever candlelight flickers.",
+        "why_trending": "Surging historical interest and high Wikipedia traffic surrounding medieval lycanthropy lore ('Werwulf').",
         "format": "story",
-        "style": "thriller",
-        "score": 9.0,
+        "style": "horror",
+        "score": 9.5,
         "used": false
       },
       {
-        "topic": "The Ghost in the Circuitry",
-        "angle": "A retro-tech enthusiast finds a sentient AI trapped in a 1990s gaming console that begins rewriting his reality.",
-        "why_trending": "Raspberry Pi gaming, retro console nostalgia, tech backdoors.",
+        "topic": "The Rain-Needles of Solitude Ridge",
+        "angle": "An isolated 1950s atmospheric researcher erects hollow copper towers to dissipate mountain cloud cover, only to hear the whispering voices of absent townsfolk echoing through the pipes.",
+        "why_trending": "Wikipedia spike in cloudbusting atmospheric modification tech and mid-century retro-scientific mysteries.",
         "format": "story",
-        "style": "scifi",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "The Bridge Between Realms",
-        "angle": "A massive 3D-animated epic about the cosmic architects tasked with building a bridge between the physical and digital afterlife.",
-        "why_trending": "Building the Bridge (Legend) trending searches, 3D printing trends.",
-        "format": "long",
-        "style": "animated_myth",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "The Legend of the Silent Traveler",
-        "angle": "A wanderer who collects the sounds of forgotten cultures to build an archive before they vanish forever.",
-        "why_trending": "Cultural epic interest, preserving folklore, mythological storytelling.",
-        "format": "long",
-        "style": "legend",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "The Folded Sky Chronicles",
-        "angle": "A group of kids in a future city discover that their sky is actually a giant projection screen and find the 'off' switch.",
-        "why_trending": "iPhone foldable technology, reality-bending visual trends.",
-        "format": "long",
-        "style": "animated_anime",
-        "score": 9.0,
+        "style": "mystery",
+        "score": 8.9,
         "used": false
       }
     ],
     "format_trends": [
-      "High-contrast color palettes for 3D animation",
-      "Looping visual motifs that imply a hidden cycle",
-      "ASMR-integrated atmospheric soundscapes",
-      "Vertical pacing with 'reveal' moments at the 15-second mark"
+      "Sub-3-second tactile audio cold opens (metal hinges snapping, icy winds howling, rhythmic mechanical ticking) preceding immediate visual peril.",
+      "Dynamic split-depth 3D framing where animated characters break the foreground border to trigger high viewer immersion.",
+      "Lofi mythological storytelling using hand-painted textures combined with modern cinematic camera parallax and particle lighting.",
+      "Micro-suspense loops where mundane modern objects (power meters, folding phones, water coolers) exhibit subtle supernatural distortions."
     ],
     "title_patterns": [
-      "The secret of [Subject] that they don't want you to know",
-      "Why [Phenomenon] is changing the way we see [Concept]",
-      "I found the glitch in [Environment] and it changed everything",
-      "The untold history of [Mythological Figure]"
+      "The Reason You Never [Action] During a Blackout...",
+      "Why Ancient Legends Warned Us About the [Mythical/Weather Phenomenon]",
+      "He Bent It Too Far... And Found This 💀",
+      "The Secret Creature Hiding Above the Clouds",
+      "When an Astronaut Hears Knocking on the OUTSIDE..."
     ]
   },
   "videos": [
@@ -251,7 +252,9 @@
       "views": 948,
       "likes": 6,
       "comments": 0,
-      "engagement_score": 444.2773
+      "engagement_score": 444.2773,
+      "mature_views": 948,
+      "mature_reaction_rate": 0.0063
     },
     {
       "id": "zRwtRmApgro",
@@ -545,15 +548,18 @@
     "2026-12-24T23:19:08+00:00",
     "2026-12-25T02:05:21+00:00"
   ],
-  "lang_index": 4,
+  "lang_index": 6,
   "weights": {
     "source": {
-      "trend": 0.6
+      "trend": 0.65
+    },
+    "duration_bucket": {
+      "short_28_45": 1.12
     }
   },
-  "last_lang_slot": "2026-12-25-s6",
+  "last_lang_slot": "2026-12-25-s7",
   "yt_metrics_synced_date": "2026-12-25",
-  "last_hook_type": "what_if",
+  "last_hook_type": "contradiction",
   "playlists": {
     "Midnight Spine-Chillers (English)": "PLSnS9wh33yTo",
     "Wonder Bedtime Tales (Tamil)": "PLftuIGIQWX38",
@@ -626,7 +632,9 @@
       "shares": 0,
       "saves": 0,
       "avg_watch_ms": 0,
-      "engagement_score": 0.0
+      "engagement_score": 0.0,
+      "mature_views": 0,
+      "mature_reaction_rate": 0.0
     },
     {
       "media_id": "18212536531374141",

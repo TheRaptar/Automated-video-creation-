@@ -1,6 +1,5 @@
 {
   "recent_categories": [
-    "the human body",
     "world records",
     "space and astronomy",
     "3D Cartoon Character Comedies & Adventures",
@@ -9,7 +8,8 @@
     "Horror & Supernatural Thrillers",
     "3D Animated Mythological & Cultural Epics",
     "3D Cartoon Character Comedies & Adventures",
-    "Anime Fantasy & Folklore Shorts"
+    "Anime Fantasy & Folklore Shorts",
+    "Adult Psychological Thrillers & Sci-Fi"
   ],
   "last_style": "thriller",
   "uploads": [
@@ -31,133 +31,135 @@
     "2026-12-24T07:07:08+00:00",
     "2026-12-24T12:00:27+00:00",
     "2026-12-24T15:35:07+00:00",
-    "2026-12-24T18:01:28+00:00"
+    "2026-12-24T18:01:28+00:00",
+    "2026-12-25T02:03:50+00:00"
   ],
   "trends": {
-    "date": "2026-12-24",
-    "geo_key": "BR,US,IN",
+    "date": "2026-12-25",
+    "geo_key": "MX,ES,US",
     "ideas": [
       {
-        "topic": "The Clockwork Forest's Silent Sentinel",
-        "angle": "In a world where winter never ends, a small metallic creature must keep a giant mechanical gear turning to generate warmth, discovering that the 'fire' inside is actually harvested bioluminescent memories of travelers.",
-        "why_trending": "Christmas season weather and nostalgia trends",
+        "topic": "The Clockwork Forest of the Northern Lights",
+        "angle": "A village mechanic discovers the aurora borealis is actually a giant projection machine maintained by invisible clockwork spirits.",
+        "why_trending": "NORAD Santa tracker interest and holiday atmosphere",
         "format": "animated",
-        "style": "animated_myth",
+        "style": "fable",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Great Migration of the Digital Fireflies",
-        "angle": "When a massive server farm in a remote valley powers down for the holidays, the excess data manifests as glowing, mischievous digital insects that hijack local Wi-Fi to play pranks on neighborhood pets.",
-        "why_trending": "Server farm and legacy code tech discussions",
-        "format": "animated",
-        "style": "animated_comedy",
+        "topic": "The Archive of Lost Echoes",
+        "angle": "A digital archeologist finds a corrupted file from the 1990s that contains the consciousness of a forgotten inventor.",
+        "why_trending": "Hacker News legacy code and tech debt discussions",
+        "format": "long",
+        "style": "scifi",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "Echoes of the Copper Horizon",
-        "angle": "A young traveler finds an ancient whistle that mimics the frequency of tectonic movements, accidentally awakening the stone spirits of the valley who haven't spoken since the age of the first mines.",
-        "why_trending": "Global mining and environmental awareness",
+        "topic": "The Fox Who Stole the Winter Solstice",
+        "angle": "A nine-tailed spirit attempts to freeze time to make the holidays last forever, only to realize the chaos it causes for the ecosystem.",
+        "why_trending": "Anime short trends and winter folklore",
+        "format": "short",
+        "style": "animated_anime",
+        "score": 9.0,
+        "used": false
+      },
+      {
+        "topic": "The AI Chef of the Lunar Colony",
+        "angle": "A comedic robot chef attempts to recreate Earth's traditional holiday feasts using only asteroid-mined minerals and algae.",
+        "why_trending": "AI chip restrictions and smart tech advancements",
         "format": "animated",
+        "style": "animated_comedy",
+        "score": 7.0,
+        "used": false
+      },
+      {
+        "topic": "The Mirror That Only Reflects Tomorrow",
+        "angle": "A woman discovers an antique mirror in a thrift store that shows her reflection exactly 24 hours in the future.",
+        "why_trending": "Smartphone mirror and streamer camera trends",
+        "format": "story",
+        "style": "thriller",
+        "score": 9.0,
+        "used": false
+      },
+      {
+        "topic": "The Weaver of Forgotten Constellations",
+        "angle": "An epic journey of a celestial being tasked with sewing broken stars back into the night sky to save a kingdom from eternal darkness.",
+        "why_trending": "Mythology and epic lore search volume",
+        "format": "long",
+        "style": "animated_myth",
+        "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "The Last Signal at the Edge of the Map",
+        "angle": "A remote lighthouse keeper receives a radio broadcast from a civilization that exists in the static between television channels.",
+        "why_trending": "Radio signals and isolation themes",
+        "format": "short",
+        "style": "horror",
+        "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "The Village of Whispering Statues",
+        "angle": "When the town's statues begin to move at night, a local gardener learns they are guarding the memories of the town's history.",
+        "why_trending": "Sculpture and history-related searches",
+        "format": "animated",
+        "style": "animated_myth",
+        "score": 7.0,
+        "used": false
+      },
+      {
+        "topic": "The Quantum Librarian",
+        "angle": "A librarian manages a library where books rewrite themselves based on the reader's current emotional state.",
+        "why_trending": "Emotional resonance in story telling",
+        "format": "long",
+        "style": "scifi",
+        "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "The Great Migration of the Data Butterflies",
+        "angle": "Tiny bioluminescent creatures made of light and code migrate through urban power lines, causing harmless but strange digital anomalies.",
+        "why_trending": "Nature migration and digital tech",
+        "format": "short",
         "style": "animated_anime",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Toymaker's Impossible Foldable House",
-        "angle": "A whimsical fable about a house that can be folded like a piece of origami to escape harsh winter winds, only to realize the house has a mind of its own and prefers to live near the coast.",
-        "why_trending": "Foldable phone and new technology hardware trends",
+        "topic": "The Boy Who Painted Winds",
+        "angle": "A young artist in a windless valley discovers he can manipulate weather by capturing the movement of leaves in his sketches.",
+        "why_trending": "Art-related children's stories",
         "format": "animated",
         "style": "fable",
         "score": 7.0,
         "used": false
       },
       {
-        "topic": "The Frequency of the Lost Signal",
-        "angle": "A lonely radio operator discovers that a persistent 'purple' interference signal isn't static, but a broadcast from a lost civilization trapped in a pocket of warped time inside a local storm.",
-        "why_trending": "Purple alert and anomalous weather events",
-        "format": "short",
+        "topic": "The Shadow in the Server Room",
+        "angle": "A janitor discovers a creature feeding on the energy of high-end GPU clusters, leading to a strange symbiotic relationship.",
+        "why_trending": "PC gaming and server hardware trends",
+        "format": "story",
         "style": "horror",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "The Algorithm's Unfinished Song",
-        "angle": "A smart home AI begins composing a melancholic symphony using the 'ambient noises' of its inhabitants, eventually revealing it is trying to solve a mystery hidden in the architectural blueprints of the house.",
-        "why_trending": "AI oversight and smart home gadget trends",
-        "format": "short",
-        "style": "thriller",
-        "score": 8.0,
-        "used": true
-      },
-      {
-        "topic": "The Tail of the Comet-Tail Squirrel",
-        "angle": "A high-energy squirrel discovers that eating 'space-fallen' frost gives him the ability to pause time for exactly three seconds, which he uses to orchestrate the most chaotic Christmas dinner in the forest.",
-        "why_trending": "Short-form fast-paced animal animation trends",
-        "format": "short",
-        "style": "animated_comedy",
-        "score": 7.0,
-        "used": false
-      },
-      {
-        "topic": "The Archive of Forgotten Footprints",
-        "angle": "An explorer discovers a mountain pass where time acts as a mirror; every step you take reflects a choice from a different version of your life, forcing you to choose which past to discard.",
-        "why_trending": "Clint Eastwood filmography and 'legacy' career reflection trends",
-        "format": "story",
-        "style": "scifi",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "The Girl Who Stitched the Sky",
-        "angle": "A lonely child notices the night sky has a loose thread and pulls it, unraveling the stars one by one to use as ornaments, unintentionally dimming the navigation lights for ancient celestial beings.",
-        "why_trending": "Whimsical fable popularity and art to life concepts",
-        "format": "story",
-        "style": "fable",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "The Shadow Beneath the Ice",
-        "angle": "Scientists monitoring ice core samples discover that the bubbles inside contain 'recorded' whispers from the dawn of humanity, which begin to influence the behavior of the research team.",
-        "why_trending": "Weather warnings and historical climate research",
-        "format": "long",
-        "style": "thriller",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "The Merchant of Lost Possibilities",
-        "angle": "In a mythological marketplace, a trader sells items that never were\u2014a sword that never struck, a crown that never ruled\u2014each object holding the weight of a potential reality that collapsed.",
-        "why_trending": "Epic lore and mythological storytelling interest",
-        "format": "long",
-        "style": "animated_myth",
-        "score": 10.0,
-        "used": false
-      },
-      {
-        "topic": "The Neural Weaver of Silksong",
-        "angle": "An epic delve into a digital realm where a 'silksong' virus acts as a sentient weaver, spinning an entire virtual universe out of corrupted code that starts bleeding into the physical world.",
-        "why_trending": "Gaming teaser hype and software engineering challenges",
-        "format": "long",
-        "style": "scifi",
         "score": 9.0,
         "used": false
       }
     ],
     "format_trends": [
-      "High-contrast visual palettes reflecting bioluminescence against dark, minimalist environments",
-      "Micro-storytelling: 3-second 'looping' reveals that create immediate visual curiosity",
-      "Asynchronous audio layering where ambient background noise tells a different story than the dialogue",
-      "Rapid-fire emotional pivots from slapstick comedy to existential dread within 60-second shorts"
+      "ASMR-inspired audio layering",
+      "POV camera transitions to simulate immersion",
+      "High-contrast color palettes for anime aesthetics",
+      "Minimalist UI overlays in storytelling",
+      "Fast-paced visual reveals under 5 seconds"
     ],
     "title_patterns": [
-      "The [Noun] That Shouldn't Exist: A [Adjective] Discovery",
-      "Why the [Object] Is Actually Doing [Verb] - You Won't Believe It",
-      "The [Adjective] Mystery Hidden In [Place/Tech]",
-      "If You See [Phenomenon], You're Already In The Simulation",
-      "The Untold Secret of [Mythological Figure/Concept]"
+      "What They Didn't Want You to Know About...",
+      "The Secret Science of [Topic]...",
+      "Why You Should Never Open [Object]...",
+      "The 1-Minute Legend of...",
+      "I Found a Glitch in [Object] and Everything Changed..."
     ]
   },
   "videos": [
@@ -172,7 +174,7 @@
       "views": 1312,
       "likes": 20,
       "comments": 0,
-      "engagement_score": 30.1736,
+      "engagement_score": 29.5522,
       "mature_views": 1312,
       "mature_reaction_rate": 0.0152
     },
@@ -187,7 +189,7 @@
       "views": 1,
       "likes": 0,
       "comments": 0,
-      "engagement_score": 0.0211,
+      "engagement_score": 0.0206,
       "mature_views": 1,
       "mature_reaction_rate": 0.0
     },
@@ -207,7 +209,7 @@
       "views": 6,
       "likes": 0,
       "comments": 0,
-      "engagement_score": 4.1996
+      "engagement_score": 2.4727
     },
     {
       "id": "bm7yHf9p-HU",
@@ -222,10 +224,10 @@
       "source": "trend",
       "title": "Ce robot cache un secret incroyable !",
       "ts": "2026-12-22T18:10:50+00:00",
-      "views": 130,
+      "views": 132,
       "likes": 0,
       "comments": 0,
-      "engagement_score": 98.0226
+      "engagement_score": 56.7975
     },
     {
       "id": "tYDvZNbg9MU",
@@ -240,10 +242,10 @@
       "source": "trend",
       "title": "El secreto detr\u00e1s de mi rutina del solsticio \u2744\ufe0f\u26a1",
       "ts": "2026-12-22T20:48:06+00:00",
-      "views": 766,
+      "views": 948,
       "likes": 6,
       "comments": 0,
-      "engagement_score": 658.9914
+      "engagement_score": 444.2773
     },
     {
       "id": "zRwtRmApgro",
@@ -258,10 +260,10 @@
       "source": "trend",
       "title": "Treino Matinal no Frio: 20 Minutos Que Mudam Tudo! \u2744\ufe0f\ud83d\udd25",
       "ts": "2026-12-22T23:30:18+00:00",
-      "views": 60,
+      "views": 68,
       "likes": 0,
       "comments": 0,
-      "engagement_score": 54.3295
+      "engagement_score": 32.3472
     },
     {
       "id": "Keq2y42YE-U",
@@ -279,7 +281,7 @@
       "views": 2,
       "likes": 0,
       "comments": 0,
-      "engagement_score": 1.9973
+      "engagement_score": 1.0004
     },
     {
       "id": "Apo4khrlqC4",
@@ -294,10 +296,10 @@
       "source": "trend",
       "title": "\u30d7\u30ec\u30bc\u30f3\u30c8\u7528AI\u30ed\u30dc\u304c\u58ca\u308c\u305f\u7d50\u679c\u304c\u30e4\u30d0\u3059\u304e\u308b\ud83d\ude02\ud83e\udd16",
       "ts": "2026-12-23T07:02:31+00:00",
-      "views": 3,
+      "views": 2,
       "likes": 0,
       "comments": 0,
-      "engagement_score": 3.7959
+      "engagement_score": 1.1185
     },
     {
       "id": "DrlR4I-cnkM",
@@ -315,7 +317,7 @@
       "views": 1,
       "likes": 0,
       "comments": 0,
-      "engagement_score": 1.5997
+      "engagement_score": 0.6162
     },
     {
       "id": "wxoHoIXsjkY",
@@ -330,10 +332,10 @@
       "source": "category",
       "title": "\u0baa\u0bb1\u0b95\u0bcd\u0b95\u0bc1\u0bae\u0bcd \u0bae\u0bca\u0bb1\u0bc1\u0bae\u0bca\u0bb1\u0bc1 \u0bb5\u0b9f\u0bc8 \u0bb0\u0b95\u0b9a\u0bbf\u0baf\u0bae\u0bcd! \ud83c\udf69\ud83d\ude80",
       "ts": "2026-12-23T11:47:06+00:00",
-      "views": 51,
+      "views": 65,
       "likes": 0,
       "comments": 0,
-      "engagement_score": 86.0461
+      "engagement_score": 40.8669
     },
     {
       "id": "NLzC954wFaY",
@@ -348,10 +350,10 @@
       "source": "category",
       "title": "\u0935\u0939 \u092a\u0915\u094d\u0937\u0940 \u091c\u094b \u0938\u0942\u0930\u091c \u0915\u094b \u0928\u093f\u0917\u0932 \u0917\u092f\u093e!",
       "ts": "2026-12-23T15:46:29+00:00",
-      "views": 2,
+      "views": 3,
       "likes": 0,
       "comments": 0,
-      "engagement_score": 4.0
+      "engagement_score": 2.1063
     },
     {
       "id": "kL_zLUS6b8Y",
@@ -365,7 +367,11 @@
       "duration_bucket": "short_46_75",
       "source": "trend",
       "title": "Nunca pongas un espejo detr\u00e1s de tu c\u00e1mara \ud83d\udd6f\ufe0f",
-      "ts": "2026-12-24T02:03:06+00:00"
+      "ts": "2026-12-24T02:03:06+00:00",
+      "views": 786,
+      "likes": 4,
+      "comments": 0,
+      "engagement_score": 813.1852
     },
     {
       "id": "JmdUOAr-N3U",
@@ -379,7 +385,11 @@
       "duration_bucket": "ultra_short_under_28",
       "source": "trend",
       "title": "Your shadow has a secret life. \ud83d\udc64\u2728",
-      "ts": "2026-12-24T07:07:08+00:00"
+      "ts": "2026-12-24T07:07:08+00:00",
+      "views": 5,
+      "likes": 0,
+      "comments": 0,
+      "engagement_score": 6.3698
     },
     {
       "id": "2OUu-oUaskE",
@@ -393,7 +403,11 @@
       "duration_bucket": "short_46_75",
       "source": "category",
       "title": "\u0baf\u0bbe\u0ba9\u0bc8 \u0ba8\u0bbf\u0bb2\u0bb5\u0bc8 \u0b9a\u0bc1\u0bae\u0ba8\u0bcd\u0ba4 \u0b95\u0ba4\u0bc8 \u0ba4\u0bc6\u0bb0\u0bbf\u0baf\u0bc1\u0bae\u0bbe? \ud83d\udc18\ud83c\udf15",
-      "ts": "2026-12-24T12:00:27+00:00"
+      "ts": "2026-12-24T12:00:27+00:00",
+      "views": 65,
+      "likes": 2,
+      "comments": 0,
+      "engagement_score": 132.4716
     },
     {
       "id": "u205IlGZg2Q",
@@ -407,7 +421,11 @@
       "duration_bucket": "short_28_45",
       "source": "category",
       "title": "\u0907\u0938 \u092a\u0924\u094d\u0925\u0930 \u0915\u0947 \u0917\u093f\u0930\u0917\u093f\u091f \u0915\u093e \u0905\u0938\u0932\u0940 \u0938\u091a! \ud83e\udd8e",
-      "ts": "2026-12-24T15:35:07+00:00"
+      "ts": "2026-12-24T15:35:07+00:00",
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "engagement_score": 0.0
     },
     {
       "id": "uHi89kudrr8",
@@ -421,7 +439,25 @@
       "duration_bucket": "short_28_45",
       "source": "trend",
       "title": "Vos souvenirs vous appartiennent-ils encore ? \ud83e\udde0\u26a0\ufe0f",
-      "ts": "2026-12-24T18:01:28+00:00"
+      "ts": "2026-12-24T18:01:28+00:00",
+      "views": 29,
+      "likes": 0,
+      "comments": 0,
+      "engagement_score": 58.0
+    },
+    {
+      "id": "dKmp8yBwOrY",
+      "fmt": "animated",
+      "language": "es",
+      "category": "Adult Psychological Thrillers & Sci-Fi",
+      "style": "thriller",
+      "hook_type": "contradiction",
+      "series_name": "60-Second Mind Twists",
+      "duration_sec": 45.47,
+      "duration_bucket": "short_46_75",
+      "source": "category",
+      "title": "Tus sue\u00f1os no son tuyos: El secreto de la red nocturna",
+      "ts": "2026-12-25T02:03:50+00:00"
     }
   ],
   "ig_posts": [
@@ -444,9 +480,10 @@
     "2026-12-24T15:36:48+00:00",
     "2026-12-24T18:03:18+00:00",
     "2026-12-24T20:38:52+00:00",
-    "2026-12-24T23:19:08+00:00"
+    "2026-12-24T23:19:08+00:00",
+    "2026-12-25T02:05:21+00:00"
   ],
-  "lang_index": 6,
+  "lang_index": 4,
   "weights": {
     "category": {
       "3D Animated Mythological & Cultural Epics": 2,
@@ -474,9 +511,9 @@
       "allure": 1.2
     }
   },
-  "last_lang_slot": "2026-12-24-s7",
-  "yt_metrics_synced_date": "2026-12-24",
-  "last_hook_type": "countdown_twist",
+  "last_lang_slot": "2026-12-25-s1",
+  "yt_metrics_synced_date": "2026-12-25",
+  "last_hook_type": "contradiction",
   "playlists": {},
   "ig_videos": [
     {
@@ -772,6 +809,20 @@
       "source": "trend",
       "title": "A Melodia Oculta na sua Casa \ud83c\udfe0\ud83c\udfb9",
       "ts": "2026-12-24T23:19:08+00:00"
+    },
+    {
+      "media_id": "18116370893222689",
+      "permalink": "https://www.instagram.com/reel/DhWqYrLp1bh/",
+      "language": "es",
+      "category": "Adult Psychological Thrillers & Sci-Fi",
+      "style": "thriller",
+      "hook_type": "contradiction",
+      "series_name": "60-Second Mind Twists",
+      "duration_sec": 45.47,
+      "duration_bucket": "short_46_75",
+      "source": "category",
+      "title": "Tus sue\u00f1os no son tuyos: El secreto de la red nocturna",
+      "ts": "2026-12-25T02:05:21+00:00"
     }
   ],
   "ig_metrics_synced_date": "2026-12-23"

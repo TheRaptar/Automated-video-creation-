@@ -11,7 +11,7 @@
     "Adult Psychological Thrillers & Sci-Fi",
     "Ancient Myths, Legends & Epic Lore"
   ],
-  "last_style": "animated_anime",
+  "last_style": "animated_myth",
   "uploads": [
     "2026-11-06T08:48:56+00:00",
     "2026-11-06T12:09:20+00:00",
@@ -38,132 +38,133 @@
     "2026-12-25T15:39:42+00:00",
     "2026-12-25T18:00:52+00:00",
     "2026-12-26T02:00:41+00:00",
-    "2026-12-26T07:02:46+00:00"
+    "2026-12-26T07:02:46+00:00",
+    "2026-12-26T11:23:15+00:00"
   ],
   "trends": {
     "date": "2026-12-26",
-    "geo_key": "JP,US,IN",
+    "geo_key": "IN,US,GB",
     "ideas": [
       {
-        "topic": "The Celestial Chariot Race",
-        "angle": "Mythological horses competing in a cosmic arena; the 'winner' is chosen by whoever leaves the brightest star trail.",
-        "why_trending": "Horse racing popularity in Japan and the 'G1' search signals.",
+        "topic": "The Mountain That Swallowed the Winter Sun",
+        "angle": "A young yak-herder discovers a secret cave where the sun is stored during the solstice, inspired by the intense cold weather patterns.",
+        "why_trending": "Nor'easter bomb cyclone, weather records",
         "format": "animated",
         "style": "animated_myth",
+        "score": 9.0,
+        "used": true
+      },
+      {
+        "topic": "The Great Forest Heist: Squirrel vs. Robot",
+        "angle": "A forest animal tries to outsmart a delivery drone delivering a package, comedy ensues when the drone keeps returning to the wrong branch.",
+        "why_trending": "YouTube tech trending/delivery habits",
+        "format": "short",
+        "style": "animated_comedy",
+        "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "The Noon Witch of the Smart-City",
+        "angle": "An ancient Slavic spirit haunts a modern digital billboard, manifesting only when the city's power grid fluctuates.",
+        "why_trending": "Po\u0142udnica folklore/grid outage news",
+        "format": "animated",
+        "style": "animated_anime",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Robot Who Wanted to Taste Snow",
-        "angle": "A high-tech droid with thermal sensors malfunctions during a blizzard and discovers the beauty of 'cold' sensory input.",
-        "why_trending": "Winter storm travel disruptions and 'tech' durability tests.",
+        "topic": "The Clockmaker of Whispering Pines",
+        "angle": "A child finds a watch that doesn't tell time, but instead counts how many secrets are kept in a single room.",
+        "why_trending": "Time/clock interest and childhood wonder",
+        "format": "story",
+        "style": "fable",
+        "score": 7.0,
+        "used": false
+      },
+      {
+        "topic": "The Algorithm of Echoes",
+        "angle": "A data archivist realizes the patterns in their 'recommended' feed are actually messages from a parallel version of themselves.",
+        "why_trending": "AI/LLM developments and digital anxiety",
+        "format": "long",
+        "style": "thriller",
+        "score": 9.0,
+        "used": false
+      },
+      {
+        "topic": "The Shadow in the Server Farm",
+        "angle": "Security guards at a massive data center begin to suspect that the servers are generating more energy than they are consuming.",
+        "why_trending": "Investment in AI semiconductors",
+        "format": "long",
+        "style": "scifi",
+        "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "The Origami Bird's Secret Path",
+        "angle": "An animated paper bird must navigate a giant city to deliver a single grain of rice, inspired by extreme engineering hacks.",
+        "why_trending": "Jugaad/resourcefulness trends",
         "format": "animated",
         "style": "animated_comedy",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "Echoes of the Void-Walker",
-        "angle": "A spirit from urban folklore tries to navigate a world where everyone is staring into glowing phone screens, making them invisible.",
-        "why_trending": "High volume of smartphone-related viral shorts and tech anxiety.",
-        "format": "short",
-        "style": "animated_anime",
-        "score": 9.0,
-        "used": true
-      },
-      {
-        "topic": "The Clockmaker of the North Pole",
-        "angle": "A hidden artisan repairs the 'gears of time' that ensure Christmas repeats accurately each year, but a gear goes missing.",
-        "why_trending": "Christmas-related Wikipedia trends and the 'North Pole' search spike.",
-        "format": "animated",
-        "style": "fable",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "The Signal from the Submerged Station",
-        "angle": "A lone operator on a deep-sea base realizes the 'Christmas lights' outside are actually a bioluminescent entity mimicking human communication.",
-        "why_trending": "US warship activity in the Atlantic and scientific interest in deep-sea anomalies.",
+        "topic": "The Midnight Mirror Reflection",
+        "angle": "A social media influencer notices that their reflection in a new smart-mirror stops moving two seconds after they do.",
+        "why_trending": "Why do streamers add mirrors to cameras?",
         "format": "short",
         "style": "horror",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Consciousness Backup",
-        "angle": "A thriller about an archive where people store 'vacation memories' to save space in their biological brains, only to find the files corrupted.",
-        "why_trending": "Hacker News discussions on digital archiving and memory storage.",
-        "format": "long",
-        "style": "thriller",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "The Copper-Wire Forest",
-        "angle": "Scientists discover a forest where trees grow conductive metallic filaments, sparking a race to harvest 'naturally occurring' circuitry.",
-        "why_trending": "Advances in thin wire technology in computer chips.",
-        "format": "long",
-        "style": "scifi",
-        "score": 7.0,
-        "used": false
-      },
-      {
-        "topic": "The Fox Spirit\u2019s Winter Strategy",
-        "angle": "A nine-tailed fox must outsmart a 'Digital Hunter' (an AI drone) by using optical illusions in a snowy landscape.",
-        "why_trending": "Anime fantasy trends and drone photography tech.",
-        "format": "short",
-        "style": "animated_anime",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "The Last Postman of the Lost Realm",
-        "angle": "A mythic creature delivers letters to the 'Underworld Office' to ensure the stories of ancestors aren't forgotten.",
-        "why_trending": "Post Office holiday letter trends and mythological interest.",
-        "format": "story",
+        "topic": "The Legend of the Stone Guardian",
+        "angle": "A mountain town believes their massive statue will prevent landslides until one day the stone starts breathing.",
+        "why_trending": "Avalanche/geological news",
+        "format": "animated",
         "style": "animated_myth",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Glitch in the Groom's Speech",
-        "angle": "A wedding rehearsal goes haywire when a holographic projected screen starts playing memories the couple hasn't made yet.",
-        "why_trending": "Psychological thriller trends and projection mapping tech.",
-        "format": "story",
-        "style": "thriller",
-        "score": 9.0,
+        "topic": "The Last Keeper of the Old Archive",
+        "angle": "A librarian in a post-digital world tries to hide forbidden knowledge from a society that only reads through neural links.",
+        "why_trending": "Ask HN: What fiction books?",
+        "format": "long",
+        "style": "scifi",
+        "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Repair-Bot\u2019s Christmas Wish",
-        "angle": "In a post-human world, a single robot tasked with 'repairing the earth' tries to assemble a tree from scrap metal.",
-        "why_trending": "End-of-era discussion and holiday season sentimentality.",
-        "format": "animated",
-        "style": "fable",
+        "topic": "The Midnight Train to Yesterday",
+        "angle": "A commuter accidentally boards a train that stops only at stations that were closed 20 years ago.",
+        "why_trending": "Unexpected historical infrastructure interest",
+        "format": "story",
+        "style": "mystery",
         "score": 7.0,
         "used": false
       },
       {
-        "topic": "Whispers from the ISS Walk",
-        "angle": "Astronauts hear a rhythmic tapping on the space station hull that mimics the sound of a heartbeat, leading to an existential mystery.",
-        "why_trending": "ISS spacewalk news and deep-space curiosity.",
-        "format": "long",
-        "style": "scifi",
-        "score": 9.0,
+        "topic": "The Glitch in the Toybox",
+        "angle": "A child's toy begins to fix itself using 'garbage' parts, ultimately building a portal to another room.",
+        "why_trending": "3D printer/repair trends",
+        "format": "short",
+        "style": "fable",
+        "score": 7.0,
         "used": false
       }
     ],
     "format_trends": [
-      "ASMR-heavy pacing during 'tinkering' sequences",
-      "Rapid-cut visual reveals mimicking 'durable tech' tests",
-      "Atmospheric 2D-to-3D transitions for dream sequences",
-      "Split-screen narrative (past vs. simulated future)"
+      "ASMR-heavy pacing in horror shorts",
+      "High-contrast color palettes for 3D comedy",
+      "POV camera movements in thriller storytelling",
+      "Text-overlay hooks referencing 'The secret reason why...'"
     ],
     "title_patterns": [
-      "The Secret They Found Inside [Object]",
-      "Why [Event] Will Never Be The Same After Tonight",
-      "The 4000-Year-Old Mystery of [Concept]",
-      "What If [Technology] Could Actually See [Supernatural Phenomenon]?"
+      "What They Didn't Tell You About...",
+      "The 1 Second Rule That Changed Everything",
+      "I Found a Glitch in the [System/Forest/Clock]",
+      "Why You Should NEVER [Action] at [Specific Time]"
     ]
   },
   "videos": [
@@ -435,7 +436,9 @@
         "subs_gained": 0,
         "shares": 0,
         "updated": "2026-12-26"
-      }
+      },
+      "mature_views": 1,
+      "mature_reaction_rate": 0.0
     },
     {
       "id": "wxoHoIXsjkY",
@@ -708,6 +711,21 @@
       "source": "trend",
       "title": "\u753b\u9762\u306e\u4e2d\u306e\u4f4f\u4eba\u306f\u3001\u79c1\u304c\u898b\u3048\u306a\u3044\u3002\ud83d\udc7b",
       "ts": "2026-12-26T07:02:46+00:00"
+    },
+    {
+      "id": "7QWWM5VHbJY",
+      "fmt": "animated",
+      "language": "ta",
+      "category": null,
+      "style": "animated_myth",
+      "hook_type": "what_if",
+      "series_name": "Mythic Legends 3D",
+      "opening": "\u0b95\u0bc1\u0bb3\u0bbf\u0bb0\u0bcd\u0b95\u0bbe\u0bb2\u0ba4\u0bcd\u0ba4\u0bbf\u0ba9\u0bcd \u0ba8\u0bc0\u0ba3\u0bcd\u0b9f \u0b87\u0bb0\u0bb5\u0bc1\u0b95\u0bb3\u0bbf\u0bb2\u0bcd, \u0b9a\u0bc2\u0bb0\u0bbf\u0baf\u0ba9\u0bcd \u0bae\u0b9f\u0bcd\u0b9f\u0bc1\u0bae\u0bcd \u0b8f\u0ba9\u0bcd \u0b92\u0bb3\u0bbf\u0ba8\u0bcd\u0ba4\u0bc1 \u0b95\u0bca\u0bb3\u0bcd\u0b95\u0bbf\u0bb1\u0ba4\u0bc1 \u0b8e\u0ba9\u0bcd\u0bb1\u0bc1 \u0b89\u0b99\u0bcd\u0b95\u0bb3\u0bc1\u0b95\u0bcd\u0b95\u0bc1\u0ba4\u0bcd \u0ba4\u0bc6\u0bb0\u0bbf\u0baf\u0bc1\u0bae\u0bbe?",
+      "duration_sec": 44.9,
+      "duration_bucket": "short_28_45",
+      "source": "trend",
+      "title": "\u0bae\u0bb2\u0bc8 \u0b9a\u0bc2\u0bb0\u0bbf\u0baf\u0ba9\u0bc8 \u0bb5\u0bbf\u0bb4\u0bc1\u0b99\u0bcd\u0b95\u0bbf\u0baf \u0bb0\u0b95\u0b9a\u0bbf\u0baf\u0bae\u0bcd: \u0b95\u0bc1\u0bb3\u0bbf\u0bb0\u0bcd\u0b95\u0bbe\u0bb2 \u0b85\u0ba4\u0bbf\u0b9a\u0baf\u0bae\u0bcd!",
+      "ts": "2026-12-26T11:23:15+00:00"
     }
   ],
   "ig_posts": [
@@ -732,39 +750,42 @@
     "2026-12-24T20:38:52+00:00",
     "2026-12-24T23:19:08+00:00",
     "2026-12-25T02:05:21+00:00",
-    "2026-12-26T07:04:00+00:00"
+    "2026-12-26T07:04:00+00:00",
+    "2026-12-26T11:24:02+00:00"
   ],
-  "lang_index": 0,
+  "lang_index": 2,
   "weights": {
     "style": {
-      "animated_comedy": 1.14,
-      "fitness_glamour": 1.37
+      "horror": 0.6,
+      "animated_comedy": 0.92,
+      "fitness_glamour": 1.67
     },
     "language": {
-      "es": 0.87
+      "es": 0.94
     },
     "source": {
-      "trend": 0.76
+      "trend": 0.81
     },
     "hook_type": {
-      "what_if": 1.35,
-      "secret_reveal": 1.16
+      "what_if": 1.65,
+      "secret_reveal": 0.94
     },
     "duration_bucket": {
-      "short_46_75": 0.5,
-      "short_28_45": 1.69
+      "short_46_75": 0.6,
+      "short_28_45": 1.67
     }
   },
-  "last_lang_slot": "2026-12-26-s2",
+  "last_lang_slot": "2026-12-26-s4",
   "yt_metrics_synced_date": "2026-12-26",
-  "last_hook_type": "secret_reveal",
+  "last_hook_type": "what_if",
   "playlists": {
     "Midnight Spine-Chillers (English)": "PLSnS9wh33yTo",
     "Wonder Bedtime Tales (Tamil)": "PLftuIGIQWX38",
     "60-Second Mind Twists (Hindi)": "PLSAMxB6-E9tY",
     "Forgotten Epics (French)": "PLcYCTySHFxQ0",
     "Mythic Legends 3D (Spanish)": "PLX2Snum0HkuY",
-    "Anime Folklore Chronicles (Japanese)": "PLQUM4dc-5cgM"
+    "Anime Folklore Chronicles (Japanese)": "PLQUM4dc-5cgM",
+    "Mythic Legends 3D (Tamil)": "PLFhf_Kowrm7Q"
   },
   "ig_videos": [
     {
@@ -995,7 +1016,9 @@
         "saves": 0,
         "updated": "2026-12-26"
       },
-      "engagement_score": 0.0
+      "engagement_score": 0.0,
+      "mature_views": 0,
+      "mature_reaction_rate": 0.0
     },
     {
       "media_id": "18000481083059063",
@@ -1025,7 +1048,9 @@
         "saves": 0,
         "updated": "2026-12-26"
       },
-      "engagement_score": 0.0
+      "engagement_score": 0.0,
+      "mature_views": 0,
+      "mature_reaction_rate": 0.0
     },
     {
       "media_id": "18130982896687524",
@@ -1431,6 +1456,21 @@
       "source": "trend",
       "title": "\u753b\u9762\u306e\u4e2d\u306e\u4f4f\u4eba\u306f\u3001\u79c1\u304c\u898b\u3048\u306a\u3044\u3002\ud83d\udc7b",
       "ts": "2026-12-26T07:04:00+00:00"
+    },
+    {
+      "media_id": "18122736170015683",
+      "permalink": "https://www.instagram.com/reel/DhaPKjiibCy/",
+      "language": "ta",
+      "category": null,
+      "style": "animated_myth",
+      "hook_type": "what_if",
+      "opening": "\u0b95\u0bc1\u0bb3\u0bbf\u0bb0\u0bcd\u0b95\u0bbe\u0bb2\u0ba4\u0bcd\u0ba4\u0bbf\u0ba9\u0bcd \u0ba8\u0bc0\u0ba3\u0bcd\u0b9f \u0b87\u0bb0\u0bb5\u0bc1\u0b95\u0bb3\u0bbf\u0bb2\u0bcd, \u0b9a\u0bc2\u0bb0\u0bbf\u0baf\u0ba9\u0bcd \u0bae\u0b9f\u0bcd\u0b9f\u0bc1\u0bae\u0bcd \u0b8f\u0ba9\u0bcd \u0b92\u0bb3\u0bbf\u0ba8\u0bcd\u0ba4\u0bc1 \u0b95\u0bca\u0bb3\u0bcd\u0b95\u0bbf\u0bb1\u0ba4\u0bc1 \u0b8e\u0ba9\u0bcd\u0bb1\u0bc1 \u0b89\u0b99\u0bcd\u0b95\u0bb3\u0bc1\u0b95\u0bcd\u0b95\u0bc1\u0ba4\u0bcd \u0ba4\u0bc6\u0bb0\u0bbf\u0baf\u0bc1\u0bae\u0bbe?",
+      "series_name": "Mythic Legends 3D",
+      "duration_sec": 44.9,
+      "duration_bucket": "short_28_45",
+      "source": "trend",
+      "title": "\u0bae\u0bb2\u0bc8 \u0b9a\u0bc2\u0bb0\u0bbf\u0baf\u0ba9\u0bc8 \u0bb5\u0bbf\u0bb4\u0bc1\u0b99\u0bcd\u0b95\u0bbf\u0baf \u0bb0\u0b95\u0b9a\u0bbf\u0baf\u0bae\u0bcd: \u0b95\u0bc1\u0bb3\u0bbf\u0bb0\u0bcd\u0b95\u0bbe\u0bb2 \u0b85\u0ba4\u0bbf\u0b9a\u0baf\u0bae\u0bcd!",
+      "ts": "2026-12-26T11:24:02+00:00"
     }
   ],
   "ig_metrics_synced_date": "2026-12-26",

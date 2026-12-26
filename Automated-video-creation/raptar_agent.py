@@ -937,6 +937,7 @@ Return ONLY JSON:
         localized["subtitle_color"] = profile["subtitle_color"]
         localized["subtitle_shadow"] = profile["subtitle_shadow"]
 
+        localized.pop("hook_text", None)  # written for the primary language only
         if not translated:
             localized["_translation_failed"] = True
         else:

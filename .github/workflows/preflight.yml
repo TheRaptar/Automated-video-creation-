@@ -66,7 +66,7 @@ jobs:
           VIDEO_AI_CLIPS_MAX: "8"
 
           # Video duration settings
-          VIDEO_SECONDS: "40-60"
+          VIDEO_SECONDS: "22-32"
           LONG_SECONDS: "300-420"
 
         run: python preflight.py render

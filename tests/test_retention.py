@@ -73,3 +73,17 @@ def test_writer_is_told_which_openings_held_viewers():
     videos = [{"opening": f"line{i}", "mature_analytics": {"retention_pct": i * 10}} for i in range(1, 7)]
     hint = make_video._winners_hint({"videos": videos})
     assert "line6" in hint.split("lost viewers")[0] and "line1" in hint.split("lost viewers")[1]
+
+
+def test_videos_are_short_and_dubs_do_not_keep_the_primary_headline(monkeypatch):
+    monkeypatch.delenv("VIDEO_SECONDS", raising=False)
+    prompts = []
+    monkeypatch.setattr(make_video, "OFFLINE", False)
+    monkeypatch.setattr(make_video, "REVIEW", False)
+    monkeypatch.setattr(make_video, "llm_json", lambda p, **k: prompts.append(p) or {
+        "title": "t", "topic": "t", "hook_text": "Who moved it?", "scenes": [{"text": f"s{i}"} for i in range(8)]})
+    script = make_video.generate_short("x", [], {}, lang="en")
+    assert script["hook_text"] == "Who moved it?" and "hook_text" in prompts[0]
+    agent = make_video.RaptarAgent()
+    monkeypatch.setattr(agent, "reason_json", lambda *a, **k: None)
+    assert "hook_text" not in agent.translate_script(script, "ta")

@@ -425,6 +425,7 @@ QUALITY_RULES = """Quality bar (a viewer decides in 2 seconds):
 - The first sentence is under 12 words and drops the viewer into a specific person, problem or impossible moment. No greetings, no "did you know", no scene-setting.
 - Every following sentence adds new information or raises the stakes; cut anything that does not.
 - Pay off exactly what the opening promised, with one concrete detail worth sharing.
+- Also return "hook_text": a complete on-screen headline of 2 to 5 words, in the narration language, that makes a viewer need the answer. It must not repeat the first sentence.
 - The title matches the story. Never claim something real happened if it is fiction, and give no health, medical or money advice."""
 
 
@@ -533,7 +534,7 @@ def _winners_hint(state: dict) -> str:
 
 
 def generate_short(topic, history, state, lang: str = "en") -> dict:
-    total = pick_seconds("VIDEO_SECONDS", "40-60")
+    total = pick_seconds("VIDEO_SECONDS", "22-32")
     lang_meta = LANGUAGES.get(lang, LANGUAGES["en"])
     if OFFLINE:
         prof = _get_profile("animated_myth", lang=lang)
@@ -636,7 +637,7 @@ Rules:
 
 def generate_story(topic, history, state, lang: str = "en", animated: bool = False) -> dict:
     """Produces a 100% AI-animated Reel / Storybook Short with multi-language voiceover & camera choreography."""
-    total = pick_seconds("VIDEO_SECONDS", "40-60")
+    total = pick_seconds("VIDEO_SECONDS", "22-32")
     topic_line, category = _topic_line(topic, history, state, False)
     style_hint = state.get("_style_hint") or ""
     if animated and not style_hint and not category:
@@ -1891,7 +1892,7 @@ Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour,
 Style: Default,{font_name},{fontsize},&H00FFFFFF,&H000000FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,6,3,2,{margin_l},{margin_r},{margin_v},1
 Style: Highlight,{font_name},{fontsize},{hl_bgr},&H000000FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,6,3,2,{margin_l},{margin_r},{margin_v},1
 Style: Heading,{font_name},52,&H00FFFFFF,&H000000FF,&H00000000,&HC0000000,-1,0,0,0,100,100,0,0,3,16,0,7,80,80,70,1
-Style: HookBanner,{font_name},60,&H0000E6FF,&H000000FF,&H00000000,&HB0000000,-1,0,0,0,100,100,0,0,3,14,0,8,{margin_l},{margin_l},{banner_v},1
+Style: HookBanner,{font_name},84,&H0000E6FF,&H000000FF,&H00000000,&HB0000000,-1,0,0,0,100,100,0,0,3,14,0,8,{margin_l},{margin_l},{banner_v},1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -2060,7 +2061,8 @@ def _render_language_variant(
 
     scenes, chapters, elapsed = [], [], 0.0
     hook_banner_txt = (
-        growth_optimizer.extract_thumbnail_hook_words(script.get("title", ""), script["scenes"][0]["text"])
+        str(script.get("hook_text") or "").strip()[:48]
+        or growth_optimizer.extract_thumbnail_hook_words(script.get("title", ""), script["scenes"][0]["text"])
         if (growth_optimizer is not None and fmt != "long" and script.get("scenes"))
         else None
     )
@@ -2201,7 +2203,8 @@ def main() -> None:
     }
 
     hook_banner_txt = (
-        growth_optimizer.extract_thumbnail_hook_words(script.get("title", ""), script["scenes"][0]["text"])
+        str(script.get("hook_text") or "").strip()[:48]
+        or growth_optimizer.extract_thumbnail_hook_words(script.get("title", ""), script["scenes"][0]["text"])
         if (growth_optimizer is not None and fmt != "long" and script.get("scenes"))
         else None
     )

@@ -1,6 +1,5 @@
 {
   "recent_categories": [
-    "3D Cartoon Character Comedies & Adventures",
     "Ancient Myths, Legends & Epic Lore",
     "Children's Whimsical Fables & Adventures",
     "Horror & Supernatural Thrillers",
@@ -9,9 +8,10 @@
     "Anime Fantasy & Folklore Shorts",
     "Adult Psychological Thrillers & Sci-Fi",
     "Ancient Myths, Legends & Epic Lore",
-    "3D Animated Mythological & Cultural Epics"
+    "3D Animated Mythological & Cultural Epics",
+    "3D Cartoon Character Comedies & Adventures"
   ],
-  "last_style": "animated_myth",
+  "last_style": "animated_comedy",
   "uploads": [
     "2026-11-06T08:48:56+00:00",
     "2026-11-06T12:09:20+00:00",
@@ -40,132 +40,131 @@
     "2026-12-26T02:00:41+00:00",
     "2026-12-26T07:02:46+00:00",
     "2026-12-26T11:23:15+00:00",
-    "2026-12-26T14:56:38+00:00"
+    "2026-12-26T14:56:38+00:00",
+    "2026-12-26T17:06:39+00:00"
   ],
   "trends": {
     "date": "2026-12-26",
-    "geo_key": "IN,US,GB",
+    "geo_key": "FR,US,IN",
     "ideas": [
       {
-        "topic": "The Mountain That Swallowed the Winter Sun",
-        "angle": "A young yak-herder discovers a secret cave where the sun is stored during the solstice, inspired by the intense cold weather patterns.",
-        "why_trending": "Nor'easter bomb cyclone, weather records",
+        "topic": "The Mountain-Splitting Mythical Blade of the Eastern Skies",
+        "angle": "An ancient celestial blacksmith drops a legendary wedge-shaped sword that carves deep river valleys into the sacred earth.",
+        "why_trending": "Inspired by regional searches on ancient mountain-splitting mythological weapon trends and epic folklore lore.",
         "format": "animated",
         "style": "animated_myth",
         "score": 9.0,
-        "used": true
+        "used": false
       },
       {
-        "topic": "The Great Forest Heist: Squirrel vs. Robot",
-        "angle": "A forest animal tries to outsmart a delivery drone delivering a package, comedy ensues when the drone keeps returning to the wrong branch.",
-        "why_trending": "YouTube tech trending/delivery habits",
-        "format": "short",
+        "topic": "The Forest Duck and Amphibian Great Snack Heist",
+        "angle": "A mischievous duck and a clever frog team up to outsmart a sleeping forest guardian for the ultimate golden acorn treat.",
+        "why_trending": "Tapping into massive 3D cartoon animal adventure and comedy shorts viral momentum on YouTube.",
+        "format": "animated",
         "style": "animated_comedy",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Noon Witch of the Smart-City",
-        "angle": "An ancient Slavic spirit haunts a modern digital billboard, manifesting only when the city's power grid fluctuates.",
-        "why_trending": "Po\u0142udnica folklore/grid outage news",
+        "topic": "The Sky-Sailor's Last Atmospheric Horizon",
+        "angle": "A young celestial navigator riding high-altitude wind currents discovers an unexpected boundary where the cloud layers end.",
+        "why_trending": "Mirrors global meteorological shifting and storm tracking discussions combined with atmospheric aesthetic trends.",
         "format": "animated",
         "style": "animated_anime",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Clockmaker of Whispering Pines",
-        "angle": "A child finds a watch that doesn't tell time, but instead counts how many secrets are kept in a single room.",
-        "why_trending": "Time/clock interest and childhood wonder",
-        "format": "story",
-        "style": "fable",
-        "score": 7.0,
-        "used": false
-      },
-      {
-        "topic": "The Algorithm of Echoes",
-        "angle": "A data archivist realizes the patterns in their 'recommended' feed are actually messages from a parallel version of themselves.",
-        "why_trending": "AI/LLM developments and digital anxiety",
-        "format": "long",
-        "style": "thriller",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "The Shadow in the Server Farm",
-        "angle": "Security guards at a massive data center begin to suspect that the servers are generating more energy than they are consuming.",
-        "why_trending": "Investment in AI semiconductors",
-        "format": "long",
-        "style": "scifi",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "The Origami Bird's Secret Path",
-        "angle": "An animated paper bird must navigate a giant city to deliver a single grain of rice, inspired by extreme engineering hacks.",
-        "why_trending": "Jugaad/resourcefulness trends",
+        "topic": "The Little Star That Forgot How to Twinkle",
+        "angle": "A tiny, insecure star high above a quiet winter forest loses its rhythm until a friendly woodland owl teaches it a simple breathing trick.",
+        "why_trending": "Leverages seasonal winter landscape fascination and wholesome bedtime fable engagement loops.",
         "format": "animated",
-        "style": "animated_comedy",
+        "style": "fable",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Midnight Mirror Reflection",
-        "angle": "A social media influencer notices that their reflection in a new smart-mirror stops moving two seconds after they do.",
-        "why_trending": "Why do streamers add mirrors to cameras?",
+        "topic": "The Whispering Archives of the Subterranean Station",
+        "angle": "Night shift workers in an automated subterranean transit hub start hearing eerie transmissions echoing through disused fiber-optic cables.",
+        "why_trending": "Draws from technical platform investigation trends and eerie psychological isolation creepypasta tropes.",
         "format": "short",
         "style": "horror",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Legend of the Stone Guardian",
-        "angle": "A mountain town believes their massive statue will prevent landslides until one day the stone starts breathing.",
-        "why_trending": "Avalanche/geological news",
-        "format": "animated",
-        "style": "animated_myth",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "The Last Keeper of the Old Archive",
-        "angle": "A librarian in a post-digital world tries to hide forbidden knowledge from a society that only reads through neural links.",
-        "why_trending": "Ask HN: What fiction books?",
-        "format": "long",
-        "style": "scifi",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "The Midnight Train to Yesterday",
-        "angle": "A commuter accidentally boards a train that stops only at stations that were closed 20 years ago.",
-        "why_trending": "Unexpected historical infrastructure interest",
-        "format": "story",
-        "style": "mystery",
-        "score": 7.0,
-        "used": false
-      },
-      {
-        "topic": "The Glitch in the Toybox",
-        "angle": "A child's toy begins to fix itself using 'garbage' parts, ultimately building a portal to another room.",
-        "why_trending": "3D printer/repair trends",
+        "topic": "The Neural Lattice of the Sleeping Megacity",
+        "angle": "An experimental memory synchronization project begins harvesting ambient dreams from a metropolis, accidentally waking an ancient digital consciousness.",
+        "why_trending": "Resonates with cutting-edge AI capability discourse, local server infrastructure chatter, and speculative sci-fi searches.",
         "format": "short",
-        "style": "fable",
-        "score": 7.0,
+        "style": "scifi",
+        "score": 9.0,
+        "used": false
+      },
+      {
+        "topic": "The Lost Melody of the Salt-Carved Village",
+        "angle": "A coastal settlement built upon ancient mineral flats discovers that their old wind-chimes are predicting sudden coastal weather shifts days in advance.",
+        "why_trending": "Reflects widespread curiosity around natural coastal phenomena, high tides, and historical climate shifts.",
+        "format": "short",
+        "style": "thriller",
+        "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "The Trial of the Seven Celestial Constellations",
+        "angle": "An epic journey of a humble village hero who must prove true wisdom to the starry guardians before the cosmic solstice gate closes forever.",
+        "why_trending": "Capitalizes on high-performing fantasy lore trends and classical hero's journey storytelling structures.",
+        "format": "long",
+        "style": "animated_myth",
+        "score": 10.0,
+        "used": false
+      },
+      {
+        "topic": "The Great Jungle Carnival and the Mischievous Chameleon",
+        "angle": "A vibrant community of jungle animals throws a secret annual festival where the quietest chameleon accidentally wins every talent event.",
+        "why_trending": "Capitalizes on wholesome 3D cartoon animal character comedies and vibrant friendship shorts dominance.",
+        "format": "long",
+        "style": "animated_comedy",
+        "score": 9.0,
+        "used": false
+      },
+      {
+        "topic": "Chronicles of the Wind-Weaver's Last Sky Island",
+        "angle": "An atmospheric fantasy adventure about a solitary artisan who stitches floating cloud-islands together to preserve the old world's sky routes.",
+        "why_trending": "Leverages soaring interest in fantasy animation worlds and evocative emotional anime narrative shorts.",
+        "format": "long",
+        "style": "animated_anime",
+        "score": 9.0,
+        "used": false
+      },
+      {
+        "topic": "The Midnight Mirror in the Abandoned Observatory",
+        "angle": "A lonely archivist uncovers a dust-covered reflective glass that doesn't show the room, but rather the exact moment tomorrow starts to fracture.",
+        "why_trending": "Taps into viral creepypasta aesthetics, suspenseful urban legends, and psychological thrillers.",
+        "format": "story",
+        "style": "horror",
+        "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "The Architect of the Quietest Paradox",
+        "angle": "A quantum engineer working inside an isolated desert facility accidentally creates a simulation loop that replays yesterday's events with one subtle flaw.",
+        "why_trending": "Reflects Hacker News discussions on advanced autonomous models, computational constraints, and simulation hypotheses.",
+        "format": "story",
+        "style": "scifi",
+        "score": 9.0,
         "used": false
       }
     ],
     "format_trends": [
-      "ASMR-heavy pacing in horror shorts",
-      "High-contrast color palettes for 3D comedy",
-      "POV camera movements in thriller storytelling",
-      "Text-overlay hooks referencing 'The secret reason why...'"
+      "Fast-paced visual hooks featuring sudden environmental transformations within the first 3 seconds",
+      "Subtle ambient soundscapes combined with unexpected comedic sound effects for animated animal shorts",
+      "Cinematic lighting transitions from warm twilight to deep bioluminescent hues in fantasy anime narratives"
     ],
     "title_patterns": [
-      "What They Didn't Tell You About...",
-      "The 1 Second Rule That Changed Everything",
-      "I Found a Glitch in the [System/Forest/Clock]",
-      "Why You Should NEVER [Action] at [Specific Time]"
+      "What Happens When You Break the Rules of the [Mythic/Tech Element]?",
+      "The Secret Reason Why [Animal/Character] Always Does THIS at Midnight...",
+      "We Tested the Impossible [Sci-Fi/Myth] Legend\u2014Here's What Happened"
     ]
   },
   "videos": [
@@ -495,7 +494,9 @@
         "subs_gained": 0,
         "shares": 0,
         "updated": "2026-12-26"
-      }
+      },
+      "mature_views": 4,
+      "mature_reaction_rate": 0.0
     },
     {
       "id": "kL_zLUS6b8Y",
@@ -744,6 +745,21 @@
       "source": "category",
       "title": "\u0924\u093e\u0930\u0947 \u092c\u0941\u0928\u0928\u0947 \u0935\u093e\u0932\u0940 \u091b\u094b\u091f\u0940 \u092c\u091a\u094d\u091a\u0940 \u0915\u093e \u0930\u0939\u0938\u094d\u092f! \u2728",
       "ts": "2026-12-26T14:56:38+00:00"
+    },
+    {
+      "id": "HJzosnXrMLY",
+      "fmt": "short",
+      "language": "fr",
+      "category": "3D Cartoon Character Comedies & Adventures",
+      "style": "animated_comedy",
+      "hook_type": "secret_reveal",
+      "series_name": "Toon Buddy Chaos",
+      "opening": "Imaginez un lion, mais pas n'importe lequel : le sien rugit des bulles !",
+      "duration_sec": 34.9,
+      "duration_bucket": "short_28_45",
+      "source": "category",
+      "title": "Pourquoi mon lion rugit des bulles ? \ud83e\udd81\ud83e\udee7",
+      "ts": "2026-12-26T17:06:39+00:00"
     }
   ],
   "ig_posts": [
@@ -770,34 +786,37 @@
     "2026-12-25T02:05:21+00:00",
     "2026-12-26T07:04:00+00:00",
     "2026-12-26T11:24:02+00:00",
-    "2026-12-26T14:58:28+00:00"
+    "2026-12-26T14:58:28+00:00",
+    "2026-12-26T17:07:33+00:00"
   ],
-  "lang_index": 3,
+  "lang_index": 5,
   "weights": {
     "style": {
       "horror": 0.6,
-      "animated_comedy": 1.44,
-      "fitness_glamour": 1.34
+      "animated_comedy": 1.41,
+      "fitness_glamour": 1.36
     },
     "language": {
-      "es": 0.84
+      "hi": 0.6,
+      "es": 0.76
     },
     "source": {
-      "category": 2.2,
-      "trend": 0.6
+      "category": 2.02,
+      "trend": 0.66
     },
     "hook_type": {
-      "what_if": 1.32,
-      "secret_reveal": 1.45
+      "what_if": 1.34,
+      "secret_reveal": 1.42,
+      "contradiction": 0.6
     },
     "duration_bucket": {
-      "short_46_75": 0.64,
-      "short_28_45": 1.63
+      "short_46_75": 0.82,
+      "short_28_45": 1.36
     }
   },
   "last_lang_slot": "2026-12-26-s5",
   "yt_metrics_synced_date": "2026-12-26",
-  "last_hook_type": "countdown_twist",
+  "last_hook_type": "secret_reveal",
   "playlists": {
     "Midnight Spine-Chillers (English)": "PLSnS9wh33yTo",
     "Wonder Bedtime Tales (Tamil)": "PLftuIGIQWX38",
@@ -806,7 +825,8 @@
     "Mythic Legends 3D (Spanish)": "PLX2Snum0HkuY",
     "Anime Folklore Chronicles (Japanese)": "PLQUM4dc-5cgM",
     "Mythic Legends 3D (Tamil)": "PLFhf_Kowrm7Q",
-    "Mythic Legends 3D (Hindi)": "PLRC6GgJXMcoc"
+    "Mythic Legends 3D (Hindi)": "PLRC6GgJXMcoc",
+    "Toon Buddy Chaos (French)": "PLPRJ_G021GfM"
   },
   "ig_videos": [
     {
@@ -1157,7 +1177,9 @@
         "saves": 0,
         "updated": "2026-12-26"
       },
-      "engagement_score": 0.4192
+      "engagement_score": 0.4192,
+      "mature_views": 1,
+      "mature_reaction_rate": 0.0
     },
     {
       "media_id": "18114725965898395",
@@ -1563,6 +1585,21 @@
       "source": "category",
       "title": "\u0924\u093e\u0930\u0947 \u092c\u0941\u0928\u0928\u0947 \u0935\u093e\u0932\u0940 \u091b\u094b\u091f\u0940 \u092c\u091a\u094d\u091a\u0940 \u0915\u093e \u0930\u0939\u0938\u094d\u092f! \u2728",
       "ts": "2026-12-26T14:58:28+00:00"
+    },
+    {
+      "media_id": "17921660976473589",
+      "permalink": "https://www.instagram.com/reel/Dha2cvgMyb2/",
+      "language": "fr",
+      "category": "3D Cartoon Character Comedies & Adventures",
+      "style": "animated_comedy",
+      "hook_type": "secret_reveal",
+      "opening": "Imaginez un lion, mais pas n'importe lequel : le sien rugit des bulles !",
+      "series_name": "Toon Buddy Chaos",
+      "duration_sec": 34.9,
+      "duration_bucket": "short_28_45",
+      "source": "category",
+      "title": "Pourquoi mon lion rugit des bulles ? \ud83e\udd81\ud83e\udee7",
+      "ts": "2026-12-26T17:07:33+00:00"
     }
   ],
   "ig_metrics_synced_date": "2026-12-26",

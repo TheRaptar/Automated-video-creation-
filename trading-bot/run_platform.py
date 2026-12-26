@@ -21,7 +21,7 @@ from algo.ledger import trial_count
 from algo.paper_control import (account_state, market_observation, orders_for,
                                 reconcile, require, review_basket, sector_status, verify_execution)
 from algo.snapshot import snapshot
-from run_paper import HOLIDAYS_2026, expected_session, load_registrations, market_now
+from run_paper import HOLIDAYS, calendar_covers, expected_session, load_registrations, market_now
 
 ROOT = Path(__file__).resolve().parent
 AUDIT = "quant_data/51035509028-1"
@@ -84,9 +84,9 @@ def timing(day, changes, as_of):
         return "REVISED"
     stamp = pd.Timestamp(changes[0][1]).tz_convert(TZ)
     next_day = day + pd.Timedelta(days=1)
-    while next_day.weekday() >= 5 or next_day in HOLIDAYS_2026:
+    while next_day.weekday() >= 5 or next_day in HOLIDAYS:
         next_day += pd.Timedelta(days=1)
-    if day.year != 2026 or next_day.year != 2026:
+    if not (calendar_covers(day) and calendar_covers(next_day)) or day.weekday() >= 5 or day in HOLIDAYS:
         return "UNVERIFIED_CALENDAR"
     if stamp > as_of or stamp < day.tz_localize(TZ) + pd.Timedelta(hours=18):
         return "INVALID_TIME"
@@ -123,8 +123,8 @@ def account(root, reg, history, as_of, sectors, quotes, stop):
                 prices.setdefault(pd.Timestamp(row.exit_date), {})["SELL", row.symbol] = row.exit_price
     if last != target:
         issues.append(f"stale record through {last.date()}, expected {target.date()}")
-    sessions = pd.bdate_range(start, last).difference(pd.DatetimeIndex(HOLIDAYS_2026))
-    calendar_ok = last.year == 2026 and sessions.equals(equity.index)
+    sessions = pd.bdate_range(start, last).difference(pd.DatetimeIndex(HOLIDAYS))
+    calendar_ok = calendar_covers(start) and calendar_covers(last) and sessions.equals(equity.index)
     if not calendar_ok:
         issues.append("calendar coverage unverified")
     freeze = stop or bool(issues)
@@ -209,11 +209,11 @@ def load_quotes(symbols, day):
     """Use exactly the last 20 completed sessions, never a newer intraday row."""
     if not symbols:
         return {}, []
-    if day.year != 2026 or day.weekday() >= 5 or day in HOLIDAYS_2026:
+    if not calendar_covers(day) or day.weekday() >= 5 or day in HOLIDAYS:
         return {}, ["unverified target session"]
     start = day - pd.Timedelta(days=60)
-    sessions = pd.bdate_range(start, day).difference(pd.DatetimeIndex(HOLIDAYS_2026))[-20:]
-    if len(sessions) != 20 or sessions[0].year != 2026:
+    sessions = pd.bdate_range(start, day).difference(pd.DatetimeIndex(HOLIDAYS))[-20:]
+    if len(sessions) != 20 or not calendar_covers(sessions[0]):
         return {}, ["unverified 20-session calendar"]
     # A separate fresh request avoids reusing an incomplete bounded response.
     # Both attempts must contain the exact requested index and equity dates.
@@ -297,8 +297,8 @@ def archive_equities(day):
 
 def exchange_quotes(symbols, day):
     """Independent daily evidence. One official cash bhavcopy per required session for all accounts."""
-    sessions = pd.bdate_range(day - pd.Timedelta(days=60), day).difference(pd.DatetimeIndex(HOLIDAYS_2026))[-20:]
-    require(len(sessions) == 20 and sessions[-1] == day and sessions[0].year == day.year == 2026,
+    sessions = pd.bdate_range(day - pd.Timedelta(days=60), day).difference(pd.DatetimeIndex(HOLIDAYS))[-20:]
+    require(len(sessions) == 20 and sessions[-1] == day and calendar_covers(sessions[0]) and calendar_covers(day),
             "unverified exchange calendar")
     indices, index_file = archive_index(day)
     print(f"NSE price index closes {day.date()} {indices}")

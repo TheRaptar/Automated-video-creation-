@@ -31,11 +31,24 @@ HOLIDAYS_2026 = set(pd.to_datetime([
 ]))
 
 
+# NSE/CMTR/78111 (22 Dec 2026). Regular cash sessions only.
+# https://nsearchives.nseindia.com/content/circulars/CMTR78111.pdf
+# Stop before 29 Oct Muhurat trading until the special timetable is verified.
+HOLIDAYS = HOLIDAYS_2026 | set(pd.to_datetime([
+    "2027-01-26", "2027-03-10", "2027-03-22", "2027-03-26", "2027-04-14",
+    "2027-04-15", "2027-04-19", "2027-05-17", "2027-06-16", "2027-10-29",
+]))
+
+
+def calendar_covers(day):
+    return pd.Timestamp("2026-01-01") <= day <= pd.Timestamp("2027-10-28")
+
+
 def market_now():
     return pd.Timestamp.now(tz="Asia/Kolkata")
 
 
-def expected_session(now):
+def expected_session(now, *, rehearsal=False):
     """Latest scheduled weekday after the 18:00 IST data cutoff, not UTC midnight.
     A missing bar on an unverified holiday/outage is NOT treated as a confirmed closure.
     """
@@ -43,7 +56,9 @@ def expected_session(now):
     day = local.tz_localize(None).normalize()
     if local.hour < 18:
         day -= pd.Timedelta(days=1)
-    while day.weekday() >= 5 or day in HOLIDAYS_2026:
+    if not rehearsal and not calendar_covers(day):
+        raise ValueError("unverified calendar")
+    while day.weekday() >= 5 or day in HOLIDAYS:
         day -= pd.Timedelta(days=1)
     return day
 
@@ -70,12 +85,14 @@ def forward_dates(panel, start, target, rehearsal=False):
     if not rehearsal:
         if dates[0] != start:
             raise SystemExit(f"Missing registered first session {start.date()}; first available {dates[0].date()}. No paper record published.")
-        # Check all known 2026 weekdays, not just the last day; future official holiday
-        # calendars must be maintained separately, not inferred from missing Yahoo data.
-        known = pd.bdate_range(start, min(target, pd.Timestamp("2026-12-31"))).difference(pd.DatetimeIndex(HOLIDAYS_2026))
+        if not (calendar_covers(start) and calendar_covers(target)):
+            raise SystemExit("Unverified calendar. No paper record published.")
+        known = pd.bdate_range(start, target).difference(pd.DatetimeIndex(HOLIDAYS))
         missing = known.difference(dates)
         if len(missing):
             raise SystemExit(f"Missing registered session {missing[0].date()}. No paper record published.")
+        if not dates.equals(known):
+            raise SystemExit("Unexpected registered session. No paper record published.")
     return dates
 
 
@@ -226,7 +243,7 @@ def main(argv=None):
     fstart = pd.Timestamp(a.rehearsal_from or reg["forward_start"])
     observed_at = market_now()
     today = observed_at.tz_localize(None).normalize()
-    target = expected_session(observed_at)
+    target = expected_session(observed_at, rehearsal=bool(a.rehearsal_from))
     if today < fstart:
         (out / "summary.md").write_text(f"# Paper trading: {reg['strategy']} on {reg['universe']}\n\nNot started: forward_start is {reg['forward_start']}.\n")
         print("not started")

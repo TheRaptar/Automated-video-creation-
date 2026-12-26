@@ -60,7 +60,22 @@ def test_timing_missing_revised_and_holidays():
     now = pd.Timestamp("2026-12-28 10:00", tz="Asia/Kolkata")
     assert platform.timing(pd.Timestamp("2026-12-24"), [("x", "2026-12-27T00:00Z")], now) == "TIMELY"
     assert platform.timing(pd.Timestamp("2026-12-31"), [("x", "2026-12-31T14:00Z")],
-                           now + pd.Timedelta(days=5)) == "UNVERIFIED_CALENDAR"
+                           now + pd.Timedelta(days=5)) == "TIMELY"
+    for date in ("2027-01-26", "2027-10-28", "2027-12-31"):
+        stamp = pd.Timestamp(date + " 19:00", tz="Asia/Kolkata")
+        assert platform.timing(pd.Timestamp(date), [("x", stamp.isoformat())], stamp) == "UNVERIFIED_CALENDAR"
+
+
+def test_exchange_window_across_year_end(monkeypatch):
+    seen = set()
+    def equities(day):
+        seen.add(day)
+        return pd.DataFrame({"SYMBOL": []}), {}
+    monkeypatch.setattr(platform, "archive_index", lambda day: ({}, {}))
+    monkeypatch.setattr(platform, "archive_equities", equities)
+    platform.exchange_quotes(set(), pd.Timestamp("2027-01-01"))
+    assert len(seen) == 20 and max(seen) == pd.Timestamp("2027-01-01")
+    assert pd.Timestamp("2026-12-31") in seen and pd.Timestamp("2026-12-25") not in seen
 
 
 def test_paper_evidence_requires_complete_unique_gates():

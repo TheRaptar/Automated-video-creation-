@@ -21,6 +21,28 @@ ASOF = pd.Timestamp("2026-12-22 23:20", tz="Asia/Kolkata")
 CFG = Config()
 
 
+def test_review_requests_sold_symbols_with_mixed_exit_dates(tmp_path, monkeypatch):
+    monkeypatch.setattr(platform, "publication_history", lambda root: {})
+    monkeypatch.setattr(platform, "research_status", lambda folder: {})
+    paper = tmp_path / "reports/paper"
+    for rel, symbol, suffix in [("", "A", ""), ("shadow/rsi2_timestop", "B", " 00:00:00"),
+                                ("shadow/rsi2_sectorcap", "C", " 00:00:00")]:
+        folder = paper / rel
+        folder.mkdir(parents=True)
+        (folder / "trades.csv").write_text(
+            f"symbol,exit_date\nOLD,2026-12-23\n{symbol},2026-12-24{suffix}\n")
+        for name in ("positions.csv", "next_orders.csv"):
+            (folder / name).write_text("\n")
+    (paper / "members.csv").write_text(
+        "Symbol,Industry\nOLD,Realty\nA,Realty\nB,Realty\nC,Realty\n")
+    monkeypatch.setattr(platform, "account", lambda *args: {"through": "2026-12-24"})
+    monkeypatch.setattr(platform, "snapshot", lambda *args: {})
+    monkeypatch.setattr(platform, "git", lambda *args: "test")
+    as_of = pd.Timestamp("2026-12-25 00:47", tz="Asia/Kolkata")
+    result = platform.build(tmp_path, as_of)
+    assert result["market_checks"]["unavailable"] == ["A", "B", "C"]
+
+
 @pytest.mark.parametrize("stamp,expected", [
     ("2026-12-21T12:29:59Z", "INVALID_TIME"),
     ("2026-12-21T12:30:00Z", "TIMELY"),

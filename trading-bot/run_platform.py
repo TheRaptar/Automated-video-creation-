@@ -345,7 +345,8 @@ def build(root, as_of, *, refresh=False, stop=False):
         paths.extend(p.relative_to(reports) for p in (reports / rel / "execution").glob("*.json"))
         trades = table(reports / rel / "trades.csv")
         if len(trades):
-            active.update(trades.loc[trades.exit_date.eq(str(expected_session(as_of).date())), "symbol"])
+            # Ledger rows can mix date-only and midnight timestamp strings.
+            active.update(trades.loc[trades.exit_date.map(pd.Timestamp).eq(expected_session(as_of)), "symbol"])
         for f in ("positions.csv", "next_orders.csv"):
             active.update(table(reports / rel / f).get("symbol", []))
     require(len(active) <= 60 and active <= set(members.Symbol), "unknown or excessive active universe")

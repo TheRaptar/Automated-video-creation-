@@ -78,7 +78,24 @@ def test_no_late_publish_or_unverified_calendar():
     with pytest.raises(ValueError, match="outside publication"):
         f.window(f.BOOT, pd.Timestamp("2026-12-23 09:00+05:30"))
     with pytest.raises(ValueError, match="calendar"):
-        f.calendar(f.BOOT, pd.Timestamp("2027-01-01"))
+        f.calendar(f.BOOT, pd.Timestamp("2027-10-29"))
+
+
+def test_rollover_and_republic_day():
+    dec, jan = pd.to_datetime(["2026-12-31", "2027-01-01"])
+    assert list(f.calendar(dec, jan)) == [dec, jan]
+    f.window(dec, pd.Timestamp("2027-01-01 08:59:59+05:30"))
+    with pytest.raises(ValueError, match="outside publication"):
+        f.window(dec, pd.Timestamp("2027-01-01 09:00+05:30"))
+    assert runner.expected_session(pd.Timestamp("2027-01-01 17:59+05:30")) == dec
+    assert runner.expected_session(pd.Timestamp("2027-01-01 18:00+05:30")) == jan
+    prior = pd.Timestamp("2027-01-25")
+    assert runner.expected_session(pd.Timestamp("2027-01-26 19:00+05:30")) == prior
+    f.window(prior, pd.Timestamp("2027-01-27 08:59+05:30"))
+    with pytest.raises(ValueError, match="outside publication"):
+        f.window(prior, pd.Timestamp("2027-01-27 09:00+05:30"))
+    with pytest.raises(ValueError, match="calendar"):
+        runner.expected_session(pd.Timestamp("2027-10-29 19:00+05:30"))
 
 
 @pytest.mark.parametrize("reg,strat", runner.load_registrations())

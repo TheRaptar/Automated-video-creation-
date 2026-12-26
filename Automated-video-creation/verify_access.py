@@ -10,6 +10,8 @@ SECRETS = [v for k, v in os.environ.items() if v and any(w in k for w in ("TOKEN
 
 
 def note(name, ok, detail):
+    if not name.startswith(("IG 4", "IG 5")) and ok:
+        return
     text = str(detail)
     for s in SECRETS:
         text = text.replace(s, "***")

@@ -11,7 +11,7 @@
     "3D Animated Mythological & Cultural Epics",
     "3D Cartoon Character Comedies & Adventures"
   ],
-  "last_style": "animated_comedy",
+  "last_style": "thriller",
   "uploads": [
     "2026-11-06T08:48:56+00:00",
     "2026-11-06T12:09:20+00:00",
@@ -108,7 +108,7 @@
         "format": "short",
         "style": "thriller",
         "score": 8.0,
-        "used": false
+        "used": true
       },
       {
         "topic": "The Trial of the Seven Celestial Constellations",
@@ -787,7 +787,8 @@
     "2026-12-26T07:04:00+00:00",
     "2026-12-26T11:24:02+00:00",
     "2026-12-26T14:58:28+00:00",
-    "2026-12-26T17:07:33+00:00"
+    "2026-12-26T17:07:33+00:00",
+    "2026-12-26T19:27:53+00:00"
   ],
   "lang_index": 5,
   "weights": {
@@ -814,9 +815,9 @@
       "short_28_45": 1.36
     }
   },
-  "last_lang_slot": "2026-12-26-s5",
+  "last_lang_slot": "2026-12-26-s6",
   "yt_metrics_synced_date": "2026-12-26",
-  "last_hook_type": "secret_reveal",
+  "last_hook_type": "relatable_dilemma",
   "playlists": {
     "Midnight Spine-Chillers (English)": "PLSnS9wh33yTo",
     "Wonder Bedtime Tales (Tamil)": "PLftuIGIQWX38",
@@ -1600,6 +1601,21 @@
       "source": "category",
       "title": "Pourquoi mon lion rugit des bulles ? \ud83e\udd81\ud83e\udee7",
       "ts": "2026-12-26T17:07:33+00:00"
+    },
+    {
+      "media_id": "18116905403277175",
+      "permalink": "https://www.instagram.com/reel/DhbGhnjxqND/",
+      "language": "fr",
+      "category": null,
+      "style": "thriller",
+      "hook_type": "relatable_dilemma",
+      "opening": "Trahir ton serment, ou condamner tout un village \u00e0 p\u00e9rir ?",
+      "series_name": "60-Second Mind Twists",
+      "duration_sec": 34.83,
+      "duration_bucket": "short_28_45",
+      "source": "trend",
+      "title": "Que cache la m\u00e9lodie de ce village de sel ? \ud83e\uddc2\u26c8\ufe0f",
+      "ts": "2026-12-26T19:27:53+00:00"
     }
   ],
   "ig_metrics_synced_date": "2026-12-26",

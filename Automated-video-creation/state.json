@@ -11,7 +11,7 @@
     "3D Animated Mythological & Cultural Epics",
     "3D Cartoon Character Comedies & Adventures"
   ],
-  "last_style": "thriller",
+  "last_style": "horror",
   "uploads": [
     "2026-11-06T08:48:56+00:00",
     "2026-11-06T12:09:20+00:00",
@@ -45,126 +45,128 @@
   ],
   "trends": {
     "date": "2026-12-26",
-    "geo_key": "FR,US,IN",
+    "geo_key": "BR,US,IN",
     "ideas": [
       {
-        "topic": "The Mountain-Splitting Mythical Blade of the Eastern Skies",
-        "angle": "An ancient celestial blacksmith drops a legendary wedge-shaped sword that carves deep river valleys into the sacred earth.",
-        "why_trending": "Inspired by regional searches on ancient mountain-splitting mythological weapon trends and epic folklore lore.",
+        "topic": "The Mountain That Froze Time",
+        "angle": "A village at the base of a freezing mountain finds that their clocks have stopped at -5.8 degrees; legend says a winter spirit is preserving a secret bloom.",
+        "why_trending": "Gulmarg freezing temperature trend",
         "format": "animated",
         "style": "animated_myth",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Forest Duck and Amphibian Great Snack Heist",
-        "angle": "A mischievous duck and a clever frog team up to outsmart a sleeping forest guardian for the ultimate golden acorn treat.",
-        "why_trending": "Tapping into massive 3D cartoon animal adventure and comedy shorts viral momentum on YouTube.",
+        "topic": "The Algorithm of Lost Pets",
+        "angle": "A whimsical comedy about a stray cat who discovers a discarded smartband that allows him to communicate with home devices to orchestrate a gourmet feast.",
+        "why_trending": "Smartband gadgets and tech lifestyle trends",
         "format": "animated",
         "style": "animated_comedy",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Sky-Sailor's Last Atmospheric Horizon",
-        "angle": "A young celestial navigator riding high-altitude wind currents discovers an unexpected boundary where the cloud layers end.",
-        "why_trending": "Mirrors global meteorological shifting and storm tracking discussions combined with atmospheric aesthetic trends.",
-        "format": "animated",
+        "topic": "The Neon Samurai's Mirror",
+        "angle": "A lone wanderer in a cybernetic wasteland discovers that his reflection has a 0.5-second delay, revealing a ghost-dimension lurking behind his own eyes.",
+        "why_trending": "Streamers mirror camera trend",
+        "format": "short",
         "style": "animated_anime",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Little Star That Forgot How to Twinkle",
-        "angle": "A tiny, insecure star high above a quiet winter forest loses its rhythm until a friendly woodland owl teaches it a simple breathing trick.",
-        "why_trending": "Leverages seasonal winter landscape fascination and wholesome bedtime fable engagement loops.",
+        "topic": "The Cyber-Heist of the Floating Archive",
+        "angle": "A group of digital thieves attempts to infiltrate a bank vault that exists only as a fragment of code in a cloud-based storage system.",
+        "why_trending": "Banking cyber attacks and digital security concerns",
+        "format": "long",
+        "style": "scifi",
+        "score": 9.0,
+        "used": false
+      },
+      {
+        "topic": "The Library of Forgotten Toys",
+        "angle": "When a child discards a toy, it is sent to a magical dimension where it must learn to become a legendary hero to earn a second chance at play.",
+        "why_trending": "Holiday gift aftermath and toy durability videos",
         "format": "animated",
         "style": "fable",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Whispering Archives of the Subterranean Station",
-        "angle": "Night shift workers in an automated subterranean transit hub start hearing eerie transmissions echoing through disused fiber-optic cables.",
-        "why_trending": "Draws from technical platform investigation trends and eerie psychological isolation creepypasta tropes.",
-        "format": "short",
-        "style": "horror",
-        "score": 9.0,
+        "topic": "The Frequency of the Forest",
+        "angle": "Scientists monitoring severe weather patterns discover that the static in the air is actually an encoded song from a civilization living inside the eye of a storm.",
+        "why_trending": "Severe winter storms and weather alerts",
+        "format": "story",
+        "style": "thriller",
+        "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Neural Lattice of the Sleeping Megacity",
-        "angle": "An experimental memory synchronization project begins harvesting ambient dreams from a metropolis, accidentally waking an ancient digital consciousness.",
-        "why_trending": "Resonates with cutting-edge AI capability discourse, local server infrastructure chatter, and speculative sci-fi searches.",
+        "topic": "The 3D Printer of Ancient Relics",
+        "angle": "A hobbyist builds a 3D printer that outputs items from historical myths, but every print drains a memory from the user's mind.",
+        "why_trending": "3D printer trends and tech tinkering",
         "format": "short",
+        "style": "horror",
+        "score": 9.0,
+        "used": true
+      },
+      {
+        "topic": "The Ant of the Golden Grain",
+        "angle": "A tiny ant discovers a grain of rice that glows with the light of a thousand suns, leading the entire colony on a pilgrimage to restore the seasons.",
+        "why_trending": "Agricultural welfare schemes and farming news",
+        "format": "animated",
+        "style": "animated_myth",
+        "score": 7.0,
+        "used": false
+      },
+      {
+        "topic": "The Glitch in the Hero's Suit",
+        "angle": "A gaming mascot trapped in a buggy game engine discovers that by purposely breaking the game's physics, he can escape into the real world.",
+        "why_trending": "Gaming glitches and tech durability videos",
+        "format": "short",
+        "style": "animated_comedy",
+        "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "The Architect of the Endless Map",
+        "angle": "An explorer in a procedurally generated dream world realizes he is the one drawing the landscape, but his subconscious keeps creating monsters he fears.",
+        "why_trending": "Procedural open-world game hype",
+        "format": "story",
         "style": "scifi",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Lost Melody of the Salt-Carved Village",
-        "angle": "A coastal settlement built upon ancient mineral flats discovers that their old wind-chimes are predicting sudden coastal weather shifts days in advance.",
-        "why_trending": "Reflects widespread curiosity around natural coastal phenomena, high tides, and historical climate shifts.",
-        "format": "short",
-        "style": "thriller",
-        "score": 8.0,
-        "used": true
+        "topic": "The Shadow Beneath the Screen",
+        "angle": "A horror thriller about a digital entity that feeds on the screen time of teenagers, slowly replacing their shadows with its own dark silhouette.",
+        "why_trending": "Screen time concerns and digital wellness",
+        "format": "long",
+        "style": "horror",
+        "score": 9.0,
+        "used": false
       },
       {
-        "topic": "The Trial of the Seven Celestial Constellations",
-        "angle": "An epic journey of a humble village hero who must prove true wisdom to the starry guardians before the cosmic solstice gate closes forever.",
-        "why_trending": "Capitalizes on high-performing fantasy lore trends and classical hero's journey storytelling structures.",
+        "topic": "The Clockmaker of the Last Day",
+        "angle": "A man tasked with maintaining the world's time finds one extra second hidden in the clockwork of the year, and decides to use it to rewrite a single mistake.",
+        "why_trending": "End of the year reflection and New Year anticipation",
         "format": "long",
         "style": "animated_myth",
         "score": 10.0,
         "used": false
-      },
-      {
-        "topic": "The Great Jungle Carnival and the Mischievous Chameleon",
-        "angle": "A vibrant community of jungle animals throws a secret annual festival where the quietest chameleon accidentally wins every talent event.",
-        "why_trending": "Capitalizes on wholesome 3D cartoon animal character comedies and vibrant friendship shorts dominance.",
-        "format": "long",
-        "style": "animated_comedy",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "Chronicles of the Wind-Weaver's Last Sky Island",
-        "angle": "An atmospheric fantasy adventure about a solitary artisan who stitches floating cloud-islands together to preserve the old world's sky routes.",
-        "why_trending": "Leverages soaring interest in fantasy animation worlds and evocative emotional anime narrative shorts.",
-        "format": "long",
-        "style": "animated_anime",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "The Midnight Mirror in the Abandoned Observatory",
-        "angle": "A lonely archivist uncovers a dust-covered reflective glass that doesn't show the room, but rather the exact moment tomorrow starts to fracture.",
-        "why_trending": "Taps into viral creepypasta aesthetics, suspenseful urban legends, and psychological thrillers.",
-        "format": "story",
-        "style": "horror",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "The Architect of the Quietest Paradox",
-        "angle": "A quantum engineer working inside an isolated desert facility accidentally creates a simulation loop that replays yesterday's events with one subtle flaw.",
-        "why_trending": "Reflects Hacker News discussions on advanced autonomous models, computational constraints, and simulation hypotheses.",
-        "format": "story",
-        "style": "scifi",
-        "score": 9.0,
-        "used": false
       }
     ],
     "format_trends": [
-      "Fast-paced visual hooks featuring sudden environmental transformations within the first 3 seconds",
-      "Subtle ambient soundscapes combined with unexpected comedic sound effects for animated animal shorts",
-      "Cinematic lighting transitions from warm twilight to deep bioluminescent hues in fantasy anime narratives"
+      "High-contrast color palettes for 3D animation",
+      "Rapid-fire visual hooks within the first 3 seconds",
+      "ASMR-integrated sound design for psychological narratives",
+      "Split-screen 'reality vs. mystery' reveal structures"
     ],
     "title_patterns": [
-      "What Happens When You Break the Rules of the [Mythic/Tech Element]?",
-      "The Secret Reason Why [Animal/Character] Always Does THIS at Midnight...",
-      "We Tested the Impossible [Sci-Fi/Myth] Legend\u2014Here's What Happened"
+      "What They Didn't Tell You About [Trending Subject]",
+      "The [Adjective] Secret Hidden in [Object]",
+      "Why [Concept] Is Breaking The [System]",
+      "The 1-Second Rule of [Mystery Topic]"
     ]
   },
   "videos": [
@@ -788,36 +790,39 @@
     "2026-12-26T11:24:02+00:00",
     "2026-12-26T14:58:28+00:00",
     "2026-12-26T17:07:33+00:00",
-    "2026-12-26T19:27:53+00:00"
+    "2026-12-26T19:27:53+00:00",
+    "2026-12-26T22:23:39+00:00"
   ],
-  "lang_index": 5,
+  "lang_index": 6,
   "weights": {
     "style": {
       "horror": 0.6,
-      "animated_comedy": 1.41,
-      "fitness_glamour": 1.36
+      "animated_comedy": 1.55,
+      "fitness_glamour": 1.32
     },
     "language": {
       "hi": 0.6,
-      "es": 0.76
+      "fr": 0.87,
+      "es": 1.11
     },
     "source": {
-      "category": 2.02,
-      "trend": 0.66
+      "category": 1.63,
+      "trend": 0.76
     },
     "hook_type": {
-      "what_if": 1.34,
-      "secret_reveal": 1.42,
-      "contradiction": 0.6
+      "what_if": 1.56,
+      "secret_reveal": 1.38,
+      "contradiction": 0.6,
+      "countdown_twist": 0.6
     },
     "duration_bucket": {
-      "short_46_75": 0.82,
-      "short_28_45": 1.36
+      "short_46_75": 0.87,
+      "short_28_45": 1.32
     }
   },
-  "last_lang_slot": "2026-12-26-s6",
+  "last_lang_slot": "2026-12-26-s7",
   "yt_metrics_synced_date": "2026-12-26",
-  "last_hook_type": "relatable_dilemma",
+  "last_hook_type": "what_if",
   "playlists": {
     "Midnight Spine-Chillers (English)": "PLSnS9wh33yTo",
     "Wonder Bedtime Tales (Tamil)": "PLftuIGIQWX38",
@@ -1210,7 +1215,9 @@
         "saves": 0,
         "updated": "2026-12-26"
       },
-      "engagement_score": 0.0
+      "engagement_score": 0.0,
+      "mature_views": 0,
+      "mature_reaction_rate": 0.0
     },
     {
       "media_id": "17924778843531246",
@@ -1240,7 +1247,9 @@
         "saves": 0,
         "updated": "2026-12-26"
       },
-      "engagement_score": 2.1363
+      "engagement_score": 2.1363,
+      "mature_views": 5,
+      "mature_reaction_rate": 0.0
     },
     {
       "media_id": "18003731018824830",
@@ -1616,6 +1625,21 @@
       "source": "trend",
       "title": "Que cache la m\u00e9lodie de ce village de sel ? \ud83e\uddc2\u26c8\ufe0f",
       "ts": "2026-12-26T19:27:53+00:00"
+    },
+    {
+      "media_id": "18112029041336031",
+      "permalink": "https://www.instagram.com/reel/DhbamkNoLII/",
+      "language": "pt",
+      "category": null,
+      "style": "horror",
+      "hook_type": "what_if",
+      "opening": "E se a sua impressora 3D pudesse materializar o passado, mas ao custo de devorar suas mem\u00f3rias mais profundas?",
+      "series_name": "Midnight Spine-Chillers",
+      "duration_sec": 54.47,
+      "duration_bucket": "short_46_75",
+      "source": "trend",
+      "title": "A Impressora 3D que Apaga Sua Mente \ud83d\udda8\ufe0f\ud83d\udc80",
+      "ts": "2026-12-26T22:23:39+00:00"
     }
   ],
   "ig_metrics_synced_date": "2026-12-26",

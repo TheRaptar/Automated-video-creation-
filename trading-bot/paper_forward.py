@@ -91,8 +91,8 @@ def compare(paper):
 
 
 def calendar(start, end):
-    require(start.year == end.year == 2026, "unverified calendar")
-    return pd.bdate_range(start, end).difference(pd.DatetimeIndex(runner.HOLIDAYS_2026))
+    require(runner.calendar_covers(start) and runner.calendar_covers(end), "unverified calendar")
+    return pd.bdate_range(start, end).difference(pd.DatetimeIndex(runner.HOLIDAYS))
 
 
 def window(day, now):
@@ -201,7 +201,7 @@ def completed_inputs(members, today, active):
                 require(symbol not in active, f"unusable NSE bar {symbol}")
                 continue
             prev = day - pd.offsets.BDay(1)
-            while prev in runner.HOLIDAYS_2026:
+            while prev in runner.HOLIDAYS:
                 prev -= pd.offsets.BDay(1)
             if prev not in frame.index:
                 require(symbol not in active, f"no reference price for {symbol}")

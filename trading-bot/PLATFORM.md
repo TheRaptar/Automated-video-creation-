@@ -69,8 +69,10 @@ this review only. A preview never authorizes trading or alters the paper account
    Missing, amended or late decisions earn no credit. Count a nonempty matched session
    at most once. Different buy quantities can arise from opening prices. Flag them for
    review and withhold credit pending an independently defined tracking band.
-   Only the runner's known 2026 calendar is supported. Special sessions and new years
-   need verified calendars. Git timestamps are operational evidence, not an exchange clock.
+   The forward calendar includes regular cash sessions under [NSE/CMTR/78111](https://nsearchives.nseindia.com/content/circulars/CMTR78111.pdf).
+   Verify amendments and the 29 October 2027 Muhurat session before processing
+   the 28 October decision. Unknown calendars stop publication. Treat Git timestamps
+   as operational evidence only.
 6. **Risk and review.** Preview price, stock, sector, position count, daily loss, cash
    buffer, slippage and fees together. Reserve each accepted estimate before the next.
    A pending sale frees no cash or capacity. Turnover is a 20-session close-times-volume
@@ -93,6 +95,67 @@ freeze new risk. Record every transition and reconcile end-of-day statements.
 Require a tested persistent emergency stop, independent monitoring, restart drills,
 broker authorization and explicit approval for real capital. These controls remain
 future work. There is no live switch or credential path in the review.
+
+## Proposed operating model for delivery trading
+
+**Design only.** Keep the registered signals, paper state and research evidence separate
+from any future real account. The three paper portfolios are experiments. Never add
+them together or copy their rupee balances into a funded account. Use the same
+decision format and one portfolio risk service per authorized account.
+
+| Phase in IST | Required behavior before any future live use |
+|---|---|
+| After the verified close | Wait for complete data and the 18:00 cutoff. Freeze the dated inputs, strategy version, prior portfolio, intended instruments, side and quantity ceilings. Record the next eligible session and expiry. |
+| Before pre-open | Start a private supervised worker early. Verify the session, clock, broker permissions, sell authorization, funds, settled holdings, open orders, corporate actions, instrument IDs and current limits. Alert on missing decisions well before 09:00. Skip late entries. |
+| Opening and continuous trading | Observe fresh quotes, tradability, spreads, depth, price bands and order events. Follow only an approved execution window. Revalue every holding and recalculate risk on quotes and fills. Never regenerate daily signals on a tick. |
+| Through final settlement of order status | Track applicable auctions, halts, cancellations and late fills. Reconcile trade IDs, quantities, prices, fees, cash, obligations and positions against broker records. Check the contract note when available. Unexplained differences block the next start. |
+| Outside market hours | Disarm submission. Monitor missed jobs, overnight exposures, authentication deadlines, backups and exchange notices. Test recovery without connectivity to a broker. |
+
+### Opening price is a benchmark
+
+The paper engine simulates the next open plus adverse 5 bps. The standalone time
+gate accepts 09:20 through 15:15. A close preview does not call that time gate.
+An opening auction price is unknown before matching. Waiting to observe it and
+then assuming a fill at that price creates an impossible guarantee.
+
+Before deployment, observe the original basket without sending orders. Retain dated
+bid, ask, available size, tick size, timestamp and market phase at the first eligible
+decision. Compare that executable estimate with the paper assumption. Record missing
+observations, costs, delays and unfilled quantities. Measure adverse slippage in bps
+as 10000 times (fill / benchmark minus one) for buys, reversing the sign for sells.
+Record opportunity cost separately for unfilled shares. Never infer depth or queue
+priority from daily bars. Keep this diagnostic out of the official ledger. Predefine
+the tracking band and test any different execution policy prospectively before
+seeking approval. Do not retune the registered strategy.
+
+### Failure and recovery drills
+
+- Use an independent watchdog and a single active writer. Store a unique intent
+  per account, session, decision and leg before sending. Fence off a stale writer
+  after failover. A restarted worker begins disarmed and reconciles outstanding
+  intents before processing another event.
+- Reserve worst-case cash including charges, sellable units and sector capacity
+  across all pending orders. Count cost and marked exposure, enforce the stock,
+  sector, liquidity, loss and turnover limits, and never fund a purchase with an
+  unconfirmed sale. A gap can breach a cap without a trade. Freeze additions,
+  alert and follow the approved risk-reduction procedure.
+- Simulate a timeout after acceptance, partial fill followed by cancellation, late
+  fill after a cancellation request, duplicate event, out-of-order update and
+  restart. An acknowledgement proves receipt only. Unknown outcomes retain their
+  reservations. Reconcile before retrying and count each trade ID once.
+- Inject stale quotes, feed gaps, clock drift, expired credentials, trading halts
+  and divergent balances. Block new exposure, continue tracking outstanding risk,
+  and escalate unresolved discrepancies. A persistent emergency stop must survive
+  restarts. Verify cancellations independently and keep a manual recovery route.
+- Run deterministic decisions on reviewed releases outside shared CI. Keep private
+  records, encrypted backups and scoped secrets isolated. Test restore, alert
+  delivery and revocation. Verify the permitted API, hosting, authorization and
+  order types with the chosen intermediary before integration.
+
+Require zero unexplained reconciliation differences, duplicate fills or unauthorized
+intents in recovery tests. Preserve every incident and negative result. The charter,
+validated trading evidence, capital limits and separate written approval still govern
+deployment. None of these proposed controls creates an execution path.
 
 ## Paper controls effective 23 December 2026
 

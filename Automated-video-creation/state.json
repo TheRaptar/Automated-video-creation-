@@ -11,7 +11,7 @@
     "Adult Psychological Thrillers & Sci-Fi",
     "Ancient Myths, Legends & Epic Lore"
   ],
-  "last_style": "animated_myth",
+  "last_style": "animated_anime",
   "uploads": [
     "2026-11-06T08:48:56+00:00",
     "2026-11-06T12:09:20+00:00",
@@ -37,115 +37,116 @@
     "2026-12-25T11:51:27+00:00",
     "2026-12-25T15:39:42+00:00",
     "2026-12-25T18:00:52+00:00",
-    "2026-12-26T02:00:41+00:00"
+    "2026-12-26T02:00:41+00:00",
+    "2026-12-26T07:02:46+00:00"
   ],
   "trends": {
     "date": "2026-12-26",
-    "geo_key": "MX,ES,US",
+    "geo_key": "JP,US,IN",
     "ideas": [
       {
-        "topic": "The Memory Harvest of a Small Town Clockmaker",
-        "angle": "A town where residents trade memories for time on their 'life-clocks', inspired by local time-tracking anomalies.",
-        "why_trending": "Hacker News: 150 Years of the Telephone; Google Trends: horario liverpool (time-keeping anxiety).",
+        "topic": "The Celestial Chariot Race",
+        "angle": "Mythological horses competing in a cosmic arena; the 'winner' is chosen by whoever leaves the brightest star trail.",
+        "why_trending": "Horse racing popularity in Japan and the 'G1' search signals.",
         "format": "animated",
         "style": "animated_myth",
         "score": 9.0,
-        "used": true
+        "used": false
       },
       {
-        "topic": "The Forest That Walks Backwards",
-        "angle": "When a sapling wanders out of its designated woods, it must be returned, or the season will refuse to change.",
-        "why_trending": "Google Trends: wolves (animal migration/returning home).",
+        "topic": "The Robot Who Wanted to Taste Snow",
+        "angle": "A high-tech droid with thermal sensors malfunctions during a blizzard and discovers the beauty of 'cold' sensory input.",
+        "why_trending": "Winter storm travel disruptions and 'tech' durability tests.",
         "format": "animated",
         "style": "animated_comedy",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Paper Crane’s Last Flight",
-        "angle": "An origami crane brought to life by an artist's grief must find the wind to save a memory before it unfolds forever.",
-        "why_trending": "Google Trends: Michelle Salas holiday photos (family memory/photography).",
-        "format": "animated",
+        "topic": "Echoes of the Void-Walker",
+        "angle": "A spirit from urban folklore tries to navigate a world where everyone is staring into glowing phone screens, making them invisible.",
+        "why_trending": "High volume of smartphone-related viral shorts and tech anxiety.",
+        "format": "short",
         "style": "animated_anime",
         "score": 9.0,
-        "used": false
+        "used": true
       },
       {
-        "topic": "The Ghost of the Static Radio",
-        "angle": "A child hears a radio broadcast from 50 years in the future warning of a 'digital winter' coming to their home.",
-        "why_trending": "Google Trends: Tubi/Pluto TV (streaming/broadcast future).",
+        "topic": "The Clockmaker of the North Pole",
+        "angle": "A hidden artisan repairs the 'gears of time' that ensure Christmas repeats accurately each year, but a gear goes missing.",
+        "why_trending": "Christmas-related Wikipedia trends and the 'North Pole' search spike.",
         "format": "animated",
         "style": "fable",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The 4th Dimension Architect",
-        "angle": "A skyscraper in the city constantly shifts its internal layout to trap people who have no shadow.",
-        "why_trending": "Google Trends: Microsismo CDMX (structural anxiety).",
+        "topic": "The Signal from the Submerged Station",
+        "angle": "A lone operator on a deep-sea base realizes the 'Christmas lights' outside are actually a bioluminescent entity mimicking human communication.",
+        "why_trending": "US warship activity in the Atlantic and scientific interest in deep-sea anomalies.",
         "format": "short",
         "style": "horror",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Algorithm of Lost Things",
-        "angle": "A deep-dive investigation into a sentient code that hides lost socks and memories in a digital purgatory.",
-        "why_trending": "YouTube trending: Why do streamers add mirror to cameras/tech anxiety.",
-        "format": "short",
+        "topic": "The Consciousness Backup",
+        "angle": "A thriller about an archive where people store 'vacation memories' to save space in their biological brains, only to find the files corrupted.",
+        "why_trending": "Hacker News discussions on digital archiving and memory storage.",
+        "format": "long",
         "style": "thriller",
+        "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "The Copper-Wire Forest",
+        "angle": "Scientists discover a forest where trees grow conductive metallic filaments, sparking a race to harvest 'naturally occurring' circuitry.",
+        "why_trending": "Advances in thin wire technology in computer chips.",
+        "format": "long",
+        "style": "scifi",
         "score": 7.0,
         "used": false
       },
       {
-        "topic": "The Sound of Falling Stars in the Void",
-        "angle": "In a future where stars are merely flickering LED lamps in a dome, a technician decides to replace one.",
-        "why_trending": "YouTube trending: Tiny 3D Printer (tech scale/repair).",
+        "topic": "The Fox Spirit\u2019s Winter Strategy",
+        "angle": "A nine-tailed fox must outsmart a 'Digital Hunter' (an AI drone) by using optical illusions in a snowy landscape.",
+        "why_trending": "Anime fantasy trends and drone photography tech.",
         "format": "short",
-        "style": "scifi",
+        "style": "animated_anime",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The King of the Dust Mites",
-        "angle": "A microscopic kingdom living on a rug treats a stray human hair like a sacred, fallen divine pillar.",
-        "why_trending": "Google Trends: Microsismo (micro-events).",
-        "format": "story",
-        "style": "fable",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "The Librarian of Forgotten Echoes",
-        "angle": "A person who tracks the 'echoes' of sounds that occurred centuries ago in historical locations.",
-        "why_trending": "Wikipedia: Clint Eastwood (history/film legacy).",
+        "topic": "The Last Postman of the Lost Realm",
+        "angle": "A mythic creature delivers letters to the 'Underworld Office' to ensure the stories of ancestors aren't forgotten.",
+        "why_trending": "Post Office holiday letter trends and mythological interest.",
         "format": "story",
         "style": "animated_myth",
+        "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "The Glitch in the Groom's Speech",
+        "angle": "A wedding rehearsal goes haywire when a holographic projected screen starts playing memories the couple hasn't made yet.",
+        "why_trending": "Psychological thriller trends and projection mapping tech.",
+        "format": "story",
+        "style": "thriller",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Cloud That Traded Rain for Light",
-        "angle": "A grumpy storm cloud learns that making rainbows is much more efficient than causing floods.",
-        "why_trending": "Google Trends: Clima para amanhã (weather/holiday travel).",
-        "format": "long",
-        "style": "animated_comedy",
-        "score": 8.0,
+        "topic": "The Repair-Bot\u2019s Christmas Wish",
+        "angle": "In a post-human world, a single robot tasked with 'repairing the earth' tries to assemble a tree from scrap metal.",
+        "why_trending": "End-of-era discussion and holiday season sentimentality.",
+        "format": "animated",
+        "style": "fable",
+        "score": 7.0,
         "used": false
       },
       {
-        "topic": "The Weaver of the Astral Tides",
-        "angle": "An ancient deity tasked with sewing the seams of space-time whenever a human creates a new 'paradox'.",
-        "why_trending": "Wikipedia: Avengers: Doomsday (multiverse/cosmic lore).",
-        "format": "long",
-        "style": "animated_anime",
-        "score": 10.0,
-        "used": false
-      },
-      {
-        "topic": "The Last Signal of the Submerged Station",
-        "angle": "Divers find a station that doesn't exist on any map, broadcasting a heartbeat instead of coordinates.",
-        "why_trending": "Wikipedia: International Space Station/Deep sea exploration.",
+        "topic": "Whispers from the ISS Walk",
+        "angle": "Astronauts hear a rhythmic tapping on the space station hull that mimics the sound of a heartbeat, leading to an existential mystery.",
+        "why_trending": "ISS spacewalk news and deep-space curiosity.",
         "format": "long",
         "style": "scifi",
         "score": 9.0,
@@ -153,16 +154,16 @@
       }
     ],
     "format_trends": [
-      "ASMR-influenced visual pacing",
-      "Extreme macro-cinematography for world-building",
-      "Loopable visual beats for increased watch time",
-      "Layered audio environments with 'secret' background whispers"
+      "ASMR-heavy pacing during 'tinkering' sequences",
+      "Rapid-cut visual reveals mimicking 'durable tech' tests",
+      "Atmospheric 2D-to-3D transitions for dream sequences",
+      "Split-screen narrative (past vs. simulated future)"
     ],
     "title_patterns": [
-      "What They Didn't Tell You About...",
-      "The 1-Second Mystery You Missed",
-      "Why The [Object] Actually Changed Everything",
-      "I Investigated The [Phenomenon] And Found This..."
+      "The Secret They Found Inside [Object]",
+      "Why [Event] Will Never Be The Same After Tonight",
+      "The 4000-Year-Old Mystery of [Concept]",
+      "What If [Technology] Could Actually See [Supernatural Phenomenon]?"
     ]
   },
   "videos": [
@@ -172,7 +173,7 @@
       "category": "world records",
       "style": "whatif",
       "source": "category",
-      "title": "Swimming In Your Own Spit 🤯 #worldrecord #shorts",
+      "title": "Swimming In Your Own Spit \ud83e\udd2f #worldrecord #shorts",
       "ts": "2026-11-06T15:00:01+00:00",
       "views": 1312,
       "likes": 20,
@@ -209,7 +210,7 @@
       "category": null,
       "style": "fact",
       "source": "trend",
-      "title": "Rivers in the Sky Are Real 🤯 #AtmosphericRiver #shorts",
+      "title": "Rivers in the Sky Are Real \ud83e\udd2f #AtmosphericRiver #shorts",
       "ts": "2026-11-06T15:35:53+00:00",
       "views": 1,
       "likes": 0,
@@ -246,7 +247,7 @@
       "duration_sec": 73.47,
       "duration_bucket": "short_46_75",
       "source": "trend",
-      "title": "सर्वर फार्म की वह डरावनी गूंज: क्या एआई सच बोल रहा है?",
+      "title": "\u0938\u0930\u094d\u0935\u0930 \u092b\u093e\u0930\u094d\u092e \u0915\u0940 \u0935\u0939 \u0921\u0930\u093e\u0935\u0928\u0940 \u0917\u0942\u0902\u091c: \u0915\u094d\u092f\u093e \u090f\u0906\u0908 \u0938\u091a \u092c\u094b\u0932 \u0930\u0939\u093e \u0939\u0948?",
       "ts": "2026-12-22T15:43:16+00:00",
       "views": 11,
       "likes": 0,
@@ -304,7 +305,7 @@
       "duration_sec": 43.6,
       "duration_bucket": "short_28_45",
       "source": "trend",
-      "title": "El secreto detrás de mi rutina del solsticio ❄️⚡",
+      "title": "El secreto detr\u00e1s de mi rutina del solsticio \u2744\ufe0f\u26a1",
       "ts": "2026-12-22T20:48:06+00:00",
       "views": 947,
       "likes": 6,
@@ -333,7 +334,7 @@
       "duration_sec": 54.37,
       "duration_bucket": "short_46_75",
       "source": "trend",
-      "title": "Treino Matinal no Frio: 20 Minutos Que Mudam Tudo! ❄️🔥",
+      "title": "Treino Matinal no Frio: 20 Minutos Que Mudam Tudo! \u2744\ufe0f\ud83d\udd25",
       "ts": "2026-12-22T23:30:18+00:00",
       "views": 69,
       "likes": 0,
@@ -391,7 +392,7 @@
       "duration_sec": 61.17,
       "duration_bucket": "short_46_75",
       "source": "trend",
-      "title": "プレゼント用AIロボが壊れた結果がヤバすぎる😂🤖",
+      "title": "\u30d7\u30ec\u30bc\u30f3\u30c8\u7528AI\u30ed\u30dc\u304c\u58ca\u308c\u305f\u7d50\u679c\u304c\u30e4\u30d0\u3059\u304e\u308b\ud83d\ude02\ud83e\udd16",
       "ts": "2026-12-23T07:02:31+00:00",
       "views": 2,
       "likes": 0,
@@ -405,7 +406,9 @@
         "subs_gained": 0,
         "shares": 0,
         "updated": "2026-12-26"
-      }
+      },
+      "mature_views": 2,
+      "mature_reaction_rate": 0.0
     },
     {
       "id": "DrlR4I-cnkM",
@@ -418,7 +421,7 @@
       "duration_sec": 52.77,
       "duration_bucket": "short_46_75",
       "source": "trend",
-      "title": "Never Open Legacy_99.sys After Midnight 🖥️🌑",
+      "title": "Never Open Legacy_99.sys After Midnight \ud83d\udda5\ufe0f\ud83c\udf11",
       "ts": "2026-12-23T11:00:25+00:00",
       "views": 1,
       "likes": 0,
@@ -445,7 +448,7 @@
       "duration_sec": 48.8,
       "duration_bucket": "short_46_75",
       "source": "category",
-      "title": "பறக்கும் மொறுமொறு வடை ரகசியம்! 🍩🚀",
+      "title": "\u0baa\u0bb1\u0b95\u0bcd\u0b95\u0bc1\u0bae\u0bcd \u0bae\u0bca\u0bb1\u0bc1\u0bae\u0bca\u0bb1\u0bc1 \u0bb5\u0b9f\u0bc8 \u0bb0\u0b95\u0b9a\u0bbf\u0baf\u0bae\u0bcd! \ud83c\udf69\ud83d\ude80",
       "ts": "2026-12-23T11:47:06+00:00",
       "views": 66,
       "likes": 0,
@@ -472,7 +475,7 @@
       "duration_sec": 86.1,
       "duration_bucket": "long_form",
       "source": "category",
-      "title": "वह पक्षी जो सूरज को निगल गया!",
+      "title": "\u0935\u0939 \u092a\u0915\u094d\u0937\u0940 \u091c\u094b \u0938\u0942\u0930\u091c \u0915\u094b \u0928\u093f\u0917\u0932 \u0917\u092f\u093e!",
       "ts": "2026-12-23T15:46:29+00:00",
       "views": 4,
       "likes": 0,
@@ -499,7 +502,7 @@
       "duration_sec": 48.43,
       "duration_bucket": "short_46_75",
       "source": "trend",
-      "title": "Nunca pongas un espejo detrás de tu cámara 🕯️",
+      "title": "Nunca pongas un espejo detr\u00e1s de tu c\u00e1mara \ud83d\udd6f\ufe0f",
       "ts": "2026-12-24T02:03:06+00:00",
       "views": 790,
       "likes": 4,
@@ -526,7 +529,7 @@
       "duration_sec": 26.03,
       "duration_bucket": "ultra_short_under_28",
       "source": "trend",
-      "title": "Your shadow has a secret life. 👤✨",
+      "title": "Your shadow has a secret life. \ud83d\udc64\u2728",
       "ts": "2026-12-24T07:07:08+00:00",
       "views": 5,
       "likes": 0,
@@ -544,7 +547,7 @@
       "duration_sec": 59.73,
       "duration_bucket": "short_46_75",
       "source": "category",
-      "title": "யானை நிலவை சுமந்த கதை தெரியுமா? 🐘🌕",
+      "title": "\u0baf\u0bbe\u0ba9\u0bc8 \u0ba8\u0bbf\u0bb2\u0bb5\u0bc8 \u0b9a\u0bc1\u0bae\u0ba8\u0bcd\u0ba4 \u0b95\u0ba4\u0bc8 \u0ba4\u0bc6\u0bb0\u0bbf\u0baf\u0bc1\u0bae\u0bbe? \ud83d\udc18\ud83c\udf15",
       "ts": "2026-12-24T12:00:27+00:00",
       "views": 68,
       "likes": 2,
@@ -562,7 +565,7 @@
       "duration_sec": 43.77,
       "duration_bucket": "short_28_45",
       "source": "category",
-      "title": "इस पत्थर के गिरगिट का असली सच! 🦎",
+      "title": "\u0907\u0938 \u092a\u0924\u094d\u0925\u0930 \u0915\u0947 \u0917\u093f\u0930\u0917\u093f\u091f \u0915\u093e \u0905\u0938\u0932\u0940 \u0938\u091a! \ud83e\udd8e",
       "ts": "2026-12-24T15:35:07+00:00",
       "views": 0,
       "likes": 0,
@@ -580,7 +583,7 @@
       "duration_sec": 41.67,
       "duration_bucket": "short_28_45",
       "source": "trend",
-      "title": "Vos souvenirs vous appartiennent-ils encore ? 🧠⚠️",
+      "title": "Vos souvenirs vous appartiennent-ils encore ? \ud83e\udde0\u26a0\ufe0f",
       "ts": "2026-12-24T18:01:28+00:00",
       "views": 51,
       "likes": 0,
@@ -598,7 +601,7 @@
       "duration_sec": 45.47,
       "duration_bucket": "short_46_75",
       "source": "category",
-      "title": "Tus sueños no son tuyos: El secreto de la red nocturna",
+      "title": "Tus sue\u00f1os no son tuyos: El secreto de la red nocturna",
       "ts": "2026-12-25T02:03:50+00:00",
       "views": 0,
       "likes": 0,
@@ -616,7 +619,7 @@
       "duration_sec": 66.37,
       "duration_bucket": "short_46_75",
       "source": "trend",
-      "title": "Never use the Mirror Effect on your camera. 🕯️",
+      "title": "Never use the Mirror Effect on your camera. \ud83d\udd6f\ufe0f",
       "ts": "2026-12-25T07:30:19+00:00",
       "views": 6,
       "likes": 0,
@@ -634,7 +637,7 @@
       "duration_sec": 67.7,
       "duration_bucket": "short_46_75",
       "source": "trend",
-      "title": "தண்ணீர் லாரியைத் தட்டி நேரத்தை நிறுத்திய யானை! 🐘✨",
+      "title": "\u0ba4\u0ba3\u0bcd\u0ba3\u0bc0\u0bb0\u0bcd \u0bb2\u0bbe\u0bb0\u0bbf\u0baf\u0bc8\u0ba4\u0bcd \u0ba4\u0b9f\u0bcd\u0b9f\u0bbf \u0ba8\u0bc7\u0bb0\u0ba4\u0bcd\u0ba4\u0bc8 \u0ba8\u0bbf\u0bb1\u0bc1\u0ba4\u0bcd\u0ba4\u0bbf\u0baf \u0baf\u0bbe\u0ba9\u0bc8! \ud83d\udc18\u2728",
       "ts": "2026-12-25T11:51:27+00:00",
       "views": 3,
       "likes": 0,
@@ -652,7 +655,7 @@
       "duration_sec": 70.17,
       "duration_bucket": "short_46_75",
       "source": "trend",
-      "title": "अपने सपनों को कभी 3D प्रिंट मत करना!",
+      "title": "\u0905\u092a\u0928\u0947 \u0938\u092a\u0928\u094b\u0902 \u0915\u094b \u0915\u092d\u0940 3D \u092a\u094d\u0930\u093f\u0902\u091f \u092e\u0924 \u0915\u0930\u0928\u093e!",
       "ts": "2026-12-25T15:39:42+00:00",
       "views": 0,
       "likes": 0,
@@ -670,7 +673,7 @@
       "duration_sec": 44.73,
       "duration_bucket": "short_28_45",
       "source": "category",
-      "title": "Ce que les Anciens cachaient sur le Temps ⏳",
+      "title": "Ce que les Anciens cachaient sur le Temps \u23f3",
       "ts": "2026-12-25T18:00:52+00:00",
       "views": 69,
       "likes": 2,
@@ -688,8 +691,23 @@
       "duration_sec": 56.73,
       "duration_bucket": "short_46_75",
       "source": "trend",
-      "title": "Venderías un recuerdo por un día más de vida?",
+      "title": "Vender\u00edas un recuerdo por un d\u00eda m\u00e1s de vida?",
       "ts": "2026-12-26T02:00:41+00:00"
+    },
+    {
+      "id": "7GBI-cT46-Q",
+      "fmt": "short",
+      "language": "ja",
+      "category": null,
+      "style": "animated_anime",
+      "hook_type": "secret_reveal",
+      "series_name": "Anime Folklore Chronicles",
+      "opening": "\u4eba\u3005\u306e\u77b3\u306f\u3001\u51b7\u305f\u3044\u5149\u306e\u677f\u306b\u5438\u3044\u8fbc\u307e\u308c\u3066\u3044\u304f\u3002",
+      "duration_sec": 34.43,
+      "duration_bucket": "short_28_45",
+      "source": "trend",
+      "title": "\u753b\u9762\u306e\u4e2d\u306e\u4f4f\u4eba\u306f\u3001\u79c1\u304c\u898b\u3048\u306a\u3044\u3002\ud83d\udc7b",
+      "ts": "2026-12-26T07:02:46+00:00"
     }
   ],
   "ig_posts": [
@@ -713,36 +731,40 @@
     "2026-12-24T18:03:18+00:00",
     "2026-12-24T20:38:52+00:00",
     "2026-12-24T23:19:08+00:00",
-    "2026-12-25T02:05:21+00:00"
+    "2026-12-25T02:05:21+00:00",
+    "2026-12-26T07:04:00+00:00"
   ],
-  "lang_index": 4,
+  "lang_index": 0,
   "weights": {
     "style": {
-      "fitness_glamour": 1.27
+      "animated_comedy": 1.14,
+      "fitness_glamour": 1.37
     },
     "language": {
-      "es": 0.97
+      "es": 0.87
     },
     "source": {
-      "trend": 0.7
+      "trend": 0.76
     },
     "hook_type": {
-      "what_if": 0.91
+      "what_if": 1.35,
+      "secret_reveal": 1.16
     },
     "duration_bucket": {
       "short_46_75": 0.5,
-      "short_28_45": 1.56
+      "short_28_45": 1.69
     }
   },
-  "last_lang_slot": "2026-12-26-s1",
+  "last_lang_slot": "2026-12-26-s2",
   "yt_metrics_synced_date": "2026-12-26",
-  "last_hook_type": "relatable_dilemma",
+  "last_hook_type": "secret_reveal",
   "playlists": {
     "Midnight Spine-Chillers (English)": "PLSnS9wh33yTo",
     "Wonder Bedtime Tales (Tamil)": "PLftuIGIQWX38",
     "60-Second Mind Twists (Hindi)": "PLSAMxB6-E9tY",
     "Forgotten Epics (French)": "PLcYCTySHFxQ0",
-    "Mythic Legends 3D (Spanish)": "PLX2Snum0HkuY"
+    "Mythic Legends 3D (Spanish)": "PLX2Snum0HkuY",
+    "Anime Folklore Chronicles (Japanese)": "PLQUM4dc-5cgM"
   },
   "ig_videos": [
     {
@@ -756,7 +778,7 @@
       "duration_sec": 73.47,
       "duration_bucket": "short_46_75",
       "source": "trend",
-      "title": "सर्वर फार्म की वह डरावनी गूंज: क्या एआई सच बोल रहा है?",
+      "title": "\u0938\u0930\u094d\u0935\u0930 \u092b\u093e\u0930\u094d\u092e \u0915\u0940 \u0935\u0939 \u0921\u0930\u093e\u0935\u0928\u0940 \u0917\u0942\u0902\u091c: \u0915\u094d\u092f\u093e \u090f\u0906\u0908 \u0938\u091a \u092c\u094b\u0932 \u0930\u0939\u093e \u0939\u0948?",
       "ts": "2026-12-22T15:45:19+00:00",
       "plays": 4,
       "likes": 0,
@@ -764,7 +786,7 @@
       "shares": 0,
       "saves": 0,
       "avg_watch_ms": 5436,
-      "engagement_score": 0.0,
+      "engagement_score": 1.2492,
       "mature_views": 0,
       "mature_reaction_rate": 0.0,
       "analytics": {
@@ -804,7 +826,7 @@
       "shares": 0,
       "saves": 0,
       "avg_watch_ms": 17086,
-      "engagement_score": 0.0,
+      "engagement_score": 0.8075,
       "mature_views": 0,
       "mature_reaction_rate": 0.0,
       "analytics": {
@@ -836,7 +858,7 @@
       "duration_sec": 43.6,
       "duration_bucket": "short_28_45",
       "source": "trend",
-      "title": "El secreto detrás de mi rutina del solsticio ❄️⚡",
+      "title": "El secreto detr\u00e1s de mi rutina del solsticio \u2744\ufe0f\u26a1",
       "ts": "2026-12-22T20:48:55+00:00",
       "plays": 2,
       "likes": 0,
@@ -844,7 +866,7 @@
       "shares": 0,
       "saves": 0,
       "avg_watch_ms": 1701,
-      "engagement_score": 0.0,
+      "engagement_score": 0.6085,
       "mature_views": 0,
       "mature_reaction_rate": 0.0,
       "analytics": {
@@ -876,7 +898,7 @@
       "duration_sec": 54.37,
       "duration_bucket": "short_46_75",
       "source": "trend",
-      "title": "Treino Matinal no Frio: 20 Minutos Que Mudam Tudo! ❄️🔥",
+      "title": "Treino Matinal no Frio: 20 Minutos Que Mudam Tudo! \u2744\ufe0f\ud83d\udd25",
       "ts": "2026-12-22T23:31:14+00:00",
       "plays": 0,
       "likes": 0,
@@ -942,7 +964,8 @@
         "saves": 0
       },
       "mature_views": 0,
-      "mature_reaction_rate": 0.0
+      "mature_reaction_rate": 0.0,
+      "engagement_score": 0.0
     },
     {
       "media_id": "18115378325282114",
@@ -955,7 +978,7 @@
       "duration_sec": 61.17,
       "duration_bucket": "short_46_75",
       "source": "trend",
-      "title": "プレゼント用AIロボが壊れた結果がヤバすぎる😂🤖",
+      "title": "\u30d7\u30ec\u30bc\u30f3\u30c8\u7528AI\u30ed\u30dc\u304c\u58ca\u308c\u305f\u7d50\u679c\u304c\u30e4\u30d0\u3059\u304e\u308b\ud83d\ude02\ud83e\udd16",
       "ts": "2026-12-23T07:03:31+00:00",
       "plays": 0,
       "likes": 0,
@@ -971,7 +994,8 @@
         "shares": 0,
         "saves": 0,
         "updated": "2026-12-26"
-      }
+      },
+      "engagement_score": 0.0
     },
     {
       "media_id": "18000481083059063",
@@ -984,7 +1008,7 @@
       "duration_sec": 52.77,
       "duration_bucket": "short_46_75",
       "source": "trend",
-      "title": "Never Open Legacy_99.sys After Midnight 🖥️🌑",
+      "title": "Never Open Legacy_99.sys After Midnight \ud83d\udda5\ufe0f\ud83c\udf11",
       "ts": "2026-12-23T11:01:22+00:00",
       "plays": 0,
       "likes": 0,
@@ -1000,7 +1024,8 @@
         "shares": 0,
         "saves": 0,
         "updated": "2026-12-26"
-      }
+      },
+      "engagement_score": 0.0
     },
     {
       "media_id": "18130982896687524",
@@ -1013,7 +1038,7 @@
       "duration_sec": 48.8,
       "duration_bucket": "short_46_75",
       "source": "category",
-      "title": "பறக்கும் மொறுமொறு வடை ரகசியம்! 🍩🚀",
+      "title": "\u0baa\u0bb1\u0b95\u0bcd\u0b95\u0bc1\u0bae\u0bcd \u0bae\u0bca\u0bb1\u0bc1\u0bae\u0bca\u0bb1\u0bc1 \u0bb5\u0b9f\u0bc8 \u0bb0\u0b95\u0b9a\u0bbf\u0baf\u0bae\u0bcd! \ud83c\udf69\ud83d\ude80",
       "ts": "2026-12-23T11:48:06+00:00",
       "plays": 11,
       "likes": 0,
@@ -1029,7 +1054,8 @@
         "shares": 0,
         "saves": 0,
         "updated": "2026-12-26"
-      }
+      },
+      "engagement_score": 4.3116
     },
     {
       "media_id": "18137627665794535",
@@ -1042,7 +1068,7 @@
       "duration_sec": 86.1,
       "duration_bucket": "long_form",
       "source": "category",
-      "title": "वह पक्षी जो सूरज को निगल गया!",
+      "title": "\u0935\u0939 \u092a\u0915\u094d\u0937\u0940 \u091c\u094b \u0938\u0942\u0930\u091c \u0915\u094b \u0928\u093f\u0917\u0932 \u0917\u092f\u093e!",
       "ts": "2026-12-23T15:47:28+00:00",
       "plays": 1,
       "likes": 0,
@@ -1058,7 +1084,8 @@
         "shares": 0,
         "saves": 0,
         "updated": "2026-12-26"
-      }
+      },
+      "engagement_score": 0.4192
     },
     {
       "media_id": "18114725965898395",
@@ -1071,7 +1098,7 @@
       "duration_sec": 55.63,
       "duration_bucket": "short_46_75",
       "source": "category",
-      "title": "Le petit nuage qui fabriquait de vraies étoiles !",
+      "title": "Le petit nuage qui fabriquait de vraies \u00e9toiles !",
       "ts": "2026-12-23T18:11:37+00:00",
       "plays": 0,
       "likes": 0,
@@ -1087,7 +1114,8 @@
         "shares": 0,
         "saves": 0,
         "updated": "2026-12-26"
-      }
+      },
+      "engagement_score": 0.0
     },
     {
       "media_id": "17924778843531246",
@@ -1100,7 +1128,7 @@
       "duration_sec": 57.13,
       "duration_bucket": "short_46_75",
       "source": "trend",
-      "title": "¡¿Qué pasa si tus datos cobran vida?! 🐜🤖",
+      "title": "\u00a1\u00bfQu\u00e9 pasa si tus datos cobran vida?! \ud83d\udc1c\ud83e\udd16",
       "ts": "2026-12-23T20:38:40+00:00",
       "plays": 5,
       "likes": 0,
@@ -1116,7 +1144,8 @@
         "shares": 0,
         "saves": 0,
         "updated": "2026-12-26"
-      }
+      },
+      "engagement_score": 2.1363
     },
     {
       "media_id": "18003731018824830",
@@ -1129,7 +1158,7 @@
       "duration_sec": 52.33,
       "duration_bucket": "short_46_75",
       "source": "category",
-      "title": "O som que não deveria existir no relógio ⏳💀",
+      "title": "O som que n\u00e3o deveria existir no rel\u00f3gio \u23f3\ud83d\udc80",
       "ts": "2026-12-23T23:28:27+00:00",
       "plays": 1,
       "likes": 0,
@@ -1145,7 +1174,8 @@
         "shares": 0,
         "saves": 0,
         "updated": "2026-12-26"
-      }
+      },
+      "engagement_score": 0.4444
     },
     {
       "media_id": "18154322314678051",
@@ -1158,7 +1188,7 @@
       "duration_sec": 48.43,
       "duration_bucket": "short_46_75",
       "source": "trend",
-      "title": "Nunca pongas un espejo detrás de tu cámara 🕯️",
+      "title": "Nunca pongas un espejo detr\u00e1s de tu c\u00e1mara \ud83d\udd6f\ufe0f",
       "ts": "2026-12-24T02:04:27+00:00",
       "plays": 0,
       "likes": 0,
@@ -1174,7 +1204,8 @@
         "shares": 0,
         "saves": 0,
         "updated": "2026-12-26"
-      }
+      },
+      "engagement_score": 0.0
     },
     {
       "media_id": "17885404548632137",
@@ -1187,7 +1218,7 @@
       "duration_sec": 26.03,
       "duration_bucket": "ultra_short_under_28",
       "source": "trend",
-      "title": "Your shadow has a secret life. 👤✨",
+      "title": "Your shadow has a secret life. \ud83d\udc64\u2728",
       "ts": "2026-12-24T07:08:05+00:00",
       "plays": 0,
       "likes": 0,
@@ -1203,7 +1234,8 @@
         "shares": 0,
         "saves": 0,
         "updated": "2026-12-26"
-      }
+      },
+      "engagement_score": 0.0
     },
     {
       "media_id": "18659970925016093",
@@ -1216,7 +1248,7 @@
       "duration_sec": 59.73,
       "duration_bucket": "short_46_75",
       "source": "category",
-      "title": "யானை நிலவை சுமந்த கதை தெரியுமா? 🐘🌕",
+      "title": "\u0baf\u0bbe\u0ba9\u0bc8 \u0ba8\u0bbf\u0bb2\u0bb5\u0bc8 \u0b9a\u0bc1\u0bae\u0ba8\u0bcd\u0ba4 \u0b95\u0ba4\u0bc8 \u0ba4\u0bc6\u0bb0\u0bbf\u0baf\u0bc1\u0bae\u0bbe? \ud83d\udc18\ud83c\udf15",
       "ts": "2026-12-24T12:02:30+00:00",
       "plays": 1,
       "likes": 0,
@@ -1232,7 +1264,8 @@
         "shares": 0,
         "saves": 0,
         "updated": "2026-12-26"
-      }
+      },
+      "engagement_score": 0.5985
     },
     {
       "media_id": "18512119393105108",
@@ -1245,7 +1278,7 @@
       "duration_sec": 43.77,
       "duration_bucket": "short_28_45",
       "source": "category",
-      "title": "इस पत्थर के गिरगिट का असली सच! 🦎",
+      "title": "\u0907\u0938 \u092a\u0924\u094d\u0925\u0930 \u0915\u0947 \u0917\u093f\u0930\u0917\u093f\u091f \u0915\u093e \u0905\u0938\u0932\u0940 \u0938\u091a! \ud83e\udd8e",
       "ts": "2026-12-24T15:36:48+00:00",
       "plays": 2,
       "likes": 0,
@@ -1261,7 +1294,8 @@
         "shares": 0,
         "saves": 0,
         "updated": "2026-12-26"
-      }
+      },
+      "engagement_score": 1.3066
     },
     {
       "media_id": "18021165929995544",
@@ -1274,7 +1308,7 @@
       "duration_sec": 41.67,
       "duration_bucket": "short_28_45",
       "source": "trend",
-      "title": "Vos souvenirs vous appartiennent-ils encore ? 🧠⚠️",
+      "title": "Vos souvenirs vous appartiennent-ils encore ? \ud83e\udde0\u26a0\ufe0f",
       "ts": "2026-12-24T18:03:18+00:00",
       "plays": 2,
       "likes": 0,
@@ -1290,7 +1324,8 @@
         "shares": 0,
         "saves": 0,
         "updated": "2026-12-26"
-      }
+      },
+      "engagement_score": 1.3291
     },
     {
       "media_id": "18116988446268965",
@@ -1303,7 +1338,7 @@
       "duration_sec": 49.37,
       "duration_bucket": "short_46_75",
       "source": "category",
-      "title": "El secreto oculto en la lluvia de Tokio 🌧️✨",
+      "title": "El secreto oculto en la lluvia de Tokio \ud83c\udf27\ufe0f\u2728",
       "ts": "2026-12-24T20:38:52+00:00",
       "plays": 0,
       "likes": 0,
@@ -1319,7 +1354,8 @@
         "shares": 0,
         "saves": 0,
         "updated": "2026-12-26"
-      }
+      },
+      "engagement_score": 0.0
     },
     {
       "media_id": "17999757072061301",
@@ -1332,7 +1368,7 @@
       "duration_sec": 66.2,
       "duration_bucket": "short_46_75",
       "source": "trend",
-      "title": "A Melodia Oculta na sua Casa 🏠🎹",
+      "title": "A Melodia Oculta na sua Casa \ud83c\udfe0\ud83c\udfb9",
       "ts": "2026-12-24T23:19:08+00:00",
       "plays": 0,
       "likes": 0,
@@ -1348,7 +1384,8 @@
         "shares": 0,
         "saves": 0,
         "updated": "2026-12-26"
-      }
+      },
+      "engagement_score": 0.0
     },
     {
       "media_id": "18116370893222689",
@@ -1361,7 +1398,7 @@
       "duration_sec": 45.47,
       "duration_bucket": "short_46_75",
       "source": "category",
-      "title": "Tus sueños no son tuyos: El secreto de la red nocturna",
+      "title": "Tus sue\u00f1os no son tuyos: El secreto de la red nocturna",
       "ts": "2026-12-25T02:05:21+00:00",
       "plays": 0,
       "likes": 0,
@@ -1377,10 +1414,26 @@
         "shares": 0,
         "saves": 0,
         "updated": "2026-12-26"
-      }
+      },
+      "engagement_score": 0.0
+    },
+    {
+      "media_id": "18003513587829367",
+      "permalink": "https://www.instagram.com/reel/DhZxZfCu8CQ/",
+      "language": "ja",
+      "category": null,
+      "style": "animated_anime",
+      "hook_type": "secret_reveal",
+      "opening": "\u4eba\u3005\u306e\u77b3\u306f\u3001\u51b7\u305f\u3044\u5149\u306e\u677f\u306b\u5438\u3044\u8fbc\u307e\u308c\u3066\u3044\u304f\u3002",
+      "series_name": "Anime Folklore Chronicles",
+      "duration_sec": 34.43,
+      "duration_bucket": "short_28_45",
+      "source": "trend",
+      "title": "\u753b\u9762\u306e\u4e2d\u306e\u4f4f\u4eba\u306f\u3001\u79c1\u304c\u898b\u3048\u306a\u3044\u3002\ud83d\udc7b",
+      "ts": "2026-12-26T07:04:00+00:00"
     }
   ],
-  "ig_metrics_synced_date": "2026-12-23",
+  "ig_metrics_synced_date": "2026-12-26",
   "channel_history": {
     "2026-12-26": {
       "youtube_subscribers": 15,

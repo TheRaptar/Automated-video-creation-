@@ -18,7 +18,7 @@ permissions:
   actions: read
 
 concurrency:
-  group: daily-video
+  group: video-bot
   cancel-in-progress: false
 
 jobs:

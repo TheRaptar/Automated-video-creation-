@@ -1,0 +1,75 @@
+"""Retention analytics and retention-based learning. No network."""
+import sys
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "Automated-video-creation"))
+
+import analytics_optimizer  # noqa: E402
+import make_video  # noqa: E402
+import retention  # noqa: E402
+
+
+def _ts(days):
+    return (datetime.now(timezone.utc) - timedelta(days=days)).isoformat()
+
+
+class _Reply:
+    ok, status_code = True, 200
+
+    def __init__(self, body):
+        self.body = body
+
+    def json(self):
+        return self.body
+
+
+def _youtube(url, params, **kwargs):
+    if "channels" in url:
+        return _Reply({"items": [{"statistics": {"subscriberCount": "7", "viewCount": "900"}}]})
+    if params["dimensions"] == "elapsedVideoTimeRatio":
+        return _Reply({"rows": [[0.1, 0.9], [0.5, 0.6], [1.0, 0.3]]})
+    names = ["video", "views", "estimatedMinutesWatched", "averageViewDuration", "averageViewPercentage",
+             "subscribersGained", "shares"]
+    return _Reply({"columnHeaders": [{"name": n} for n in names], "rows": [["old", 100, 50, 30, 62.5, 2, 1],
+                                                                         ["new", 5, 1, 9, 20.0, 0, 0]]})
+
+
+def test_youtube_retention_is_saved_and_frozen_after_four_days():
+    state = {"videos": [{"id": "old", "ts": _ts(6), "title": "keep"}, {"id": "new", "ts": _ts(1)}],
+             "channel_history": {"2000-01-01": {"youtube_subscribers": 1}}}
+    assert retention.sync_youtube(state, "t", _youtube) == 2
+    old, new = state["videos"]
+    assert old["title"] == "keep" and old["mature_analytics"]["retention_pct"] == 62.5
+    assert old["retention_curve"] == {"hook": 0.9, "middle": 0.6, "end": 0.3}
+    assert new["analytics"]["retention_pct"] == 20.0 and "mature_analytics" not in new
+    assert state["channel_history"]["2000-01-01"] == {"youtube_subscribers": 1}
+    assert state["channel_history"][str(date.today())]["youtube_subscribers"] == 7
+
+
+def test_instagram_watch_time_becomes_retention_and_followers_are_saved():
+    def get(url, params, **kwargs):
+        if url.endswith("/insights"):
+            values = {"views": 40, "ig_reels_avg_watch_time": 9000, "saved": 1}
+            return _Reply({"data": [{"name": k, "values": [{"value": v}]} for k, v in values.items()]})
+        return _Reply({"followers_count": 12})
+
+    state = {"ig_videos": [{"media_id": "1", "ts": _ts(5), "duration_sec": 45}]}
+    assert retention.sync_instagram(state, "t", "u", get) == 1
+    assert state["ig_videos"][0]["mature_analytics"]["retention_pct"] == 20.0
+    assert state["channel_history"][str(date.today())]["instagram_followers"] == 12
+
+
+def test_equal_views_but_longer_watching_wins():
+    def rec(style, pct):
+        return {"style": style, "ts": _ts(6), "views": 100, "mature_analytics": {"retention_pct": pct}}
+
+    state = {"videos": [rec("held", 80) for _ in range(3)] + [rec("lost", 20) for _ in range(3)]}
+    weights = analytics_optimizer.update_growth_weights(state)["style"]
+    assert weights["held"] > 1 > weights["lost"]
+
+
+def test_writer_is_told_which_openings_held_viewers():
+    videos = [{"opening": f"line{i}", "mature_analytics": {"retention_pct": i * 10}} for i in range(1, 7)]
+    hint = make_video._winners_hint({"videos": videos})
+    assert "line6" in hint.split("lost viewers")[0] and "line1" in hint.split("lost viewers")[1]

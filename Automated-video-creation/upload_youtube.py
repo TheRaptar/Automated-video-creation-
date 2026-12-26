@@ -186,6 +186,7 @@ def _upload_one(video_path: Path, meta_path: Path, token: str, synthetic: bool, 
                     "id": vid, "fmt": meta.get("format", "short"), "language": lang,
                     "category": meta.get("category"), "style": meta.get("style"),
                     "hook_type": meta.get("hook_type"), "series_name": meta.get("series_name"),
+                    "opening": meta.get("opening"),
                     "duration_sec": meta.get("duration_sec"), "duration_bucket": meta.get("duration_bucket"),
                     "source": meta.get("source"), "title": meta["title"], "ts": now}])[-150:]
                 STATE.write_text(json.dumps(state, indent=2, ensure_ascii=False), encoding="utf-8")

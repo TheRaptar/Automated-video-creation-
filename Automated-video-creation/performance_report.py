@@ -16,6 +16,12 @@ def report(state: dict) -> str:
             for name, values in sorted(groups.items(), key=lambda kv: -median(kv[1])):
                 note = "  (too few to judge)" if len(values) < 5 else ""
                 lines.append(f"{dim:<9}{name:<22}videos={len(values):<4}median={median(values):g}{note}")
+    history = state.get("channel_history", {})
+    for day in sorted(history)[-7:]:
+        lines.append(f"{day}  " + "  ".join(f"{k}={v}" for k, v in sorted(history[day].items())))
+    kept = [v["analytics"]["retention_pct"] for v in state.get("videos", []) if v.get("analytics", {}).get("retention_pct")]
+    if kept:
+        lines.append(f"YouTube median retention: {median(kept):g}% across {len(kept)} videos")
     return "\n".join(lines)
 
 

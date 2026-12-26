@@ -669,6 +669,7 @@ def _publish_single_reel(video_path: Path, meta_path: Path, ig_id: str, token: s
         "category": metadata.get("category"),
         "style": metadata.get("style"),
         "hook_type": metadata.get("hook_type"),
+        "opening": metadata.get("opening"),
         "series_name": metadata.get("series_name"),
         "duration_sec": metadata.get("duration_sec"),
         "duration_bucket": metadata.get("duration_bucket"),

@@ -516,11 +516,19 @@ def _get_profile(category_or_style: str, lang: str = "en") -> dict:
 
 
 def _winners_hint(state: dict) -> str:
-    """Show the writer which of our own videos people actually watched."""
-    seen = [v for v in state.get("videos", []) if (v.get("mature_views") or v.get("views") or 0) > 0 and v.get("title")]
-    best = sorted(seen, key=lambda v: -(v.get("mature_views") or v.get("views")))[:3]
+    """Show the writer which openings kept our own viewers watching, and which lost them."""
+    videos = state.get("videos", [])
+    judged = sorted((v for v in videos if v.get("opening") and v.get("mature_analytics", {}).get("retention_pct")),
+                    key=lambda v: -v["mature_analytics"]["retention_pct"])
+    if len(judged) >= 6:
+        best = "; ".join(v["opening"] for v in judged[:3])
+        worst = "; ".join(v["opening"] for v in judged[-3:])
+        return (f"\nOpenings that kept our viewers watching (learn the pattern, do not copy): {best}"
+                f"\nOpenings that lost viewers (avoid this pattern): {worst}")
+    seen = [v for v in videos if (v.get("mature_views") or v.get("views") or 0) > 0 and v.get("title")]
     if len(seen) < 6:
         return ""
+    best = sorted(seen, key=lambda v: -(v.get("mature_views") or v.get("views")))[:3]
     return "\nOur best performers so far (learn why they worked, do not copy them): " + "; ".join(v["title"] for v in best)
 
 
@@ -2245,6 +2253,7 @@ def main() -> None:
         "description": desc, "hashtags": (seo_pkg.get("instagram_seo") or {}).get("hashtags") or script["hashtags"],
         "category": script.get("category") or (idea or {}).get("category"), "style": script.get("style"),
         "hook_type": script.get("hook_type") or "contradiction",
+        "opening": script["scenes"][0]["text"][:160],
         "series_name": seo_pkg.get("series_name"),
         "duration_sec": actual_dur,
         "duration_bucket": growth_optimizer.duration_bucket_for(actual_dur) if growth_optimizer else "short_28_45",

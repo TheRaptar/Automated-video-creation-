@@ -338,9 +338,18 @@ def update_growth_weights(
         if not scored:
             continue
         middle = median(r["mature_views"] for r in scored) or 1
+        kept = [r["mature_analytics"]["retention_pct"] for r in scored if r.get("mature_analytics", {}).get("retention_pct")]
+        typical_retention = median(kept) if kept else 0
         for rec in scored:
             # views relative to the platform median, plus up to +1 for viewers who reacted
-            rows.append((rec, min(3.0, rec["mature_views"] / middle) + min(1.0, 10 * rec["mature_reaction_rate"])))
+            score = min(3.0, rec["mature_views"] / middle) + min(1.0, 10 * rec["mature_reaction_rate"])
+            # how long people stayed (neutral until known) and whether they subscribed
+            details = rec.get("mature_analytics") or {}
+            if details.get("retention_pct") and typical_retention:
+                score *= min(1.5, max(0.5, details["retention_pct"] / typical_retention))
+            if details.get("subs_gained") and rec["mature_views"]:
+                score += min(1.0, 200 * details["subs_gained"] / rec["mature_views"])
+            rows.append((rec, score))
 
     if len(rows) < min_samples:
         return state.get("weights") or {}

@@ -1,6 +1,5 @@
 {
   "recent_categories": [
-    "3D Cartoon Character Comedies & Adventures",
     "Anime Fantasy & Folklore Shorts",
     "Adult Psychological Thrillers & Sci-Fi",
     "Ancient Myths, Legends & Epic Lore",
@@ -9,9 +8,10 @@
     "Children's Whimsical Fables & Adventures",
     "Horror & Supernatural Thrillers",
     "Adult Psychological Thrillers & Sci-Fi",
-    "Anime Fantasy & Folklore Shorts"
+    "Anime Fantasy & Folklore Shorts",
+    "3D Animated Mythological & Cultural Epics"
   ],
-  "last_style": "animated_anime",
+  "last_style": "animated_myth",
   "uploads": [
     "2026-11-06T08:48:56+00:00",
     "2026-11-06T12:09:20+00:00",
@@ -1017,7 +1017,7 @@
     "2026-12-27T11:05:37+00:00",
     "2026-12-27T11:31:55+00:00"
   ],
-  "lang_index": 1,
+  "lang_index": 2,
   "weights": {
     "style": {
       "horror": 0.6,
@@ -1050,7 +1050,7 @@
   },
   "last_lang_slot": "2026-12-27-s6",
   "yt_metrics_synced_date": "2026-12-27",
-  "last_hook_type": "what_if",
+  "last_hook_type": "relatable_dilemma",
   "playlists": {
     "Midnight Spine-Chillers (English)": "PLSnS9wh33yTo",
     "Wonder Bedtime Tales (Tamil)": "PLftuIGIQWX38",

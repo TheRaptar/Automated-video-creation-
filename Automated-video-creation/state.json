@@ -49,130 +49,130 @@
   ],
   "trends": {
     "date": "2026-12-27",
-    "geo_key": "FR,US,IN",
+    "geo_key": "IN,US,GB",
     "ideas": [
       {
-        "topic": "The Bridge of Whispering Stones",
-        "angle": "An ancient architect finds a way to bridge a mountain gap using only the rhythmic vibrations of traditional folk songs.",
-        "why_trending": "Utelle road reopening and bridge construction curiosity",
-        "format": "animated",
+        "topic": "The Mountain That Breathed Beneath the Snow",
+        "angle": "A village discovers the rhythmic seismic pulses of a sleeping mountain deity are actually an ancient clock mechanism.",
+        "why_trending": "Himalayan earthquake reporting and seismic activity",
+        "format": "long",
         "style": "animated_myth",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Digital Nomad Ant",
-        "angle": "A colony of ants learns to navigate human logic and computer circuitry to 'harvest' electricity from stray power cables.",
-        "why_trending": "Trending YouTube tech/PC repair videos",
+        "topic": "The Robot Who Tried to Knit Winter",
+        "angle": "A malfunctioning industrial robot in a factory realizes the wind is trying to steal heat, so it starts 'knitting' barriers from scrap wire.",
+        "why_trending": "High wind gusts and winter storms",
         "format": "animated",
         "style": "animated_comedy",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Archive of Lost Echoes",
-        "angle": "A librarian in a floating city discovers that every secret recorded on the internet is physically manifested as a crystalline shard.",
-        "why_trending": "Digital privacy and cyber incident concerns",
+        "topic": "The Ghost in the Data Breach",
+        "angle": "A cyber-security analyst realizes the stolen user data isn't being sold, but is being used to reconstruct the consciousness of a forgotten inventor.",
+        "why_trending": "Major cyber attack and data breach reports",
+        "format": "story",
+        "style": "thriller",
+        "score": 9.0,
+        "used": false
+      },
+      {
+        "topic": "The Merchant of Lost Echoes",
+        "angle": "In a marketplace, a trader sells jars containing the sound of 'what might have happened' if decisions were different.",
+        "why_trending": "Decision making and FOMO in tech/life",
+        "format": "short",
+        "style": "animated_anime",
+        "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "The Library of 17-Minute Earths",
+        "angle": "A sci-fi researcher discovers that the planet undergoes a micro-reset every 17 minutes, visible only through a specific camera shutter speed.",
+        "why_trending": "Seismic activity reports (17 minutes) and camera lens curiosity",
         "format": "long",
         "style": "scifi",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Midnight Rainfall",
-        "angle": "A mountain village discovers that the snow falling on their town is actually frozen memories from 100 years ago.",
-        "why_trending": "Jammu & Kashmir snowfall trends",
-        "format": "short",
-        "style": "animated_anime",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "The Watchmaker of Winter",
-        "angle": "A lonely clockmaker discovers that time can be 'stretched' by slowing down the gears of a mechanical pocket watch during a blizzard.",
-        "why_trending": "Boxing Day and winter travel disruption",
-        "format": "story",
-        "style": "fable",
-        "score": 7.0,
-        "used": false
-      },
-      {
-        "topic": "The Algorithm's Garden",
-        "angle": "A gardener uses procedural patterns to grow flowers that react to the emotional state of passersby.",
-        "why_trending": "Hacker News: Procedural floral patterns",
+        "topic": "The Tailor of Clouds",
+        "angle": "A whimsical fable about a bird who collects the stray wisps of a storm to sew a quilt for the moon.",
+        "why_trending": "Heavy snow and nor'easter coverage",
         "format": "animated",
-        "style": "animated_anime",
+        "style": "fable",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Reflection in the Camera Lens",
-        "angle": "A wildlife photographer realizes his camera is capturing ghosts standing behind his subjects that are invisible to the naked eye.",
-        "why_trending": "Trending shorts about mirror-cameras",
+        "topic": "The Mirror That Only Shows Yesterday",
+        "angle": "A young protagonist buys an antique mirror that forces them to relive the previous 24 hours until they solve one specific mistake.",
+        "why_trending": "Streamers using mirrors and tech curiosity",
         "format": "short",
         "style": "horror",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Great Migration of the Data Birds",
-        "angle": "In a world where data is a physical bird, a young scout must guide his flock away from a massive electromagnetic storm.",
-        "why_trending": "Nvidia stock/Tech volatility and AI impact",
-        "format": "long",
-        "style": "scifi",
+        "topic": "The Locomotive of Midnight Memories",
+        "angle": "A spectral train that appears on tracks during extreme weather, carrying the lost dreams of the village it passes through.",
+        "why_trending": "Train transport logistics and winter storms",
+        "format": "story",
+        "style": "animated_anime",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Cowardly Hero's Shield",
-        "angle": "An ancient warrior discovers his shield is sentient and refuses to fight, forcing him to negotiate for peace instead.",
-        "why_trending": "Mythological epics and Hero tropes",
+        "topic": "The Smartband that Heard the Future",
+        "angle": "A new wearable gadget starts recording data from 5 minutes into the future, causing chaos for the user.",
+        "why_trending": "Emerging tech/wearable device news",
+        "format": "animated",
+        "style": "scifi",
+        "score": 9.0,
+        "used": false
+      },
+      {
+        "topic": "The Cricket Player of the Celestial League",
+        "angle": "A talented youth is recruited by spirits to play a match in the heavens where the ball is a fallen star.",
+        "why_trending": "Cricket success stories and global sports obsession",
         "format": "animated",
         "style": "animated_myth",
         "score": 7.0,
         "used": false
       },
       {
-        "topic": "The Last Pensioner of the Digital Realm",
-        "angle": "In a future where 'time' is a currency, a retiree finds a loophole that allows him to gift infinite hours to others.",
-        "why_trending": "India's pension reform initiatives",
-        "format": "story",
-        "style": "thriller",
+        "topic": "The Recursive Printer",
+        "angle": "A 3D printer that begins printing smaller versions of itself until it accidentally creates a self-aware swarm.",
+        "why_trending": "3D printer trends and self-replicating tech",
+        "format": "long",
+        "style": "scifi",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Ocean's Locked Chest",
-        "angle": "Children find a chest at low tide that contains a map to an island that only exists during the full moon.",
-        "why_trending": "Larmor-Baden tidal rescue events",
+        "topic": "The Shadow That Detached at Noon",
+        "angle": "A supernatural thriller where a man’s shadow stops moving in sync with him and starts exploring the house on its own.",
+        "why_trending": "Supernatural horror and shadow-based creepypastas",
         "format": "short",
-        "style": "fable",
-        "score": 7.0,
-        "used": false
-      },
-      {
-        "topic": "The Silicon Forest",
-        "angle": "Archaeologists discover an ancient forest where the trees are giant, petrified computer motherboards from a lost civilization.",
-        "why_trending": "Tech industry future/Nvidia cycle",
-        "format": "long",
-        "style": "scifi",
+        "style": "horror",
         "score": 9.0,
         "used": false
       }
     ],
     "format_trends": [
-      "ASMR-style foley work paired with high-frame-rate animation",
-      "Rapid-cut visual storytelling with sudden 'freeze-frame' narrative hooks",
-      "Atmospheric 2D/3D hybrids mimicking classic hand-painted backgrounds",
-      "Interactive dialogue sequences where the protagonist breaks the fourth wall",
-      "Minimalist color palettes that shift based on the mood of the mystery"
+      "ASMR-inspired audio layering",
+      "Rapid-cut visual storytelling for high retention",
+      "Micro-narratives (under 60s) with cliffhanger endings",
+      "Atmospheric 'lo-fi' aesthetics in animation",
+      "POV camera techniques in horror sequences"
     ],
     "title_patterns": [
-      "What the [Ancient Object] was actually trying to say...",
-      "The secret of [Location] that no one talks about",
-      "I tried to build a [Fantasy Object] and this happened...",
-      "Why [Natural Phenomenon] is hiding a deeper mystery",
-      "The [Mythic Archetype] that changed my perspective on [Trend]"
+      "I shouldn't have opened this [Item]...",
+      "Why [Object] is actually a glitch in reality.",
+      "The secret that the [Industry] won't tell you.",
+      "What happens when you ignore the [Warning/Event].",
+      "The mystery behind [Phenomenon] is finally solved."
     ]
   },
   "videos": [
@@ -1017,7 +1017,7 @@
     "2026-12-27T11:05:37+00:00",
     "2026-12-27T11:31:55+00:00"
   ],
-  "lang_index": 5,
+  "lang_index": 3,
   "weights": {
     "style": {
       "horror": 0.6,
@@ -1048,7 +1048,7 @@
       "short_28_45": 1.53
     }
   },
-  "last_lang_slot": "2026-12-27-s4",
+  "last_lang_slot": "2026-12-27-s5",
   "yt_metrics_synced_date": "2026-12-27",
   "last_hook_type": "relatable_dilemma",
   "playlists": {

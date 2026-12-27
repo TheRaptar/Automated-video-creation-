@@ -1,6 +1,5 @@
 {
   "recent_categories": [
-    "Anime Fantasy & Folklore Shorts",
     "Adult Psychological Thrillers & Sci-Fi",
     "Ancient Myths, Legends & Epic Lore",
     "3D Animated Mythological & Cultural Epics",
@@ -9,9 +8,10 @@
     "Horror & Supernatural Thrillers",
     "Adult Psychological Thrillers & Sci-Fi",
     "Anime Fantasy & Folklore Shorts",
-    "3D Animated Mythological & Cultural Epics"
+    "3D Animated Mythological & Cultural Epics",
+    "3D Cartoon Character Comedies & Adventures"
   ],
-  "last_style": "animated_myth",
+  "last_style": "animated_comedy",
   "uploads": [
     "2026-11-06T08:48:56+00:00",
     "2026-11-06T12:09:20+00:00",
@@ -49,130 +49,130 @@
   ],
   "trends": {
     "date": "2026-12-27",
-    "geo_key": "IN,US,GB",
+    "geo_key": "MX,ES,US",
     "ideas": [
       {
-        "topic": "The Mountain That Breathed Beneath the Snow",
-        "angle": "A village discovers the rhythmic seismic pulses of a sleeping mountain deity are actually an ancient clock mechanism.",
-        "why_trending": "Himalayan earthquake reporting and seismic activity",
-        "format": "long",
+        "topic": "The Celestial Weaver of Constellations",
+        "angle": "A cosmic spider repairs holes in the night sky fabric using threads of ancient starlight.",
+        "why_trending": "NASA astronaut spacewalks and repair mission news.",
+        "format": "animated",
         "style": "animated_myth",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Robot Who Tried to Knit Winter",
-        "angle": "A malfunctioning industrial robot in a factory realizes the wind is trying to steal heat, so it starts 'knitting' barriers from scrap wire.",
-        "why_trending": "High wind gusts and winter storms",
+        "topic": "The Geometry of Lost Sounds",
+        "angle": "An auditor realizes that every time a city goes quiet, the sound is stored in an infinite library of brass clocks.",
+        "why_trending": "Hacker News: arithmetic tensor geometry/SHA-512 research.",
+        "format": "animated",
+        "style": "scifi",
+        "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "The Glitch in the Toy Chest",
+        "angle": "When a new AI gadget connects to old toys, the toys start mimicry training to become 'smart' companions.",
+        "why_trending": "YouTube tech trends on smart gadgets and AI integration.",
         "format": "animated",
         "style": "animated_comedy",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "The Ghost in the Data Breach",
-        "angle": "A cyber-security analyst realizes the stolen user data isn't being sold, but is being used to reconstruct the consciousness of a forgotten inventor.",
-        "why_trending": "Major cyber attack and data breach reports",
-        "format": "story",
-        "style": "thriller",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "The Merchant of Lost Echoes",
-        "angle": "In a marketplace, a trader sells jars containing the sound of 'what might have happened' if decisions were different.",
-        "why_trending": "Decision making and FOMO in tech/life",
-        "format": "short",
-        "style": "animated_anime",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "The Library of 17-Minute Earths",
-        "angle": "A sci-fi researcher discovers that the planet undergoes a micro-reset every 17 minutes, visible only through a specific camera shutter speed.",
-        "why_trending": "Seismic activity reports (17 minutes) and camera lens curiosity",
-        "format": "long",
-        "style": "scifi",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "The Tailor of Clouds",
-        "angle": "A whimsical fable about a bird who collects the stray wisps of a storm to sew a quilt for the moon.",
-        "why_trending": "Heavy snow and nor'easter coverage",
-        "format": "animated",
-        "style": "fable",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "The Mirror That Only Shows Yesterday",
-        "angle": "A young protagonist buys an antique mirror that forces them to relive the previous 24 hours until they solve one specific mistake.",
-        "why_trending": "Streamers using mirrors and tech curiosity",
-        "format": "short",
-        "style": "horror",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "The Locomotive of Midnight Memories",
-        "angle": "A spectral train that appears on tracks during extreme weather, carrying the lost dreams of the village it passes through.",
-        "why_trending": "Train transport logistics and winter storms",
-        "format": "story",
-        "style": "animated_anime",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "The Smartband that Heard the Future",
-        "angle": "A new wearable gadget starts recording data from 5 minutes into the future, causing chaos for the user.",
-        "why_trending": "Emerging tech/wearable device news",
-        "format": "animated",
-        "style": "scifi",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "The Cricket Player of the Celestial League",
-        "angle": "A talented youth is recruited by spirits to play a match in the heavens where the ball is a fallen star.",
-        "why_trending": "Cricket success stories and global sports obsession",
-        "format": "animated",
-        "style": "animated_myth",
         "score": 7.0,
         "used": false
       },
       {
-        "topic": "The Recursive Printer",
-        "angle": "A 3D printer that begins printing smaller versions of itself until it accidentally creates a self-aware swarm.",
-        "why_trending": "3D printer trends and self-replicating tech",
-        "format": "long",
-        "style": "scifi",
+        "topic": "The Forest of Mirrors",
+        "angle": "An anime-style protagonist discovers their reflection has a life of its own when the sun is at its peak.",
+        "why_trending": "YouTube trends on streamers using mirror setups.",
+        "format": "animated",
+        "style": "animated_anime",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Shadow That Detached at Noon",
-        "angle": "A supernatural thriller where a man’s shadow stops moving in sync with him and starts exploring the house on its own.",
-        "why_trending": "Supernatural horror and shadow-based creepypastas",
+        "topic": "The Archive of Forgotten Echoes",
+        "angle": "A short horror story about a detective who finds a tape recorder that only plays the last thought of people before they vanish.",
+        "why_trending": "Detective thriller trends and high ratings for mystery content.",
         "format": "short",
         "style": "horror",
         "score": 9.0,
         "used": false
+      },
+      {
+        "topic": "The Bridge of Wind and Stone",
+        "angle": "A fable about a stone giant who tries to build a bridge across a stormy ocean for a lonely lighthouse keeper.",
+        "why_trending": "Nor'easter travel weather alerts and mythological construction themes.",
+        "format": "short",
+        "style": "fable",
+        "score": 7.0,
+        "used": false
+      },
+      {
+        "topic": "The Digital Nomad's Compass",
+        "angle": "An anime hero navigates a world where paths change based on the emotional state of the traveler.",
+        "why_trending": "GPS/Antenna directional trends and travel exploration.",
+        "format": "short",
+        "style": "animated_anime",
+        "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "The Battery Paradox",
+        "angle": "A civilization thrives on an eternal battery, only to discover it is draining the color from the physical world.",
+        "why_trending": "Tech trends on battery longevity and GPU power efficiency.",
+        "format": "story",
+        "style": "scifi",
+        "score": 9.0,
+        "used": false
+      },
+      {
+        "topic": "The Midnight Librarian",
+        "angle": "The story of an entity that harvests 'unwritten' endings to stories that were never completed by their authors.",
+        "why_trending": "Popularity of literary adaptations and TV series hype.",
+        "format": "story",
+        "style": "thriller",
+        "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "The Song of the Silicon Whale",
+        "angle": "Deep under the sea, a whale sings in binary code to attract 'lost' data pulses from failing underwater cables.",
+        "why_trending": "Undersea cable news and data storage research.",
+        "format": "long",
+        "style": "scifi",
+        "score": 9.0,
+        "used": false
+      },
+      {
+        "topic": "The Weaver of the Golden Thread",
+        "angle": "A myth-inspired journey of a weaver who stitches together the destinies of mismatched animal friends.",
+        "why_trending": "Friendship-themed YouTube animation trends.",
+        "format": "long",
+        "style": "animated_myth",
+        "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "The Clockwork Forest's Winter",
+        "angle": "In a world where winter is a mechanical process, a small machine forgets how to turn on the snow.",
+        "why_trending": "Holiday winter season and mechanical engineering fascination.",
+        "format": "long",
+        "style": "fable",
+        "score": 7.0,
+        "used": false
       }
     ],
     "format_trends": [
-      "ASMR-inspired audio layering",
-      "Rapid-cut visual storytelling for high retention",
-      "Micro-narratives (under 60s) with cliffhanger endings",
-      "Atmospheric 'lo-fi' aesthetics in animation",
-      "POV camera techniques in horror sequences"
+      "High-contrast visual loops (first 3s)",
+      "Binaural ambient soundscapes",
+      "Rapid-fire emotional reveals",
+      "Hidden narrative easter eggs",
+      "Analog horror aesthetic overlays"
     ],
     "title_patterns": [
-      "I shouldn't have opened this [Item]...",
-      "Why [Object] is actually a glitch in reality.",
-      "The secret that the [Industry] won't tell you.",
-      "What happens when you ignore the [Warning/Event].",
-      "The mystery behind [Phenomenon] is finally solved."
+      "The secret that [Subject] never told you...",
+      "What if [Common Object] was actually [Magical Object]?",
+      "The 3-minute origin of [Mythological Figure]",
+      "Why your [Everyday Item] is watching you...",
+      "The hidden physics of [Impossible Scenario]"
     ]
   },
   "videos": [
@@ -692,7 +692,9 @@
         "subs_gained": 0,
         "shares": 0,
         "updated": "2026-12-27"
-      }
+      },
+      "mature_views": 0,
+      "mature_reaction_rate": 0.0
     },
     {
       "id": "uHi89kudrr8",
@@ -719,7 +721,9 @@
         "subs_gained": 0,
         "shares": 0,
         "updated": "2026-12-27"
-      }
+      },
+      "mature_views": 58,
+      "mature_reaction_rate": 0.0
     },
     {
       "id": "dKmp8yBwOrY",
@@ -1017,40 +1021,44 @@
     "2026-12-27T11:05:37+00:00",
     "2026-12-27T11:31:55+00:00"
   ],
-  "lang_index": 2,
+  "lang_index": 4,
   "weights": {
+    "category": {
+      "3D Cartoon Character Comedies & Adventures": 2.04
+    },
     "style": {
       "horror": 0.6,
-      "animated_comedy": 1.64,
-      "fitness_glamour": 0.94,
-      "animated_myth": 0.85
+      "animated_comedy": 1.46,
+      "fitness_glamour": 0.92,
+      "animated_myth": 0.87,
+      "animated_anime": 0.6
     },
     "language": {
       "hi": 0.6,
-      "fr": 1.12,
-      "es": 1.1,
+      "fr": 1.39,
+      "es": 0.92,
       "pt": 0.6,
       "en": 0.6,
       "ta": 2.2
     },
     "source": {
-      "category": 1.83,
-      "trend": 0.63
+      "category": 1.51,
+      "trend": 0.72
     },
     "hook_type": {
-      "what_if": 1.39,
-      "secret_reveal": 1.38,
+      "what_if": 1.46,
+      "secret_reveal": 1.14,
       "contradiction": 0.5,
       "countdown_twist": 0.6
     },
     "duration_bucket": {
-      "short_46_75": 0.86,
-      "short_28_45": 1.53
+      "short_46_75": 0.81,
+      "short_28_45": 1.44
     }
   },
-  "last_lang_slot": "2026-12-27-s6",
+  "last_lang_slot": "2026-12-27-s7",
   "yt_metrics_synced_date": "2026-12-27",
-  "last_hook_type": "relatable_dilemma",
+  "last_hook_type": "what_if",
   "playlists": {
     "Midnight Spine-Chillers (English)": "PLSnS9wh33yTo",
     "Wonder Bedtime Tales (Tamil)": "PLftuIGIQWX38",
@@ -1694,7 +1702,9 @@
         "saves": 0,
         "updated": "2026-12-27"
       },
-      "engagement_score": 0.8959
+      "engagement_score": 0.8959,
+      "mature_views": 2,
+      "mature_reaction_rate": 0.0
     },
     {
       "media_id": "18021165929995544",
@@ -1724,7 +1734,9 @@
         "saves": 0,
         "updated": "2026-12-27"
       },
-      "engagement_score": 0.8928
+      "engagement_score": 0.8928,
+      "mature_views": 2,
+      "mature_reaction_rate": 0.0
     },
     {
       "media_id": "18116988446268965",
@@ -1754,7 +1766,9 @@
         "saves": 0,
         "updated": "2026-12-27"
       },
-      "engagement_score": 0.0
+      "engagement_score": 0.0,
+      "mature_views": 0,
+      "mature_reaction_rate": 0.0
     },
     {
       "media_id": "17999757072061301",

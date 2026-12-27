@@ -613,6 +613,8 @@ Rules:
 - Put a localized debate/opinion question in "engagement_cta" to spark comments, saves, and shares.
 - No text, watermarks, or letters requested inside image_prompt."""
 
+    prompt += ("\n- The video is made from real stock footage. Tell something real footage can show: real people, animals, places and objects. "
+               "No talking animals, invented creatures, portals or magic. Every \"search_terms\" entry names a concrete, filmable subject.")
     prompt += "\n" + QUALITY_RULES + _winners_hint(state)
     data = llm_json(prompt, rounds=2, valid=_valid_scenes)
     if not data:
@@ -962,6 +964,18 @@ async def _tts(text: str, path: Path, voice: str = None, rate: str = None) -> No
     await edge_tts.Communicate(text, v, rate=r).save(str(path))
 
 
+def trim_silence(path: Path) -> None:
+    """Remove leading and trailing silence; keeps natural pauses inside the sentence."""
+    cut = "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05"
+    tmp = path.with_name("trim_" + path.name)
+    done = subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(path), "-af", f"{cut},areverse,{cut},areverse",
+                           str(tmp)], capture_output=True)
+    if done.returncode == 0 and tmp.exists() and tmp.stat().st_size > 200:
+        tmp.replace(path)
+    else:
+        tmp.unlink(missing_ok=True)
+
+
 def make_voice(text: str, path: Path, voice_profile: dict = None) -> float:
     if OFFLINE:
         secs = max(1.5, 0.35 * len(text.split()))
@@ -974,6 +988,7 @@ def make_voice(text: str, path: Path, voice_profile: dict = None) -> float:
         try:
             asyncio.run(_tts(text, path, voice=voice, rate=rate))
             if path.exists() and path.stat().st_size > 200:
+                trim_silence(path)
                 return media_duration(path)
         except Exception as e:
             print(f"TTS attempt {attempt + 1} failed ({voice}): {e}")
@@ -988,6 +1003,7 @@ def make_voice(text: str, path: Path, voice_profile: dict = None) -> float:
 
 # ------------------------------------------------------------ 3. stock footage + caching
 _PIXABAY_CACHE: dict[str, list] = {}
+PLACEHOLDERS: list = []  # scenes drawn by us because no real picture was available
 
 
 def _download(link: str, dest: Path) -> bool:
@@ -1050,6 +1066,8 @@ def _pexels(query: str, dest: Path, used: set) -> bool:
 
 
 def _gradient(dest: Path, seconds: float, style: str = "") -> None:
+    if not OFFLINE:
+        PLACEHOLDERS.append("gradient")
     if style == "horror":
         c0 = "0x%06x" % random.randint(0x05050a, 0x14050a)
         c1 = "0x%06x" % random.randint(0x150505, 0x2e0808)
@@ -1794,6 +1812,8 @@ def make_animated_visual(idx: int, sc: dict, total: float, style: str = "") -> P
         img.unlink(missing_ok=True)
         return out
 
+    if not OFFLINE:
+        PLACEHOLDERS.append("vector")
     # True multi-frame Theatre.js/SVG.js animated vector scene (auto-rigging Gemini SVG if available)
     if motion_engine is not None and ENABLE_MOTION_GRAPHICS:
         base_svg = "" if OFFLINE else _gemini_svg_markup(full_prompt, style=style, idx=idx)
@@ -2272,6 +2292,7 @@ def main() -> None:
         "particle_vfx": bool(ENABLE_PARTICLE_VFX and motion_engine is not None and fmt != "long"),
         "source": "trend" if idea else "category",
     }
+    meta["placeholder_scenes"] = len(PLACEHOLDERS)
     if not OFFLINE:
         meta["localizations"] = multilingual.localizations(
             llm_json, meta["title"], meta["description"], primary_lang, LANGUAGES)

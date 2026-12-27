@@ -76,6 +76,8 @@ def assess(video: Path, meta: dict) -> dict:
 
 
 def allowed(video: Path, meta: dict):
+    if meta.get("placeholder_scenes"):
+        return False, f"quality: {meta['placeholder_scenes']} scene(s) have only a placeholder picture"
     report = assess(video, meta)
     if not report["third_party"]:
         return True, "original content"

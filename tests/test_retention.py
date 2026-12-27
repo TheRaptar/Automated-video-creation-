@@ -87,3 +87,19 @@ def test_videos_are_short_and_dubs_do_not_keep_the_primary_headline(monkeypatch)
     agent = make_video.RaptarAgent()
     monkeypatch.setattr(agent, "reason_json", lambda *a, **k: None)
     assert "hook_text" not in agent.translate_script(script, "ta")
+
+
+def test_placeholder_videos_are_never_published(tmp_path):
+    import publish_gate
+    (tmp_path / "v").write_bytes(b"x")
+    assert not publish_gate.allowed(tmp_path / "v", {"placeholder_scenes": 2})[0]
+    assert publish_gate.allowed(tmp_path / "v", {"placeholder_scenes": 0})[0]
+
+
+def test_dead_air_is_trimmed(tmp_path):
+    import subprocess
+    wav = tmp_path / "v.wav"
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "sine=d=1", "-af", "adelay=600:all=1,apad=pad_dur=0.9",
+                    str(wav)], check=True)
+    make_video.trim_silence(wav)
+    assert 0.9 < make_video.media_duration(wav) < 1.25

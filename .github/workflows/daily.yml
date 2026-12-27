@@ -102,9 +102,8 @@ jobs:
           else
             UTC_HOUR=$(date -u +%H)
             case "$UTC_HOUR" in
-              01|11|18) FMT="animated" ;;
+              # animated/story need more AI video than the free quota gives; they stay available manually
               08)       FMT="long" ;;
-              15)       FMT="story" ;;
               *)        FMT="short" ;;
             esac
           fi

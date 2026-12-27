@@ -1,6 +1,5 @@
 {
   "recent_categories": [
-    "Children's Whimsical Fables & Adventures",
     "Horror & Supernatural Thrillers",
     "3D Animated Mythological & Cultural Epics",
     "3D Cartoon Character Comedies & Adventures",
@@ -9,9 +8,10 @@
     "Ancient Myths, Legends & Epic Lore",
     "3D Animated Mythological & Cultural Epics",
     "3D Cartoon Character Comedies & Adventures",
-    "Children's Whimsical Fables & Adventures"
+    "Children's Whimsical Fables & Adventures",
+    "Horror & Supernatural Thrillers"
   ],
-  "last_style": "fable",
+  "last_style": "horror",
   "uploads": [
     "2026-11-06T08:48:56+00:00",
     "2026-11-06T12:09:20+00:00",
@@ -42,133 +42,133 @@
     "2026-12-26T11:23:15+00:00",
     "2026-12-26T14:56:38+00:00",
     "2026-12-26T17:06:39+00:00",
-    "2026-12-27T01:07:39+00:00"
+    "2026-12-27T01:07:39+00:00",
+    "2026-12-27T07:01:10+00:00"
   ],
   "trends": {
     "date": "2026-12-27",
-    "geo_key": "IN,US,GB",
+    "geo_key": "MX,ES,US",
     "ideas": [
       {
-        "topic": "The Frost-Smith of the Himalayan Pass",
-        "angle": "A blacksmith creates weapons from concentrated mountain chill to fight an eternal drought, inspired by shifting weather patterns and the need for water.",
-        "why_trending": "Weather news, snowfall patterns in Kashmir/Ladakh",
+        "topic": "The Celestial Weaver of the Supermoon",
+        "angle": "A celestial artisan is tasked with polishing the lunar surface before every perigee, but finds a child's forgotten wish stuck in the moon-dust.",
+        "why_trending": "luna de hoy (200+ searches)",
         "format": "animated",
         "style": "animated_myth",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Great Migration of the Data-Ants",
-        "angle": "Tiny, sentient 3D-printed bots emerge from discarded tech to reclaim the 'digital ruins' of forgotten hardware.",
-        "why_trending": "Tiny 3D printers, Raspberry Pi, hardware failure trends",
+        "topic": "The Security Guard of the Lost Toys",
+        "angle": "A grumpy, retired security bot finds a new purpose protecting a secret warehouse where lost childhood favorites gather to gossip about their human owners.",
+        "why_trending": "seguridad privada (500+ searches)",
         "format": "animated",
         "style": "animated_comedy",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Shadow behind the Lens",
-        "angle": "A photographer discovers that every time they take a portrait, the camera captures a second, hidden entity standing just behind the subject.",
-        "why_trending": "Why do streamers add mirrors to cameras, tech privacy concerns",
+        "topic": "The Baker Who Kneaded Time",
+        "angle": "A baker discovers that by proofing dough for exactly 30 hours, she can bake bread that grants consumers visions of their own near-future.",
+        "why_trending": "la esperanza (2000+ searches, labor hours)",
         "format": "animated",
-        "style": "horror",
+        "style": "fable",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Sky-Sailor of the Neon Clouds",
-        "angle": "In a world without land, a pilot navigates a ship made of recycled satellites, searching for the 'lost horizon' where the sky ends.",
-        "why_trending": "Sci-fi/Space exploration interest, tech predictions",
+        "topic": "The Last Signal from the Trench",
+        "angle": "An explorer trapped in a subterranean gas pipeline realizes the vibrations aren't tectonic\u2014they are a rhythmic code from an ancient, hidden civilization beneath the crust.",
+        "why_trending": "ej\u00e9rcito/gasoducto (500+ searches)",
         "format": "animated",
-        "style": "animated_anime",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "The Keeper of the Clockwork Orchard",
-        "angle": "A young girl tends to trees that grow mechanical fruit, which, when eaten, grant memories of the future instead of the past.",
-        "why_trending": "Artificial intelligence/tech progress curiosity",
-        "format": "short",
-        "style": "fable",
-        "score": 7.0,
-        "used": false
-      },
-      {
-        "topic": "The Echo of the Pirate Frequency",
-        "angle": "A lonely signal-hunter tunes into a mysterious frequency that only broadcasts sounds of a city that hasn't been built yet.",
-        "why_trending": "UK Pirate Radio archives, frequency/tech discussions",
-        "format": "short",
         "style": "thriller",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Weaver of Broken Links",
-        "angle": "A glitch-entity lives in the empty, abandoned servers of the internet, knitting digital scraps into new, bizarre worlds.",
-        "why_trending": "Hacker News: Everyone building/no one using, empty server space",
+        "topic": "Shadows of the Forgotten Archives",
+        "angle": "A researcher discovers that the 'missing' files in a government building are actually manifestations of people\u2019s repressed memories given physical form.",
+        "why_trending": "instituto mexicano del seguro social (2000+ searches)",
         "format": "short",
-        "style": "scifi",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "The Silent Harvest of Radioactive Flowers",
-        "angle": "In a post-industrial wasteland, a group of survivors cultivates flowers that absorb radiation, creating a bio-luminescent forest of survival.",
-        "why_trending": "Scientific pill research on radioactive metals",
-        "format": "story",
-        "style": "scifi",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "The Village of the Mirror-People",
-        "angle": "Every citizen in a remote village is reflected in a nearby lake, but the reflections start acting independently, performing errands for their owners.",
-        "why_trending": "Reflections in technology/streamer mirror trends",
-        "format": "story",
-        "style": "animated_anime",
+        "style": "horror",
         "score": 7.0,
         "used": false
       },
       {
-        "topic": "The Trial of the Last Oracle",
-        "angle": "A digital intelligence from a bygone civilization is put on trial by a council of robots, debating if it deserves to be switched off.",
-        "why_trending": "NEET PG/Counselling/AI ethics debates",
-        "format": "long",
-        "style": "animated_myth",
+        "topic": "The Camera\u2019s Mirror Glitch",
+        "angle": "A streamer realizes their mirror is reflecting a room that is slightly different from their own, and the 'reflection' is trying to communicate a warning.",
+        "why_trending": "Why do streamers add mirror to cameras? (6.2M views)",
+        "format": "short",
+        "style": "horror",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Great Mechanical Migration",
-        "angle": "Ancient gargoyles wake up in a modern city and try to understand the 'steel dragons' (cars) that fill the streets.",
-        "why_trending": "Modern transit/tech friction, 'Why do cars break cameras' inquiry",
+        "topic": "The Hero Who Stopped Running",
+        "angle": "A legendary marathon runner gains the ability to pause their own heart rate to experience life in extreme slow motion during a crisis.",
+        "why_trending": "No respiraba (2000+ searches)",
+        "format": "short",
+        "style": "animated_anime",
+        "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "The Currency of Dreams",
+        "angle": "In a world where physical cash has become obsolete, people start trading memories for goods, but inflation leads to a societal 'forgetfulness' epidemic.",
+        "why_trending": "dinero en efectivo (500+ searches)",
+        "format": "story",
+        "style": "scifi",
+        "score": 9.0,
+        "used": false
+      },
+      {
+        "topic": "The Seismic Clockmaker",
+        "angle": "A master clockmaker in a seismic zone realizes that every 'tremor' is actually the gear of the earth resetting itself; he attempts to repair the fault line.",
+        "why_trending": "terremoto (500+ searches)",
+        "format": "story",
+        "style": "animated_myth",
+        "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "The Algorithm's Unfinished Lullaby",
+        "angle": "A sophisticated AI begins composing a song to prevent a 'digital virus' from deleting the internet, but it needs a human to hum the final, impossible note.",
+        "why_trending": "Frontier AI/Open Models (Hacker News)",
+        "format": "long",
+        "style": "scifi",
+        "score": 9.0,
+        "used": false
+      },
+      {
+        "topic": "The Odyssey of the Smallest Gear",
+        "angle": "A journey following a singular microscopic gear inside a super-computer that controls the world's weather, and the debris that threatens to stop it.",
+        "why_trending": "This Tiny 3D Printer (3.2M views)",
         "format": "long",
         "style": "animated_comedy",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Library of Lost Frequencies",
-        "angle": "An explorer discovers a cave where every whisper ever spoken in history is trapped in quartz crystals, waiting to be played back.",
-        "why_trending": "Archive interest, historical data, digital preservation",
+        "topic": "Whispers of the Eternal Forest",
+        "angle": "An epic exploration of a forest where trees share a neural network of 'folklore' that updates daily based on human actions in the vicinity.",
+        "why_trending": "Anime/Folklore trends",
         "format": "long",
-        "style": "legend",
-        "score": 8.0,
+        "style": "animated_anime",
+        "score": 9.0,
         "used": false
       }
     ],
     "format_trends": [
-      "ASMR-heavy visual pacing for horror reveals",
-      "Micro-storytelling within 30-second rapid-fire animation loops",
-      "POV-perspective shifts that break the 4th wall",
-      "High-contrast color palettes for anime skyscapes"
+      "High-contrast 3D silhouettes against atmospheric 2D backgrounds",
+      "POV-style horror pacing that breaks the fourth wall",
+      "Micro-storytelling: using the first 5 seconds for a high-stakes question",
+      "Dynamic particle-effect transitions mimicking natural phenomena"
     ],
     "title_patterns": [
-      "What they didn't tell you about [Topic]...",
-      "The 1 thing that changes [Reality] forever",
-      "If you see this in your [Device], don't touch it.",
-      "The secret history of the [Object] in your room",
-      "Why [Fact] is actually a glitch in the world"
+      "The secret that the [Object] was hiding all along...",
+      "Why you should never trust a [Supernatural Entity] during [Event]",
+      "I discovered a hidden [Concept] in [Location] and it changed everything",
+      "The 30-hour mystery: What happened to [Subject]?"
     ]
   },
   "videos": [
@@ -527,7 +527,9 @@
         "subs_gained": 0,
         "shares": 0,
         "updated": "2026-12-26"
-      }
+      },
+      "mature_views": 790,
+      "mature_reaction_rate": 0.0038
     },
     {
       "id": "JmdUOAr-N3U",
@@ -799,6 +801,21 @@
       "source": "category",
       "title": "\u0b89\u0b99\u0bcd\u0b95\u0bb3\u0bcd \u0b95\u0ba9\u0bb5\u0bc1\u0b95\u0bb3\u0bc8 \u0bb5\u0bb0\u0bc8\u0ba8\u0bcd\u0ba4 \u0bae\u0bc7\u0b95\u0bae\u0bcd!",
       "ts": "2026-12-27T01:07:39+00:00"
+    },
+    {
+      "id": "jEz82ObGgcY",
+      "fmt": "short",
+      "language": "es",
+      "category": "Horror & Supernatural Thrillers",
+      "style": "horror",
+      "hook_type": "secret_reveal",
+      "series_name": "Midnight Spine-Chillers",
+      "opening": "\u00bfAlguna vez notaste que tu reflejo parece llegar un microsegundo tarde?",
+      "duration_sec": 42.43,
+      "duration_bucket": "short_28_45",
+      "source": "category",
+      "title": "Lo que los espejos viejos roban de ti \ud83e\ude9e",
+      "ts": "2026-12-27T07:01:10+00:00"
     }
   ],
   "ig_posts": [
@@ -829,39 +846,40 @@
     "2026-12-26T17:07:33+00:00",
     "2026-12-26T19:27:53+00:00",
     "2026-12-26T22:23:39+00:00",
-    "2026-12-27T01:08:39+00:00"
+    "2026-12-27T01:08:39+00:00",
+    "2026-12-27T07:02:20+00:00"
   ],
-  "lang_index": 2,
+  "lang_index": 4,
   "weights": {
     "style": {
-      "horror": 0.6,
-      "animated_comedy": 1.56,
-      "fitness_glamour": 1.32
+      "horror": 0.61,
+      "animated_comedy": 1.58,
+      "fitness_glamour": 1.25
     },
     "language": {
       "hi": 0.6,
-      "fr": 0.87,
-      "es": 1.12,
-      "pt": 1.17
+      "fr": 1.0,
+      "es": 1.31,
+      "pt": 0.98
     },
     "source": {
-      "category": 1.53,
-      "trend": 0.77
+      "category": 1.51,
+      "trend": 0.8
     },
     "hook_type": {
       "what_if": 1.57,
-      "secret_reveal": 1.31,
+      "secret_reveal": 1.3,
       "contradiction": 0.6,
       "countdown_twist": 0.6
     },
     "duration_bucket": {
-      "short_46_75": 0.87,
-      "short_28_45": 1.32
+      "short_46_75": 0.84,
+      "short_28_45": 1.52
     }
   },
-  "last_lang_slot": "2026-12-27-s1",
+  "last_lang_slot": "2026-12-27-s2",
   "yt_metrics_synced_date": "2026-12-27",
-  "last_hook_type": "countdown_twist",
+  "last_hook_type": "secret_reveal",
   "playlists": {
     "Midnight Spine-Chillers (English)": "PLSnS9wh33yTo",
     "Wonder Bedtime Tales (Tamil)": "PLftuIGIQWX38",
@@ -871,7 +889,8 @@
     "Anime Folklore Chronicles (Japanese)": "PLQUM4dc-5cgM",
     "Mythic Legends 3D (Tamil)": "PLFhf_Kowrm7Q",
     "Mythic Legends 3D (Hindi)": "PLRC6GgJXMcoc",
-    "Toon Buddy Chaos (French)": "PLPRJ_G021GfM"
+    "Toon Buddy Chaos (French)": "PLPRJ_G021GfM",
+    "Midnight Spine-Chillers (Spanish)": "PLDWNiM5KVtEA"
   },
   "ig_videos": [
     {
@@ -1350,7 +1369,9 @@
         "saves": 0,
         "updated": "2026-12-26"
       },
-      "engagement_score": 0.0
+      "engagement_score": 0.0,
+      "mature_views": 0,
+      "mature_reaction_rate": 0.0
     },
     {
       "media_id": "17885404548632137",
@@ -1726,6 +1747,21 @@
       "source": "category",
       "title": "\u0b89\u0b99\u0bcd\u0b95\u0bb3\u0bcd \u0b95\u0ba9\u0bb5\u0bc1\u0b95\u0bb3\u0bc8 \u0bb5\u0bb0\u0bc8\u0ba8\u0bcd\u0ba4 \u0bae\u0bc7\u0b95\u0bae\u0bcd!",
       "ts": "2026-12-27T01:08:39+00:00"
+    },
+    {
+      "media_id": "18071035418539066",
+      "permalink": "https://www.instagram.com/reel/DhcWAmlge8z/",
+      "language": "es",
+      "category": "Horror & Supernatural Thrillers",
+      "style": "horror",
+      "hook_type": "secret_reveal",
+      "opening": "\u00bfAlguna vez notaste que tu reflejo parece llegar un microsegundo tarde?",
+      "series_name": "Midnight Spine-Chillers",
+      "duration_sec": 42.43,
+      "duration_bucket": "short_28_45",
+      "source": "category",
+      "title": "Lo que los espejos viejos roban de ti \ud83e\ude9e",
+      "ts": "2026-12-27T07:02:20+00:00"
     }
   ],
   "ig_metrics_synced_date": "2026-12-27",

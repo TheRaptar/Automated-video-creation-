@@ -1,6 +1,5 @@
 {
   "recent_categories": [
-    "Horror & Supernatural Thrillers",
     "3D Animated Mythological & Cultural Epics",
     "3D Cartoon Character Comedies & Adventures",
     "Anime Fantasy & Folklore Shorts",
@@ -9,9 +8,10 @@
     "3D Animated Mythological & Cultural Epics",
     "3D Cartoon Character Comedies & Adventures",
     "Children's Whimsical Fables & Adventures",
-    "Horror & Supernatural Thrillers"
+    "Horror & Supernatural Thrillers",
+    "Adult Psychological Thrillers & Sci-Fi"
   ],
-  "last_style": "animated_comedy",
+  "last_style": "thriller",
   "uploads": [
     "2026-11-06T08:48:56+00:00",
     "2026-11-06T12:09:20+00:00",
@@ -44,133 +44,135 @@
     "2026-12-26T17:06:39+00:00",
     "2026-12-27T01:07:39+00:00",
     "2026-12-27T07:01:10+00:00",
-    "2026-12-27T11:04:51+00:00"
+    "2026-12-27T11:04:51+00:00",
+    "2026-12-27T11:31:12+00:00"
   ],
   "trends": {
     "date": "2026-12-27",
-    "geo_key": "IN,US,GB",
+    "geo_key": "FR,US,IN",
     "ideas": [
       {
-        "topic": "The Monkey King's Strategy",
-        "angle": "A playful 3D reimagining of how Hanuman outsmarts a giant storm using only a golden lotus leaf, inspired by the intense weather patterns in the Himalayas.",
-        "why_trending": "weather anantnag/varanasi heavy snow",
+        "topic": "The Bridge of Whispering Stones",
+        "angle": "An ancient architect finds a way to bridge a mountain gap using only the rhythmic vibrations of traditional folk songs.",
+        "why_trending": "Utelle road reopening and bridge construction curiosity",
         "format": "animated",
         "style": "animated_myth",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Tiny CEO's Glitch",
-        "angle": "A high-speed 3D comedy about a toddler boss whose smart-toy begins predicting the future, but only in riddles.",
-        "why_trending": "Tiny CEO shorts/Nvidia stocks/AI impact",
-        "format": "short",
+        "topic": "The Digital Nomad Ant",
+        "angle": "A colony of ants learns to navigate human logic and computer circuitry to 'harvest' electricity from stray power cables.",
+        "why_trending": "Trending YouTube tech/PC repair videos",
+        "format": "animated",
         "style": "animated_comedy",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "Whispers of the Snowy Peak",
-        "angle": "A solitary anime-style traveler encounters a spirit of the mountain who demands a trade: a memory for safe passage through a blizzard.",
-        "why_trending": "weather anantnag",
-        "format": "story",
-        "style": "animated_anime",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "The Golden Forecast",
-        "angle": "A fable about a village that finds a magical tree where the leaves turn into gold coins, but only if you plant them back in the ground every winter.",
-        "why_trending": "gold price forecast 2027",
-        "format": "animated",
-        "style": "fable",
-        "score": 7.0,
-        "used": false
-      },
-      {
-        "topic": "Static on the Highway",
-        "angle": "A thriller set in a car that refuses to stop even when the driver hits the brakes, as a supernatural force guides it toward a hidden sanctuary.",
-        "why_trending": "SUV car incidents/thriller interest",
-        "format": "long",
-        "style": "thriller",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "The Code of the Forest Guardian",
-        "angle": "An ancient stone sentinel wakes up when it senses a digital signal, believing a stray drone is a bird of omen.",
-        "why_trending": "SpaceX/tech advancement",
-        "format": "animated",
-        "style": "animated_myth",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "Cat vs. The Hologram",
-        "angle": "A slapstick adventure where an orange cat tries to fight its own reflection, which has started developing its own sentient personality.",
-        "why_trending": "Funny Cat shorts/AI tech",
-        "format": "short",
-        "style": "animated_comedy",
-        "score": 8.0,
-        "used": true
-      },
-      {
-        "topic": "The Silent Archive",
-        "angle": "In a future where humans store memories on external drives, one man discovers a 'corrupted' file that contains a real, living forest.",
-        "why_trending": "Nvidia stocks/future tech predictions",
+        "topic": "The Archive of Lost Echoes",
+        "angle": "A librarian in a floating city discovers that every secret recorded on the internet is physically manifested as a crystalline shard.",
+        "why_trending": "Digital privacy and cyber incident concerns",
         "format": "long",
         "style": "scifi",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Shadow in the Server Farm",
-        "angle": "A horror story about a nocturnal creature that feeds on the heat generated by massive data centers.",
-        "why_trending": "Nvidia/AI power consumption",
-        "format": "story",
-        "style": "horror",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "The Clockmaker's Last Sunday",
-        "angle": "A magical tale about a clockmaker who can pause the last Sunday of the year to fix the mistakes of the previous twelve months.",
-        "why_trending": "Horoscope/Rashifal trends",
-        "format": "long",
-        "style": "fable",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "Neon Folklore",
-        "angle": "A gritty, beautiful 2D anime short about spirits of ancient kings wandering through a modern neon-lit metropolis.",
-        "why_trending": "Ancient myths/Anime popularity",
-        "format": "animated",
+        "topic": "The Midnight Rainfall",
+        "angle": "A mountain village discovers that the snow falling on their town is actually frozen memories from 100 years ago.",
+        "why_trending": "Jammu & Kashmir snowfall trends",
+        "format": "short",
         "style": "animated_anime",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Wrong Portal",
-        "angle": "A lighthearted adventure where a group of friends tries to use a VR headset and accidentally opens a door to a jungle realm.",
-        "why_trending": "Gaming/VR tech trends",
-        "format": "short",
-        "style": "animated_comedy",
+        "topic": "The Watchmaker of Winter",
+        "angle": "A lonely clockmaker discovers that time can be 'stretched' by slowing down the gears of a mechanical pocket watch during a blizzard.",
+        "why_trending": "Boxing Day and winter travel disruption",
+        "format": "story",
+        "style": "fable",
         "score": 7.0,
+        "used": false
+      },
+      {
+        "topic": "The Algorithm's Garden",
+        "angle": "A gardener uses procedural patterns to grow flowers that react to the emotional state of passersby.",
+        "why_trending": "Hacker News: Procedural floral patterns",
+        "format": "animated",
+        "style": "animated_anime",
+        "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "The Reflection in the Camera Lens",
+        "angle": "A wildlife photographer realizes his camera is capturing ghosts standing behind his subjects that are invisible to the naked eye.",
+        "why_trending": "Trending shorts about mirror-cameras",
+        "format": "short",
+        "style": "horror",
+        "score": 9.0,
+        "used": false
+      },
+      {
+        "topic": "The Great Migration of the Data Birds",
+        "angle": "In a world where data is a physical bird, a young scout must guide his flock away from a massive electromagnetic storm.",
+        "why_trending": "Nvidia stock/Tech volatility and AI impact",
+        "format": "long",
+        "style": "scifi",
+        "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "The Cowardly Hero's Shield",
+        "angle": "An ancient warrior discovers his shield is sentient and refuses to fight, forcing him to negotiate for peace instead.",
+        "why_trending": "Mythological epics and Hero tropes",
+        "format": "animated",
+        "style": "animated_myth",
+        "score": 7.0,
+        "used": false
+      },
+      {
+        "topic": "The Last Pensioner of the Digital Realm",
+        "angle": "In a future where 'time' is a currency, a retiree finds a loophole that allows him to gift infinite hours to others.",
+        "why_trending": "India's pension reform initiatives",
+        "format": "story",
+        "style": "thriller",
+        "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "The Ocean's Locked Chest",
+        "angle": "Children find a chest at low tide that contains a map to an island that only exists during the full moon.",
+        "why_trending": "Larmor-Baden tidal rescue events",
+        "format": "short",
+        "style": "fable",
+        "score": 7.0,
+        "used": false
+      },
+      {
+        "topic": "The Silicon Forest",
+        "angle": "Archaeologists discover an ancient forest where the trees are giant, petrified computer motherboards from a lost civilization.",
+        "why_trending": "Tech industry future/Nvidia cycle",
+        "format": "long",
+        "style": "scifi",
+        "score": 9.0,
         "used": false
       }
     ],
     "format_trends": [
-      "High-contrast visual pacing with 0.5s reaction cuts",
-      "POV camera shots blended with 3D animation",
-      "Loopable mystery reveals at the end of the video",
-      "Audio-synced 'glitch' transitions for sci-fi reveals"
+      "ASMR-style foley work paired with high-frame-rate animation",
+      "Rapid-cut visual storytelling with sudden 'freeze-frame' narrative hooks",
+      "Atmospheric 2D/3D hybrids mimicking classic hand-painted backgrounds",
+      "Interactive dialogue sequences where the protagonist breaks the fourth wall",
+      "Minimalist color palettes that shift based on the mood of the mystery"
     ],
     "title_patterns": [
-      "What if the [Object] actually [Action]?",
-      "The secret reason behind [Trending Event]...",
-      "Why [Character] wasn't meant to see this...",
-      "The 2027 forecast no one is talking about",
-      "What happens when [Tech] meets [Mythology]?"
+      "What the [Ancient Object] was actually trying to say...",
+      "The secret of [Location] that no one talks about",
+      "I tried to build a [Fantasy Object] and this happened...",
+      "Why [Natural Phenomenon] is hiding a deeper mystery",
+      "The [Mythic Archetype] that changed my perspective on [Trend]"
     ]
   },
   "videos": [
@@ -835,6 +837,21 @@
       "source": "trend",
       "title": "What if your cat fought its own reflection? \ud83d\udc08\u200d\u2b1b\ud83d\udca5",
       "ts": "2026-12-27T11:04:51+00:00"
+    },
+    {
+      "id": "fghbitGBqhY",
+      "fmt": "animated",
+      "language": "fr",
+      "category": "Adult Psychological Thrillers & Sci-Fi",
+      "style": "thriller",
+      "hook_type": "relatable_dilemma",
+      "series_name": "60-Second Mind Twists",
+      "opening": "Vous venez de vendre votre premier souvenir.",
+      "duration_sec": 20.1,
+      "duration_bucket": "ultra_short_under_28",
+      "source": "category",
+      "title": "Celui qui vendait ses souvenirs",
+      "ts": "2026-12-27T11:31:12+00:00"
     }
   ],
   "ig_posts": [
@@ -867,9 +884,10 @@
     "2026-12-26T22:23:39+00:00",
     "2026-12-27T01:08:39+00:00",
     "2026-12-27T07:02:20+00:00",
-    "2026-12-27T11:05:37+00:00"
+    "2026-12-27T11:05:37+00:00",
+    "2026-12-27T11:31:55+00:00"
   ],
-  "lang_index": 4,
+  "lang_index": 5,
   "weights": {
     "style": {
       "horror": 0.66,
@@ -898,9 +916,9 @@
       "short_28_45": 1.35
     }
   },
-  "last_lang_slot": "2026-12-27-s2",
+  "last_lang_slot": "2026-12-27-s4",
   "yt_metrics_synced_date": "2026-12-27",
-  "last_hook_type": "what_if",
+  "last_hook_type": "relatable_dilemma",
   "playlists": {
     "Midnight Spine-Chillers (English)": "PLSnS9wh33yTo",
     "Wonder Bedtime Tales (Tamil)": "PLftuIGIQWX38",
@@ -912,7 +930,8 @@
     "Mythic Legends 3D (Hindi)": "PLRC6GgJXMcoc",
     "Toon Buddy Chaos (French)": "PLPRJ_G021GfM",
     "Midnight Spine-Chillers (Spanish)": "PLDWNiM5KVtEA",
-    "Toon Buddy Chaos (English)": "PLJnLP-xP_Rlo"
+    "Toon Buddy Chaos (English)": "PLJnLP-xP_Rlo",
+    "60-Second Mind Twists (French)": "PLFPea_yIcG9k"
   },
   "ig_videos": [
     {
@@ -1801,6 +1820,21 @@
       "source": "trend",
       "title": "What if your cat fought its own reflection? \ud83d\udc08\u200d\u2b1b\ud83d\udca5",
       "ts": "2026-12-27T11:05:37+00:00"
+    },
+    {
+      "media_id": "18439839037148354",
+      "permalink": "https://www.instagram.com/reel/Dhc02yLhtlj/",
+      "language": "fr",
+      "category": "Adult Psychological Thrillers & Sci-Fi",
+      "style": "thriller",
+      "hook_type": "relatable_dilemma",
+      "opening": "Vous venez de vendre votre premier souvenir.",
+      "series_name": "60-Second Mind Twists",
+      "duration_sec": 20.1,
+      "duration_bucket": "ultra_short_under_28",
+      "source": "category",
+      "title": "Celui qui vendait ses souvenirs",
+      "ts": "2026-12-27T11:31:55+00:00"
     }
   ],
   "ig_metrics_synced_date": "2026-12-27",

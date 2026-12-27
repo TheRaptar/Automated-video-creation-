@@ -182,7 +182,7 @@
       "category": "world records",
       "style": "whatif",
       "source": "category",
-      "title": "Swimming In Your Own Spit \ud83e\udd2f #worldrecord #shorts",
+      "title": "Swimming In Your Own Spit 🤯 #worldrecord #shorts",
       "ts": "2026-11-06T15:00:01+00:00",
       "views": 1312,
       "likes": 20,
@@ -197,7 +197,7 @@
         "retention_pct": 50.9,
         "subs_gained": 2,
         "shares": 0,
-        "updated": "2026-12-26"
+        "updated": "2026-12-27"
       },
       "mature_analytics": {
         "views": 1312,
@@ -219,7 +219,7 @@
       "category": null,
       "style": "fact",
       "source": "trend",
-      "title": "Rivers in the Sky Are Real \ud83e\udd2f #AtmosphericRiver #shorts",
+      "title": "Rivers in the Sky Are Real 🤯 #AtmosphericRiver #shorts",
       "ts": "2026-11-06T15:35:53+00:00",
       "views": 1,
       "likes": 0,
@@ -234,7 +234,7 @@
         "retention_pct": 0,
         "subs_gained": 0,
         "shares": 0,
-        "updated": "2026-12-26"
+        "updated": "2026-12-27"
       },
       "mature_analytics": {
         "views": 1,
@@ -256,7 +256,7 @@
       "duration_sec": 73.47,
       "duration_bucket": "short_46_75",
       "source": "trend",
-      "title": "\u0938\u0930\u094d\u0935\u0930 \u092b\u093e\u0930\u094d\u092e \u0915\u0940 \u0935\u0939 \u0921\u0930\u093e\u0935\u0928\u0940 \u0917\u0942\u0902\u091c: \u0915\u094d\u092f\u093e \u090f\u0906\u0908 \u0938\u091a \u092c\u094b\u0932 \u0930\u0939\u093e \u0939\u0948?",
+      "title": "सर्वर फार्म की वह डरावनी गूंज: क्या एआई सच बोल रहा है?",
       "ts": "2026-12-22T15:43:16+00:00",
       "views": 11,
       "likes": 0,
@@ -265,13 +265,21 @@
       "mature_views": 6,
       "mature_reaction_rate": 0.0,
       "analytics": {
-        "views": 6,
-        "watch_minutes": 0,
-        "avg_view_sec": 0,
-        "retention_pct": 0,
+        "views": 11,
+        "watch_minutes": 1,
+        "avg_view_sec": 54,
+        "retention_pct": 73.85,
         "subs_gained": 0,
         "shares": 0,
-        "updated": "2026-12-26"
+        "updated": "2026-12-27"
+      },
+      "mature_analytics": {
+        "views": 11,
+        "watch_minutes": 1,
+        "avg_view_sec": 54,
+        "retention_pct": 73.85,
+        "subs_gained": 0,
+        "shares": 0
       }
     },
     {
@@ -294,13 +302,26 @@
       "mature_views": 132,
       "mature_reaction_rate": 0.0,
       "analytics": {
-        "views": 134,
+        "views": 131,
         "watch_minutes": 8,
         "avg_view_sec": 14,
         "retention_pct": 32.25,
         "subs_gained": 0,
         "shares": 0,
-        "updated": "2026-12-26"
+        "updated": "2026-12-27"
+      },
+      "mature_analytics": {
+        "views": 131,
+        "watch_minutes": 8,
+        "avg_view_sec": 14,
+        "retention_pct": 32.25,
+        "subs_gained": 0,
+        "shares": 0
+      },
+      "retention_curve": {
+        "hook": 1.1304,
+        "middle": 0.21739999999999998,
+        "end": 0.1304
       }
     },
     {
@@ -314,7 +335,7 @@
       "duration_sec": 43.6,
       "duration_bucket": "short_28_45",
       "source": "trend",
-      "title": "El secreto detr\u00e1s de mi rutina del solsticio \u2744\ufe0f\u26a1",
+      "title": "El secreto detrás de mi rutina del solsticio ❄️⚡",
       "ts": "2026-12-22T20:48:06+00:00",
       "views": 949,
       "likes": 6,
@@ -323,13 +344,26 @@
       "mature_views": 948,
       "mature_reaction_rate": 0.0063,
       "analytics": {
-        "views": 829,
-        "watch_minutes": 55,
-        "avg_view_sec": 10,
-        "retention_pct": 24.48,
+        "views": 948,
+        "watch_minutes": 70,
+        "avg_view_sec": 11,
+        "retention_pct": 26.030000000000005,
         "subs_gained": 0,
         "shares": 0,
-        "updated": "2026-12-26"
+        "updated": "2026-12-27"
+      },
+      "mature_analytics": {
+        "views": 948,
+        "watch_minutes": 70,
+        "avg_view_sec": 11,
+        "retention_pct": 26.030000000000005,
+        "subs_gained": 0,
+        "shares": 0
+      },
+      "retention_curve": {
+        "hook": 1.0114,
+        "middle": 0.1255,
+        "end": 0.0342
       }
     },
     {
@@ -343,7 +377,7 @@
       "duration_sec": 54.37,
       "duration_bucket": "short_46_75",
       "source": "trend",
-      "title": "Treino Matinal no Frio: 20 Minutos Que Mudam Tudo! \u2744\ufe0f\ud83d\udd25",
+      "title": "Treino Matinal no Frio: 20 Minutos Que Mudam Tudo! ❄️🔥",
       "ts": "2026-12-22T23:30:18+00:00",
       "views": 70,
       "likes": 0,
@@ -352,13 +386,21 @@
       "mature_views": 69,
       "mature_reaction_rate": 0.0,
       "analytics": {
-        "views": 63,
+        "views": 70,
         "watch_minutes": 1,
         "avg_view_sec": 6,
         "retention_pct": 12.64,
         "subs_gained": 0,
         "shares": 0,
-        "updated": "2026-12-26"
+        "updated": "2026-12-27"
+      },
+      "mature_analytics": {
+        "views": 70,
+        "watch_minutes": 1,
+        "avg_view_sec": 6,
+        "retention_pct": 12.64,
+        "subs_gained": 0,
+        "shares": 0
       }
     },
     {
@@ -379,16 +421,24 @@
       "comments": 0,
       "engagement_score": 1.0094,
       "analytics": {
-        "views": 3,
+        "views": 2,
         "watch_minutes": 0,
         "avg_view_sec": 0,
         "retention_pct": 0,
         "subs_gained": 0,
         "shares": 0,
-        "updated": "2026-12-26"
+        "updated": "2026-12-27"
       },
       "mature_views": 2,
-      "mature_reaction_rate": 0.0
+      "mature_reaction_rate": 0.0,
+      "mature_analytics": {
+        "views": 2,
+        "watch_minutes": 0,
+        "avg_view_sec": 0,
+        "retention_pct": 0,
+        "subs_gained": 0,
+        "shares": 0
+      }
     },
     {
       "id": "Apo4khrlqC4",
@@ -401,7 +451,7 @@
       "duration_sec": 61.17,
       "duration_bucket": "short_46_75",
       "source": "trend",
-      "title": "\u30d7\u30ec\u30bc\u30f3\u30c8\u7528AI\u30ed\u30dc\u304c\u58ca\u308c\u305f\u7d50\u679c\u304c\u30e4\u30d0\u3059\u304e\u308b\ud83d\ude02\ud83e\udd16",
+      "title": "プレゼント用AIロボが壊れた結果がヤバすぎる😂🤖",
       "ts": "2026-12-23T07:02:31+00:00",
       "views": 2,
       "likes": 0,
@@ -414,10 +464,18 @@
         "retention_pct": 0,
         "subs_gained": 0,
         "shares": 0,
-        "updated": "2026-12-26"
+        "updated": "2026-12-27"
       },
       "mature_views": 2,
-      "mature_reaction_rate": 0.0
+      "mature_reaction_rate": 0.0,
+      "mature_analytics": {
+        "views": 2,
+        "watch_minutes": 0,
+        "avg_view_sec": 0,
+        "retention_pct": 0,
+        "subs_gained": 0,
+        "shares": 0
+      }
     },
     {
       "id": "DrlR4I-cnkM",
@@ -430,23 +488,31 @@
       "duration_sec": 52.77,
       "duration_bucket": "short_46_75",
       "source": "trend",
-      "title": "Never Open Legacy_99.sys After Midnight \ud83d\udda5\ufe0f\ud83c\udf11",
+      "title": "Never Open Legacy_99.sys After Midnight 🖥️🌑",
       "ts": "2026-12-23T11:00:25+00:00",
       "views": 1,
       "likes": 0,
       "comments": 0,
       "engagement_score": 0.2788,
       "analytics": {
-        "views": 1,
+        "views": 2,
         "watch_minutes": 0,
         "avg_view_sec": 0,
         "retention_pct": 0,
         "subs_gained": 0,
         "shares": 0,
-        "updated": "2026-12-26"
+        "updated": "2026-12-27"
       },
       "mature_views": 1,
-      "mature_reaction_rate": 0.0
+      "mature_reaction_rate": 0.0,
+      "mature_analytics": {
+        "views": 2,
+        "watch_minutes": 0,
+        "avg_view_sec": 0,
+        "retention_pct": 0,
+        "subs_gained": 0,
+        "shares": 0
+      }
     },
     {
       "id": "wxoHoIXsjkY",
@@ -459,23 +525,31 @@
       "duration_sec": 48.8,
       "duration_bucket": "short_46_75",
       "source": "category",
-      "title": "\u0baa\u0bb1\u0b95\u0bcd\u0b95\u0bc1\u0bae\u0bcd \u0bae\u0bca\u0bb1\u0bc1\u0bae\u0bca\u0bb1\u0bc1 \u0bb5\u0b9f\u0bc8 \u0bb0\u0b95\u0b9a\u0bbf\u0baf\u0bae\u0bcd! \ud83c\udf69\ud83d\ude80",
+      "title": "பறக்கும் மொறுமொறு வடை ரகசியம்! 🍩🚀",
       "ts": "2026-12-23T11:47:06+00:00",
       "views": 66,
       "likes": 0,
       "comments": 0,
       "engagement_score": 18.571,
       "analytics": {
-        "views": 56,
-        "watch_minutes": 1,
-        "avg_view_sec": 10,
-        "retention_pct": 21.59,
+        "views": 67,
+        "watch_minutes": 2,
+        "avg_view_sec": 13,
+        "retention_pct": 26.76,
         "subs_gained": 0,
         "shares": 0,
-        "updated": "2026-12-26"
+        "updated": "2026-12-27"
       },
       "mature_views": 66,
-      "mature_reaction_rate": 0.0
+      "mature_reaction_rate": 0.0,
+      "mature_analytics": {
+        "views": 67,
+        "watch_minutes": 2,
+        "avg_view_sec": 13,
+        "retention_pct": 26.76,
+        "subs_gained": 0,
+        "shares": 0
+      }
     },
     {
       "id": "NLzC954wFaY",
@@ -488,20 +562,20 @@
       "duration_sec": 86.1,
       "duration_bucket": "long_form",
       "source": "category",
-      "title": "\u0935\u0939 \u092a\u0915\u094d\u0937\u0940 \u091c\u094b \u0938\u0942\u0930\u091c \u0915\u094b \u0928\u093f\u0917\u0932 \u0917\u092f\u093e!",
+      "title": "वह पक्षी जो सूरज को निगल गया!",
       "ts": "2026-12-23T15:46:29+00:00",
       "views": 8,
       "likes": 0,
       "comments": 0,
       "engagement_score": 2.3615,
       "analytics": {
-        "views": 3,
+        "views": 4,
         "watch_minutes": 0,
         "avg_view_sec": 19,
         "retention_pct": 22.34,
         "subs_gained": 0,
         "shares": 0,
-        "updated": "2026-12-26"
+        "updated": "2026-12-27"
       },
       "mature_views": 4,
       "mature_reaction_rate": 0.0
@@ -517,20 +591,20 @@
       "duration_sec": 48.43,
       "duration_bucket": "short_46_75",
       "source": "trend",
-      "title": "Nunca pongas un espejo detr\u00e1s de tu c\u00e1mara \ud83d\udd6f\ufe0f",
+      "title": "Nunca pongas un espejo detrás de tu cámara 🕯️",
       "ts": "2026-12-24T02:03:06+00:00",
       "views": 790,
       "likes": 3,
       "comments": 0,
       "engagement_score": 273.0209,
       "analytics": {
-        "views": 41,
-        "watch_minutes": 2,
-        "avg_view_sec": 9,
-        "retention_pct": 18.58,
+        "views": 789,
+        "watch_minutes": 100,
+        "avg_view_sec": 14,
+        "retention_pct": 29.330000000000002,
         "subs_gained": 0,
         "shares": 0,
-        "updated": "2026-12-26"
+        "updated": "2026-12-27"
       },
       "mature_views": 790,
       "mature_reaction_rate": 0.0038
@@ -546,14 +620,23 @@
       "duration_sec": 26.03,
       "duration_bucket": "ultra_short_under_28",
       "source": "trend",
-      "title": "Your shadow has a secret life. \ud83d\udc64\u2728",
+      "title": "Your shadow has a secret life. 👤✨",
       "ts": "2026-12-24T07:07:08+00:00",
       "views": 6,
       "likes": 0,
       "comments": 0,
       "engagement_score": 2.1831,
       "mature_views": 6,
-      "mature_reaction_rate": 0.0
+      "mature_reaction_rate": 0.0,
+      "analytics": {
+        "views": 5,
+        "watch_minutes": 0,
+        "avg_view_sec": 0,
+        "retention_pct": 0,
+        "subs_gained": 0,
+        "shares": 0,
+        "updated": "2026-12-27"
+      }
     },
     {
       "id": "2OUu-oUaskE",
@@ -566,12 +649,23 @@
       "duration_sec": 59.73,
       "duration_bucket": "short_46_75",
       "source": "category",
-      "title": "\u0baf\u0bbe\u0ba9\u0bc8 \u0ba8\u0bbf\u0bb2\u0bb5\u0bc8 \u0b9a\u0bc1\u0bae\u0ba8\u0bcd\u0ba4 \u0b95\u0ba4\u0bc8 \u0ba4\u0bc6\u0bb0\u0bbf\u0baf\u0bc1\u0bae\u0bbe? \ud83d\udc18\ud83c\udf15",
+      "title": "யானை நிலவை சுமந்த கதை தெரியுமா? 🐘🌕",
       "ts": "2026-12-24T12:00:27+00:00",
       "views": 71,
       "likes": 2,
       "comments": 0,
-      "engagement_score": 32.6174
+      "engagement_score": 32.6174,
+      "analytics": {
+        "views": 66,
+        "watch_minutes": 4,
+        "avg_view_sec": 13,
+        "retention_pct": 21.88,
+        "subs_gained": 0,
+        "shares": 0,
+        "updated": "2026-12-27"
+      },
+      "mature_views": 71,
+      "mature_reaction_rate": 0.0282
     },
     {
       "id": "u205IlGZg2Q",
@@ -584,12 +678,21 @@
       "duration_sec": 43.77,
       "duration_bucket": "short_28_45",
       "source": "category",
-      "title": "\u0907\u0938 \u092a\u0924\u094d\u0925\u0930 \u0915\u0947 \u0917\u093f\u0930\u0917\u093f\u091f \u0915\u093e \u0905\u0938\u0932\u0940 \u0938\u091a! \ud83e\udd8e",
+      "title": "इस पत्थर के गिरगिट का असली सच! 🦎",
       "ts": "2026-12-24T15:35:07+00:00",
       "views": 0,
       "likes": 0,
       "comments": 0,
-      "engagement_score": 0.0
+      "engagement_score": 0.0,
+      "analytics": {
+        "views": 3,
+        "watch_minutes": 0,
+        "avg_view_sec": 11,
+        "retention_pct": 25,
+        "subs_gained": 0,
+        "shares": 0,
+        "updated": "2026-12-27"
+      }
     },
     {
       "id": "uHi89kudrr8",
@@ -602,12 +705,21 @@
       "duration_sec": 41.67,
       "duration_bucket": "short_28_45",
       "source": "trend",
-      "title": "Vos souvenirs vous appartiennent-ils encore ? \ud83e\udde0\u26a0\ufe0f",
+      "title": "Vos souvenirs vous appartiennent-ils encore ? 🧠⚠️",
       "ts": "2026-12-24T18:01:28+00:00",
       "views": 58,
       "likes": 0,
       "comments": 0,
-      "engagement_score": 25.2839
+      "engagement_score": 25.2839,
+      "analytics": {
+        "views": 39,
+        "watch_minutes": 2,
+        "avg_view_sec": 16,
+        "retention_pct": 38.55,
+        "subs_gained": 0,
+        "shares": 0,
+        "updated": "2026-12-27"
+      }
     },
     {
       "id": "dKmp8yBwOrY",
@@ -620,12 +732,21 @@
       "duration_sec": 45.47,
       "duration_bucket": "short_46_75",
       "source": "category",
-      "title": "Tus sue\u00f1os no son tuyos: El secreto de la red nocturna",
+      "title": "Tus sueños no son tuyos: El secreto de la red nocturna",
       "ts": "2026-12-25T02:03:50+00:00",
       "views": 0,
       "likes": 0,
       "comments": 0,
-      "engagement_score": 0.0
+      "engagement_score": 0.0,
+      "analytics": {
+        "views": 1,
+        "watch_minutes": 0,
+        "avg_view_sec": 9,
+        "retention_pct": 19.57,
+        "subs_gained": 0,
+        "shares": 0,
+        "updated": "2026-12-27"
+      }
     },
     {
       "id": "m5K0OiUhUp8",
@@ -638,12 +759,21 @@
       "duration_sec": 66.37,
       "duration_bucket": "short_46_75",
       "source": "trend",
-      "title": "Never use the Mirror Effect on your camera. \ud83d\udd6f\ufe0f",
+      "title": "Never use the Mirror Effect on your camera. 🕯️",
       "ts": "2026-12-25T07:30:19+00:00",
       "views": 13,
       "likes": 0,
       "comments": 1,
-      "engagement_score": 17.8958
+      "engagement_score": 17.8958,
+      "analytics": {
+        "views": 0,
+        "watch_minutes": 0,
+        "avg_view_sec": 0,
+        "retention_pct": 0,
+        "subs_gained": 0,
+        "shares": 0,
+        "updated": "2026-12-27"
+      }
     },
     {
       "id": "dHF4R_cRhRY",
@@ -656,7 +786,7 @@
       "duration_sec": 67.7,
       "duration_bucket": "short_46_75",
       "source": "trend",
-      "title": "\u0ba4\u0ba3\u0bcd\u0ba3\u0bc0\u0bb0\u0bcd \u0bb2\u0bbe\u0bb0\u0bbf\u0baf\u0bc8\u0ba4\u0bcd \u0ba4\u0b9f\u0bcd\u0b9f\u0bbf \u0ba8\u0bc7\u0bb0\u0ba4\u0bcd\u0ba4\u0bc8 \u0ba8\u0bbf\u0bb1\u0bc1\u0ba4\u0bcd\u0ba4\u0bbf\u0baf \u0baf\u0bbe\u0ba9\u0bc8! \ud83d\udc18\u2728",
+      "title": "தண்ணீர் லாரியைத் தட்டி நேரத்தை நிறுத்திய யானை! 🐘✨",
       "ts": "2026-12-25T11:51:27+00:00",
       "views": 7,
       "likes": 0,
@@ -674,7 +804,7 @@
       "duration_sec": 70.17,
       "duration_bucket": "short_46_75",
       "source": "trend",
-      "title": "\u0905\u092a\u0928\u0947 \u0938\u092a\u0928\u094b\u0902 \u0915\u094b \u0915\u092d\u0940 3D \u092a\u094d\u0930\u093f\u0902\u091f \u092e\u0924 \u0915\u0930\u0928\u093e!",
+      "title": "अपने सपनों को कभी 3D प्रिंट मत करना!",
       "ts": "2026-12-25T15:39:42+00:00",
       "views": 0,
       "likes": 0,
@@ -692,7 +822,7 @@
       "duration_sec": 44.73,
       "duration_bucket": "short_28_45",
       "source": "category",
-      "title": "Ce que les Anciens cachaient sur le Temps \u23f3",
+      "title": "Ce que les Anciens cachaient sur le Temps ⏳",
       "ts": "2026-12-25T18:00:52+00:00",
       "views": 88,
       "likes": 2,
@@ -710,7 +840,7 @@
       "duration_sec": 56.73,
       "duration_bucket": "short_46_75",
       "source": "trend",
-      "title": "Vender\u00edas un recuerdo por un d\u00eda m\u00e1s de vida?",
+      "title": "Venderías un recuerdo por un día más de vida?",
       "ts": "2026-12-26T02:00:41+00:00",
       "views": 12,
       "likes": 0,
@@ -725,11 +855,11 @@
       "style": "animated_anime",
       "hook_type": "secret_reveal",
       "series_name": "Anime Folklore Chronicles",
-      "opening": "\u4eba\u3005\u306e\u77b3\u306f\u3001\u51b7\u305f\u3044\u5149\u306e\u677f\u306b\u5438\u3044\u8fbc\u307e\u308c\u3066\u3044\u304f\u3002",
+      "opening": "人々の瞳は、冷たい光の板に吸い込まれていく。",
       "duration_sec": 34.43,
       "duration_bucket": "short_28_45",
       "source": "trend",
-      "title": "\u753b\u9762\u306e\u4e2d\u306e\u4f4f\u4eba\u306f\u3001\u79c1\u304c\u898b\u3048\u306a\u3044\u3002\ud83d\udc7b",
+      "title": "画面の中の住人は、私が見えない。👻",
       "ts": "2026-12-26T07:02:46+00:00",
       "views": 44,
       "likes": 0,
@@ -744,11 +874,11 @@
       "style": "animated_myth",
       "hook_type": "what_if",
       "series_name": "Mythic Legends 3D",
-      "opening": "\u0b95\u0bc1\u0bb3\u0bbf\u0bb0\u0bcd\u0b95\u0bbe\u0bb2\u0ba4\u0bcd\u0ba4\u0bbf\u0ba9\u0bcd \u0ba8\u0bc0\u0ba3\u0bcd\u0b9f \u0b87\u0bb0\u0bb5\u0bc1\u0b95\u0bb3\u0bbf\u0bb2\u0bcd, \u0b9a\u0bc2\u0bb0\u0bbf\u0baf\u0ba9\u0bcd \u0bae\u0b9f\u0bcd\u0b9f\u0bc1\u0bae\u0bcd \u0b8f\u0ba9\u0bcd \u0b92\u0bb3\u0bbf\u0ba8\u0bcd\u0ba4\u0bc1 \u0b95\u0bca\u0bb3\u0bcd\u0b95\u0bbf\u0bb1\u0ba4\u0bc1 \u0b8e\u0ba9\u0bcd\u0bb1\u0bc1 \u0b89\u0b99\u0bcd\u0b95\u0bb3\u0bc1\u0b95\u0bcd\u0b95\u0bc1\u0ba4\u0bcd \u0ba4\u0bc6\u0bb0\u0bbf\u0baf\u0bc1\u0bae\u0bbe?",
+      "opening": "குளிர்காலத்தின் நீண்ட இரவுகளில், சூரியன் மட்டும் ஏன் ஒளிந்து கொள்கிறது என்று உங்களுக்குத் தெரியுமா?",
       "duration_sec": 44.9,
       "duration_bucket": "short_28_45",
       "source": "trend",
-      "title": "\u0bae\u0bb2\u0bc8 \u0b9a\u0bc2\u0bb0\u0bbf\u0baf\u0ba9\u0bc8 \u0bb5\u0bbf\u0bb4\u0bc1\u0b99\u0bcd\u0b95\u0bbf\u0baf \u0bb0\u0b95\u0b9a\u0bbf\u0baf\u0bae\u0bcd: \u0b95\u0bc1\u0bb3\u0bbf\u0bb0\u0bcd\u0b95\u0bbe\u0bb2 \u0b85\u0ba4\u0bbf\u0b9a\u0baf\u0bae\u0bcd!",
+      "title": "மலை சூரியனை விழுங்கிய ரகசியம்: குளிர்கால அதிசயம்!",
       "ts": "2026-12-26T11:23:15+00:00",
       "views": 1,
       "likes": 0,
@@ -763,11 +893,11 @@
       "style": "animated_myth",
       "hook_type": "countdown_twist",
       "series_name": "Mythic Legends 3D",
-      "opening": "\u0905\u0902\u0927\u0947\u0930\u0947 \u0906\u0938\u092e\u093e\u0928 \u092e\u0947\u0902 \u0906\u0916\u093f\u0930\u0940 \u0924\u093e\u0930\u093e \u092c\u0938 \u092c\u0941\u091d\u0928\u0947 \u0939\u0940 \u0935\u093e\u0932\u093e \u0925\u093e\u0964",
+      "opening": "अंधेरे आसमान में आखिरी तारा बस बुझने ही वाला था।",
       "duration_sec": 47.47,
       "duration_bucket": "short_46_75",
       "source": "category",
-      "title": "\u0924\u093e\u0930\u0947 \u092c\u0941\u0928\u0928\u0947 \u0935\u093e\u0932\u0940 \u091b\u094b\u091f\u0940 \u092c\u091a\u094d\u091a\u0940 \u0915\u093e \u0930\u0939\u0938\u094d\u092f! \u2728",
+      "title": "तारे बुनने वाली छोटी बच्ची का रहस्य! ✨",
       "ts": "2026-12-26T14:56:38+00:00",
       "views": 1,
       "likes": 0,
@@ -786,7 +916,7 @@
       "duration_sec": 34.9,
       "duration_bucket": "short_28_45",
       "source": "category",
-      "title": "Pourquoi mon lion rugit des bulles ? \ud83e\udd81\ud83e\udee7",
+      "title": "Pourquoi mon lion rugit des bulles ? 🦁🫧",
       "ts": "2026-12-26T17:06:39+00:00",
       "views": 194,
       "likes": 2,
@@ -801,11 +931,11 @@
       "style": "fable",
       "hook_type": "countdown_twist",
       "series_name": "Wonder Bedtime Tales",
-      "opening": "\u0b87\u0ba8\u0bcd\u0ba4 \u0bb5\u0bbf\u0b9a\u0bbf\u0ba4\u0bcd\u0ba4\u0bbf\u0bb0\u0bae\u0bbe\u0ba9 \u0bae\u0bc7\u0b95\u0bae\u0bcd \u0ba4\u0bc2\u0b99\u0bcd\u0b95\u0bc1\u0bae\u0bcd\u0baa\u0bcb\u0ba4\u0bc1 \u0bae\u0b9f\u0bcd\u0b9f\u0bc1\u0bae\u0bcd \u0bb5\u0bbe\u0ba9\u0ba4\u0bcd\u0ba4\u0bbf\u0bb2\u0bcd \u0b85\u0bb4\u0b95\u0bbe\u0ba9 \u0b93\u0bb5\u0bbf\u0baf\u0b99\u0bcd\u0b95\u0bb3\u0bc8 \u0bb5\u0bb0\u0bc8\u0baf\u0bc1\u0bae\u0bcd!",
+      "opening": "இந்த விசித்திரமான மேகம் தூங்கும்போது மட்டும் வானத்தில் அழகான ஓவியங்களை வரையும்!",
       "duration_sec": 36.67,
       "duration_bucket": "short_28_45",
       "source": "category",
-      "title": "\u0b89\u0b99\u0bcd\u0b95\u0bb3\u0bcd \u0b95\u0ba9\u0bb5\u0bc1\u0b95\u0bb3\u0bc8 \u0bb5\u0bb0\u0bc8\u0ba8\u0bcd\u0ba4 \u0bae\u0bc7\u0b95\u0bae\u0bcd!",
+      "title": "உங்கள் கனவுகளை வரைந்த மேகம்!",
       "ts": "2026-12-27T01:07:39+00:00"
     },
     {
@@ -816,11 +946,11 @@
       "style": "horror",
       "hook_type": "secret_reveal",
       "series_name": "Midnight Spine-Chillers",
-      "opening": "\u00bfAlguna vez notaste que tu reflejo parece llegar un microsegundo tarde?",
+      "opening": "¿Alguna vez notaste que tu reflejo parece llegar un microsegundo tarde?",
       "duration_sec": 42.43,
       "duration_bucket": "short_28_45",
       "source": "category",
-      "title": "Lo que los espejos viejos roban de ti \ud83e\ude9e",
+      "title": "Lo que los espejos viejos roban de ti 🪞",
       "ts": "2026-12-27T07:01:10+00:00"
     },
     {
@@ -831,11 +961,11 @@
       "style": "animated_comedy",
       "hook_type": "what_if",
       "series_name": "Toon Buddy Chaos",
-      "opening": "What if your cat\u2019s reflection suddenly decided to stop mirroring and start fighting back?",
+      "opening": "What if your cat’s reflection suddenly decided to stop mirroring and start fighting back?",
       "duration_sec": 41.03,
       "duration_bucket": "short_28_45",
       "source": "trend",
-      "title": "What if your cat fought its own reflection? \ud83d\udc08\u200d\u2b1b\ud83d\udca5",
+      "title": "What if your cat fought its own reflection? 🐈‍⬛💥",
       "ts": "2026-12-27T11:04:51+00:00"
     },
     {
@@ -890,30 +1020,32 @@
   "lang_index": 5,
   "weights": {
     "style": {
-      "horror": 0.66,
-      "animated_comedy": 1.58,
-      "fitness_glamour": 1.35
+      "horror": 0.6,
+      "animated_comedy": 1.64,
+      "fitness_glamour": 0.94,
+      "animated_myth": 0.85
     },
     "language": {
       "hi": 0.6,
-      "fr": 0.89,
-      "es": 1.2,
-      "pt": 1.19,
-      "en": 0.6
+      "fr": 1.12,
+      "es": 1.1,
+      "pt": 0.6,
+      "en": 0.6,
+      "ta": 2.2
     },
     "source": {
-      "category": 1.56,
-      "trend": 0.8
+      "category": 1.83,
+      "trend": 0.63
     },
     "hook_type": {
-      "what_if": 1.53,
-      "secret_reveal": 1.34,
+      "what_if": 1.39,
+      "secret_reveal": 1.38,
       "contradiction": 0.5,
       "countdown_twist": 0.6
     },
     "duration_bucket": {
-      "short_46_75": 0.94,
-      "short_28_45": 1.35
+      "short_46_75": 0.86,
+      "short_28_45": 1.53
     }
   },
   "last_lang_slot": "2026-12-27-s4",
@@ -945,7 +1077,7 @@
       "duration_sec": 73.47,
       "duration_bucket": "short_46_75",
       "source": "trend",
-      "title": "\u0938\u0930\u094d\u0935\u0930 \u092b\u093e\u0930\u094d\u092e \u0915\u0940 \u0935\u0939 \u0921\u0930\u093e\u0935\u0928\u0940 \u0917\u0942\u0902\u091c: \u0915\u094d\u092f\u093e \u090f\u0906\u0908 \u0938\u091a \u092c\u094b\u0932 \u0930\u0939\u093e \u0939\u0948?",
+      "title": "सर्वर फार्म की वह डरावनी गूंज: क्या एआई सच बोल रहा है?",
       "ts": "2026-12-22T15:45:19+00:00",
       "plays": 4,
       "likes": 0,
@@ -963,7 +1095,7 @@
         "retention_pct": 7.4,
         "shares": 0,
         "saves": 0,
-        "updated": "2026-12-26"
+        "updated": "2026-12-27"
       },
       "mature_analytics": {
         "views": 4,
@@ -1003,7 +1135,7 @@
         "retention_pct": 38.7,
         "shares": 0,
         "saves": 0,
-        "updated": "2026-12-26"
+        "updated": "2026-12-27"
       },
       "mature_analytics": {
         "views": 2,
@@ -1025,7 +1157,7 @@
       "duration_sec": 43.6,
       "duration_bucket": "short_28_45",
       "source": "trend",
-      "title": "El secreto detr\u00e1s de mi rutina del solsticio \u2744\ufe0f\u26a1",
+      "title": "El secreto detrás de mi rutina del solsticio ❄️⚡",
       "ts": "2026-12-22T20:48:55+00:00",
       "plays": 2,
       "likes": 0,
@@ -1043,7 +1175,7 @@
         "retention_pct": 3.9,
         "shares": 0,
         "saves": 0,
-        "updated": "2026-12-26"
+        "updated": "2026-12-27"
       },
       "mature_analytics": {
         "views": 2,
@@ -1065,7 +1197,7 @@
       "duration_sec": 54.37,
       "duration_bucket": "short_46_75",
       "source": "trend",
-      "title": "Treino Matinal no Frio: 20 Minutos Que Mudam Tudo! \u2744\ufe0f\ud83d\udd25",
+      "title": "Treino Matinal no Frio: 20 Minutos Que Mudam Tudo! ❄️🔥",
       "ts": "2026-12-22T23:31:14+00:00",
       "plays": 0,
       "likes": 0,
@@ -1083,7 +1215,7 @@
         "retention_pct": 0.0,
         "shares": 0,
         "saves": 0,
-        "updated": "2026-12-26"
+        "updated": "2026-12-27"
       },
       "mature_analytics": {
         "views": 0,
@@ -1120,7 +1252,7 @@
         "retention_pct": 0.0,
         "shares": 0,
         "saves": 0,
-        "updated": "2026-12-26"
+        "updated": "2026-12-27"
       },
       "mature_analytics": {
         "views": 0,
@@ -1145,7 +1277,7 @@
       "duration_sec": 61.17,
       "duration_bucket": "short_46_75",
       "source": "trend",
-      "title": "\u30d7\u30ec\u30bc\u30f3\u30c8\u7528AI\u30ed\u30dc\u304c\u58ca\u308c\u305f\u7d50\u679c\u304c\u30e4\u30d0\u3059\u304e\u308b\ud83d\ude02\ud83e\udd16",
+      "title": "プレゼント用AIロボが壊れた結果がヤバすぎる😂🤖",
       "ts": "2026-12-23T07:03:31+00:00",
       "plays": 0,
       "likes": 0,
@@ -1160,7 +1292,7 @@
         "retention_pct": 0.0,
         "shares": 0,
         "saves": 0,
-        "updated": "2026-12-26"
+        "updated": "2026-12-27"
       },
       "engagement_score": 0.0,
       "mature_views": 0,
@@ -1185,7 +1317,7 @@
       "duration_sec": 52.77,
       "duration_bucket": "short_46_75",
       "source": "trend",
-      "title": "Never Open Legacy_99.sys After Midnight \ud83d\udda5\ufe0f\ud83c\udf11",
+      "title": "Never Open Legacy_99.sys After Midnight 🖥️🌑",
       "ts": "2026-12-23T11:01:22+00:00",
       "plays": 0,
       "likes": 0,
@@ -1200,7 +1332,7 @@
         "retention_pct": 0.0,
         "shares": 0,
         "saves": 0,
-        "updated": "2026-12-26"
+        "updated": "2026-12-27"
       },
       "engagement_score": 0.0,
       "mature_views": 0,
@@ -1225,7 +1357,7 @@
       "duration_sec": 48.8,
       "duration_bucket": "short_46_75",
       "source": "category",
-      "title": "\u0baa\u0bb1\u0b95\u0bcd\u0b95\u0bc1\u0bae\u0bcd \u0bae\u0bca\u0bb1\u0bc1\u0bae\u0bca\u0bb1\u0bc1 \u0bb5\u0b9f\u0bc8 \u0bb0\u0b95\u0b9a\u0bbf\u0baf\u0bae\u0bcd! \ud83c\udf69\ud83d\ude80",
+      "title": "பறக்கும் மொறுமொறு வடை ரகசியம்! 🍩🚀",
       "ts": "2026-12-23T11:48:06+00:00",
       "plays": 11,
       "likes": 0,
@@ -1240,7 +1372,7 @@
         "retention_pct": 8.1,
         "shares": 0,
         "saves": 0,
-        "updated": "2026-12-26"
+        "updated": "2026-12-27"
       },
       "engagement_score": 3.3979,
       "mature_analytics": {
@@ -1265,7 +1397,7 @@
       "duration_sec": 86.1,
       "duration_bucket": "long_form",
       "source": "category",
-      "title": "\u0935\u0939 \u092a\u0915\u094d\u0937\u0940 \u091c\u094b \u0938\u0942\u0930\u091c \u0915\u094b \u0928\u093f\u0917\u0932 \u0917\u092f\u093e!",
+      "title": "वह पक्षी जो सूरज को निगल गया!",
       "ts": "2026-12-23T15:47:28+00:00",
       "plays": 1,
       "likes": 0,
@@ -1280,11 +1412,19 @@
         "retention_pct": 4.9,
         "shares": 0,
         "saves": 0,
-        "updated": "2026-12-26"
+        "updated": "2026-12-27"
       },
       "engagement_score": 0.326,
       "mature_views": 1,
-      "mature_reaction_rate": 0.0
+      "mature_reaction_rate": 0.0,
+      "mature_analytics": {
+        "views": 1,
+        "reach": 1,
+        "avg_view_sec": 4.19,
+        "retention_pct": 4.9,
+        "shares": 0,
+        "saves": 0
+      }
     },
     {
       "media_id": "18114725965898395",
@@ -1297,7 +1437,7 @@
       "duration_sec": 55.63,
       "duration_bucket": "short_46_75",
       "source": "category",
-      "title": "Le petit nuage qui fabriquait de vraies \u00e9toiles !",
+      "title": "Le petit nuage qui fabriquait de vraies étoiles !",
       "ts": "2026-12-23T18:11:37+00:00",
       "plays": 0,
       "likes": 0,
@@ -1312,11 +1452,19 @@
         "retention_pct": 0.0,
         "shares": 0,
         "saves": 0,
-        "updated": "2026-12-26"
+        "updated": "2026-12-27"
       },
       "engagement_score": 0.0,
       "mature_views": 0,
-      "mature_reaction_rate": 0.0
+      "mature_reaction_rate": 0.0,
+      "mature_analytics": {
+        "views": 0,
+        "reach": 0,
+        "avg_view_sec": 0.0,
+        "retention_pct": 0.0,
+        "shares": 0,
+        "saves": 0
+      }
     },
     {
       "media_id": "17924778843531246",
@@ -1329,7 +1477,7 @@
       "duration_sec": 57.13,
       "duration_bucket": "short_46_75",
       "source": "trend",
-      "title": "\u00a1\u00bfQu\u00e9 pasa si tus datos cobran vida?! \ud83d\udc1c\ud83e\udd16",
+      "title": "¡¿Qué pasa si tus datos cobran vida?! 🐜🤖",
       "ts": "2026-12-23T20:38:40+00:00",
       "plays": 5,
       "likes": 0,
@@ -1344,11 +1492,19 @@
         "retention_pct": 2.8,
         "shares": 0,
         "saves": 0,
-        "updated": "2026-12-26"
+        "updated": "2026-12-27"
       },
       "engagement_score": 1.6313,
       "mature_views": 5,
-      "mature_reaction_rate": 0.0
+      "mature_reaction_rate": 0.0,
+      "mature_analytics": {
+        "views": 5,
+        "reach": 6,
+        "avg_view_sec": 1.59,
+        "retention_pct": 2.8,
+        "shares": 0,
+        "saves": 0
+      }
     },
     {
       "media_id": "18003731018824830",
@@ -1361,7 +1517,7 @@
       "duration_sec": 52.33,
       "duration_bucket": "short_46_75",
       "source": "category",
-      "title": "O som que n\u00e3o deveria existir no rel\u00f3gio \u23f3\ud83d\udc80",
+      "title": "O som que não deveria existir no relógio ⏳💀",
       "ts": "2026-12-23T23:28:27+00:00",
       "plays": 1,
       "likes": 0,
@@ -1376,11 +1532,19 @@
         "retention_pct": 2.2,
         "shares": 0,
         "saves": 0,
-        "updated": "2026-12-26"
+        "updated": "2026-12-27"
       },
       "engagement_score": 0.3353,
       "mature_views": 1,
-      "mature_reaction_rate": 0.0
+      "mature_reaction_rate": 0.0,
+      "mature_analytics": {
+        "views": 1,
+        "reach": 1,
+        "avg_view_sec": 1.16,
+        "retention_pct": 2.2,
+        "shares": 0,
+        "saves": 0
+      }
     },
     {
       "media_id": "18154322314678051",
@@ -1393,7 +1557,7 @@
       "duration_sec": 48.43,
       "duration_bucket": "short_46_75",
       "source": "trend",
-      "title": "Nunca pongas un espejo detr\u00e1s de tu c\u00e1mara \ud83d\udd6f\ufe0f",
+      "title": "Nunca pongas un espejo detrás de tu cámara 🕯️",
       "ts": "2026-12-24T02:04:27+00:00",
       "plays": 0,
       "likes": 0,
@@ -1408,11 +1572,19 @@
         "retention_pct": 0.0,
         "shares": 0,
         "saves": 0,
-        "updated": "2026-12-26"
+        "updated": "2026-12-27"
       },
       "engagement_score": 0.0,
       "mature_views": 0,
-      "mature_reaction_rate": 0.0
+      "mature_reaction_rate": 0.0,
+      "mature_analytics": {
+        "views": 0,
+        "reach": 0,
+        "avg_view_sec": 0.0,
+        "retention_pct": 0.0,
+        "shares": 0,
+        "saves": 0
+      }
     },
     {
       "media_id": "17885404548632137",
@@ -1425,7 +1597,7 @@
       "duration_sec": 26.03,
       "duration_bucket": "ultra_short_under_28",
       "source": "trend",
-      "title": "Your shadow has a secret life. \ud83d\udc64\u2728",
+      "title": "Your shadow has a secret life. 👤✨",
       "ts": "2026-12-24T07:08:05+00:00",
       "plays": 0,
       "likes": 0,
@@ -1440,11 +1612,19 @@
         "retention_pct": 0.0,
         "shares": 0,
         "saves": 0,
-        "updated": "2026-12-26"
+        "updated": "2026-12-27"
       },
       "engagement_score": 0.0,
       "mature_views": 0,
-      "mature_reaction_rate": 0.0
+      "mature_reaction_rate": 0.0,
+      "mature_analytics": {
+        "views": 0,
+        "reach": 0,
+        "avg_view_sec": 0.0,
+        "retention_pct": 0.0,
+        "shares": 0,
+        "saves": 0
+      }
     },
     {
       "media_id": "18659970925016093",
@@ -1457,7 +1637,7 @@
       "duration_sec": 59.73,
       "duration_bucket": "short_46_75",
       "source": "category",
-      "title": "\u0baf\u0bbe\u0ba9\u0bc8 \u0ba8\u0bbf\u0bb2\u0bb5\u0bc8 \u0b9a\u0bc1\u0bae\u0ba8\u0bcd\u0ba4 \u0b95\u0ba4\u0bc8 \u0ba4\u0bc6\u0bb0\u0bbf\u0baf\u0bc1\u0bae\u0bbe? \ud83d\udc18\ud83c\udf15",
+      "title": "யானை நிலவை சுமந்த கதை தெரியுமா? 🐘🌕",
       "ts": "2026-12-24T12:02:30+00:00",
       "plays": 1,
       "likes": 0,
@@ -1472,9 +1652,19 @@
         "retention_pct": 4.9,
         "shares": 0,
         "saves": 0,
-        "updated": "2026-12-26"
+        "updated": "2026-12-27"
       },
-      "engagement_score": 0.4214
+      "engagement_score": 0.4214,
+      "mature_analytics": {
+        "views": 1,
+        "reach": 1,
+        "avg_view_sec": 2.9,
+        "retention_pct": 4.9,
+        "shares": 0,
+        "saves": 0
+      },
+      "mature_views": 1,
+      "mature_reaction_rate": 0.0
     },
     {
       "media_id": "18512119393105108",
@@ -1487,7 +1677,7 @@
       "duration_sec": 43.77,
       "duration_bucket": "short_28_45",
       "source": "category",
-      "title": "\u0907\u0938 \u092a\u0924\u094d\u0925\u0930 \u0915\u0947 \u0917\u093f\u0930\u0917\u093f\u091f \u0915\u093e \u0905\u0938\u0932\u0940 \u0938\u091a! \ud83e\udd8e",
+      "title": "इस पत्थर के गिरगिट का असली सच! 🦎",
       "ts": "2026-12-24T15:36:48+00:00",
       "plays": 2,
       "likes": 0,
@@ -1502,7 +1692,7 @@
         "retention_pct": 6.7,
         "shares": 0,
         "saves": 0,
-        "updated": "2026-12-26"
+        "updated": "2026-12-27"
       },
       "engagement_score": 0.8959
     },
@@ -1517,7 +1707,7 @@
       "duration_sec": 41.67,
       "duration_bucket": "short_28_45",
       "source": "trend",
-      "title": "Vos souvenirs vous appartiennent-ils encore ? \ud83e\udde0\u26a0\ufe0f",
+      "title": "Vos souvenirs vous appartiennent-ils encore ? 🧠⚠️",
       "ts": "2026-12-24T18:03:18+00:00",
       "plays": 2,
       "likes": 0,
@@ -1532,7 +1722,7 @@
         "retention_pct": 2.3,
         "shares": 0,
         "saves": 0,
-        "updated": "2026-12-26"
+        "updated": "2026-12-27"
       },
       "engagement_score": 0.8928
     },
@@ -1547,7 +1737,7 @@
       "duration_sec": 49.37,
       "duration_bucket": "short_46_75",
       "source": "category",
-      "title": "El secreto oculto en la lluvia de Tokio \ud83c\udf27\ufe0f\u2728",
+      "title": "El secreto oculto en la lluvia de Tokio 🌧️✨",
       "ts": "2026-12-24T20:38:52+00:00",
       "plays": 0,
       "likes": 0,
@@ -1562,7 +1752,7 @@
         "retention_pct": 0.0,
         "shares": 0,
         "saves": 0,
-        "updated": "2026-12-26"
+        "updated": "2026-12-27"
       },
       "engagement_score": 0.0
     },
@@ -1577,7 +1767,7 @@
       "duration_sec": 66.2,
       "duration_bucket": "short_46_75",
       "source": "trend",
-      "title": "A Melodia Oculta na sua Casa \ud83c\udfe0\ud83c\udfb9",
+      "title": "A Melodia Oculta na sua Casa 🏠🎹",
       "ts": "2026-12-24T23:19:08+00:00",
       "plays": 0,
       "likes": 0,
@@ -1592,7 +1782,7 @@
         "retention_pct": 4.0,
         "shares": 0,
         "saves": 0,
-        "updated": "2026-12-26"
+        "updated": "2026-12-27"
       },
       "engagement_score": 0.0
     },
@@ -1607,7 +1797,7 @@
       "duration_sec": 45.47,
       "duration_bucket": "short_46_75",
       "source": "category",
-      "title": "Tus sue\u00f1os no son tuyos: El secreto de la red nocturna",
+      "title": "Tus sueños no son tuyos: El secreto de la red nocturna",
       "ts": "2026-12-25T02:05:21+00:00",
       "plays": 2,
       "likes": 0,
@@ -1622,7 +1812,7 @@
         "retention_pct": 7.9,
         "shares": 0,
         "saves": 0,
-        "updated": "2026-12-26"
+        "updated": "2026-12-27"
       },
       "engagement_score": 1.1125
     },
@@ -1633,27 +1823,27 @@
       "category": null,
       "style": "animated_anime",
       "hook_type": "secret_reveal",
-      "opening": "\u4eba\u3005\u306e\u77b3\u306f\u3001\u51b7\u305f\u3044\u5149\u306e\u677f\u306b\u5438\u3044\u8fbc\u307e\u308c\u3066\u3044\u304f\u3002",
+      "opening": "人々の瞳は、冷たい光の板に吸い込まれていく。",
       "series_name": "Anime Folklore Chronicles",
       "duration_sec": 34.43,
       "duration_bucket": "short_28_45",
       "source": "trend",
-      "title": "\u753b\u9762\u306e\u4e2d\u306e\u4f4f\u4eba\u306f\u3001\u79c1\u304c\u898b\u3048\u306a\u3044\u3002\ud83d\udc7b",
+      "title": "画面の中の住人は、私が見えない。👻",
       "ts": "2026-12-26T07:04:00+00:00",
-      "plays": 2,
+      "plays": 7,
       "likes": 0,
       "comments": 1,
       "shares": 0,
       "saves": 0,
-      "avg_watch_ms": 13623,
+      "avg_watch_ms": 5052,
       "analytics": {
-        "views": 2,
-        "reach": 1,
-        "avg_view_sec": 13.62,
-        "retention_pct": 39.6,
+        "views": 7,
+        "reach": 6,
+        "avg_view_sec": 5.05,
+        "retention_pct": 14.7,
         "shares": 0,
         "saves": 0,
-        "updated": "2026-12-26"
+        "updated": "2026-12-27"
       },
       "engagement_score": 46.6532
     },
@@ -1664,27 +1854,27 @@
       "category": null,
       "style": "animated_myth",
       "hook_type": "what_if",
-      "opening": "\u0b95\u0bc1\u0bb3\u0bbf\u0bb0\u0bcd\u0b95\u0bbe\u0bb2\u0ba4\u0bcd\u0ba4\u0bbf\u0ba9\u0bcd \u0ba8\u0bc0\u0ba3\u0bcd\u0b9f \u0b87\u0bb0\u0bb5\u0bc1\u0b95\u0bb3\u0bbf\u0bb2\u0bcd, \u0b9a\u0bc2\u0bb0\u0bbf\u0baf\u0ba9\u0bcd \u0bae\u0b9f\u0bcd\u0b9f\u0bc1\u0bae\u0bcd \u0b8f\u0ba9\u0bcd \u0b92\u0bb3\u0bbf\u0ba8\u0bcd\u0ba4\u0bc1 \u0b95\u0bca\u0bb3\u0bcd\u0b95\u0bbf\u0bb1\u0ba4\u0bc1 \u0b8e\u0ba9\u0bcd\u0bb1\u0bc1 \u0b89\u0b99\u0bcd\u0b95\u0bb3\u0bc1\u0b95\u0bcd\u0b95\u0bc1\u0ba4\u0bcd \u0ba4\u0bc6\u0bb0\u0bbf\u0baf\u0bc1\u0bae\u0bbe?",
+      "opening": "குளிர்காலத்தின் நீண்ட இரவுகளில், சூரியன் மட்டும் ஏன் ஒளிந்து கொள்கிறது என்று உங்களுக்குத் தெரியுமா?",
       "series_name": "Mythic Legends 3D",
       "duration_sec": 44.9,
       "duration_bucket": "short_28_45",
       "source": "trend",
-      "title": "\u0bae\u0bb2\u0bc8 \u0b9a\u0bc2\u0bb0\u0bbf\u0baf\u0ba9\u0bc8 \u0bb5\u0bbf\u0bb4\u0bc1\u0b99\u0bcd\u0b95\u0bbf\u0baf \u0bb0\u0b95\u0b9a\u0bbf\u0baf\u0bae\u0bcd: \u0b95\u0bc1\u0bb3\u0bbf\u0bb0\u0bcd\u0b95\u0bbe\u0bb2 \u0b85\u0ba4\u0bbf\u0b9a\u0baf\u0bae\u0bcd!",
+      "title": "மலை சூரியனை விழுங்கிய ரகசியம்: குளிர்கால அதிசயம்!",
       "ts": "2026-12-26T11:24:02+00:00",
-      "plays": 1,
+      "plays": 2,
       "likes": 0,
       "comments": 1,
       "shares": 0,
       "saves": 0,
-      "avg_watch_ms": 2471,
+      "avg_watch_ms": 1987,
       "analytics": {
-        "views": 0,
-        "reach": 0,
-        "avg_view_sec": 0.0,
-        "retention_pct": 0.0,
+        "views": 2,
+        "reach": 2,
+        "avg_view_sec": 1.99,
+        "retention_pct": 4.4,
         "shares": 0,
         "saves": 0,
-        "updated": "2026-12-26"
+        "updated": "2026-12-27"
       },
       "engagement_score": 54.0707
     },
@@ -1695,20 +1885,29 @@
       "category": "3D Animated Mythological & Cultural Epics",
       "style": "animated_myth",
       "hook_type": "countdown_twist",
-      "opening": "\u0905\u0902\u0927\u0947\u0930\u0947 \u0906\u0938\u092e\u093e\u0928 \u092e\u0947\u0902 \u0906\u0916\u093f\u0930\u0940 \u0924\u093e\u0930\u093e \u092c\u0938 \u092c\u0941\u091d\u0928\u0947 \u0939\u0940 \u0935\u093e\u0932\u093e \u0925\u093e\u0964",
+      "opening": "अंधेरे आसमान में आखिरी तारा बस बुझने ही वाला था।",
       "series_name": "Mythic Legends 3D",
       "duration_sec": 47.47,
       "duration_bucket": "short_46_75",
       "source": "category",
-      "title": "\u0924\u093e\u0930\u0947 \u092c\u0941\u0928\u0928\u0947 \u0935\u093e\u0932\u0940 \u091b\u094b\u091f\u0940 \u092c\u091a\u094d\u091a\u0940 \u0915\u093e \u0930\u0939\u0938\u094d\u092f! \u2728",
+      "title": "तारे बुनने वाली छोटी बच्ची का रहस्य! ✨",
       "ts": "2026-12-26T14:58:28+00:00",
-      "plays": 4,
+      "plays": 6,
       "likes": 0,
       "comments": 1,
       "shares": 0,
       "saves": 0,
-      "avg_watch_ms": 1591,
-      "engagement_score": 61.1933
+      "avg_watch_ms": 2366,
+      "engagement_score": 61.1933,
+      "analytics": {
+        "views": 6,
+        "reach": 6,
+        "avg_view_sec": 2.37,
+        "retention_pct": 5.0,
+        "shares": 0,
+        "saves": 0,
+        "updated": "2026-12-27"
+      }
     },
     {
       "media_id": "17921660976473589",
@@ -1722,15 +1921,24 @@
       "duration_sec": 34.9,
       "duration_bucket": "short_28_45",
       "source": "category",
-      "title": "Pourquoi mon lion rugit des bulles ? \ud83e\udd81\ud83e\udee7",
+      "title": "Pourquoi mon lion rugit des bulles ? 🦁🫧",
       "ts": "2026-12-26T17:07:33+00:00",
-      "plays": 0,
+      "plays": 5,
       "likes": 0,
       "comments": 1,
       "shares": 0,
       "saves": 0,
-      "avg_watch_ms": 0,
-      "engagement_score": 60.0
+      "avg_watch_ms": 6267,
+      "engagement_score": 60.0,
+      "analytics": {
+        "views": 5,
+        "reach": 5,
+        "avg_view_sec": 6.27,
+        "retention_pct": 18.0,
+        "shares": 0,
+        "saves": 0,
+        "updated": "2026-12-27"
+      }
     },
     {
       "media_id": "18116905403277175",
@@ -1739,12 +1947,12 @@
       "category": null,
       "style": "thriller",
       "hook_type": "relatable_dilemma",
-      "opening": "Trahir ton serment, ou condamner tout un village \u00e0 p\u00e9rir ?",
+      "opening": "Trahir ton serment, ou condamner tout un village à périr ?",
       "series_name": "60-Second Mind Twists",
       "duration_sec": 34.83,
       "duration_bucket": "short_28_45",
       "source": "trend",
-      "title": "Que cache la m\u00e9lodie de ce village de sel ? \ud83e\uddc2\u26c8\ufe0f",
+      "title": "Que cache la mélodie de ce village de sel ? 🧂⛈️",
       "ts": "2026-12-26T19:27:53+00:00",
       "plays": 0,
       "likes": 0,
@@ -1752,7 +1960,16 @@
       "shares": 0,
       "saves": 0,
       "avg_watch_ms": 0,
-      "engagement_score": 60.0
+      "engagement_score": 60.0,
+      "analytics": {
+        "views": 0,
+        "reach": 0,
+        "avg_view_sec": 0.0,
+        "retention_pct": 0.0,
+        "shares": 0,
+        "saves": 0,
+        "updated": "2026-12-27"
+      }
     },
     {
       "media_id": "18112029041336031",
@@ -1761,12 +1978,12 @@
       "category": null,
       "style": "horror",
       "hook_type": "what_if",
-      "opening": "E se a sua impressora 3D pudesse materializar o passado, mas ao custo de devorar suas mem\u00f3rias mais profundas?",
+      "opening": "E se a sua impressora 3D pudesse materializar o passado, mas ao custo de devorar suas memórias mais profundas?",
       "series_name": "Midnight Spine-Chillers",
       "duration_sec": 54.47,
       "duration_bucket": "short_46_75",
       "source": "trend",
-      "title": "A Impressora 3D que Apaga Sua Mente \ud83d\udda8\ufe0f\ud83d\udc80",
+      "title": "A Impressora 3D que Apaga Sua Mente 🖨️💀",
       "ts": "2026-12-26T22:23:39+00:00",
       "plays": 0,
       "likes": 0,
@@ -1774,7 +1991,16 @@
       "shares": 0,
       "saves": 0,
       "avg_watch_ms": 0,
-      "engagement_score": 60.0
+      "engagement_score": 60.0,
+      "analytics": {
+        "views": 0,
+        "reach": 0,
+        "avg_view_sec": 0.0,
+        "retention_pct": 0.0,
+        "shares": 0,
+        "saves": 0,
+        "updated": "2026-12-27"
+      }
     },
     {
       "media_id": "17939560107145345",
@@ -1783,13 +2009,28 @@
       "category": "Children's Whimsical Fables & Adventures",
       "style": "fable",
       "hook_type": "countdown_twist",
-      "opening": "\u0b87\u0ba8\u0bcd\u0ba4 \u0bb5\u0bbf\u0b9a\u0bbf\u0ba4\u0bcd\u0ba4\u0bbf\u0bb0\u0bae\u0bbe\u0ba9 \u0bae\u0bc7\u0b95\u0bae\u0bcd \u0ba4\u0bc2\u0b99\u0bcd\u0b95\u0bc1\u0bae\u0bcd\u0baa\u0bcb\u0ba4\u0bc1 \u0bae\u0b9f\u0bcd\u0b9f\u0bc1\u0bae\u0bcd \u0bb5\u0bbe\u0ba9\u0ba4\u0bcd\u0ba4\u0bbf\u0bb2\u0bcd \u0b85\u0bb4\u0b95\u0bbe\u0ba9 \u0b93\u0bb5\u0bbf\u0baf\u0b99\u0bcd\u0b95\u0bb3\u0bc8 \u0bb5\u0bb0\u0bc8\u0baf\u0bc1\u0bae\u0bcd!",
+      "opening": "இந்த விசித்திரமான மேகம் தூங்கும்போது மட்டும் வானத்தில் அழகான ஓவியங்களை வரையும்!",
       "series_name": "Wonder Bedtime Tales",
       "duration_sec": 36.67,
       "duration_bucket": "short_28_45",
       "source": "category",
-      "title": "\u0b89\u0b99\u0bcd\u0b95\u0bb3\u0bcd \u0b95\u0ba9\u0bb5\u0bc1\u0b95\u0bb3\u0bc8 \u0bb5\u0bb0\u0bc8\u0ba8\u0bcd\u0ba4 \u0bae\u0bc7\u0b95\u0bae\u0bcd!",
-      "ts": "2026-12-27T01:08:39+00:00"
+      "title": "உங்கள் கனவுகளை வரைந்த மேகம்!",
+      "ts": "2026-12-27T01:08:39+00:00",
+      "plays": 1,
+      "likes": 0,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0,
+      "avg_watch_ms": 1948,
+      "analytics": {
+        "views": 1,
+        "reach": 1,
+        "avg_view_sec": 1.95,
+        "retention_pct": 5.3,
+        "shares": 0,
+        "saves": 0,
+        "updated": "2026-12-27"
+      }
     },
     {
       "media_id": "18071035418539066",
@@ -1798,13 +2039,28 @@
       "category": "Horror & Supernatural Thrillers",
       "style": "horror",
       "hook_type": "secret_reveal",
-      "opening": "\u00bfAlguna vez notaste que tu reflejo parece llegar un microsegundo tarde?",
+      "opening": "¿Alguna vez notaste que tu reflejo parece llegar un microsegundo tarde?",
       "series_name": "Midnight Spine-Chillers",
       "duration_sec": 42.43,
       "duration_bucket": "short_28_45",
       "source": "category",
-      "title": "Lo que los espejos viejos roban de ti \ud83e\ude9e",
-      "ts": "2026-12-27T07:02:20+00:00"
+      "title": "Lo que los espejos viejos roban de ti 🪞",
+      "ts": "2026-12-27T07:02:20+00:00",
+      "plays": 11,
+      "likes": 0,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0,
+      "avg_watch_ms": 11126,
+      "analytics": {
+        "views": 11,
+        "reach": 9,
+        "avg_view_sec": 11.13,
+        "retention_pct": 26.2,
+        "shares": 0,
+        "saves": 0,
+        "updated": "2026-12-27"
+      }
     },
     {
       "media_id": "18141410185854483",
@@ -1813,13 +2069,28 @@
       "category": null,
       "style": "animated_comedy",
       "hook_type": "what_if",
-      "opening": "What if your cat\u2019s reflection suddenly decided to stop mirroring and start fighting back?",
+      "opening": "What if your cat’s reflection suddenly decided to stop mirroring and start fighting back?",
       "series_name": "Toon Buddy Chaos",
       "duration_sec": 41.03,
       "duration_bucket": "short_28_45",
       "source": "trend",
-      "title": "What if your cat fought its own reflection? \ud83d\udc08\u200d\u2b1b\ud83d\udca5",
-      "ts": "2026-12-27T11:05:37+00:00"
+      "title": "What if your cat fought its own reflection? 🐈‍⬛💥",
+      "ts": "2026-12-27T11:05:37+00:00",
+      "plays": 2,
+      "likes": 0,
+      "comments": 2,
+      "shares": 0,
+      "saves": 0,
+      "avg_watch_ms": 18092,
+      "analytics": {
+        "views": 2,
+        "reach": 2,
+        "avg_view_sec": 18.09,
+        "retention_pct": 44.1,
+        "shares": 0,
+        "saves": 0,
+        "updated": "2026-12-27"
+      }
     },
     {
       "media_id": "18439839037148354",
@@ -1834,7 +2105,22 @@
       "duration_bucket": "ultra_short_under_28",
       "source": "category",
       "title": "Celui qui vendait ses souvenirs",
-      "ts": "2026-12-27T11:31:55+00:00"
+      "ts": "2026-12-27T11:31:55+00:00",
+      "plays": 0,
+      "likes": 0,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0,
+      "avg_watch_ms": 2619,
+      "analytics": {
+        "views": 0,
+        "reach": 0,
+        "avg_view_sec": 2.62,
+        "retention_pct": 13.0,
+        "shares": 0,
+        "saves": 0,
+        "updated": "2026-12-27"
+      }
     }
   ],
   "ig_metrics_synced_date": "2026-12-27",
@@ -1842,6 +2128,11 @@
     "2026-12-26": {
       "youtube_subscribers": 15,
       "youtube_views": 19884,
+      "instagram_followers": 4
+    },
+    "2026-12-27": {
+      "youtube_subscribers": 15,
+      "youtube_views": 20205,
       "instagram_followers": 4
     }
   }

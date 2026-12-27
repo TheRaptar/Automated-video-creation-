@@ -11,7 +11,7 @@
     "Children's Whimsical Fables & Adventures",
     "Horror & Supernatural Thrillers"
   ],
-  "last_style": "horror",
+  "last_style": "animated_comedy",
   "uploads": [
     "2026-11-06T08:48:56+00:00",
     "2026-11-06T12:09:20+00:00",
@@ -43,132 +43,134 @@
     "2026-12-26T14:56:38+00:00",
     "2026-12-26T17:06:39+00:00",
     "2026-12-27T01:07:39+00:00",
-    "2026-12-27T07:01:10+00:00"
+    "2026-12-27T07:01:10+00:00",
+    "2026-12-27T11:04:51+00:00"
   ],
   "trends": {
     "date": "2026-12-27",
-    "geo_key": "MX,ES,US",
+    "geo_key": "IN,US,GB",
     "ideas": [
       {
-        "topic": "The Celestial Weaver of the Supermoon",
-        "angle": "A celestial artisan is tasked with polishing the lunar surface before every perigee, but finds a child's forgotten wish stuck in the moon-dust.",
-        "why_trending": "luna de hoy (200+ searches)",
+        "topic": "The Monkey King's Strategy",
+        "angle": "A playful 3D reimagining of how Hanuman outsmarts a giant storm using only a golden lotus leaf, inspired by the intense weather patterns in the Himalayas.",
+        "why_trending": "weather anantnag/varanasi heavy snow",
         "format": "animated",
         "style": "animated_myth",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Security Guard of the Lost Toys",
-        "angle": "A grumpy, retired security bot finds a new purpose protecting a secret warehouse where lost childhood favorites gather to gossip about their human owners.",
-        "why_trending": "seguridad privada (500+ searches)",
-        "format": "animated",
+        "topic": "The Tiny CEO's Glitch",
+        "angle": "A high-speed 3D comedy about a toddler boss whose smart-toy begins predicting the future, but only in riddles.",
+        "why_trending": "Tiny CEO shorts/Nvidia stocks/AI impact",
+        "format": "short",
         "style": "animated_comedy",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Baker Who Kneaded Time",
-        "angle": "A baker discovers that by proofing dough for exactly 30 hours, she can bake bread that grants consumers visions of their own near-future.",
-        "why_trending": "la esperanza (2000+ searches, labor hours)",
-        "format": "animated",
-        "style": "fable",
+        "topic": "Whispers of the Snowy Peak",
+        "angle": "A solitary anime-style traveler encounters a spirit of the mountain who demands a trade: a memory for safe passage through a blizzard.",
+        "why_trending": "weather anantnag",
+        "format": "story",
+        "style": "animated_anime",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Last Signal from the Trench",
-        "angle": "An explorer trapped in a subterranean gas pipeline realizes the vibrations aren't tectonic\u2014they are a rhythmic code from an ancient, hidden civilization beneath the crust.",
-        "why_trending": "ej\u00e9rcito/gasoducto (500+ searches)",
+        "topic": "The Golden Forecast",
+        "angle": "A fable about a village that finds a magical tree where the leaves turn into gold coins, but only if you plant them back in the ground every winter.",
+        "why_trending": "gold price forecast 2027",
         "format": "animated",
-        "style": "thriller",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "Shadows of the Forgotten Archives",
-        "angle": "A researcher discovers that the 'missing' files in a government building are actually manifestations of people\u2019s repressed memories given physical form.",
-        "why_trending": "instituto mexicano del seguro social (2000+ searches)",
-        "format": "short",
-        "style": "horror",
+        "style": "fable",
         "score": 7.0,
         "used": false
       },
       {
-        "topic": "The Camera\u2019s Mirror Glitch",
-        "angle": "A streamer realizes their mirror is reflecting a room that is slightly different from their own, and the 'reflection' is trying to communicate a warning.",
-        "why_trending": "Why do streamers add mirror to cameras? (6.2M views)",
-        "format": "short",
-        "style": "horror",
+        "topic": "Static on the Highway",
+        "angle": "A thriller set in a car that refuses to stop even when the driver hits the brakes, as a supernatural force guides it toward a hidden sanctuary.",
+        "why_trending": "SUV car incidents/thriller interest",
+        "format": "long",
+        "style": "thriller",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Hero Who Stopped Running",
-        "angle": "A legendary marathon runner gains the ability to pause their own heart rate to experience life in extreme slow motion during a crisis.",
-        "why_trending": "No respiraba (2000+ searches)",
-        "format": "short",
-        "style": "animated_anime",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "The Currency of Dreams",
-        "angle": "In a world where physical cash has become obsolete, people start trading memories for goods, but inflation leads to a societal 'forgetfulness' epidemic.",
-        "why_trending": "dinero en efectivo (500+ searches)",
-        "format": "story",
-        "style": "scifi",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "The Seismic Clockmaker",
-        "angle": "A master clockmaker in a seismic zone realizes that every 'tremor' is actually the gear of the earth resetting itself; he attempts to repair the fault line.",
-        "why_trending": "terremoto (500+ searches)",
-        "format": "story",
+        "topic": "The Code of the Forest Guardian",
+        "angle": "An ancient stone sentinel wakes up when it senses a digital signal, believing a stray drone is a bird of omen.",
+        "why_trending": "SpaceX/tech advancement",
+        "format": "animated",
         "style": "animated_myth",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Algorithm's Unfinished Lullaby",
-        "angle": "A sophisticated AI begins composing a song to prevent a 'digital virus' from deleting the internet, but it needs a human to hum the final, impossible note.",
-        "why_trending": "Frontier AI/Open Models (Hacker News)",
+        "topic": "Cat vs. The Hologram",
+        "angle": "A slapstick adventure where an orange cat tries to fight its own reflection, which has started developing its own sentient personality.",
+        "why_trending": "Funny Cat shorts/AI tech",
+        "format": "short",
+        "style": "animated_comedy",
+        "score": 8.0,
+        "used": true
+      },
+      {
+        "topic": "The Silent Archive",
+        "angle": "In a future where humans store memories on external drives, one man discovers a 'corrupted' file that contains a real, living forest.",
+        "why_trending": "Nvidia stocks/future tech predictions",
         "format": "long",
         "style": "scifi",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Odyssey of the Smallest Gear",
-        "angle": "A journey following a singular microscopic gear inside a super-computer that controls the world's weather, and the debris that threatens to stop it.",
-        "why_trending": "This Tiny 3D Printer (3.2M views)",
+        "topic": "The Shadow in the Server Farm",
+        "angle": "A horror story about a nocturnal creature that feeds on the heat generated by massive data centers.",
+        "why_trending": "Nvidia/AI power consumption",
+        "format": "story",
+        "style": "horror",
+        "score": 9.0,
+        "used": false
+      },
+      {
+        "topic": "The Clockmaker's Last Sunday",
+        "angle": "A magical tale about a clockmaker who can pause the last Sunday of the year to fix the mistakes of the previous twelve months.",
+        "why_trending": "Horoscope/Rashifal trends",
         "format": "long",
-        "style": "animated_comedy",
+        "style": "fable",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "Whispers of the Eternal Forest",
-        "angle": "An epic exploration of a forest where trees share a neural network of 'folklore' that updates daily based on human actions in the vicinity.",
-        "why_trending": "Anime/Folklore trends",
-        "format": "long",
+        "topic": "Neon Folklore",
+        "angle": "A gritty, beautiful 2D anime short about spirits of ancient kings wandering through a modern neon-lit metropolis.",
+        "why_trending": "Ancient myths/Anime popularity",
+        "format": "animated",
         "style": "animated_anime",
         "score": 9.0,
+        "used": false
+      },
+      {
+        "topic": "The Wrong Portal",
+        "angle": "A lighthearted adventure where a group of friends tries to use a VR headset and accidentally opens a door to a jungle realm.",
+        "why_trending": "Gaming/VR tech trends",
+        "format": "short",
+        "style": "animated_comedy",
+        "score": 7.0,
         "used": false
       }
     ],
     "format_trends": [
-      "High-contrast 3D silhouettes against atmospheric 2D backgrounds",
-      "POV-style horror pacing that breaks the fourth wall",
-      "Micro-storytelling: using the first 5 seconds for a high-stakes question",
-      "Dynamic particle-effect transitions mimicking natural phenomena"
+      "High-contrast visual pacing with 0.5s reaction cuts",
+      "POV camera shots blended with 3D animation",
+      "Loopable mystery reveals at the end of the video",
+      "Audio-synced 'glitch' transitions for sci-fi reveals"
     ],
     "title_patterns": [
-      "The secret that the [Object] was hiding all along...",
-      "Why you should never trust a [Supernatural Entity] during [Event]",
-      "I discovered a hidden [Concept] in [Location] and it changed everything",
-      "The 30-hour mystery: What happened to [Subject]?"
+      "What if the [Object] actually [Action]?",
+      "The secret reason behind [Trending Event]...",
+      "Why [Character] wasn't meant to see this...",
+      "The 2027 forecast no one is talking about",
+      "What happens when [Tech] meets [Mythology]?"
     ]
   },
   "videos": [
@@ -547,7 +549,9 @@
       "views": 6,
       "likes": 0,
       "comments": 0,
-      "engagement_score": 2.1831
+      "engagement_score": 2.1831,
+      "mature_views": 6,
+      "mature_reaction_rate": 0.0
     },
     {
       "id": "2OUu-oUaskE",
@@ -816,6 +820,21 @@
       "source": "category",
       "title": "Lo que los espejos viejos roban de ti \ud83e\ude9e",
       "ts": "2026-12-27T07:01:10+00:00"
+    },
+    {
+      "id": "BhU7MdqLSBo",
+      "fmt": "short",
+      "language": "en",
+      "category": null,
+      "style": "animated_comedy",
+      "hook_type": "what_if",
+      "series_name": "Toon Buddy Chaos",
+      "opening": "What if your cat\u2019s reflection suddenly decided to stop mirroring and start fighting back?",
+      "duration_sec": 41.03,
+      "duration_bucket": "short_28_45",
+      "source": "trend",
+      "title": "What if your cat fought its own reflection? \ud83d\udc08\u200d\u2b1b\ud83d\udca5",
+      "ts": "2026-12-27T11:04:51+00:00"
     }
   ],
   "ig_posts": [
@@ -847,39 +866,41 @@
     "2026-12-26T19:27:53+00:00",
     "2026-12-26T22:23:39+00:00",
     "2026-12-27T01:08:39+00:00",
-    "2026-12-27T07:02:20+00:00"
+    "2026-12-27T07:02:20+00:00",
+    "2026-12-27T11:05:37+00:00"
   ],
   "lang_index": 4,
   "weights": {
     "style": {
-      "horror": 0.61,
+      "horror": 0.66,
       "animated_comedy": 1.58,
-      "fitness_glamour": 1.25
+      "fitness_glamour": 1.35
     },
     "language": {
       "hi": 0.6,
-      "fr": 1.0,
-      "es": 1.31,
-      "pt": 0.98
+      "fr": 0.89,
+      "es": 1.2,
+      "pt": 1.19,
+      "en": 0.6
     },
     "source": {
-      "category": 1.51,
+      "category": 1.56,
       "trend": 0.8
     },
     "hook_type": {
-      "what_if": 1.57,
-      "secret_reveal": 1.3,
-      "contradiction": 0.6,
+      "what_if": 1.53,
+      "secret_reveal": 1.34,
+      "contradiction": 0.5,
       "countdown_twist": 0.6
     },
     "duration_bucket": {
-      "short_46_75": 0.84,
-      "short_28_45": 1.52
+      "short_46_75": 0.94,
+      "short_28_45": 1.35
     }
   },
   "last_lang_slot": "2026-12-27-s2",
   "yt_metrics_synced_date": "2026-12-27",
-  "last_hook_type": "secret_reveal",
+  "last_hook_type": "what_if",
   "playlists": {
     "Midnight Spine-Chillers (English)": "PLSnS9wh33yTo",
     "Wonder Bedtime Tales (Tamil)": "PLftuIGIQWX38",
@@ -890,7 +911,8 @@
     "Mythic Legends 3D (Tamil)": "PLFhf_Kowrm7Q",
     "Mythic Legends 3D (Hindi)": "PLRC6GgJXMcoc",
     "Toon Buddy Chaos (French)": "PLPRJ_G021GfM",
-    "Midnight Spine-Chillers (Spanish)": "PLDWNiM5KVtEA"
+    "Midnight Spine-Chillers (Spanish)": "PLDWNiM5KVtEA",
+    "Toon Buddy Chaos (English)": "PLJnLP-xP_Rlo"
   },
   "ig_videos": [
     {
@@ -1401,7 +1423,9 @@
         "saves": 0,
         "updated": "2026-12-26"
       },
-      "engagement_score": 0.0
+      "engagement_score": 0.0,
+      "mature_views": 0,
+      "mature_reaction_rate": 0.0
     },
     {
       "media_id": "18659970925016093",
@@ -1762,6 +1786,21 @@
       "source": "category",
       "title": "Lo que los espejos viejos roban de ti \ud83e\ude9e",
       "ts": "2026-12-27T07:02:20+00:00"
+    },
+    {
+      "media_id": "18141410185854483",
+      "permalink": "https://www.instagram.com/reel/Dhcx18JzExp/",
+      "language": "en",
+      "category": null,
+      "style": "animated_comedy",
+      "hook_type": "what_if",
+      "opening": "What if your cat\u2019s reflection suddenly decided to stop mirroring and start fighting back?",
+      "series_name": "Toon Buddy Chaos",
+      "duration_sec": 41.03,
+      "duration_bucket": "short_28_45",
+      "source": "trend",
+      "title": "What if your cat fought its own reflection? \ud83d\udc08\u200d\u2b1b\ud83d\udca5",
+      "ts": "2026-12-27T11:05:37+00:00"
     }
   ],
   "ig_metrics_synced_date": "2026-12-27",

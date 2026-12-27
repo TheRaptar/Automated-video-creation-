@@ -426,6 +426,8 @@ QUALITY_RULES = """Quality bar (a viewer decides in 2 seconds):
 - Every following sentence adds new information or raises the stakes; cut anything that does not.
 - Pay off exactly what the opening promised, with one concrete detail worth sharing.
 - Also return "hook_text": a complete on-screen headline of 2 to 5 words, in the narration language, that makes a viewer need the answer. It must not repeat the first sentence.
+- The first sentence is a statement about something happening now. Never open with a question to the viewer such as "Have you ever noticed", in any language.
+- Short sentences: one per scene, about 8 words. A longer video is a failure.
 - The title matches the story. Never claim something real happened if it is fiction, and give no health, medical or money advice."""
 
 
@@ -552,7 +554,7 @@ def generate_short(topic, history, state, lang: str = "en") -> dict:
                  "search_terms": ["sunrise"], "image_prompt": "finished grand ocean bridge sunrise"},
             ]})
 
-    lo, words = max(7, min(11, total // 5)), int(total * 2.6)
+    lo, words = max(6, min(11, total // 5)), int(total * 2.1)
     hook_type, hook_meta = (
         growth_optimizer.pick_hook_archetype(state)
         if growth_optimizer
@@ -671,7 +673,7 @@ def generate_story(topic, history, state, lang: str = "en", animated: bool = Fal
                  "camera_motion": "zoom_out", "fx": "cinematic", "search_terms": ["golden sunrise landscape"]},
             ]})
 
-    n_lo = max(7, min(11, total // 5))
+    n_lo = max(6, min(11, total // 5))
     hook_type, hook_meta = (
         growth_optimizer.pick_hook_archetype(state)
         if growth_optimizer
@@ -706,7 +708,7 @@ Return ONLY JSON:
   }}]
 }}
 Rules:
-- {n_lo} to {n_lo + 2} fast-paced visual scenes (~3.0 to 4.5s per cut) totaling ~{total} seconds of narration.
+- {n_lo} to {n_lo + 2} fast-paced visual scenes (~3.0 to 4.5s per cut) totaling ~{total} seconds of narration (at most {int(total * 2.1)} words in all).
 - Scene 1 MUST execute hook archetype '{hook_meta['label']}': {hook_meta['instruction']}
 - Arc: 1.5s scroll-stop hook -> rapid escalation -> emotional twist -> unforgettable payoff -> seamless loop bridge back to Scene 1.
 - Include an optional "engagement_cta" field with a short debate/opinion question in {lang_meta['name']} to drive comments & saves.

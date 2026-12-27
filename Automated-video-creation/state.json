@@ -1,6 +1,5 @@
 {
   "recent_categories": [
-    "Ancient Myths, Legends & Epic Lore",
     "Children's Whimsical Fables & Adventures",
     "Horror & Supernatural Thrillers",
     "3D Animated Mythological & Cultural Epics",
@@ -9,9 +8,10 @@
     "Adult Psychological Thrillers & Sci-Fi",
     "Ancient Myths, Legends & Epic Lore",
     "3D Animated Mythological & Cultural Epics",
-    "3D Cartoon Character Comedies & Adventures"
+    "3D Cartoon Character Comedies & Adventures",
+    "Children's Whimsical Fables & Adventures"
   ],
-  "last_style": "horror",
+  "last_style": "fable",
   "uploads": [
     "2026-11-06T08:48:56+00:00",
     "2026-11-06T12:09:20+00:00",
@@ -41,132 +41,134 @@
     "2026-12-26T07:02:46+00:00",
     "2026-12-26T11:23:15+00:00",
     "2026-12-26T14:56:38+00:00",
-    "2026-12-26T17:06:39+00:00"
+    "2026-12-26T17:06:39+00:00",
+    "2026-12-27T01:07:39+00:00"
   ],
   "trends": {
-    "date": "2026-12-26",
-    "geo_key": "BR,US,IN",
+    "date": "2026-12-27",
+    "geo_key": "IN,US,GB",
     "ideas": [
       {
-        "topic": "The Mountain That Froze Time",
-        "angle": "A village at the base of a freezing mountain finds that their clocks have stopped at -5.8 degrees; legend says a winter spirit is preserving a secret bloom.",
-        "why_trending": "Gulmarg freezing temperature trend",
+        "topic": "The Frost-Smith of the Himalayan Pass",
+        "angle": "A blacksmith creates weapons from concentrated mountain chill to fight an eternal drought, inspired by shifting weather patterns and the need for water.",
+        "why_trending": "Weather news, snowfall patterns in Kashmir/Ladakh",
         "format": "animated",
         "style": "animated_myth",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Algorithm of Lost Pets",
-        "angle": "A whimsical comedy about a stray cat who discovers a discarded smartband that allows him to communicate with home devices to orchestrate a gourmet feast.",
-        "why_trending": "Smartband gadgets and tech lifestyle trends",
+        "topic": "The Great Migration of the Data-Ants",
+        "angle": "Tiny, sentient 3D-printed bots emerge from discarded tech to reclaim the 'digital ruins' of forgotten hardware.",
+        "why_trending": "Tiny 3D printers, Raspberry Pi, hardware failure trends",
         "format": "animated",
         "style": "animated_comedy",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Neon Samurai's Mirror",
-        "angle": "A lone wanderer in a cybernetic wasteland discovers that his reflection has a 0.5-second delay, revealing a ghost-dimension lurking behind his own eyes.",
-        "why_trending": "Streamers mirror camera trend",
-        "format": "short",
-        "style": "animated_anime",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "The Cyber-Heist of the Floating Archive",
-        "angle": "A group of digital thieves attempts to infiltrate a bank vault that exists only as a fragment of code in a cloud-based storage system.",
-        "why_trending": "Banking cyber attacks and digital security concerns",
-        "format": "long",
-        "style": "scifi",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "The Library of Forgotten Toys",
-        "angle": "When a child discards a toy, it is sent to a magical dimension where it must learn to become a legendary hero to earn a second chance at play.",
-        "why_trending": "Holiday gift aftermath and toy durability videos",
+        "topic": "The Shadow behind the Lens",
+        "angle": "A photographer discovers that every time they take a portrait, the camera captures a second, hidden entity standing just behind the subject.",
+        "why_trending": "Why do streamers add mirrors to cameras, tech privacy concerns",
         "format": "animated",
-        "style": "fable",
+        "style": "horror",
+        "score": 9.0,
+        "used": false
+      },
+      {
+        "topic": "The Sky-Sailor of the Neon Clouds",
+        "angle": "In a world without land, a pilot navigates a ship made of recycled satellites, searching for the 'lost horizon' where the sky ends.",
+        "why_trending": "Sci-fi/Space exploration interest, tech predictions",
+        "format": "animated",
+        "style": "animated_anime",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Frequency of the Forest",
-        "angle": "Scientists monitoring severe weather patterns discover that the static in the air is actually an encoded song from a civilization living inside the eye of a storm.",
-        "why_trending": "Severe winter storms and weather alerts",
-        "format": "story",
+        "topic": "The Keeper of the Clockwork Orchard",
+        "angle": "A young girl tends to trees that grow mechanical fruit, which, when eaten, grant memories of the future instead of the past.",
+        "why_trending": "Artificial intelligence/tech progress curiosity",
+        "format": "short",
+        "style": "fable",
+        "score": 7.0,
+        "used": false
+      },
+      {
+        "topic": "The Echo of the Pirate Frequency",
+        "angle": "A lonely signal-hunter tunes into a mysterious frequency that only broadcasts sounds of a city that hasn't been built yet.",
+        "why_trending": "UK Pirate Radio archives, frequency/tech discussions",
+        "format": "short",
         "style": "thriller",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The 3D Printer of Ancient Relics",
-        "angle": "A hobbyist builds a 3D printer that outputs items from historical myths, but every print drains a memory from the user's mind.",
-        "why_trending": "3D printer trends and tech tinkering",
+        "topic": "The Weaver of Broken Links",
+        "angle": "A glitch-entity lives in the empty, abandoned servers of the internet, knitting digital scraps into new, bizarre worlds.",
+        "why_trending": "Hacker News: Everyone building/no one using, empty server space",
         "format": "short",
-        "style": "horror",
-        "score": 9.0,
-        "used": true
-      },
-      {
-        "topic": "The Ant of the Golden Grain",
-        "angle": "A tiny ant discovers a grain of rice that glows with the light of a thousand suns, leading the entire colony on a pilgrimage to restore the seasons.",
-        "why_trending": "Agricultural welfare schemes and farming news",
-        "format": "animated",
-        "style": "animated_myth",
-        "score": 7.0,
-        "used": false
-      },
-      {
-        "topic": "The Glitch in the Hero's Suit",
-        "angle": "A gaming mascot trapped in a buggy game engine discovers that by purposely breaking the game's physics, he can escape into the real world.",
-        "why_trending": "Gaming glitches and tech durability videos",
-        "format": "short",
-        "style": "animated_comedy",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "The Architect of the Endless Map",
-        "angle": "An explorer in a procedurally generated dream world realizes he is the one drawing the landscape, but his subconscious keeps creating monsters he fears.",
-        "why_trending": "Procedural open-world game hype",
-        "format": "story",
         "style": "scifi",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Shadow Beneath the Screen",
-        "angle": "A horror thriller about a digital entity that feeds on the screen time of teenagers, slowly replacing their shadows with its own dark silhouette.",
-        "why_trending": "Screen time concerns and digital wellness",
+        "topic": "The Silent Harvest of Radioactive Flowers",
+        "angle": "In a post-industrial wasteland, a group of survivors cultivates flowers that absorb radiation, creating a bio-luminescent forest of survival.",
+        "why_trending": "Scientific pill research on radioactive metals",
+        "format": "story",
+        "style": "scifi",
+        "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "The Village of the Mirror-People",
+        "angle": "Every citizen in a remote village is reflected in a nearby lake, but the reflections start acting independently, performing errands for their owners.",
+        "why_trending": "Reflections in technology/streamer mirror trends",
+        "format": "story",
+        "style": "animated_anime",
+        "score": 7.0,
+        "used": false
+      },
+      {
+        "topic": "The Trial of the Last Oracle",
+        "angle": "A digital intelligence from a bygone civilization is put on trial by a council of robots, debating if it deserves to be switched off.",
+        "why_trending": "NEET PG/Counselling/AI ethics debates",
         "format": "long",
-        "style": "horror",
+        "style": "animated_myth",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Clockmaker of the Last Day",
-        "angle": "A man tasked with maintaining the world's time finds one extra second hidden in the clockwork of the year, and decides to use it to rewrite a single mistake.",
-        "why_trending": "End of the year reflection and New Year anticipation",
+        "topic": "The Great Mechanical Migration",
+        "angle": "Ancient gargoyles wake up in a modern city and try to understand the 'steel dragons' (cars) that fill the streets.",
+        "why_trending": "Modern transit/tech friction, 'Why do cars break cameras' inquiry",
         "format": "long",
-        "style": "animated_myth",
-        "score": 10.0,
+        "style": "animated_comedy",
+        "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "The Library of Lost Frequencies",
+        "angle": "An explorer discovers a cave where every whisper ever spoken in history is trapped in quartz crystals, waiting to be played back.",
+        "why_trending": "Archive interest, historical data, digital preservation",
+        "format": "long",
+        "style": "legend",
+        "score": 8.0,
         "used": false
       }
     ],
     "format_trends": [
-      "High-contrast color palettes for 3D animation",
-      "Rapid-fire visual hooks within the first 3 seconds",
-      "ASMR-integrated sound design for psychological narratives",
-      "Split-screen 'reality vs. mystery' reveal structures"
+      "ASMR-heavy visual pacing for horror reveals",
+      "Micro-storytelling within 30-second rapid-fire animation loops",
+      "POV-perspective shifts that break the 4th wall",
+      "High-contrast color palettes for anime skyscapes"
     ],
     "title_patterns": [
-      "What They Didn't Tell You About [Trending Subject]",
-      "The [Adjective] Secret Hidden in [Object]",
-      "Why [Concept] Is Breaking The [System]",
-      "The 1-Second Rule of [Mystery Topic]"
+      "What they didn't tell you about [Topic]...",
+      "The 1 thing that changes [Reality] forever",
+      "If you see this in your [Device], don't touch it.",
+      "The secret history of the [Object] in your room",
+      "Why [Fact] is actually a glitch in the world"
     ]
   },
   "videos": [
@@ -181,7 +183,7 @@
       "views": 1312,
       "likes": 20,
       "comments": 0,
-      "engagement_score": 28.9564,
+      "engagement_score": 28.4015,
       "mature_views": 1312,
       "mature_reaction_rate": 0.0152,
       "analytics": {
@@ -218,7 +220,7 @@
       "views": 1,
       "likes": 0,
       "comments": 0,
-      "engagement_score": 0.0202,
+      "engagement_score": 0.0198,
       "mature_views": 1,
       "mature_reaction_rate": 0.0,
       "analytics": {
@@ -255,7 +257,7 @@
       "views": 11,
       "likes": 0,
       "comments": 0,
-      "engagement_score": 3.213,
+      "engagement_score": 2.5057,
       "mature_views": 6,
       "mature_reaction_rate": 0.0,
       "analytics": {
@@ -284,7 +286,7 @@
       "views": 131,
       "likes": 0,
       "comments": 0,
-      "engagement_score": 39.4442,
+      "engagement_score": 30.5543,
       "mature_views": 132,
       "mature_reaction_rate": 0.0,
       "analytics": {
@@ -310,10 +312,10 @@
       "source": "trend",
       "title": "El secreto detr\u00e1s de mi rutina del solsticio \u2744\ufe0f\u26a1",
       "ts": "2026-12-22T20:48:06+00:00",
-      "views": 947,
+      "views": 949,
       "likes": 6,
       "comments": 0,
-      "engagement_score": 306.0458,
+      "engagement_score": 235.7457,
       "mature_views": 948,
       "mature_reaction_rate": 0.0063,
       "analytics": {
@@ -339,10 +341,10 @@
       "source": "trend",
       "title": "Treino Matinal no Frio: 20 Minutos Que Mudam Tudo! \u2744\ufe0f\ud83d\udd25",
       "ts": "2026-12-22T23:30:18+00:00",
-      "views": 69,
+      "views": 70,
       "likes": 0,
       "comments": 0,
-      "engagement_score": 22.2631,
+      "engagement_score": 17.2177,
       "mature_views": 69,
       "mature_reaction_rate": 0.0,
       "analytics": {
@@ -368,10 +370,10 @@
       "source": "trend",
       "title": "La Luna no brilla: La Luna borra tus recuerdos",
       "ts": "2026-12-23T01:58:40+00:00",
-      "views": 2,
+      "views": 4,
       "likes": 0,
       "comments": 0,
-      "engagement_score": 0.6675,
+      "engagement_score": 1.0094,
       "analytics": {
         "views": 3,
         "watch_minutes": 0,
@@ -400,7 +402,7 @@
       "views": 2,
       "likes": 0,
       "comments": 0,
-      "engagement_score": 0.7181,
+      "engagement_score": 0.5331,
       "analytics": {
         "views": 2,
         "watch_minutes": 0,
@@ -429,7 +431,7 @@
       "views": 1,
       "likes": 0,
       "comments": 0,
-      "engagement_score": 0.3817,
+      "engagement_score": 0.2788,
       "analytics": {
         "views": 1,
         "watch_minutes": 0,
@@ -458,7 +460,7 @@
       "views": 66,
       "likes": 0,
       "comments": 0,
-      "engagement_score": 25.5059,
+      "engagement_score": 18.571,
       "analytics": {
         "views": 56,
         "watch_minutes": 1,
@@ -484,10 +486,10 @@
       "source": "category",
       "title": "\u0935\u0939 \u092a\u0915\u094d\u0937\u0940 \u091c\u094b \u0938\u0942\u0930\u091c \u0915\u094b \u0928\u093f\u0917\u0932 \u0917\u092f\u093e!",
       "ts": "2026-12-23T15:46:29+00:00",
-      "views": 4,
+      "views": 8,
       "likes": 0,
       "comments": 0,
-      "engagement_score": 1.6519,
+      "engagement_score": 2.3615,
       "analytics": {
         "views": 3,
         "watch_minutes": 0,
@@ -514,9 +516,9 @@
       "title": "Nunca pongas un espejo detr\u00e1s de tu c\u00e1mara \ud83d\udd6f\ufe0f",
       "ts": "2026-12-24T02:03:06+00:00",
       "views": 790,
-      "likes": 4,
+      "likes": 3,
       "comments": 0,
-      "engagement_score": 408.3911,
+      "engagement_score": 273.0209,
       "analytics": {
         "views": 41,
         "watch_minutes": 2,
@@ -540,10 +542,10 @@
       "source": "trend",
       "title": "Your shadow has a secret life. \ud83d\udc64\u2728",
       "ts": "2026-12-24T07:07:08+00:00",
-      "views": 5,
+      "views": 6,
       "likes": 0,
       "comments": 0,
-      "engagement_score": 2.8058
+      "engagement_score": 2.1831
     },
     {
       "id": "2OUu-oUaskE",
@@ -558,10 +560,10 @@
       "source": "category",
       "title": "\u0baf\u0bbe\u0ba9\u0bc8 \u0ba8\u0bbf\u0bb2\u0bb5\u0bc8 \u0b9a\u0bc1\u0bae\u0ba8\u0bcd\u0ba4 \u0b95\u0ba4\u0bc8 \u0ba4\u0bc6\u0bb0\u0bbf\u0baf\u0bc1\u0bae\u0bbe? \ud83d\udc18\ud83c\udf15",
       "ts": "2026-12-24T12:00:27+00:00",
-      "views": 68,
+      "views": 71,
       "likes": 2,
       "comments": 0,
-      "engagement_score": 50.6855
+      "engagement_score": 32.6174
     },
     {
       "id": "u205IlGZg2Q",
@@ -594,10 +596,10 @@
       "source": "trend",
       "title": "Vos souvenirs vous appartiennent-ils encore ? \ud83e\udde0\u26a0\ufe0f",
       "ts": "2026-12-24T18:01:28+00:00",
-      "views": 51,
+      "views": 58,
       "likes": 0,
       "comments": 0,
-      "engagement_score": 38.4136
+      "engagement_score": 25.2839
     },
     {
       "id": "dKmp8yBwOrY",
@@ -630,10 +632,10 @@
       "source": "trend",
       "title": "Never use the Mirror Effect on your camera. \ud83d\udd6f\ufe0f",
       "ts": "2026-12-25T07:30:19+00:00",
-      "views": 6,
+      "views": 13,
       "likes": 0,
       "comments": 1,
-      "engagement_score": 28.9835
+      "engagement_score": 17.8958
     },
     {
       "id": "dHF4R_cRhRY",
@@ -648,10 +650,10 @@
       "source": "trend",
       "title": "\u0ba4\u0ba3\u0bcd\u0ba3\u0bc0\u0bb0\u0bcd \u0bb2\u0bbe\u0bb0\u0bbf\u0baf\u0bc8\u0ba4\u0bcd \u0ba4\u0b9f\u0bcd\u0b9f\u0bbf \u0ba8\u0bc7\u0bb0\u0ba4\u0bcd\u0ba4\u0bc8 \u0ba8\u0bbf\u0bb1\u0bc1\u0ba4\u0bcd\u0ba4\u0bbf\u0baf \u0baf\u0bbe\u0ba9\u0bc8! \ud83d\udc18\u2728",
       "ts": "2026-12-25T11:51:27+00:00",
-      "views": 3,
+      "views": 7,
       "likes": 0,
       "comments": 1,
-      "engagement_score": 18.987
+      "engagement_score": 16.1196
     },
     {
       "id": "MlhPlK2jQQA",
@@ -684,10 +686,10 @@
       "source": "category",
       "title": "Ce que les Anciens cachaient sur le Temps \u23f3",
       "ts": "2026-12-25T18:00:52+00:00",
-      "views": 69,
+      "views": 88,
       "likes": 2,
       "comments": 1,
-      "engagement_score": 198.0
+      "engagement_score": 91.1644
     },
     {
       "id": "MOXI2KbqiNo",
@@ -701,7 +703,11 @@
       "duration_bucket": "short_46_75",
       "source": "trend",
       "title": "Vender\u00edas un recuerdo por un d\u00eda m\u00e1s de vida?",
-      "ts": "2026-12-26T02:00:41+00:00"
+      "ts": "2026-12-26T02:00:41+00:00",
+      "views": 12,
+      "likes": 0,
+      "comments": 1,
+      "engagement_score": 31.2123
     },
     {
       "id": "7GBI-cT46-Q",
@@ -716,7 +722,11 @@
       "duration_bucket": "short_28_45",
       "source": "trend",
       "title": "\u753b\u9762\u306e\u4e2d\u306e\u4f4f\u4eba\u306f\u3001\u79c1\u304c\u898b\u3048\u306a\u3044\u3002\ud83d\udc7b",
-      "ts": "2026-12-26T07:02:46+00:00"
+      "ts": "2026-12-26T07:02:46+00:00",
+      "views": 44,
+      "likes": 0,
+      "comments": 1,
+      "engagement_score": 82.515
     },
     {
       "id": "7QWWM5VHbJY",
@@ -731,7 +741,11 @@
       "duration_bucket": "short_28_45",
       "source": "trend",
       "title": "\u0bae\u0bb2\u0bc8 \u0b9a\u0bc2\u0bb0\u0bbf\u0baf\u0ba9\u0bc8 \u0bb5\u0bbf\u0bb4\u0bc1\u0b99\u0bcd\u0b95\u0bbf\u0baf \u0bb0\u0b95\u0b9a\u0bbf\u0baf\u0bae\u0bcd: \u0b95\u0bc1\u0bb3\u0bbf\u0bb0\u0bcd\u0b95\u0bbe\u0bb2 \u0b85\u0ba4\u0bbf\u0b9a\u0baf\u0bae\u0bcd!",
-      "ts": "2026-12-26T11:23:15+00:00"
+      "ts": "2026-12-26T11:23:15+00:00",
+      "views": 1,
+      "likes": 0,
+      "comments": 1,
+      "engagement_score": 6.4857
     },
     {
       "id": "fP_bZqAOOgk",
@@ -746,7 +760,11 @@
       "duration_bucket": "short_46_75",
       "source": "category",
       "title": "\u0924\u093e\u0930\u0947 \u092c\u0941\u0928\u0928\u0947 \u0935\u093e\u0932\u0940 \u091b\u094b\u091f\u0940 \u092c\u091a\u094d\u091a\u0940 \u0915\u093e \u0930\u0939\u0938\u094d\u092f! \u2728",
-      "ts": "2026-12-26T14:56:38+00:00"
+      "ts": "2026-12-26T14:56:38+00:00",
+      "views": 1,
+      "likes": 0,
+      "comments": 1,
+      "engagement_score": 7.4
     },
     {
       "id": "HJzosnXrMLY",
@@ -761,7 +779,26 @@
       "duration_bucket": "short_28_45",
       "source": "category",
       "title": "Pourquoi mon lion rugit des bulles ? \ud83e\udd81\ud83e\udee7",
-      "ts": "2026-12-26T17:06:39+00:00"
+      "ts": "2026-12-26T17:06:39+00:00",
+      "views": 194,
+      "likes": 2,
+      "comments": 1,
+      "engagement_score": 448.0
+    },
+    {
+      "id": "zR8o6dw4vEs",
+      "fmt": "animated",
+      "language": "ta",
+      "category": "Children's Whimsical Fables & Adventures",
+      "style": "fable",
+      "hook_type": "countdown_twist",
+      "series_name": "Wonder Bedtime Tales",
+      "opening": "\u0b87\u0ba8\u0bcd\u0ba4 \u0bb5\u0bbf\u0b9a\u0bbf\u0ba4\u0bcd\u0ba4\u0bbf\u0bb0\u0bae\u0bbe\u0ba9 \u0bae\u0bc7\u0b95\u0bae\u0bcd \u0ba4\u0bc2\u0b99\u0bcd\u0b95\u0bc1\u0bae\u0bcd\u0baa\u0bcb\u0ba4\u0bc1 \u0bae\u0b9f\u0bcd\u0b9f\u0bc1\u0bae\u0bcd \u0bb5\u0bbe\u0ba9\u0ba4\u0bcd\u0ba4\u0bbf\u0bb2\u0bcd \u0b85\u0bb4\u0b95\u0bbe\u0ba9 \u0b93\u0bb5\u0bbf\u0baf\u0b99\u0bcd\u0b95\u0bb3\u0bc8 \u0bb5\u0bb0\u0bc8\u0baf\u0bc1\u0bae\u0bcd!",
+      "duration_sec": 36.67,
+      "duration_bucket": "short_28_45",
+      "source": "category",
+      "title": "\u0b89\u0b99\u0bcd\u0b95\u0bb3\u0bcd \u0b95\u0ba9\u0bb5\u0bc1\u0b95\u0bb3\u0bc8 \u0bb5\u0bb0\u0bc8\u0ba8\u0bcd\u0ba4 \u0bae\u0bc7\u0b95\u0bae\u0bcd!",
+      "ts": "2026-12-27T01:07:39+00:00"
     }
   ],
   "ig_posts": [
@@ -791,27 +828,29 @@
     "2026-12-26T14:58:28+00:00",
     "2026-12-26T17:07:33+00:00",
     "2026-12-26T19:27:53+00:00",
-    "2026-12-26T22:23:39+00:00"
+    "2026-12-26T22:23:39+00:00",
+    "2026-12-27T01:08:39+00:00"
   ],
-  "lang_index": 6,
+  "lang_index": 2,
   "weights": {
     "style": {
       "horror": 0.6,
-      "animated_comedy": 1.55,
+      "animated_comedy": 1.56,
       "fitness_glamour": 1.32
     },
     "language": {
       "hi": 0.6,
       "fr": 0.87,
-      "es": 1.11
+      "es": 1.12,
+      "pt": 1.17
     },
     "source": {
-      "category": 1.63,
-      "trend": 0.76
+      "category": 1.53,
+      "trend": 0.77
     },
     "hook_type": {
-      "what_if": 1.56,
-      "secret_reveal": 1.38,
+      "what_if": 1.57,
+      "secret_reveal": 1.31,
       "contradiction": 0.6,
       "countdown_twist": 0.6
     },
@@ -820,9 +859,9 @@
       "short_28_45": 1.32
     }
   },
-  "last_lang_slot": "2026-12-26-s7",
-  "yt_metrics_synced_date": "2026-12-26",
-  "last_hook_type": "what_if",
+  "last_lang_slot": "2026-12-27-s1",
+  "yt_metrics_synced_date": "2026-12-27",
+  "last_hook_type": "countdown_twist",
   "playlists": {
     "Midnight Spine-Chillers (English)": "PLSnS9wh33yTo",
     "Wonder Bedtime Tales (Tamil)": "PLftuIGIQWX38",
@@ -894,7 +933,7 @@
       "shares": 0,
       "saves": 0,
       "avg_watch_ms": 17086,
-      "engagement_score": 0.8075,
+      "engagement_score": 0.6656,
       "mature_views": 0,
       "mature_reaction_rate": 0.0,
       "analytics": {
@@ -934,7 +973,7 @@
       "shares": 0,
       "saves": 0,
       "avg_watch_ms": 1701,
-      "engagement_score": 0.6085,
+      "engagement_score": 0.4989,
       "mature_views": 0,
       "mature_reaction_rate": 0.0,
       "analytics": {
@@ -1143,7 +1182,7 @@
         "saves": 0,
         "updated": "2026-12-26"
       },
-      "engagement_score": 4.3116,
+      "engagement_score": 3.3979,
       "mature_analytics": {
         "views": 11,
         "reach": 9,
@@ -1183,7 +1222,7 @@
         "saves": 0,
         "updated": "2026-12-26"
       },
-      "engagement_score": 0.4192,
+      "engagement_score": 0.326,
       "mature_views": 1,
       "mature_reaction_rate": 0.0
     },
@@ -1247,7 +1286,7 @@
         "saves": 0,
         "updated": "2026-12-26"
       },
-      "engagement_score": 2.1363,
+      "engagement_score": 1.6313,
       "mature_views": 5,
       "mature_reaction_rate": 0.0
     },
@@ -1279,7 +1318,9 @@
         "saves": 0,
         "updated": "2026-12-26"
       },
-      "engagement_score": 0.4444
+      "engagement_score": 0.3353,
+      "mature_views": 1,
+      "mature_reaction_rate": 0.0
     },
     {
       "media_id": "18154322314678051",
@@ -1369,7 +1410,7 @@
         "saves": 0,
         "updated": "2026-12-26"
       },
-      "engagement_score": 0.5985
+      "engagement_score": 0.4214
     },
     {
       "media_id": "18512119393105108",
@@ -1399,7 +1440,7 @@
         "saves": 0,
         "updated": "2026-12-26"
       },
-      "engagement_score": 1.3066
+      "engagement_score": 0.8959
     },
     {
       "media_id": "18021165929995544",
@@ -1429,7 +1470,7 @@
         "saves": 0,
         "updated": "2026-12-26"
       },
-      "engagement_score": 1.3291
+      "engagement_score": 0.8928
     },
     {
       "media_id": "18116988446268965",
@@ -1519,7 +1560,7 @@
         "saves": 0,
         "updated": "2026-12-26"
       },
-      "engagement_score": 0.0
+      "engagement_score": 1.1125
     },
     {
       "media_id": "18003513587829367",
@@ -1549,7 +1590,8 @@
         "shares": 0,
         "saves": 0,
         "updated": "2026-12-26"
-      }
+      },
+      "engagement_score": 46.6532
     },
     {
       "media_id": "18122736170015683",
@@ -1565,12 +1607,12 @@
       "source": "trend",
       "title": "\u0bae\u0bb2\u0bc8 \u0b9a\u0bc2\u0bb0\u0bbf\u0baf\u0ba9\u0bc8 \u0bb5\u0bbf\u0bb4\u0bc1\u0b99\u0bcd\u0b95\u0bbf\u0baf \u0bb0\u0b95\u0b9a\u0bbf\u0baf\u0bae\u0bcd: \u0b95\u0bc1\u0bb3\u0bbf\u0bb0\u0bcd\u0b95\u0bbe\u0bb2 \u0b85\u0ba4\u0bbf\u0b9a\u0baf\u0bae\u0bcd!",
       "ts": "2026-12-26T11:24:02+00:00",
-      "plays": 0,
+      "plays": 1,
       "likes": 0,
       "comments": 1,
       "shares": 0,
       "saves": 0,
-      "avg_watch_ms": 0,
+      "avg_watch_ms": 2471,
       "analytics": {
         "views": 0,
         "reach": 0,
@@ -1579,7 +1621,8 @@
         "shares": 0,
         "saves": 0,
         "updated": "2026-12-26"
-      }
+      },
+      "engagement_score": 54.0707
     },
     {
       "media_id": "18003421500102819",
@@ -1594,7 +1637,14 @@
       "duration_bucket": "short_46_75",
       "source": "category",
       "title": "\u0924\u093e\u0930\u0947 \u092c\u0941\u0928\u0928\u0947 \u0935\u093e\u0932\u0940 \u091b\u094b\u091f\u0940 \u092c\u091a\u094d\u091a\u0940 \u0915\u093e \u0930\u0939\u0938\u094d\u092f! \u2728",
-      "ts": "2026-12-26T14:58:28+00:00"
+      "ts": "2026-12-26T14:58:28+00:00",
+      "plays": 4,
+      "likes": 0,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0,
+      "avg_watch_ms": 1591,
+      "engagement_score": 61.1933
     },
     {
       "media_id": "17921660976473589",
@@ -1609,7 +1659,14 @@
       "duration_bucket": "short_28_45",
       "source": "category",
       "title": "Pourquoi mon lion rugit des bulles ? \ud83e\udd81\ud83e\udee7",
-      "ts": "2026-12-26T17:07:33+00:00"
+      "ts": "2026-12-26T17:07:33+00:00",
+      "plays": 0,
+      "likes": 0,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0,
+      "avg_watch_ms": 0,
+      "engagement_score": 60.0
     },
     {
       "media_id": "18116905403277175",
@@ -1624,7 +1681,14 @@
       "duration_bucket": "short_28_45",
       "source": "trend",
       "title": "Que cache la m\u00e9lodie de ce village de sel ? \ud83e\uddc2\u26c8\ufe0f",
-      "ts": "2026-12-26T19:27:53+00:00"
+      "ts": "2026-12-26T19:27:53+00:00",
+      "plays": 0,
+      "likes": 0,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0,
+      "avg_watch_ms": 0,
+      "engagement_score": 60.0
     },
     {
       "media_id": "18112029041336031",
@@ -1639,10 +1703,32 @@
       "duration_bucket": "short_46_75",
       "source": "trend",
       "title": "A Impressora 3D que Apaga Sua Mente \ud83d\udda8\ufe0f\ud83d\udc80",
-      "ts": "2026-12-26T22:23:39+00:00"
+      "ts": "2026-12-26T22:23:39+00:00",
+      "plays": 0,
+      "likes": 0,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0,
+      "avg_watch_ms": 0,
+      "engagement_score": 60.0
+    },
+    {
+      "media_id": "17939560107145345",
+      "permalink": "https://www.instagram.com/reel/DhbthelhVSF/",
+      "language": "ta",
+      "category": "Children's Whimsical Fables & Adventures",
+      "style": "fable",
+      "hook_type": "countdown_twist",
+      "opening": "\u0b87\u0ba8\u0bcd\u0ba4 \u0bb5\u0bbf\u0b9a\u0bbf\u0ba4\u0bcd\u0ba4\u0bbf\u0bb0\u0bae\u0bbe\u0ba9 \u0bae\u0bc7\u0b95\u0bae\u0bcd \u0ba4\u0bc2\u0b99\u0bcd\u0b95\u0bc1\u0bae\u0bcd\u0baa\u0bcb\u0ba4\u0bc1 \u0bae\u0b9f\u0bcd\u0b9f\u0bc1\u0bae\u0bcd \u0bb5\u0bbe\u0ba9\u0ba4\u0bcd\u0ba4\u0bbf\u0bb2\u0bcd \u0b85\u0bb4\u0b95\u0bbe\u0ba9 \u0b93\u0bb5\u0bbf\u0baf\u0b99\u0bcd\u0b95\u0bb3\u0bc8 \u0bb5\u0bb0\u0bc8\u0baf\u0bc1\u0bae\u0bcd!",
+      "series_name": "Wonder Bedtime Tales",
+      "duration_sec": 36.67,
+      "duration_bucket": "short_28_45",
+      "source": "category",
+      "title": "\u0b89\u0b99\u0bcd\u0b95\u0bb3\u0bcd \u0b95\u0ba9\u0bb5\u0bc1\u0b95\u0bb3\u0bc8 \u0bb5\u0bb0\u0bc8\u0ba8\u0bcd\u0ba4 \u0bae\u0bc7\u0b95\u0bae\u0bcd!",
+      "ts": "2026-12-27T01:08:39+00:00"
     }
   ],
-  "ig_metrics_synced_date": "2026-12-26",
+  "ig_metrics_synced_date": "2026-12-27",
   "channel_history": {
     "2026-12-26": {
       "youtube_subscribers": 15,

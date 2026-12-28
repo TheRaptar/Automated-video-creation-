@@ -45,6 +45,7 @@ def test_no_unattended_health_persona_and_scripts_carry_quality_rules(monkeypatc
     prompts = []
     monkeypatch.setattr(make_video, "OFFLINE", False)
     monkeypatch.setattr(make_video, "REVIEW", False)
+    monkeypatch.setenv("CONTENT_MODE", "story")
     monkeypatch.setattr(make_video, "llm_json", lambda p, **k: prompts.append(p) or {
         "title": "t", "topic": "t", "scenes": [{"text": f"s{i}"} for i in range(8)]})
     for generate in (make_video.generate_short, make_video.generate_story):

@@ -80,6 +80,7 @@ def test_videos_are_short_and_dubs_do_not_keep_the_primary_headline(monkeypatch)
     prompts = []
     monkeypatch.setattr(make_video, "OFFLINE", False)
     monkeypatch.setattr(make_video, "REVIEW", False)
+    monkeypatch.setenv("CONTENT_MODE", "story")
     monkeypatch.setattr(make_video, "llm_json", lambda p, **k: prompts.append(p) or {
         "title": "t", "topic": "t", "hook_text": "Who moved it?", "scenes": [{"text": f"s{i}"} for i in range(8)]})
     script = make_video.generate_short("x", [], {}, lang="en")
@@ -103,3 +104,30 @@ def test_dead_air_is_trimmed(tmp_path):
                     str(wav)], check=True)
     make_video.trim_silence(wav)
     assert 0.9 < make_video.media_duration(wav) < 1.25
+
+
+def test_scheduled_shorts_are_fact_checked_explainers(monkeypatch):
+    prompts = []
+
+    def llm(prompt, **kwargs):
+        prompts.append(prompt)
+        scenes = [{"text": f"s{i}", "search_terms": ["octopus"]} for i in range(7)]
+        if "fact checker" in prompt:
+            return {"scenes": [f"checked{i}" for i in range(7)]}
+        return {"title": "t", "topic": "t", "subject": "octopus", "scenes": scenes}
+
+    monkeypatch.delenv("CONTENT_MODE", raising=False)
+    monkeypatch.setattr(make_video, "OFFLINE", False)
+    monkeypatch.setattr(make_video, "llm_json", llm)
+    script = make_video.generate_short(None, [], {}, lang="en")
+    assert script["style"] == "fact" and script["subject"] == "octopus"
+    assert script["scenes"][0]["text"] == "checked0" and len(prompts) == 2
+
+
+def test_near_black_footage_is_rejected(tmp_path):
+    import subprocess
+    for colour, usable in (("black", False), ("gray", True)):
+        clip = tmp_path / f"{colour}.mp4"
+        subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", f"color={colour}:s=64x64:d=2", "-pix_fmt", "yuv420p",
+                        str(clip)], check=True)
+        assert make_video.bright_enough(clip) is usable

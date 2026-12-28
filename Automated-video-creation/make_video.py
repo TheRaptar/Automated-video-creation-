@@ -535,6 +535,65 @@ def _winners_hint(state: dict) -> str:
     return "\nOur best performers so far (learn why they worked, do not copy them): " + "; ".join(v["title"] for v in best)
 
 
+FACT_SUBJECTS = [
+    "Surprising animal behaviour",
+    "Why everyday objects are designed the way they are",
+    "Natural phenomena you can see and film",
+    "Real places on Earth with unusual features",
+    "How common things are made",
+]
+CLIP_SUBJECT: list = []  # English subject of the current video, the fallback search for footage
+
+
+def generate_fact_short(topic, history, state, lang: str, total: int) -> dict:
+    """A concrete, true explainer that stock footage can actually show."""
+    name = LANGUAGES.get(lang, LANGUAGES["en"])["name"]
+    recent = state.get("recent_categories", [])[-3:]
+    category = weighted_choice([c for c in FACT_SUBJECTS if c not in recent] or FACT_SUBJECTS,
+                               state.get("weights", {}).get("category", {}))
+    profile = _get_profile("fact", lang=lang)
+    idea = f"Start from this idea only if it has a real, filmable, well-established subject: {topic}\n" if topic else ""
+    count = max(6, total // 4)
+    prompt = f"""Write a {total}-second vertical video in {name} that explains ONE true, specific thing.
+Area: {category}
+{idea}Do not repeat these topics: {"; ".join(history[-80:]) or "none yet"}
+
+The subject must be one concrete animal, object, place or process that stock footage shows clearly.
+Use only well-established facts. No invented stories, no rumours, no health, medical or money advice. Omit any number you are not certain of.
+
+Return ONLY JSON:
+{{"topic": "...", "subject": "1-2 English words naming the filmable subject", "title": "clear curious title under 60 characters in {name}",
+ "description": "1-2 sentences in {name} using words people would search", "hashtags": ["#..."],
+ "engagement_cta": "one specific question in {name}",
+ "scenes": [{{"text": "one short sentence in {name}", "search_terms": ["1-3 English words for exactly what this sentence shows", "a second option"]}}]}}
+Rules:
+- {count} to {count + 1} scenes, at most {int(total * 2.1)} words in all.
+- Every "search_terms" entry is a visible thing that includes the subject (for example "octopus camouflage", never "mystery" or "concept").
+- Scene 1 states the surprising fact itself. The last scene gives the reason or payoff.
+""" + QUALITY_RULES + _winners_hint(state)
+    data = llm_json(prompt, rounds=2, valid=_valid_scenes)
+    if not data:
+        sys.exit("Could not get a factual script from Gemini or Groq; skipping this slot.")
+    script = _normalize(data)
+    texts = [s["text"] for s in script["scenes"]]
+    check = llm_json(
+        f"You are a strict fact checker. Sentences in {name}: {json.dumps(texts, ensure_ascii=False)}\n"
+        "Rewrite any claim that is false, exaggerated or unverifiable so it is accurate, keeping the language and length. "
+        f'Return ONLY JSON {{"scenes": [exactly {len(texts)} strings]}}',
+        rounds=1, valid=lambda d: isinstance(d, dict) and len(d.get("scenes") or []) == len(texts))
+    if not check:
+        sys.exit("Fact check unavailable; not publishing unchecked facts.")
+    for scene, text in zip(script["scenes"], check["scenes"]):
+        scene["text"] = str(text).strip() or scene["text"]
+    script.update(category=category, style="fact", language=lang, hook_type="surprising_fact",
+                  subject=str(data.get("subject") or "").strip(),
+                  engagement_cta=str(data.get("engagement_cta") or "").strip(),
+                  target_audience=profile["target_audience"],
+                  voice_profile={"voice": profile["voice"], "rate": profile["rate"]},
+                  subtitle_color=profile.get("subtitle_color", "0x00E5FF"))
+    return script
+
+
 def generate_short(topic, history, state, lang: str = "en") -> dict:
     total = pick_seconds("VIDEO_SECONDS", "22-32")
     lang_meta = LANGUAGES.get(lang, LANGUAGES["en"])
@@ -553,6 +612,9 @@ def generate_short(topic, history, state, lang: str = "en") -> dict:
                 {"text": lang_meta["cta"],
                  "search_terms": ["sunrise"], "image_prompt": "finished grand ocean bridge sunrise"},
             ]})
+
+    if os.environ.get("CONTENT_MODE", "facts") == "facts":
+        return generate_fact_short(topic, history, state, lang, total)
 
     lo, words = max(6, min(11, total // 5)), int(total * 2.1)
     hook_type, hook_meta = (
@@ -1039,7 +1101,7 @@ def _pixabay(query: str, dest: Path, used: set) -> bool:
     avail = [h for h in (hits or []) if h["id"] not in used]
     if not avail:
         return False
-    for hit in random.sample(avail[:10], min(3, len(avail[:10]))):
+    for hit in random.sample(avail[:3], min(3, len(avail[:3]))):
         for size in SIZE_ORDER:
             v = hit["videos"].get(size) or {}
             if v.get("url"):
@@ -1058,7 +1120,7 @@ def _pexels(query: str, dest: Path, used: set) -> bool:
     vids = [v for v in r.json().get("videos", []) if v["id"] not in used]
     if not vids:
         return False
-    video = random.choice(vids[:8])
+    video = random.choice(vids[:3])  # search results are ordered by relevance
     files = [f for f in video["video_files"] if f.get("file_type") == "video/mp4"]
     files.sort(key=lambda f: abs((f.get("height") or 0) - H))
     used.add(video["id"])
@@ -1085,16 +1147,24 @@ def _gradient(dest: Path, seconds: float, style: str = "") -> None:
          "-c:v", "libx264", "-pix_fmt", "yuv420p", "-r", str(FPS), str(dest)])
 
 
+def bright_enough(path: Path) -> bool:
+    """False for near-black footage, which looks like a broken video on a phone."""
+    done = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-vf", "fps=1,signalstats,metadata=print:file=-",
+                           "-frames:v", "5", "-f", "null", "-"], capture_output=True, text=True)
+    levels = [float(x.split("=")[1]) for x in done.stdout.splitlines() if "signalstats.YAVG" in x]
+    return not levels or sum(levels) / len(levels) > 35
+
+
 def fetch_clip(query: str, dest: Path, used: set, seconds: float, style: str = "") -> None:
     if not OFFLINE:
         fallbacks = ("creepy shadows", "foggy night") if style == "horror" else (
             ("colorful cartoon clouds", "starry night sky") if style in ("fable", "animated_comedy", "animated_myth")
             else ("cinematic night city", "golden sunset nature")
         )
-        for q in (query, " ".join(query.split()[:2]), *fallbacks):
+        for q in (query, " ".join(query.split()[:2]), *CLIP_SUBJECT, *fallbacks):
             for provider in (_pexels, _pixabay):
                 try:
-                    if provider(q, dest, used):
+                    if provider(q, dest, used) and bright_enough(dest):
                         return
                 except Exception as e:
                     print(f"  {provider.__name__} failed for '{q}': {e}")
@@ -2230,6 +2300,7 @@ def main() -> None:
         if (growth_optimizer is not None and fmt != "long" and script.get("scenes"))
         else None
     )
+    CLIP_SUBJECT[:] = [script["subject"]] if script.get("subject") else []
     for i, sc in enumerate(script["scenes"]):
         if i % 5 == 0 or fmt != "long":
             print(f"2-3/4 Scene {i + 1}/{len(script['scenes'])}: {sc['text'][:55]}")

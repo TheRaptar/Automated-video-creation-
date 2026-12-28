@@ -1,6 +1,5 @@
 {
   "recent_categories": [
-    "Ancient Myths, Legends & Epic Lore",
     "3D Animated Mythological & Cultural Epics",
     "3D Cartoon Character Comedies & Adventures",
     "Children's Whimsical Fables & Adventures",
@@ -9,7 +8,8 @@
     "Anime Fantasy & Folklore Shorts",
     "3D Animated Mythological & Cultural Epics",
     "3D Cartoon Character Comedies & Adventures",
-    "How common things are made"
+    "How common things are made",
+    "Real places on Earth with unusual features"
   ],
   "last_style": "fact",
   "uploads": [
@@ -47,132 +47,135 @@
     "2026-12-27T11:04:51+00:00",
     "2026-12-27T11:31:12+00:00",
     "2026-12-28T01:46:46+00:00",
-    "2026-12-28T07:48:54+00:00"
+    "2026-12-28T07:48:54+00:00",
+    "2026-12-28T13:46:43+00:00"
   ],
   "trends": {
     "date": "2026-12-28",
-    "geo_key": "FR,US,IN",
+    "geo_key": "IN,US,GB",
     "ideas": [
       {
-        "topic": "The Keeper of the Silicon Forge",
-        "angle": "A blacksmith in a mythical realm attempts to forge a blade using 'star-matter' (inspired by Large Magellanic Cloud data), only to discover the metal remembers the faces of those who held it.",
-        "why_trending": "Space telescope (Large Magellanic Cloud) / Tech intrigue",
+        "topic": "The Golden Rebound of the Sky City",
+        "angle": "A merchant in a floating city discovers that gold prices are tied to the happiness of the sun-god, and when the market crashes, he must trade memories for light.",
+        "why_trending": "Gold price forecast 2027 and economic curiosity",
         "format": "animated",
         "style": "animated_myth",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Great Cookie Heist of the Cloud Forest",
-        "angle": "A group of hyper-intelligent forest squirrels uses magnet-based pulleys (inspired by magnetic lock videos) to infiltrate a human picnic, only to realize the humans were setting a trap.",
-        "why_trending": "How this hidden magnetic lock works",
-        "format": "short",
+        "topic": "The Robot Who Wanted to Be a Bus Driver",
+        "angle": "In a world of automated taxi-bots, one vintage model refuses to drive fast, opting to narrate the history of every street it traverses, much to the annoyance of its high-tech peers.",
+        "why_trending": "Elon Musk robotaxi bets and GTA6 bus system discussions",
+        "format": "animated",
         "style": "animated_comedy",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Mirror That Records the Future",
-        "angle": "A streamer realizes their camera mirror isn't reflecting them, but a version of their room five minutes into the future, showing a mysterious figure approaching.",
-        "why_trending": "Why do streamers add mirror to cameras?",
-        "format": "story",
-        "style": "horror",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "The Battery Life Paradox",
-        "angle": "In a future where energy is the only currency, a rogue engineer discovers a way to overclock human neural capacity, but the 'battery life' of the user begins to drain in days, not years.",
-        "why_trending": "M4 Max battery life / Tech advancements",
-        "format": "long",
-        "style": "scifi",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "The Village of Whispering Winds",
-        "angle": "A quiet village where every citizen's secret is carried by the wind and trapped in jars by the local Elder to prevent chaos, until a child accidentally breaks the 'Great Jar of Regrets'.",
-        "why_trending": "Athis-val de Rouvre news / Local folklore dynamics",
+        "topic": "The Digital Shadow Fleet",
+        "angle": "A group of data-sailors navigates the 'under-net' to recover lost internet packets before they disappear into the void of deleted server history.",
+        "why_trending": "Shadow fleet news and Netflix show cancellations",
         "format": "animated",
+        "style": "animated_anime",
+        "score": 9.0,
+        "used": false
+      },
+      {
+        "topic": "The Cricket Ball That Never Stopped Rolling",
+        "angle": "A magical cricket ball hit by a legendary player enters a village that time forgot; the villagers mistake the ball for a divine orb, creating a hilarious dilemma when the ball finally stops at the temple gates.",
+        "why_trending": "Cricket search volume and sports legends",
+        "format": "animated",
+        "style": "animated_myth",
+        "score": 7.0,
+        "used": false
+      },
+      {
+        "topic": "The Library of 2027",
+        "angle": "A short horror piece about a man who discovers that every book in a library is actually a saved 'thought-record' from a future that never happened.",
+        "why_trending": "Hacker News: Writing Leads to Thinking",
+        "format": "short",
+        "style": "horror",
+        "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "The Glitch in the Toy Maker's Shop",
+        "angle": "A fable about a doll that wakes up for 17 seconds every night to rearrange the shop, teaching the owner that perfection is a matter of perspective.",
+        "why_trending": "YouTube short-format retention trends",
+        "format": "short",
         "style": "fable",
         "score": 7.0,
         "used": false
       },
       {
-        "topic": "The Cybernetic Scavenger",
-        "angle": "In a post-digital world, a wanderer finds a vintage 'FM Radio' that broadcasts signals from a civilization that went extinct centuries ago, but the music sounds suspiciously like a warning.",
-        "why_trending": "FM Radio Cartridge for Game Boy",
+        "topic": "The Last Battery at the Edge of the World",
+        "angle": "A sci-fi thriller where the protagonist must travel across a frozen wasteland to charge a device that holds the last known archive of human music.",
+        "why_trending": "M4 Max Linux battery life findings",
         "format": "short",
-        "style": "animated_anime",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "The Algorithm of Lost Souls",
-        "angle": "An AI developer discovers that their latest update to a social app has inadvertently created a 'digital afterlife' where users' old deleted posts now have consciousness.",
-        "why_trending": "Anthropic engineer confirms trojan in Claude / Tech AI fear",
-        "format": "long",
-        "style": "thriller",
-        "score": 10.0,
-        "used": false
-      },
-      {
-        "topic": "The Cat Who Painted the Rain",
-        "angle": "A whimsical fable about a street cat who, instead of hunting, uses his paws to 'paint' dry pavement with water, accidentally summoning a storm that saves his village.",
-        "why_trending": "Sacramento weather / Water supply concerns",
-        "format": "animated",
-        "style": "fable",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "The Ghost in the Circuitry",
-        "angle": "A PC builder discovers that their custom cooling system is actually a containment unit for a digital entity that feeds on high-frame-rate gaming footage.",
-        "why_trending": "Water cooling / PC hardware trends",
-        "format": "short",
-        "style": "horror",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "The Last Archivist of the Library of Ash",
-        "angle": "A deep-dive epic into a world where knowledge is stored as physical patterns in clay, and the last librarian must choose which memories to fire in the kiln before the 'Great Rain' destroys them.",
-        "why_trending": "University of Arizona cybersecurity incident / Loss of data",
-        "format": "long",
-        "style": "animated_myth",
+        "style": "scifi",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Clockmaker of Echoing Time",
-        "angle": "An old watchmaker in a city of sand creates a clock that runs backward, but every second added to the city's time takes a memory from the maker's own heart.",
-        "why_trending": "Loto 3 million jackpot / Time and scarcity",
+        "topic": "The Mountain of Whispering Snow",
+        "angle": "A long-form journey through a cursed Himalayan pass where the wind repeats the secrets of the travelers who failed to cross it.",
+        "why_trending": "Extreme snowfall in Kashmir region news",
         "format": "story",
-        "style": "animated_anime",
+        "style": "horror",
+        "score": 9.0,
+        "used": false
+      },
+      {
+        "topic": "The Brokerage of Souls",
+        "angle": "A fantasy thriller involving a market where people can invest their 'future luck' as currency, only to discover the market is run by entities feeding on regret.",
+        "why_trending": "Motilal Oswal stock picks and market analysis",
+        "format": "story",
+        "style": "thriller",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The 3D Printed Guardian",
-        "angle": "A lonely child prints a robotic companion that gains sentience and starts helping around the house, but its definition of 'helpful' becomes increasingly destructive to the child's parents.",
-        "why_trending": "Tiny 3D printer trending",
-        "format": "animated",
-        "style": "animated_comedy",
+        "topic": "The Oracle of the Mercury Arrival",
+        "angle": "A long-form epic about a celestial messenger ship arriving at the planet Mercury, only to find an ancient civilization waiting for them that uses light as a language.",
+        "why_trending": "BepiColombo's arrival at Mercury",
+        "format": "long",
+        "style": "scifi",
+        "score": 10.0,
+        "used": false
+      },
+      {
+        "topic": "The Bridge of Forgotten Darts",
+        "angle": "An intense fantasy breakdown of a legendary tournament held in the spirit realm, where the 'arrows' are actually captured memories of warriors past.",
+        "why_trending": "PDC World Darts Championship popularity",
+        "format": "long",
+        "style": "legend",
         "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "The Village of the Eternal Temperature Switch",
+        "angle": "A whimsical look at a village that experiences all four seasons in one day, leading to the invention of the world's most versatile, magical wardrobe.",
+        "why_trending": "Himachal temperature contrast news",
+        "format": "long",
+        "style": "fable",
+        "score": 7.0,
         "used": false
       }
     ],
     "format_trends": [
-      "ASMR-infused mechanical assembly openings for high-retention",
-      "Hyper-fast pacing transitions based on 10-second micro-story arcs",
-      "Glitch-core visual effects to signify supernatural elements",
-      "Non-diegetic sound layering using localized ambient noises (rain, wind, machine hum)"
+      "High-contrast visual shifts within the first 3 seconds",
+      "ASMR-adjacent sound design integrated into narrative pauses",
+      "Loopable mystery endings that encourage re-watching",
+      "Vertical-cinematic aspect ratios for immersive storytelling",
+      "Data-driven exposition embedded in dialogue"
     ],
     "title_patterns": [
-      "What the [Object] is actually hiding from you...",
-      "The [Subject] tried to warn us, but we were watching [Trend]...",
-      "I built a [Machine], and now it [Unexpected Result]...",
-      "The secret history of [Noun] that the internet forgot."
+      "The Secret of [Object/Place] That [Verb] the World",
+      "Why [Event] is Actually a [Mystery/Legend] in Disguise",
+      "The 2027 Warning No One Is Listening To",
+      "I Found a [Hidden Object] inside [Trending Subject]",
+      "What the [Scientific Phenomenon] Reveals About Your Future"
     ]
   },
   "videos": [
@@ -799,7 +802,9 @@
       "views": 9,
       "likes": 0,
       "comments": 1,
-      "engagement_score": 10.468
+      "engagement_score": 10.468,
+      "mature_views": 9,
+      "mature_reaction_rate": 0.1111
     },
     {
       "id": "MlhPlK2jQQA",
@@ -1036,6 +1041,21 @@
       "source": "category",
       "title": "Le secret du verre souffl\u00e9",
       "ts": "2026-12-28T07:48:54+00:00"
+    },
+    {
+      "id": "mezkbVHmCxY",
+      "fmt": "short",
+      "language": "ta",
+      "category": "Real places on Earth with unusual features",
+      "style": "fact",
+      "hook_type": "surprising_fact",
+      "series_name": "Mind-Blowing Reality",
+      "opening": "\u0b85\u0ba3\u0bcd\u0b9f\u0bbe\u0bb0\u0bcd\u0b9f\u0bbf\u0b95\u0bbe\u0bb5\u0bbf\u0bb2\u0bcd \u0baa\u0ba9\u0bbf\u0baa\u0bcd\u0baa\u0bbe\u0bb1\u0bc8\u0baf\u0bbf\u0bb2\u0bcd \u0b9a\u0bbf\u0bb5\u0baa\u0bcd\u0baa\u0bc1 \u0ba8\u0bc0\u0bb0\u0bcd \u0bb5\u0bb4\u0bbf\u0b95\u0bbf\u0bb1\u0ba4\u0bc1.",
+      "duration_sec": 19.53,
+      "duration_bucket": "ultra_short_under_28",
+      "source": "category",
+      "title": "\u0b85\u0ba3\u0bcd\u0b9f\u0bbe\u0bb0\u0bcd\u0b9f\u0bbf\u0b95\u0bbe\u0bb5\u0bbf\u0bb2\u0bcd \u0b8f\u0ba9\u0bcd \u0bb0\u0ba4\u0bcd\u0ba4\u0bae\u0bcd \u0bb5\u0bb4\u0bbf\u0b95\u0bbf\u0bb1\u0ba4\u0bc1?",
+      "ts": "2026-12-28T13:46:43+00:00"
     }
   ],
   "ig_posts": [
@@ -1071,45 +1091,47 @@
     "2026-12-27T11:05:37+00:00",
     "2026-12-27T11:31:55+00:00",
     "2026-12-28T01:47:50+00:00",
-    "2026-12-28T07:49:41+00:00"
+    "2026-12-28T07:49:41+00:00",
+    "2026-12-28T13:47:32+00:00"
   ],
-  "lang_index": 5,
+  "lang_index": 2,
   "weights": {
     "category": {
-      "3D Cartoon Character Comedies & Adventures": 1.99
+      "3D Cartoon Character Comedies & Adventures": 1.94
     },
     "style": {
-      "horror": 0.73,
-      "animated_comedy": 1.38,
-      "fitness_glamour": 0.91,
-      "animated_myth": 0.97,
+      "horror": 0.72,
+      "animated_comedy": 1.35,
+      "fitness_glamour": 0.89,
+      "animated_myth": 0.95,
       "animated_anime": 0.6,
-      "thriller": 1.21
+      "thriller": 1.18
     },
     "language": {
-      "hi": 0.63,
-      "fr": 1.43,
-      "es": 0.83,
+      "hi": 0.62,
+      "fr": 1.4,
+      "es": 0.82,
       "pt": 0.6,
       "en": 0.6,
       "ta": 2.2
     },
     "source": {
-      "category": 1.38,
-      "trend": 0.78
+      "category": 1.35,
+      "trend": 0.8
     },
     "hook_type": {
-      "what_if": 1.48,
-      "secret_reveal": 1.16,
+      "relatable_dilemma": 0.84,
+      "what_if": 1.44,
+      "secret_reveal": 1.14,
       "contradiction": 0.5,
       "countdown_twist": 0.6
     },
     "duration_bucket": {
-      "short_46_75": 0.86,
-      "short_28_45": 1.4
+      "short_46_75": 0.88,
+      "short_28_45": 1.37
     }
   },
-  "last_lang_slot": "2026-12-28-s3",
+  "last_lang_slot": "2026-12-28-s4",
   "yt_metrics_synced_date": "2026-12-28",
   "last_hook_type": "surprising_fact",
   "playlists": {
@@ -1125,7 +1147,8 @@
     "Midnight Spine-Chillers (Spanish)": "PLDWNiM5KVtEA",
     "Toon Buddy Chaos (English)": "PLJnLP-xP_Rlo",
     "60-Second Mind Twists (French)": "PLFPea_yIcG9k",
-    "Mind-Blowing Reality (French)": "PLScpfmluKd0E"
+    "Mind-Blowing Reality (French)": "PLScpfmluKd0E",
+    "Mind-Blowing Reality (Tamil)": "PLJEw98G50uAs"
   },
   "ig_videos": [
     {
@@ -2227,6 +2250,21 @@
       "source": "category",
       "title": "Le secret du verre souffl\u00e9",
       "ts": "2026-12-28T07:49:41+00:00"
+    },
+    {
+      "media_id": "18113194316214904",
+      "permalink": "https://www.instagram.com/reel/DhfpKxSsuAx/",
+      "language": "ta",
+      "category": "Real places on Earth with unusual features",
+      "style": "fact",
+      "hook_type": "surprising_fact",
+      "opening": "\u0b85\u0ba3\u0bcd\u0b9f\u0bbe\u0bb0\u0bcd\u0b9f\u0bbf\u0b95\u0bbe\u0bb5\u0bbf\u0bb2\u0bcd \u0baa\u0ba9\u0bbf\u0baa\u0bcd\u0baa\u0bbe\u0bb1\u0bc8\u0baf\u0bbf\u0bb2\u0bcd \u0b9a\u0bbf\u0bb5\u0baa\u0bcd\u0baa\u0bc1 \u0ba8\u0bc0\u0bb0\u0bcd \u0bb5\u0bb4\u0bbf\u0b95\u0bbf\u0bb1\u0ba4\u0bc1.",
+      "series_name": "Mind-Blowing Reality",
+      "duration_sec": 19.53,
+      "duration_bucket": "ultra_short_under_28",
+      "source": "category",
+      "title": "\u0b85\u0ba3\u0bcd\u0b9f\u0bbe\u0bb0\u0bcd\u0b9f\u0bbf\u0b95\u0bbe\u0bb5\u0bbf\u0bb2\u0bcd \u0b8f\u0ba9\u0bcd \u0bb0\u0ba4\u0bcd\u0ba4\u0bae\u0bcd \u0bb5\u0bb4\u0bbf\u0b95\u0bbf\u0bb1\u0ba4\u0bc1?",
+      "ts": "2026-12-28T13:47:32+00:00"
     }
   ],
   "ig_metrics_synced_date": "2026-12-28",

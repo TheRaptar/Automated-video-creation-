@@ -1086,7 +1086,8 @@ def _download(link: str, dest: Path) -> bool:
 def rank_by_match(items: list, describe, query: str) -> list:
     """Clips whose own description shares words with the search (or video subject) come first."""
     wanted = {w.rstrip("s") for w in " ".join([query, *CLIP_SUBJECT]).lower().split() if len(w) > 2}
-    return sorted(items, key=lambda item: -sum(w in describe(item).lower() for w in wanted))
+    usable = [i for i in items if not any(bad in describe(i).lower() for bad in ("green screen", "green-screen", "greenscreen", "chroma"))]
+    return sorted(usable, key=lambda item: -sum(w in describe(item).lower() for w in wanted))
 
 
 def _pixabay(query: str, dest: Path, used: set) -> bool:
@@ -1128,7 +1129,10 @@ def _pexels(query: str, dest: Path, used: set) -> bool:
     if not vids:
         return False
     # the page address carries a description, e.g. /video/burning-gas-crater-123/
-    video = rank_by_match(vids, lambda v: str(v.get("url", "")), query)[0]
+    ranked = rank_by_match(vids, lambda v: str(v.get("url", "")), query)
+    if not ranked:
+        return False
+    video = ranked[0]
     files = [f for f in video["video_files"] if f.get("file_type") == "video/mp4"]
     files.sort(key=lambda f: abs((f.get("height") or 0) - H))
     used.add(video["id"])

@@ -577,8 +577,9 @@ Rules:
     script = _normalize(data)
     texts = [s["text"] for s in script["scenes"]]
     check = llm_json(
-        f"You are a strict fact checker. Sentences in {name}: {json.dumps(texts, ensure_ascii=False)}\n"
-        "Rewrite any claim that is false, exaggerated or unverifiable so it is accurate, keeping the language and length. "
+        f"You are a strict fact checker and editor. Sentences in {name}: {json.dumps(texts, ensure_ascii=False)}\n"
+        "Rewrite any claim that is false, exaggerated or unverifiable so it is accurate. Keep the language. "
+        f"Cut filler so that no sentence is longer than {max(6, int(total * 2.1) // len(texts))} words. "
         f'Return ONLY JSON {{"scenes": [exactly {len(texts)} strings]}}',
         rounds=1, valid=lambda d: isinstance(d, dict) and len(d.get("scenes") or []) == len(texts))
     if not check:
@@ -1082,6 +1083,12 @@ def _download(link: str, dest: Path) -> bool:
         return False
 
 
+def rank_by_match(items: list, describe, query: str) -> list:
+    """Clips whose own description shares words with the search (or video subject) come first."""
+    wanted = {w.rstrip("s") for w in " ".join([query, *CLIP_SUBJECT]).lower().split() if len(w) > 2}
+    return sorted(items, key=lambda item: -sum(w in describe(item).lower() for w in wanted))
+
+
 def _pixabay(query: str, dest: Path, used: set) -> bool:
     if not PIXABAY_API_KEY:
         return False
@@ -1098,7 +1105,7 @@ def _pixabay(query: str, dest: Path, used: set) -> bool:
             hits = r.json().get("hits", [])
             _PIXABAY_CACHE[query] = hits
             break
-    avail = [h for h in (hits or []) if h["id"] not in used]
+    avail = rank_by_match([h for h in (hits or []) if h["id"] not in used], lambda h: str(h.get("tags", "")), query)
     if not avail:
         return False
     for hit in random.sample(avail[:3], min(3, len(avail[:3]))):
@@ -1120,7 +1127,8 @@ def _pexels(query: str, dest: Path, used: set) -> bool:
     vids = [v for v in r.json().get("videos", []) if v["id"] not in used]
     if not vids:
         return False
-    video = random.choice(vids[:3])  # search results are ordered by relevance
+    # the page address carries a description, e.g. /video/burning-gas-crater-123/
+    video = rank_by_match(vids, lambda v: str(v.get("url", "")), query)[0]
     files = [f for f in video["video_files"] if f.get("file_type") == "video/mp4"]
     files.sort(key=lambda f: abs((f.get("height") or 0) - H))
     used.add(video["id"])

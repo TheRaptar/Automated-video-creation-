@@ -131,3 +131,9 @@ def test_near_black_footage_is_rejected(tmp_path):
         subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", f"color={colour}:s=64x64:d=2", "-pix_fmt", "yuv420p",
                         str(clip)], check=True)
         assert make_video.bright_enough(clip) is usable
+
+
+def test_footage_that_describes_the_search_ranks_first(monkeypatch):
+    monkeypatch.setattr(make_video, "CLIP_SUBJECT", ["crater"])
+    clips = ["/video/waterfall-in-iceland-1/", "/video/burning-gas-crater-2/"]
+    assert make_video.rank_by_match(clips, str, "gas fire")[0].endswith("crater-2/")

@@ -1,6 +1,5 @@
 {
   "recent_categories": [
-    "3D Cartoon Character Comedies & Adventures",
     "Children's Whimsical Fables & Adventures",
     "Horror & Supernatural Thrillers",
     "Adult Psychological Thrillers & Sci-Fi",
@@ -9,7 +8,8 @@
     "3D Cartoon Character Comedies & Adventures",
     "How common things are made",
     "Real places on Earth with unusual features",
-    "Why everyday objects are designed the way they are"
+    "Why everyday objects are designed the way they are",
+    "Surprising animal behaviour"
   ],
   "last_style": "fact",
   "uploads": [
@@ -49,134 +49,132 @@
     "2026-12-28T01:46:46+00:00",
     "2026-12-28T07:48:54+00:00",
     "2026-12-28T13:46:43+00:00",
-    "2026-12-28T18:42:18+00:00"
+    "2026-12-28T18:42:18+00:00",
+    "2026-12-28T21:45:59+00:00"
   ],
   "trends": {
     "date": "2026-12-28",
-    "geo_key": "FR,US,IN",
+    "geo_key": "IN,US,GB",
     "ideas": [
       {
-        "topic": "The Celestial Chessboard of the Stars",
-        "angle": "A young celestial shepherd discovers that the constellations shift only when someone on Earth wins a high-stakes game of wits.",
-        "why_trending": "FIDE World Rapid Chess Championship 2026 interest",
+        "topic": "The Fog Weaver's Silver Needle",
+        "angle": "A blind Himalayan spirit weaves morning mist to cloak sleeping mountain spirits from a solar dragon that devours uncast shadows.",
+        "why_trending": "Severe winter fog and coldwave alerts across Northern India (Bareilly, Aligarh, Kashmir snowfall).",
         "format": "animated",
         "style": "animated_myth",
-        "score": 9.0,
+        "score": 9.2,
         "used": false
       },
       {
-        "topic": "The Robot Who Loved Gardening",
-        "angle": "In a world of high-tech gadgetry, a discarded industrial robot builds a lush oasis inside a dead PC case.",
-        "why_trending": "YouTube tech/PC build trends",
+        "topic": "Barnaby's Over-Cooled Steam Contraption",
+        "angle": "A meticulous beaver engineer tries to water-cool his sawmill engine using a glacier creek, accidentally turning the entire forest into a giant carbonated hot spring.",
+        "why_trending": "Viral tech hardware fascination ('Took water cooling way too literally' & DIY cooling builds on YouTube).",
         "format": "animated",
         "style": "animated_comedy",
-        "score": 8.0,
+        "score": 8.8,
         "used": false
       },
       {
-        "topic": "Whispers of the Paper Forest",
-        "angle": "A folklore spirit trapped in an ancient manuscript must manifest into reality when the ink begins to fade.",
-        "why_trending": "Wikipedia history/archival interest",
-        "format": "animated",
-        "style": "animated_anime",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "The Clockmaker\u2019s Lost Second",
-        "angle": "A watchmaker finds a hidden gear in a clock that allows him to pause the world for exactly one blink.",
-        "why_trending": "Google Trends (time/precision/gadgetry focus)",
-        "format": "animated",
-        "style": "fable",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "The Mirror\u2019s Echo",
-        "angle": "A social media streamer realizes their reflection on camera is doing things they didn't authorize.",
-        "why_trending": "Streamer mirror/camera trends",
+        "topic": "The Arrow That Chose the Wind",
+        "angle": "During an aerial shrine tournament, a young archer blindfolds herself to hit a target hidden in erratic mountain tempests by tuning solely to barometric pressure.",
+        "why_trending": "PDC World Darts Championship hype (high-stakes precision targeting under extreme psychological pressure).",
         "format": "short",
+        "style": "animated_anime",
+        "score": 9.4,
+        "used": false
+      },
+      {
+        "topic": "The Midnight Attendant of Route 40",
+        "angle": "A lone night-shift worker at an isolated petrol pump notices regular motorists who arrive only in heavy fog pay in obsolete pre-war shillings and cast zero reflection on glass.",
+        "why_trending": "Surge in liminal ambient horror ('Working Overnight at the Gas Station' trending with 850k+ views).",
+        "format": "story",
         "style": "horror",
-        "score": 9.0,
+        "score": 9.1,
         "used": false
       },
       {
-        "topic": "Code of the Void",
-        "angle": "A database administrator finds a file that predicts the weather of 2030, but it is written in a language that doesn't exist.",
-        "why_trending": "Hacker News / Data security discussions",
-        "format": "short",
+        "topic": "The Last Protocol Archivist",
+        "angle": "When a subterranean space colony's automated documentation registry crashes, an aging archivist must decipher crumbling physical system blueprints before automated valves misread atmospheric pressure.",
+        "why_trending": "Hacker News discussions on Linux man-pages abandonment and lost fundamental software maintenance.",
+        "format": "long",
         "style": "scifi",
-        "score": 8.0,
+        "score": 9.3,
         "used": false
       },
       {
-        "topic": "The Antique Merchant's Price",
-        "angle": "An app that predicts the value of items shows that a simple tea cup is worth a human life.",
-        "why_trending": "Financial apps / Asset valuation interest",
-        "format": "short",
-        "style": "thriller",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "The Library of Unwritten Maps",
-        "angle": "A cartographer discovers a room where maps of places that have never existed are actively being drawn by an invisible hand.",
-        "why_trending": "Exploration / Discovery trends",
-        "format": "story",
+        "topic": "Pippin and the Seed-Loom",
+        "angle": "A tiny dormouse repairs a clockwork sewing spool that can stitch fallen oak leaves into emergency gliders, saving lost beetle chicks before the winter freeze.",
+        "why_trending": "YouTube trends around miniature endless 3D printers and micro-mechanics.",
+        "format": "animated",
         "style": "fable",
-        "score": 7.0,
+        "score": 8.9,
         "used": false
       },
       {
-        "topic": "The Shadow Architect",
-        "angle": "An architect realizes that the shadows in her buildings are shifting to form secret escape routes from the city.",
-        "why_trending": "Urban design / Space-hacking trends",
-        "format": "story",
-        "style": "thriller",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "The Legend of the Mountain\u2019s Breath",
-        "angle": "Deep-dive into the myth of an ancient volcano that acts as a giant bellows for the winds of the world.",
-        "why_trending": "Atmospheric, climate-themed environmental curiosity",
-        "format": "long",
-        "style": "animated_myth",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "Silicon Sages: The Evolution of Thought",
-        "angle": "Tracing the life of a single spark of electricity through a circuit board to understand how 'thought' feels to a machine.",
-        "why_trending": "Advanced tech / AI / Hardware interest",
-        "format": "long",
-        "style": "scifi",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "The Song of the Forgotten Mariner",
-        "angle": "An epic journey of a sailor following a star that only appears during the winter solstice to guide lost souls home.",
-        "why_trending": "Legends / Nautical folklore curiosity",
-        "format": "long",
+        "topic": "The City Beneath the Mirror Lake",
+        "angle": "A traveler drops a heavy bronze pocketwatch through lake ice and discovers an inverted city below, where time ticks backward and lanterns burn with solid blue cold.",
+        "why_trending": "Dickensian alternate-world buzz ('A Tale of Two Cities 2026' surge) combined with camera mirror optical trends.",
+        "format": "animated",
         "style": "animated_anime",
+        "score": 9.5,
+        "used": false
+      },
+      {
+        "topic": "The Stop-Motion Doppelg\u00e4nger",
+        "angle": "An animator discovers that each evening, his clay puppet moves exactly one millimeter on its armature while the lights are off, matching the movements of an unseen prowler outside his studio window.",
+        "why_trending": "Resurgence of retro claymation techniques and tech discussions on procedural physical rendering.",
+        "format": "short",
+        "style": "thriller",
         "score": 9.0,
+        "used": true
+      },
+      {
+        "topic": "The Barrow of the Iron Bell",
+        "angle": "Trapped in an unyielding northern whiteout, three hunters take shelter near an ancient stone crypt; ringing its frozen iron bell repels the wolves, but awakes the subterranean entity that the wolves were fleeing.",
+        "why_trending": "High curiosity in historical atmospheric folk horror (Werwulf Wikipedia spike, Robert Eggers aesthetic interest).",
+        "format": "long",
+        "style": "horror",
+        "score": 9.6,
+        "used": false
+      },
+      {
+        "topic": "Captain Clack\u2019s Cosmic Commute",
+        "angle": "A stubborn pelican bus driver refuses to alter his schedule even when a detour through a spatial rift lands his daily double-decker in the middle of a dinosaur migration.",
+        "why_trending": "Trending viral videos experimenting with public transit mechanics inside open-world sandbox games.",
+        "format": "short",
+        "style": "animated_comedy",
+        "score": 8.7,
+        "used": false
+      },
+      {
+        "topic": "The Scepter of the Obsidian King",
+        "angle": "An ancient Mesopotamian ruler commissions a palace engineered to outlive all dynasties, only to realize the labyrinthine corridors fold geometry so that no resident can ever reach the tomb\u2019s exit.",
+        "why_trending": "Viral fascination with 4,000-year-old epics of kings attempting to conquer mortality (Gilgamesh trends).",
+        "format": "long",
+        "style": "legend",
+        "score": 9.2,
+        "used": false
+      },
+      {
+        "topic": "The Negative That Developed in the Dark",
+        "angle": "An archivist finds a century-old silver gelatin plate that bleaches completely white under red darkroom light, revealing its captured landscape only in absolute pitch-blackness.",
+        "why_trending": "Interest in vintage landscape photography masters (Ansel Adams Wikipedia spike) and hidden analog mechanisms.",
+        "format": "story",
+        "style": "mystery",
+        "score": 9.1,
         "used": false
       }
     ],
     "format_trends": [
-      "ASMR-inspired audio-visual transitions",
-      "Micro-storytelling within the first 3 seconds (The 'What if' hook)",
-      "Contrast-heavy lighting (High-key vs. Dark/Noir)",
-      "Kinetic typography layered over 3D environments",
-      "Looping narrative endings (the end of the video feeds back into the start)"
+      "Macro zoom-ins on intricate clockwork, micro-gears, and miniature craft builds to establish tangible stakes in under 3 seconds",
+      "Atmospheric cold-tone lighting paired with sudden warm focal highlights (frost vs. ember contrast) driving high visual retention",
+      "Silent narrative pacing with diegetic foley audio (ice cracking, mechanical clicks, wind whistles) replacing spoken exposition in first-act hooks"
     ],
     "title_patterns": [
-      "The [Noun] That Only [Verb] At [Time]",
-      "Why [Fact/Mystery] Is Actually A [Paradox/Warning]",
-      "The Secret Behind [Common Object]",
-      "What If [Impossible Sci-Fi Concept] Was Real?",
-      "The [Adjective] Truth About [Cultural/Mythological Theme]"
+      "The Mystery of the [Ancient Object] That [Defied Physics]",
+      "Why You Never [Everyday Action] During a [Rare Phenomenon]",
+      "The 4,000-Year-Old [Role] Who Tried to Outsmart [Natural Force]",
+      "What Really Happens When You [Extreme Action] at Midnight"
     ]
   },
   "videos": [
@@ -1171,6 +1169,21 @@
       "source": "category",
       "title": "Pourquoi les hublots d'avion ont un trou",
       "ts": "2026-12-28T18:42:18+00:00"
+    },
+    {
+      "id": "4DJX5v84W-4",
+      "fmt": "short",
+      "language": "ta",
+      "category": "Surprising animal behaviour",
+      "style": "fact",
+      "hook_type": "surprising_fact",
+      "series_name": "Mind-Blowing Reality",
+      "opening": "\u0baa\u0b9a\u0bcd\u0b9a\u0bcb\u0ba8\u0bcd\u0ba4\u0bbf \u0ba8\u0b9f\u0baa\u0bcd\u0baa\u0ba4\u0bc8\u0baa\u0bcd \u0baa\u0bbe\u0bb0\u0bcd\u0ba4\u0bcd\u0ba4\u0bbe\u0bb2\u0bcd, \u0bae\u0bc1\u0ba9\u0bcd\u0ba9\u0bc1\u0bae\u0bcd \u0baa\u0bbf\u0ba9\u0bcd\u0ba9\u0bc1\u0bae\u0bbe\u0b95\u0ba4\u0bcd \u0ba4\u0bbe\u0bb3\u0bae\u0bcd \u0baa\u0bcb\u0b9f\u0bcd\u0b9f\u0bc1 \u0b86\u0b9f\u0bc1\u0bb5\u0ba4\u0bc1 \u0baa\u0bcb\u0bb2 \u0bb5\u0bbf\u0b9a\u0bbf\u0ba4\u0bcd\u0ba4\u0bbf\u0bb0\u0bae\u0bbe\u0b95 \u0b87\u0bb0\u0bc1\u0b95\u0bcd\u0b95\u0bc1\u0bae\u0bcd!",
+      "duration_sec": 46.83,
+      "duration_bucket": "short_46_75",
+      "source": "trend",
+      "title": "\u0baa\u0b9a\u0bcd\u0b9a\u0bcb\u0ba8\u0bcd\u0ba4\u0bbf\u0baf\u0bbf\u0ba9\u0bcd \u0bb5\u0bbf\u0b9a\u0bbf\u0ba4\u0bcd\u0ba4\u0bbf\u0bb0 \u0ba8\u0b9f\u0bc8 \u0bb0\u0b95\u0b9a\u0bbf\u0baf\u0bae\u0bcd",
+      "ts": "2026-12-28T21:45:59+00:00"
     }
   ],
   "ig_posts": [
@@ -1208,9 +1221,10 @@
     "2026-12-28T01:47:50+00:00",
     "2026-12-28T07:49:41+00:00",
     "2026-12-28T13:47:32+00:00",
-    "2026-12-28T18:43:09+00:00"
+    "2026-12-28T18:43:09+00:00",
+    "2026-12-28T21:47:09+00:00"
   ],
-  "lang_index": 5,
+  "lang_index": 2,
   "weights": {
     "category": {
       "3D Cartoon Character Comedies & Adventures": 2.06,
@@ -1249,7 +1263,7 @@
       "short_28_45": 1.5
     }
   },
-  "last_lang_slot": "2026-12-28-s6",
+  "last_lang_slot": "2026-12-28-s7",
   "yt_metrics_synced_date": "2026-12-28",
   "last_hook_type": "surprising_fact",
   "playlists": {
@@ -2483,6 +2497,21 @@
       "source": "category",
       "title": "Pourquoi les hublots d'avion ont un trou",
       "ts": "2026-12-28T18:43:09+00:00"
+    },
+    {
+      "media_id": "18107989634551873",
+      "permalink": "https://www.instagram.com/reel/DhggAsuNU1l/",
+      "language": "ta",
+      "category": "Surprising animal behaviour",
+      "style": "fact",
+      "hook_type": "surprising_fact",
+      "opening": "\u0baa\u0b9a\u0bcd\u0b9a\u0bcb\u0ba8\u0bcd\u0ba4\u0bbf \u0ba8\u0b9f\u0baa\u0bcd\u0baa\u0ba4\u0bc8\u0baa\u0bcd \u0baa\u0bbe\u0bb0\u0bcd\u0ba4\u0bcd\u0ba4\u0bbe\u0bb2\u0bcd, \u0bae\u0bc1\u0ba9\u0bcd\u0ba9\u0bc1\u0bae\u0bcd \u0baa\u0bbf\u0ba9\u0bcd\u0ba9\u0bc1\u0bae\u0bbe\u0b95\u0ba4\u0bcd \u0ba4\u0bbe\u0bb3\u0bae\u0bcd \u0baa\u0bcb\u0b9f\u0bcd\u0b9f\u0bc1 \u0b86\u0b9f\u0bc1\u0bb5\u0ba4\u0bc1 \u0baa\u0bcb\u0bb2 \u0bb5\u0bbf\u0b9a\u0bbf\u0ba4\u0bcd\u0ba4\u0bbf\u0bb0\u0bae\u0bbe\u0b95 \u0b87\u0bb0\u0bc1\u0b95\u0bcd\u0b95\u0bc1\u0bae\u0bcd!",
+      "series_name": "Mind-Blowing Reality",
+      "duration_sec": 46.83,
+      "duration_bucket": "short_46_75",
+      "source": "trend",
+      "title": "\u0baa\u0b9a\u0bcd\u0b9a\u0bcb\u0ba8\u0bcd\u0ba4\u0bbf\u0baf\u0bbf\u0ba9\u0bcd \u0bb5\u0bbf\u0b9a\u0bbf\u0ba4\u0bcd\u0ba4\u0bbf\u0bb0 \u0ba8\u0b9f\u0bc8 \u0bb0\u0b95\u0b9a\u0bbf\u0baf\u0bae\u0bcd",
+      "ts": "2026-12-28T21:47:09+00:00"
     }
   ],
   "ig_metrics_synced_date": "2026-12-28",

@@ -1,6 +1,5 @@
 {
   "recent_categories": [
-    "Real places on Earth with unusual features",
     "Why everyday objects are designed the way they are",
     "Surprising animal behaviour",
     "Natural phenomena you can see and film",
@@ -9,7 +8,8 @@
     "Surprising animal behaviour",
     "Why everyday objects are designed the way they are",
     "Natural phenomena you can see and film",
-    "Real places on Earth with unusual features"
+    "Real places on Earth with unusual features",
+    "Surprising animal behaviour"
   ],
   "last_style": "fact",
   "uploads": [
@@ -110,7 +110,7 @@
         "format": "short",
         "style": "horror",
         "score": 8.0,
-        "used": false
+        "used": true
       },
       {
         "topic": "The Weaver of the 2027 Tides",
@@ -1369,7 +1369,6 @@
     }
   ],
   "ig_posts": [
-    "2026-12-22T20:48:55+00:00",
     "2026-12-22T23:31:14+00:00",
     "2026-12-23T02:00:40+00:00",
     "2026-12-23T07:03:31+00:00",
@@ -1408,7 +1407,8 @@
     "2026-12-29T08:00:34+00:00",
     "2026-12-29T12:59:43+00:00",
     "2026-12-29T16:21:40+00:00",
-    "2026-12-29T19:04:19+00:00"
+    "2026-12-29T19:04:19+00:00",
+    "2026-12-29T21:50:00+00:00"
   ],
   "lang_index": 5,
   "weights": {
@@ -1451,7 +1451,7 @@
       "short_28_45": 1.6
     }
   },
-  "last_lang_slot": "2026-12-29-s6",
+  "last_lang_slot": "2026-12-29-s7",
   "yt_metrics_synced_date": "2026-12-29",
   "last_hook_type": "surprising_fact",
   "playlists": {
@@ -2942,6 +2942,21 @@
       "source": "category",
       "title": "Une flamme br\u00fble sous cette cascade",
       "ts": "2026-12-29T19:04:19+00:00"
+    },
+    {
+      "media_id": "18099331958180185",
+      "permalink": "https://www.instagram.com/reel/DhjFLvetC6m/",
+      "language": "fr",
+      "category": "Surprising animal behaviour",
+      "style": "fact",
+      "hook_type": "surprising_fact",
+      "opening": "Ce corbeau pose une noix pr\u00e8s d'une route.",
+      "series_name": "Mind-Blowing Reality",
+      "duration_sec": 13.33,
+      "duration_bucket": "ultra_short_under_28",
+      "source": "trend",
+      "title": "Pourquoi les corbeaux posent des noix sur la route",
+      "ts": "2026-12-29T21:50:00+00:00"
     }
   ],
   "ig_metrics_synced_date": "2026-12-29",

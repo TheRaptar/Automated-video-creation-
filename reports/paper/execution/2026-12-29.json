@@ -1,0 +1,46 @@
+{
+  "session": "2026-12-29",
+  "decision": "2026-12-28",
+  "commit": "8755d809037aad3091500f5509da1b77c183f1e4",
+  "sha256": "3f9ea70d7bfebc0021961d2653f6152c1973868344648cb69b223712dfe35e80",
+  "prices": {
+    "ADANIPORTS": {
+      "open": 1826.7,
+      "close": 1820.0
+    },
+    "AXISBANK": {
+      "open": 1396.3,
+      "close": 1394.9
+    },
+    "GLAXO": {
+      "open": 2810.5,
+      "close": 2895.3
+    },
+    "INDIGO": {
+      "open": 5352.5,
+      "close": 5300.0
+    },
+    "MAHABANK": {
+      "open": 87.6,
+      "close": 86.15
+    },
+    "NAUKRI": {
+      "open": 1143.7,
+      "close": 1133.4
+    },
+    "OBEROIRLTY": {
+      "open": 1728.1,
+      "close": 1703.6
+    },
+    "SOLARINDS": {
+      "open": 19625.0,
+      "close": 19880.0
+    },
+    "UNOMINDA": {
+      "open": 1390.0,
+      "close": 1410.0
+    }
+  },
+  "blocked": [],
+  "nifty500_close": 23656.8
+}

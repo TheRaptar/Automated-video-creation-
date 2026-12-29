@@ -1,6 +1,5 @@
 {
   "recent_categories": [
-    "Anime Fantasy & Folklore Shorts",
     "3D Animated Mythological & Cultural Epics",
     "3D Cartoon Character Comedies & Adventures",
     "How common things are made",
@@ -9,11 +8,11 @@
     "Surprising animal behaviour",
     "Natural phenomena you can see and film",
     "How common things are made",
-    "Real places on Earth with unusual features"
+    "Real places on Earth with unusual features",
+    "Surprising animal behaviour"
   ],
   "last_style": "fact",
   "uploads": [
-    "2026-11-06T12:09:20+00:00",
     "2026-11-06T12:26:02+00:00",
     "2026-11-06T15:00:01+00:00",
     "2026-11-06T15:35:53+00:00",
@@ -52,7 +51,8 @@
     "2026-12-28T21:45:59+00:00",
     "2026-12-29T00:16:30+00:00",
     "2026-12-29T02:10:29+00:00",
-    "2026-12-29T04:06:53+00:00"
+    "2026-12-29T04:06:53+00:00",
+    "2026-12-29T07:58:53+00:00"
   ],
   "trends": {
     "date": "2026-12-29",
@@ -74,7 +74,7 @@
         "format": "short",
         "style": "horror",
         "score": 8.0,
-        "used": false
+        "used": true
       },
       {
         "topic": "The Currency of Dreams",
@@ -1256,6 +1256,21 @@
       "source": "trend",
       "title": "\u0baa\u0bc2\u0bae\u0bbf\u0baf\u0bbf\u0ba9\u0bcd \u0bae\u0bbf\u0b95\u0baa\u0bcd\u0baa\u0bc6\u0bb0\u0bbf\u0baf \u0b95\u0ba3\u0bcd\u0ba3\u0bbe\u0b9f\u0bbf",
       "ts": "2026-12-29T04:06:53+00:00"
+    },
+    {
+      "id": "U85cDl_Mwrg",
+      "fmt": "short",
+      "language": "en",
+      "category": "Surprising animal behaviour",
+      "style": "fact",
+      "hook_type": "surprising_fact",
+      "series_name": "Mind-Blowing Reality",
+      "opening": "Sea otters sometimes hold paws while resting.",
+      "duration_sec": 18.77,
+      "duration_bucket": "ultra_short_under_28",
+      "source": "trend",
+      "title": "Sea otters hold hands while sleeping",
+      "ts": "2026-12-29T07:58:53+00:00"
     }
   ],
   "ig_posts": [
@@ -1297,9 +1312,10 @@
     "2026-12-28T21:47:09+00:00",
     "2026-12-29T00:17:23+00:00",
     "2026-12-29T02:11:17+00:00",
-    "2026-12-29T04:08:40+00:00"
+    "2026-12-29T04:08:40+00:00",
+    "2026-12-29T08:00:34+00:00"
   ],
-  "lang_index": 2,
+  "lang_index": 1,
   "weights": {
     "category": {
       "3D Cartoon Character Comedies & Adventures": 2.07,
@@ -1338,7 +1354,7 @@
       "short_28_45": 1.5
     }
   },
-  "last_lang_slot": "2026-12-29-s2",
+  "last_lang_slot": "2026-12-29-s3",
   "yt_metrics_synced_date": "2026-12-29",
   "last_hook_type": "surprising_fact",
   "playlists": {
@@ -1356,7 +1372,8 @@
     "60-Second Mind Twists (French)": "PLFPea_yIcG9k",
     "Mind-Blowing Reality (French)": "PLScpfmluKd0E",
     "Mind-Blowing Reality (Tamil)": "PLJEw98G50uAs",
-    "Mind-Blowing Reality (Spanish)": "PLTZIC7gBUkwo"
+    "Mind-Blowing Reality (Spanish)": "PLTZIC7gBUkwo",
+    "Mind-Blowing Reality (English)": "PLLQA2JDR4EJc"
   },
   "ig_videos": [
     {
@@ -2650,6 +2667,21 @@
       "source": "trend",
       "title": "\u0baa\u0bc2\u0bae\u0bbf\u0baf\u0bbf\u0ba9\u0bcd \u0bae\u0bbf\u0b95\u0baa\u0bcd\u0baa\u0bc6\u0bb0\u0bbf\u0baf \u0b95\u0ba3\u0bcd\u0ba3\u0bbe\u0b9f\u0bbf",
       "ts": "2026-12-29T04:08:40+00:00"
+    },
+    {
+      "media_id": "18668987215024034",
+      "permalink": "https://www.instagram.com/reel/DhhmQ1UhNbf/",
+      "language": "en",
+      "category": "Surprising animal behaviour",
+      "style": "fact",
+      "hook_type": "surprising_fact",
+      "opening": "Sea otters sometimes hold paws while resting.",
+      "series_name": "Mind-Blowing Reality",
+      "duration_sec": 18.77,
+      "duration_bucket": "ultra_short_under_28",
+      "source": "trend",
+      "title": "Sea otters hold hands while sleeping",
+      "ts": "2026-12-29T08:00:34+00:00"
     }
   ],
   "ig_metrics_synced_date": "2026-12-29",

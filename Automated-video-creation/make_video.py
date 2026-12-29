@@ -624,6 +624,8 @@ Rules:
                   voice_profile={"voice": profile["voice"], "rate": profile["rate"]},
                   subtitle_color=profile.get("subtitle_color", "0x00E5FF"))
     script["scenes"] = fit_narration(script["scenes"], script["voice_profile"], total, name)
+    # already fact-checked and timed: the story editor in main() must not rewrite it
+    script["_already_reviewed"] = True
     return script
 
 

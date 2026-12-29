@@ -122,6 +122,7 @@ def test_scheduled_shorts_are_fact_checked_explainers(monkeypatch):
     monkeypatch.setattr(make_video, "llm_json", llm)
     script = make_video.generate_short(None, [], {}, lang="en")
     assert script["style"] == "fact" and script["subject"] == "octopus"
+    assert script["_already_reviewed"] is True
     assert script["scenes"][0]["text"] == "checked0" and len(prompts) == 2
 
 

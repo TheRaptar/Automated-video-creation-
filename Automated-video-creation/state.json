@@ -1,6 +1,5 @@
 {
   "recent_categories": [
-    "Horror & Supernatural Thrillers",
     "Adult Psychological Thrillers & Sci-Fi",
     "Anime Fantasy & Folklore Shorts",
     "3D Animated Mythological & Cultural Epics",
@@ -9,7 +8,8 @@
     "Real places on Earth with unusual features",
     "Why everyday objects are designed the way they are",
     "Surprising animal behaviour",
-    "Natural phenomena you can see and film"
+    "Natural phenomena you can see and film",
+    "How common things are made"
   ],
   "last_style": "fact",
   "uploads": [
@@ -51,130 +51,135 @@
     "2026-12-28T13:46:43+00:00",
     "2026-12-28T18:42:18+00:00",
     "2026-12-28T21:45:59+00:00",
-    "2026-12-29T00:16:30+00:00"
+    "2026-12-29T00:16:30+00:00",
+    "2026-12-29T02:10:29+00:00"
   ],
   "trends": {
     "date": "2026-12-29",
-    "geo_key": "MX,ES,US",
+    "geo_key": "IN,US,GB",
     "ideas": [
       {
-        "topic": "The Frost Smith of the Northern Peak",
-        "angle": "A solitary mountain titan hammers glacial shards into celestial mirrors to guide lost migrating stars through a blinding winter storm.",
-        "why_trending": "Bomb cyclone weather alerts and surge in monochrome wilderness landscape aesthetics.",
+        "topic": "The Last Keeper of the Winter Sun",
+        "angle": "An ancient mountain guardian must weave a cloak from frozen snowfall to hide the sun from a 'bomb cyclone' monster.",
+        "why_trending": "el nino western disturbances 2026, blizzard news",
         "format": "animated",
-        "style": "animated_myth",
-        "score": 9.2,
-        "used": false
-      },
-      {
-        "topic": "The Fluffiest Sentry of the Imperial Pantry",
-        "angle": "An impossibly round, stubborn Chow Chow guardian spirit tries to protect the heavenly kitchen from cheeky pantry sprites using over-engineered magnetic bamboo contraptions.",
-        "why_trending": "Global viral fascination with Chow Chow puppies and YouTube curiosity around hidden magnetic locks.",
-        "format": "animated",
-        "style": "animated_comedy",
-        "score": 8.9,
-        "used": false
-      },
-      {
-        "topic": "The Sand Sculptor of the Living Circuits",
-        "angle": "In a luminous desert of powdered quartz, a nomad artisan animates miniature clay golems using micro-etched silicon glyphs, discovering they retain memories of future cities.",
-        "why_trending": "Hacker News discussions on Three.js claymation and interest in silicon microchip architectures.",
-        "format": "animated",
-        "style": "animated_anime",
-        "score": 9.4,
-        "used": false
-      },
-      {
-        "topic": "The Firefly's Transparent Clockwork House",
-        "angle": "A timid glow-worm moves into an abandoned pocket watch with see-through glass gears, teaching young woodland critters that daylight can be stored and shared.",
-        "why_trending": "Surge in viral DIY videos showing transparent display cases and whimsical miniature fables.",
-        "format": "animated",
-        "style": "fable",
-        "score": 8.7,
-        "used": false
-      },
-      {
-        "topic": "The Highway Sensor at Pole 47",
-        "angle": "A high-speed traffic camera on an isolated desert turnpike continuously registers a phantom antique sedan passing every midnight\u2014facing the wrong direction on the sensor feed.",
-        "why_trending": "YouTube trend 'Why do cars break cameras?' and urban legend creepypastas.",
-        "format": "short",
-        "style": "horror",
-        "score": 9.1,
-        "used": false
-      },
-      {
-        "topic": "Barnaby Bear\u2019s Hydro-Cooling Disaster",
-        "angle": "An ambitious inventor bear hooks his honey cooler directly to an alpine waterfall, causing pressurized sticky geysers that send the entire forest airborne.",
-        "why_trending": "Viral gaming shorts mocking PC liquid cooling taken too literally.",
-        "format": "short",
-        "style": "animated_comedy",
-        "score": 8.5,
-        "used": false
-      },
-      {
-        "topic": "The Orphaned Terminal Command",
-        "angle": "A computer science archivist types an undocumented terminal code from 1982 and triggers real-world electrical grid anomalies that spell out coordinates.",
-        "why_trending": "Tech debates around unmaintained legacy manuals and mysterious code vulnerabilities.",
-        "format": "short",
-        "style": "mystery",
-        "score": 8.8,
-        "used": false
-      },
-      {
-        "topic": "The Synthetic Trauma Protocol",
-        "angle": "An emergency room surgeon realizes the hospital's new predictive AI diagnostic engine was trained on an ultra-violent open-world video game instead of actual human medical journals.",
-        "why_trending": "ER physicians challenging violence physics in upcoming open-world blockbusters like GTA 6.",
-        "format": "story",
-        "style": "thriller",
-        "score": 9.5,
-        "used": false
-      },
-      {
-        "topic": "The Weaver Who Bound the Eclipse Dragon",
-        "angle": "In ancient folklore, an elder weaver gathers cometary threads across seven mountain ridges to stitch shut the sky's rift before a celestial predator swallows the New Year sun.",
-        "why_trending": "Resurgence of searches for ancient heroic sagas (Gilgamesh lore) and mythical cinema releases.",
-        "format": "story",
         "style": "animated_myth",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Mirror at the Edge of Light",
-        "angle": "Astronomers deploying a next-generation deep-space optical telescope capture an image of the Milky Way from behind, revealing the universe's light is bending back into a closed loop.",
-        "why_trending": "Speculation surrounding next-generation optical sensors and space cosmology.",
+        "topic": "The Glitch in the Hero's Mirror",
+        "angle": "A high-performance gaming PC starts reflecting a parallel version of the player\u2019s room that isn't empty.",
+        "why_trending": "gaming tech trends, pc building shorts",
+        "format": "short",
+        "style": "horror",
+        "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "The Currency of Dreams",
+        "angle": "A fantasy economy where people trade 'future memories' as currency, and a debt-collector arrives for a child's happiest day.",
+        "why_trending": "Real World Economics, Federal Reserve primer",
+        "format": "story",
+        "style": "fable",
+        "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "Island of the Clockwork Monsoon",
+        "angle": "A fable of a hidden tropical island protected by mechanical weather-vane spirits that suddenly stop spinning.",
+        "why_trending": "phuket travel interest, weather disruptions",
+        "format": "animated",
+        "style": "animated_comedy",
+        "score": 7.0,
+        "used": false
+      },
+      {
+        "topic": "The Archivist of Forgotten Shadows",
+        "angle": "In a world where shadows are recorded, an archivist finds a frame where the person is missing but the shadow is dancing.",
+        "why_trending": "hacker news, public domain 2027, archiving",
         "format": "long",
         "style": "scifi",
-        "score": 9.3,
+        "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Iron Cage in the Black Mire",
-        "angle": "In a fog-drenched 17th-century village, ditch diggers unearth a submerged iron cage containing an entity whose clawed anatomy morphs in sync with the lunar cycle.",
-        "why_trending": "Massive box office and Wikipedia curiosity surrounding period werewolf horror and Robert Eggers films.",
-        "format": "long",
-        "style": "horror",
-        "score": 9.6,
-        "used": false
-      },
-      {
-        "topic": "The Station of Fractured Departures",
-        "angle": "An apprentice anime spirit-conductor manages a forgotten crossroads station where travelers who boarded trains during different eras cross paths to resolve their unfinished vows.",
-        "why_trending": "Sustained audience appetite for multiverse and open-world portal fantasy narratives.",
-        "format": "long",
+        "topic": "The Dancer of the Silent Stage",
+        "angle": "A spirit of an ancient folk dance tries to perform in a modern, automated neon city where no one watches anymore.",
+        "why_trending": "cultural heritage trends, anime visuals",
+        "format": "short",
         "style": "animated_anime",
-        "score": 9.2,
+        "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "The Battery at the End of the World",
+        "angle": "A group of robots desperately tries to keep a single lightbulb glowing in a landscape reclaimed by eternal winter.",
+        "why_trending": "Raspberry Pi, tech longevity, energy scarcity",
+        "format": "animated",
+        "style": "animated_anime",
+        "score": 9.0,
+        "used": false
+      },
+      {
+        "topic": "The King Who Feared the Wind",
+        "angle": "A retelling of a myth where a king builds a wall so high it cuts off the kingdom from the world\u2019s wisdom.",
+        "why_trending": "Ancient myths, epic lore popularity",
+        "format": "long",
+        "style": "animated_myth",
+        "score": 7.0,
+        "used": false
+      },
+      {
+        "topic": "The Algorithm's Unfinished Lullaby",
+        "angle": "A psychological thriller about an AI that keeps composing music for a human who never existed.",
+        "why_trending": "Agentic attackers, AI ethics, DeepSeek engineer",
+        "format": "story",
+        "style": "thriller",
+        "score": 9.0,
+        "used": false
+      },
+      {
+        "topic": "The Infinite 3D Printer",
+        "angle": "A comedy about a DIY enthusiast who accidentally prints a miniature version of his house, and then finds a tiny version of himself inside.",
+        "why_trending": "3D printer trends, DIY home hacks",
+        "format": "animated",
+        "style": "animated_comedy",
+        "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "The Midnight Mirror Walk",
+        "angle": "An urban explorer discovers a 'dead zone' in a city where your reflection follows you a second late.",
+        "why_trending": "horror shorts, urban exploration",
+        "format": "short",
+        "style": "horror",
+        "score": 9.0,
+        "used": false
+      },
+      {
+        "topic": "The Cartographer of Distant Galaxies",
+        "angle": "A deep dive into the lives of celestial beings who map the stars, only to realize the stars are slowly being rearranged.",
+        "why_trending": "Space discovery, epic lore",
+        "format": "long",
+        "style": "scifi",
+        "score": 8.0,
         "used": false
       }
     ],
     "format_trends": [
-      "Macro zoom-ins from seemingly ordinary mechanical objects into fantastical, glowing microcosms",
-      "Hybrid 3D clay-render textures mixed with high-contrast anime lighting for tactile folklore realism",
-      "Abrupt audio cuts to environmental white noise right before revealing a supernatural or scientific anomaly"
+      "High-contrast color palettes for 3D animation shorts",
+      "Rapid-cut visual hooks in the first 3 seconds",
+      "Lo-fi, ambient soundscapes for psychological thriller narrative",
+      "Dynamic 'camera-shake' effects to simulate urgency in short-form horror",
+      "Interactive 'choice' ending cards to boost engagement"
     ],
     "title_patterns": [
-      "The [Ancient Profession] Who [Performed an Impossible Cosmic Task]",
-      "Why [Everyday Device] Secretly Registers What Isn't There",
-      "The 400-Year-Old [Object] Discovered Beneath the [Location]"
+      "The Secret of [Object] that [Action]...",
+      "Why you should NEVER [Action] your [Common Object]...",
+      "The [Adjective] History of [Mythological Figure]...",
+      "I found a [Strange Item] and [Unexpected Result]...",
+      "The 1 thing that [Trending Topic] doesn't want you to know..."
     ]
   },
   "videos": [
@@ -947,7 +952,9 @@
         "subs_gained": 0,
         "shares": 0,
         "updated": "2026-12-28"
-      }
+      },
+      "mature_views": 17,
+      "mature_reaction_rate": 0.0588
     },
     {
       "id": "7GBI-cT46-Q",
@@ -1219,6 +1226,21 @@
       "source": "category",
       "title": "C\u00f3mo un volc\u00e1n fabrica rayos sin tormenta",
       "ts": "2026-12-29T00:16:30+00:00"
+    },
+    {
+      "id": "w6NHLy9KshQ",
+      "fmt": "short",
+      "language": "ta",
+      "category": "How common things are made",
+      "style": "fact",
+      "hook_type": "surprising_fact",
+      "series_name": "Mind-Blowing Reality",
+      "opening": "\u0ba8\u0bae\u0bcd\u0bae \u0b9a\u0bae\u0bc8\u0baf\u0bb2\u0bb1\u0bc8\u0baf\u0bbf\u0bb2\u0bcd \u0b85\u0b9f\u0bbf\u0b95\u0bcd\u0b95\u0b9f\u0bbf \u0baa\u0baf\u0ba9\u0bcd\u0baa\u0b9f\u0bc1\u0ba4\u0bcd\u0ba4\u0bc1\u0bae\u0bcd \u0b85\u0bb2\u0bc1\u0bae\u0bbf\u0ba9\u0bbf\u0baf\u0ba4\u0bcd \u0ba4\u0bbe\u0bb3\u0bbf\u0bb2\u0bcd \u0b8f\u0ba9\u0bcd \u0b92\u0bb0\u0bc1 \u0baa\u0b95\u0bcd\u0b95\u0bae\u0bcd \u0bae\u0b9f\u0bcd\u0b9f\u0bc1\u0bae\u0bcd \u0bae\u0bbf\u0ba9\u0bcd\u0ba9\u0bc1\u0b95\u0bbf\u0bb1\u0ba4\u0bc1? \u0b87\u0ba4\u0bc8 \u0b8e\u0baa\u0bcd\u0baa\u0bcb\u0ba4\u0bbe\u0bb5\u0ba4\u0bc1 \u0b95\u0bb5\u0ba9\u0bbf\u0b9a\u0bcd\u0b9a\u0bbf\u0bb0\u0bc1\u0b95\u0bcd\u0b95\u0bc0\u0b99\u0bcd\u0b95\u0bb3\u0bbe?",
+      "duration_sec": 50.87,
+      "duration_bucket": "short_46_75",
+      "source": "category",
+      "title": "\u0b85\u0bb2\u0bc1\u0bae\u0bbf\u0ba9\u0bbf\u0baf\u0ba4\u0bcd \u0ba4\u0bbe\u0bb3\u0bbf\u0bb2\u0bcd \u0b92\u0bb0\u0bc1 \u0baa\u0b95\u0bcd\u0b95\u0bae\u0bcd \u0bae\u0b9f\u0bcd\u0b9f\u0bc1\u0bae\u0bcd \u0bae\u0bbf\u0ba9\u0bcd\u0ba9\u0bc1\u0bb5\u0ba4\u0bc1 \u0b8f\u0ba9\u0bcd?",
+      "ts": "2026-12-29T02:10:29+00:00"
     }
   ],
   "ig_posts": [
@@ -1258,44 +1280,45 @@
     "2026-12-28T13:47:32+00:00",
     "2026-12-28T18:43:09+00:00",
     "2026-12-28T21:47:09+00:00",
-    "2026-12-29T00:17:23+00:00"
+    "2026-12-29T00:17:23+00:00",
+    "2026-12-29T02:11:17+00:00"
   ],
-  "lang_index": 4,
+  "lang_index": 2,
   "weights": {
     "category": {
-      "3D Cartoon Character Comedies & Adventures": 2.06,
-      "Ancient Myths, Legends & Epic Lore": 1.26
+      "3D Cartoon Character Comedies & Adventures": 2.07,
+      "Ancient Myths, Legends & Epic Lore": 1.24
     },
     "style": {
-      "horror": 0.72,
-      "animated_comedy": 1.42,
+      "horror": 0.68,
+      "animated_comedy": 1.41,
       "fitness_glamour": 0.91,
-      "animated_myth": 0.79,
-      "legend": 1.26,
+      "animated_myth": 0.97,
+      "legend": 1.24,
       "animated_anime": 0.6,
       "thriller": 0.94
     },
     "language": {
       "hi": 0.6,
       "fr": 1.47,
-      "es": 0.91,
+      "es": 0.98,
       "pt": 0.6,
       "en": 0.6,
-      "ta": 2.13
+      "ta": 2.1
     },
     "source": {
       "category": 1.46,
-      "trend": 0.74
+      "trend": 0.75
     },
     "hook_type": {
-      "relatable_dilemma": 1.27,
+      "relatable_dilemma": 1.3,
       "what_if": 1.31,
-      "secret_reveal": 1.19,
+      "secret_reveal": 1.16,
       "contradiction": 0.5,
       "countdown_twist": 0.6
     },
     "duration_bucket": {
-      "short_46_75": 0.84,
+      "short_46_75": 0.85,
       "short_28_45": 1.5
     }
   },
@@ -2581,6 +2604,21 @@
       "source": "category",
       "title": "C\u00f3mo un volc\u00e1n fabrica rayos sin tormenta",
       "ts": "2026-12-29T00:17:23+00:00"
+    },
+    {
+      "media_id": "18003244170062268",
+      "permalink": "https://www.instagram.com/reel/Dhg-SNviOgY/",
+      "language": "ta",
+      "category": "How common things are made",
+      "style": "fact",
+      "hook_type": "surprising_fact",
+      "opening": "\u0ba8\u0bae\u0bcd\u0bae \u0b9a\u0bae\u0bc8\u0baf\u0bb2\u0bb1\u0bc8\u0baf\u0bbf\u0bb2\u0bcd \u0b85\u0b9f\u0bbf\u0b95\u0bcd\u0b95\u0b9f\u0bbf \u0baa\u0baf\u0ba9\u0bcd\u0baa\u0b9f\u0bc1\u0ba4\u0bcd\u0ba4\u0bc1\u0bae\u0bcd \u0b85\u0bb2\u0bc1\u0bae\u0bbf\u0ba9\u0bbf\u0baf\u0ba4\u0bcd \u0ba4\u0bbe\u0bb3\u0bbf\u0bb2\u0bcd \u0b8f\u0ba9\u0bcd \u0b92\u0bb0\u0bc1 \u0baa\u0b95\u0bcd\u0b95\u0bae\u0bcd \u0bae\u0b9f\u0bcd\u0b9f\u0bc1\u0bae\u0bcd \u0bae\u0bbf\u0ba9\u0bcd\u0ba9\u0bc1\u0b95\u0bbf\u0bb1\u0ba4\u0bc1? \u0b87\u0ba4\u0bc8 \u0b8e\u0baa\u0bcd\u0baa\u0bcb\u0ba4\u0bbe\u0bb5\u0ba4\u0bc1 \u0b95\u0bb5\u0ba9\u0bbf\u0b9a\u0bcd\u0b9a\u0bbf\u0bb0\u0bc1\u0b95\u0bcd\u0b95\u0bc0\u0b99\u0bcd\u0b95\u0bb3\u0bbe?",
+      "series_name": "Mind-Blowing Reality",
+      "duration_sec": 50.87,
+      "duration_bucket": "short_46_75",
+      "source": "category",
+      "title": "\u0b85\u0bb2\u0bc1\u0bae\u0bbf\u0ba9\u0bbf\u0baf\u0ba4\u0bcd \u0ba4\u0bbe\u0bb3\u0bbf\u0bb2\u0bcd \u0b92\u0bb0\u0bc1 \u0baa\u0b95\u0bcd\u0b95\u0bae\u0bcd \u0bae\u0b9f\u0bcd\u0b9f\u0bc1\u0bae\u0bcd \u0bae\u0bbf\u0ba9\u0bcd\u0ba9\u0bc1\u0bb5\u0ba4\u0bc1 \u0b8f\u0ba9\u0bcd?",
+      "ts": "2026-12-29T02:11:17+00:00"
     }
   ],
   "ig_metrics_synced_date": "2026-12-29",

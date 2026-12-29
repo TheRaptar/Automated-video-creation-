@@ -1,6 +1,5 @@
 {
   "recent_categories": [
-    "How common things are made",
     "Real places on Earth with unusual features",
     "Why everyday objects are designed the way they are",
     "Surprising animal behaviour",
@@ -9,7 +8,8 @@
     "Real places on Earth with unusual features",
     "Surprising animal behaviour",
     "Why everyday objects are designed the way they are",
-    "Natural phenomena you can see and film"
+    "Natural phenomena you can see and film",
+    "Real places on Earth with unusual features"
   ],
   "last_style": "fact",
   "uploads": [
@@ -56,130 +56,128 @@
   ],
   "trends": {
     "date": "2026-12-29",
-    "geo_key": "IN,US,GB",
+    "geo_key": "FR,US,IN",
     "ideas": [
       {
-        "topic": "The Last Keeper of the Winter Sun",
-        "angle": "An ancient mountain guardian must weave a cloak from frozen snowfall to hide the sun from a 'bomb cyclone' monster.",
-        "why_trending": "el nino western disturbances 2026, blizzard news",
+        "topic": "The Boy Who Steered the Storm",
+        "angle": "An 11-year-old in a mountainous village discovers he can 'weave' the wind, but he must learn to harness the storm without destroying his own home.",
+        "why_trending": "Mongolia spiritual leader enthronement, extreme storm news",
         "format": "animated",
         "style": "animated_myth",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Glitch in the Hero's Mirror",
-        "angle": "A high-performance gaming PC starts reflecting a parallel version of the player\u2019s room that isn't empty.",
-        "why_trending": "gaming tech trends, pc building shorts",
+        "topic": "The Ghost in the Circuitry",
+        "angle": "A high-end smart-home AI begins to act like a needy, protective grandparent, locking doors to keep the family safe from a 'digital blizzard'.",
+        "why_trending": "Cyber attacks, state of emergency alerts, smart home privacy",
         "format": "short",
         "style": "horror",
         "score": 8.0,
-        "used": true
+        "used": false
       },
       {
-        "topic": "The Currency of Dreams",
-        "angle": "A fantasy economy where people trade 'future memories' as currency, and a debt-collector arrives for a child's happiest day.",
-        "why_trending": "Real World Economics, Federal Reserve primer",
-        "format": "story",
+        "topic": "The Pixelated Paws of the Jungle",
+        "angle": "A group of hyper-realistic 3D animated animals in a digital rainforest realize they are being 'rendered' by a failing machine and must find the power switch.",
+        "why_trending": "3D animation comedy shorts, gaming tech frustration",
+        "format": "animated",
+        "style": "animated_comedy",
+        "score": 7.0,
+        "used": false
+      },
+      {
+        "topic": "The Archive of Lost Echoes",
+        "angle": "In a future where humanity offloads memories to cloud servers, a rogue librarian discovers a 'corrupted' file that holds the last recorded song of an extinct civilization.",
+        "why_trending": "Data loss/cyber attacks, tech infrastructure, AI regulation",
+        "format": "long",
+        "style": "scifi",
+        "score": 9.0,
+        "used": false
+      },
+      {
+        "topic": "The Clockwork Cricket",
+        "angle": "A tiny mechanical cricket is built to keep time in a village of giants, but it starts predicting the future by twitching to the beat of solar rhythms.",
+        "why_trending": "Complexity of time/clocks, physics/tech curiosity",
+        "format": "animated",
         "style": "fable",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "Island of the Clockwork Monsoon",
-        "angle": "A fable of a hidden tropical island protected by mechanical weather-vane spirits that suddenly stop spinning.",
-        "why_trending": "phuket travel interest, weather disruptions",
-        "format": "animated",
-        "style": "animated_comedy",
-        "score": 7.0,
-        "used": false
-      },
-      {
-        "topic": "The Archivist of Forgotten Shadows",
-        "angle": "In a world where shadows are recorded, an archivist finds a frame where the person is missing but the shadow is dancing.",
-        "why_trending": "hacker news, public domain 2027, archiving",
-        "format": "long",
-        "style": "scifi",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "The Dancer of the Silent Stage",
-        "angle": "A spirit of an ancient folk dance tries to perform in a modern, automated neon city where no one watches anymore.",
-        "why_trending": "cultural heritage trends, anime visuals",
+        "topic": "The Reflection Thief",
+        "angle": "An urban legend about a person whose mirror reflection starts acting two seconds slower than they do, eventually attempting to swap places.",
+        "why_trending": "Psychological suspense, uncanny valley viral trends",
         "format": "short",
-        "style": "animated_anime",
+        "style": "horror",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Battery at the End of the World",
-        "angle": "A group of robots desperately tries to keep a single lightbulb glowing in a landscape reclaimed by eternal winter.",
-        "why_trending": "Raspberry Pi, tech longevity, energy scarcity",
-        "format": "animated",
+        "topic": "The Weaver of the 2027 Tides",
+        "angle": "A fantasy world where the ocean tides are controlled by a giant loom; if the threads snag, the weather patterns above change instantly.",
+        "why_trending": "Extreme weather impacts, scientific/mythological curiosity",
+        "format": "long",
         "style": "animated_anime",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The King Who Feared the Wind",
-        "angle": "A retelling of a myth where a king builds a wall so high it cuts off the kingdom from the world\u2019s wisdom.",
-        "why_trending": "Ancient myths, epic lore popularity",
-        "format": "long",
-        "style": "animated_myth",
-        "score": 7.0,
+        "topic": "The Last Game of the Glitch",
+        "angle": "Two rival players are trapped inside a retro game console that forces them to cooperate to survive as the resolution degrades around them.",
+        "why_trending": "Gaming nostalgia, PS5/tech hardware viral videos",
+        "format": "short",
+        "style": "animated_comedy",
+        "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Algorithm's Unfinished Lullaby",
-        "angle": "A psychological thriller about an AI that keeps composing music for a human who never existed.",
-        "why_trending": "Agentic attackers, AI ethics, DeepSeek engineer",
-        "format": "story",
+        "topic": "The Geometry of Silence",
+        "angle": "A mathematician discovers that the 'fog' blanketing a city is actually a physical manifestation of dead-air time, and objects that vanish inside reappear in a different century.",
+        "why_trending": "Delhi fog disruptions, temporal/physics mysteries",
+        "format": "long",
         "style": "thriller",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Infinite 3D Printer",
-        "angle": "A comedy about a DIY enthusiast who accidentally prints a miniature version of his house, and then finds a tiny version of himself inside.",
-        "why_trending": "3D printer trends, DIY home hacks",
+        "topic": "The Forest of Copper Roots",
+        "angle": "In an ancient forest, the trees are made of conductive copper and hum melodies when struck by lightning; a young apprentice tries to compose a symphony with the sky.",
+        "why_trending": "Nature/tech fusion, science storytelling",
         "format": "animated",
-        "style": "animated_comedy",
+        "style": "animated_myth",
+        "score": 7.0,
+        "used": false
+      },
+      {
+        "topic": "The Algorithm's Unfinished Portrait",
+        "angle": "An artist attempts to use a supercomputer to paint their future, but the machine keeps returning the portrait of someone who doesn't exist yet.",
+        "why_trending": "AI evolution, speculative tech",
+        "format": "story",
+        "style": "thriller",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Midnight Mirror Walk",
-        "angle": "An urban explorer discovers a 'dead zone' in a city where your reflection follows you a second late.",
-        "why_trending": "horror shorts, urban exploration",
-        "format": "short",
-        "style": "horror",
-        "score": 9.0,
-        "used": true
-      },
-      {
-        "topic": "The Cartographer of Distant Galaxies",
-        "angle": "A deep dive into the lives of celestial beings who map the stars, only to realize the stars are slowly being rearranged.",
-        "why_trending": "Space discovery, epic lore",
-        "format": "long",
-        "style": "scifi",
-        "score": 8.0,
+        "topic": "The Shadow That Wanted to Sleep",
+        "angle": "A personified shadow is tired of following its human and tries to find a new owner, only to realize that every human has a 'secret weight' attached to them.",
+        "why_trending": "Psychological depth, short-form animation trends",
+        "format": "story",
+        "style": "fable",
+        "score": 7.0,
         "used": false
       }
     ],
     "format_trends": [
-      "High-contrast color palettes for 3D animation shorts",
-      "Rapid-cut visual hooks in the first 3 seconds",
-      "Lo-fi, ambient soundscapes for psychological thriller narrative",
-      "Dynamic 'camera-shake' effects to simulate urgency in short-form horror",
-      "Interactive 'choice' ending cards to boost engagement"
+      "High-contrast lighting shifts mid-scene to indicate reality-warping",
+      "Rapid-fire visual 'hooks' in the first 3 seconds (e.g., an object vanishing)",
+      "Asymmetrical character designs that emphasize vulnerability or supernatural traits",
+      "Ambient soundscapes that use ASMR elements to ground high-concept sci-fi"
     ],
     "title_patterns": [
-      "The Secret of [Object] that [Action]...",
-      "Why you should NEVER [Action] your [Common Object]...",
-      "The [Adjective] History of [Mythological Figure]...",
-      "I found a [Strange Item] and [Unexpected Result]...",
-      "The 1 thing that [Trending Topic] doesn't want you to know..."
+      "The secret behind [Common Phenomenon] that nobody told you",
+      "What happens when you ignore the [Object] for 24 hours?",
+      "I found the glitch in [Environment] and it changed everything",
+      "Why [Mythological Figure] was actually a warning"
     ]
   },
   "videos": [
@@ -1101,7 +1099,9 @@
         "subs_gained": 1,
         "shares": 0,
         "updated": "2026-12-29"
-      }
+      },
+      "mature_views": 313,
+      "mature_reaction_rate": 0.016
     },
     {
       "id": "zR8o6dw4vEs",
@@ -1369,7 +1369,6 @@
     }
   ],
   "ig_posts": [
-    "2026-12-22T18:12:54+00:00",
     "2026-12-22T20:48:55+00:00",
     "2026-12-22T23:31:14+00:00",
     "2026-12-23T02:00:40+00:00",
@@ -1408,50 +1407,51 @@
     "2026-12-29T04:08:40+00:00",
     "2026-12-29T08:00:34+00:00",
     "2026-12-29T12:59:43+00:00",
-    "2026-12-29T16:21:40+00:00"
+    "2026-12-29T16:21:40+00:00",
+    "2026-12-29T19:04:19+00:00"
   ],
-  "lang_index": 1,
+  "lang_index": 5,
   "weights": {
     "category": {
-      "3D Cartoon Character Comedies & Adventures": 1.86,
-      "Ancient Myths, Legends & Epic Lore": 1.13,
-      "3D Animated Mythological & Cultural Epics": 0.9
+      "3D Cartoon Character Comedies & Adventures": 1.91,
+      "Ancient Myths, Legends & Epic Lore": 1.15,
+      "3D Animated Mythological & Cultural Epics": 1.34
     },
     "style": {
-      "horror": 0.6,
-      "animated_comedy": 1.28,
-      "fitness_glamour": 0.82,
-      "animated_myth": 0.82,
-      "legend": 1.13,
-      "animated_anime": 1.44,
-      "thriller": 0.91
+      "horror": 0.5,
+      "animated_comedy": 1.35,
+      "fitness_glamour": 0.69,
+      "animated_myth": 1.0,
+      "legend": 1.15,
+      "animated_anime": 1.2,
+      "thriller": 0.98
     },
     "language": {
-      "hi": 0.5,
-      "fr": 1.39,
-      "es": 0.91,
+      "hi": 0.76,
+      "fr": 1.46,
+      "es": 0.83,
       "pt": 0.6,
-      "ja": 1.72,
+      "ja": 1.45,
       "en": 0.6,
-      "ta": 1.65
+      "ta": 1.55
     },
     "source": {
-      "category": 1.23,
-      "trend": 0.88
+      "category": 1.41,
+      "trend": 0.75
     },
     "hook_type": {
-      "relatable_dilemma": 1.27,
-      "what_if": 1.18,
-      "secret_reveal": 1.36,
-      "contradiction": 0.5,
-      "countdown_twist": 0.6
+      "relatable_dilemma": 0.99,
+      "what_if": 1.11,
+      "secret_reveal": 1.35,
+      "contradiction": 0.6,
+      "countdown_twist": 0.5
     },
     "duration_bucket": {
-      "short_46_75": 0.74,
-      "short_28_45": 1.63
+      "short_46_75": 0.73,
+      "short_28_45": 1.6
     }
   },
-  "last_lang_slot": "2026-12-29-s5",
+  "last_lang_slot": "2026-12-29-s6",
   "yt_metrics_synced_date": "2026-12-29",
   "last_hook_type": "surprising_fact",
   "playlists": {
@@ -2385,7 +2385,9 @@
         "shares": 0,
         "saves": 0,
         "updated": "2026-12-29"
-      }
+      },
+      "mature_views": 6,
+      "mature_reaction_rate": 0.1667
     },
     {
       "media_id": "17921660976473589",
@@ -2416,7 +2418,9 @@
         "shares": 0,
         "saves": 0,
         "updated": "2026-12-29"
-      }
+      },
+      "mature_views": 11,
+      "mature_reaction_rate": 0.0909
     },
     {
       "media_id": "18116905403277175",
@@ -2923,6 +2927,21 @@
       "source": "category",
       "title": "The Rare Green Sunset Flash",
       "ts": "2026-12-29T16:21:40+00:00"
+    },
+    {
+      "media_id": "18031151669933889",
+      "permalink": "https://www.instagram.com/reel/DhiyOyuMduu/",
+      "language": "fr",
+      "category": "Real places on Earth with unusual features",
+      "style": "fact",
+      "hook_type": "surprising_fact",
+      "opening": "Une flamme br\u00fble sous l'eau.",
+      "series_name": "Mind-Blowing Reality",
+      "duration_sec": 9.37,
+      "duration_bucket": "ultra_short_under_28",
+      "source": "category",
+      "title": "Une flamme br\u00fble sous cette cascade",
+      "ts": "2026-12-29T19:04:19+00:00"
     }
   ],
   "ig_metrics_synced_date": "2026-12-29",

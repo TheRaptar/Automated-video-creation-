@@ -1,6 +1,5 @@
 {
   "recent_categories": [
-    "Why everyday objects are designed the way they are",
     "Surprising animal behaviour",
     "Natural phenomena you can see and film",
     "How common things are made",
@@ -9,7 +8,8 @@
     "Why everyday objects are designed the way they are",
     "Natural phenomena you can see and film",
     "Real places on Earth with unusual features",
-    "Surprising animal behaviour"
+    "Surprising animal behaviour",
+    "How common things are made"
   ],
   "last_style": "fact",
   "uploads": [
@@ -1369,7 +1369,6 @@
     }
   ],
   "ig_posts": [
-    "2026-12-22T23:31:14+00:00",
     "2026-12-23T02:00:40+00:00",
     "2026-12-23T07:03:31+00:00",
     "2026-12-23T11:01:22+00:00",
@@ -1408,7 +1407,8 @@
     "2026-12-29T12:59:43+00:00",
     "2026-12-29T16:21:40+00:00",
     "2026-12-29T19:04:19+00:00",
-    "2026-12-29T21:50:00+00:00"
+    "2026-12-29T21:50:00+00:00",
+    "2026-12-29T23:54:00+00:00"
   ],
   "lang_index": 5,
   "weights": {
@@ -2957,6 +2957,21 @@
       "source": "trend",
       "title": "Pourquoi les corbeaux posent des noix sur la route",
       "ts": "2026-12-29T21:50:00+00:00"
+    },
+    {
+      "media_id": "17951798835403479",
+      "permalink": "https://www.instagram.com/reel/DhjTXabJTv-/",
+      "language": "fr",
+      "category": "How common things are made",
+      "style": "fact",
+      "hook_type": "surprising_fact",
+      "opening": "Cet ouvrier r\u00e9colte du li\u00e8ge sur un ch\u00eane.",
+      "series_name": "Mind-Blowing Reality",
+      "duration_sec": 15.83,
+      "duration_bucket": "ultra_short_under_28",
+      "source": "category",
+      "title": "Pourquoi on \u00e9corce cet arbre pour votre vin",
+      "ts": "2026-12-29T23:54:00+00:00"
     }
   ],
   "ig_metrics_synced_date": "2026-12-29",

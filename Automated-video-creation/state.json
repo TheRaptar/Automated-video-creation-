@@ -1,6 +1,5 @@
 {
   "recent_categories": [
-    "Adult Psychological Thrillers & Sci-Fi",
     "Anime Fantasy & Folklore Shorts",
     "3D Animated Mythological & Cultural Epics",
     "3D Cartoon Character Comedies & Adventures",
@@ -9,11 +8,11 @@
     "Why everyday objects are designed the way they are",
     "Surprising animal behaviour",
     "Natural phenomena you can see and film",
-    "How common things are made"
+    "How common things are made",
+    "Real places on Earth with unusual features"
   ],
   "last_style": "fact",
   "uploads": [
-    "2026-11-06T08:48:56+00:00",
     "2026-11-06T12:09:20+00:00",
     "2026-11-06T12:26:02+00:00",
     "2026-11-06T15:00:01+00:00",
@@ -52,7 +51,8 @@
     "2026-12-28T18:42:18+00:00",
     "2026-12-28T21:45:59+00:00",
     "2026-12-29T00:16:30+00:00",
-    "2026-12-29T02:10:29+00:00"
+    "2026-12-29T02:10:29+00:00",
+    "2026-12-29T04:06:53+00:00"
   ],
   "trends": {
     "date": "2026-12-29",
@@ -155,7 +155,7 @@
         "format": "short",
         "style": "horror",
         "score": 9.0,
-        "used": false
+        "used": true
       },
       {
         "topic": "The Cartographer of Distant Galaxies",
@@ -1241,6 +1241,21 @@
       "source": "category",
       "title": "\u0b85\u0bb2\u0bc1\u0bae\u0bbf\u0ba9\u0bbf\u0baf\u0ba4\u0bcd \u0ba4\u0bbe\u0bb3\u0bbf\u0bb2\u0bcd \u0b92\u0bb0\u0bc1 \u0baa\u0b95\u0bcd\u0b95\u0bae\u0bcd \u0bae\u0b9f\u0bcd\u0b9f\u0bc1\u0bae\u0bcd \u0bae\u0bbf\u0ba9\u0bcd\u0ba9\u0bc1\u0bb5\u0ba4\u0bc1 \u0b8f\u0ba9\u0bcd?",
       "ts": "2026-12-29T02:10:29+00:00"
+    },
+    {
+      "id": "k7UKdEltsCs",
+      "fmt": "short",
+      "language": "ta",
+      "category": "Real places on Earth with unusual features",
+      "style": "fact",
+      "hook_type": "surprising_fact",
+      "series_name": "Mind-Blowing Reality",
+      "opening": "\u0baa\u0bca\u0bb2\u0bbf\u0bb5\u0bbf\u0baf\u0bbe\u0bb5\u0bbf\u0ba9\u0bcd \u0b89\u0baa\u0bcd\u0baa\u0bc1\u0b9a\u0bcd \u0b9a\u0bae\u0bb5\u0bc6\u0bb3\u0bbf \u0bae\u0bb4\u0bc8\u0b95\u0bcd\u0b95\u0bbe\u0bb2\u0ba4\u0bcd\u0ba4\u0bbf\u0bb2\u0bcd \u0b95\u0ba3\u0bcd\u0ba3\u0bbe\u0b9f\u0bbf\u0baf\u0bbe\u0b95 \u0bae\u0bbe\u0bb1\u0bc1\u0b95\u0bbf\u0bb1\u0ba4\u0bc1.",
+      "duration_sec": 19.33,
+      "duration_bucket": "ultra_short_under_28",
+      "source": "trend",
+      "title": "\u0baa\u0bc2\u0bae\u0bbf\u0baf\u0bbf\u0ba9\u0bcd \u0bae\u0bbf\u0b95\u0baa\u0bcd\u0baa\u0bc6\u0bb0\u0bbf\u0baf \u0b95\u0ba3\u0bcd\u0ba3\u0bbe\u0b9f\u0bbf",
+      "ts": "2026-12-29T04:06:53+00:00"
     }
   ],
   "ig_posts": [
@@ -1281,7 +1296,8 @@
     "2026-12-28T18:43:09+00:00",
     "2026-12-28T21:47:09+00:00",
     "2026-12-29T00:17:23+00:00",
-    "2026-12-29T02:11:17+00:00"
+    "2026-12-29T02:11:17+00:00",
+    "2026-12-29T04:08:40+00:00"
   ],
   "lang_index": 2,
   "weights": {
@@ -1322,7 +1338,7 @@
       "short_28_45": 1.5
     }
   },
-  "last_lang_slot": "2026-12-29-s1",
+  "last_lang_slot": "2026-12-29-s2",
   "yt_metrics_synced_date": "2026-12-29",
   "last_hook_type": "surprising_fact",
   "playlists": {
@@ -2619,6 +2635,21 @@
       "source": "category",
       "title": "\u0b85\u0bb2\u0bc1\u0bae\u0bbf\u0ba9\u0bbf\u0baf\u0ba4\u0bcd \u0ba4\u0bbe\u0bb3\u0bbf\u0bb2\u0bcd \u0b92\u0bb0\u0bc1 \u0baa\u0b95\u0bcd\u0b95\u0bae\u0bcd \u0bae\u0b9f\u0bcd\u0b9f\u0bc1\u0bae\u0bcd \u0bae\u0bbf\u0ba9\u0bcd\u0ba9\u0bc1\u0bb5\u0ba4\u0bc1 \u0b8f\u0ba9\u0bcd?",
       "ts": "2026-12-29T02:11:17+00:00"
+    },
+    {
+      "media_id": "17919343530592661",
+      "permalink": "https://www.instagram.com/reel/DhhLtYxCohh/",
+      "language": "ta",
+      "category": "Real places on Earth with unusual features",
+      "style": "fact",
+      "hook_type": "surprising_fact",
+      "opening": "\u0baa\u0bca\u0bb2\u0bbf\u0bb5\u0bbf\u0baf\u0bbe\u0bb5\u0bbf\u0ba9\u0bcd \u0b89\u0baa\u0bcd\u0baa\u0bc1\u0b9a\u0bcd \u0b9a\u0bae\u0bb5\u0bc6\u0bb3\u0bbf \u0bae\u0bb4\u0bc8\u0b95\u0bcd\u0b95\u0bbe\u0bb2\u0ba4\u0bcd\u0ba4\u0bbf\u0bb2\u0bcd \u0b95\u0ba3\u0bcd\u0ba3\u0bbe\u0b9f\u0bbf\u0baf\u0bbe\u0b95 \u0bae\u0bbe\u0bb1\u0bc1\u0b95\u0bbf\u0bb1\u0ba4\u0bc1.",
+      "series_name": "Mind-Blowing Reality",
+      "duration_sec": 19.33,
+      "duration_bucket": "ultra_short_under_28",
+      "source": "trend",
+      "title": "\u0baa\u0bc2\u0bae\u0bbf\u0baf\u0bbf\u0ba9\u0bcd \u0bae\u0bbf\u0b95\u0baa\u0bcd\u0baa\u0bc6\u0bb0\u0bbf\u0baf \u0b95\u0ba3\u0bcd\u0ba3\u0bbe\u0b9f\u0bbf",
+      "ts": "2026-12-29T04:08:40+00:00"
     }
   ],
   "ig_metrics_synced_date": "2026-12-29",

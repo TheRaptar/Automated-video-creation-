@@ -545,6 +545,37 @@ FACT_SUBJECTS = [
 CLIP_SUBJECT: list = []  # English subject of the current video, the fallback search for footage
 
 
+def narration_seconds(scenes: list, voice_profile: dict) -> float:
+    """Real length of the spoken script; word counts mislead for Tamil, Hindi and others."""
+    WORK.mkdir(exist_ok=True)
+    return sum(make_voice(sc["text"], WORK / f"probe_{i}.mp3", voice_profile) + 0.25 for i, sc in enumerate(scenes))
+
+
+def fit_narration(scenes: list, voice_profile: dict, total: int, name: str) -> list:
+    """Shorten until the measured narration fits: rewrite twice, then drop middle sentences."""
+    limit = total + 3
+    seconds = narration_seconds(scenes, voice_profile)
+    for _ in range(2):
+        if seconds <= limit:
+            return scenes
+        words = sum(len(sc["text"].split()) for sc in scenes)
+        data = llm_json(
+            f"This {name} narration takes {seconds:.0f} seconds; it must take {total}. Shorten it to about "
+            f"{int(words * total / seconds)} words. Keep the first sentence's fact and the payoff, add no new claims.\n"
+            f"{json.dumps(scenes, ensure_ascii=False)}\n"
+            'Return ONLY JSON {"scenes": [{"text": "...", "search_terms": ["...", "..."]}]} with at least 5 scenes.',
+            rounds=1, valid=lambda d: isinstance(d, dict) and len(d.get("scenes") or []) >= 5
+            and all(isinstance(x, dict) and x.get("text") and x.get("search_terms") for x in d["scenes"]))
+        if not data:
+            break
+        scenes = data["scenes"]
+        seconds = narration_seconds(scenes, voice_profile)
+    while seconds > limit and len(scenes) > 5:
+        scenes = scenes[:-2] + scenes[-1:]  # keep the opening and the payoff
+        seconds = narration_seconds(scenes, voice_profile)
+    return scenes
+
+
 def generate_fact_short(topic, history, state, lang: str, total: int) -> dict:
     """A concrete, true explainer that stock footage can actually show."""
     name = LANGUAGES.get(lang, LANGUAGES["en"])["name"]
@@ -563,7 +594,7 @@ Use only well-established facts. No invented stories, no rumours, no health, med
 
 Return ONLY JSON:
 {{"topic": "...", "subject": "1-2 English words naming the filmable subject", "title": "clear curious title under 60 characters in {name}",
- "description": "1-2 sentences in {name} using words people would search", "hashtags": ["#..."],
+ "description": "1-2 sentences in {name} using words people would search", "hashtags": ["4 hashtags people really search, each a complete word or phrase about the subject"],
  "engagement_cta": "one specific question in {name}",
  "scenes": [{{"text": "one short sentence in {name}", "search_terms": ["1-3 English words for exactly what this sentence shows", "a second option"]}}]}}
 Rules:
@@ -592,6 +623,7 @@ Rules:
                   target_audience=profile["target_audience"],
                   voice_profile={"voice": profile["voice"], "rate": profile["rate"]},
                   subtitle_color=profile.get("subtitle_color", "0x00E5FF"))
+    script["scenes"] = fit_narration(script["scenes"], script["voice_profile"], total, name)
     return script
 
 

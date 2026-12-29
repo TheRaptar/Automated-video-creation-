@@ -462,6 +462,15 @@ def clean_niche_hashtags(
         "pt": "#HistoriasCurtas",
         "ja": "#ショートアニメ",
     }
+    # the writer's own tags are real search terms; title words chopped into tags are not
+    own: List[str] = []
+    for rt in (raw_tags or []):
+        ht = _to_hashtag(rt)
+        if ht and ht[1:].lower() not in SPAM_TAGS and ht.lower() not in {t.lower() for t in own}:
+            own.append(ht)
+    if len(own) >= 3:
+        return own[:max_tags]
+
     candidates: List[str] = []
     # 1. Topic-specific tags first (highest search relevance)
     candidates.extend(_topic_keywords_to_tags(topic, title, limit=1))

@@ -117,6 +117,7 @@ def test_scheduled_shorts_are_fact_checked_explainers(monkeypatch):
         return {"title": "t", "topic": "t", "subject": "octopus", "scenes": scenes}
 
     monkeypatch.delenv("CONTENT_MODE", raising=False)
+    monkeypatch.setattr(make_video, "narration_seconds", lambda scenes, profile: 25.0)
     monkeypatch.setattr(make_video, "OFFLINE", False)
     monkeypatch.setattr(make_video, "llm_json", llm)
     script = make_video.generate_short(None, [], {}, lang="en")
@@ -137,3 +138,18 @@ def test_footage_that_describes_the_search_ranks_first(monkeypatch):
     monkeypatch.setattr(make_video, "CLIP_SUBJECT", ["crater"])
     clips = ["/video/waterfall-in-iceland-1/", "/video/burning-gas-crater-2/"]
     assert make_video.rank_by_match(clips, str, "gas fire")[0].endswith("crater-2/")
+
+
+def test_long_narration_is_cut_to_length_keeping_opening_and_payoff(monkeypatch):
+    scenes = [{"text": f"s{i}", "search_terms": ["x"]} for i in range(9)]
+    monkeypatch.setattr(make_video, "narration_seconds", lambda s, p: 6.0 * len(s))
+    monkeypatch.setattr(make_video, "llm_json", lambda *a, **k: None)
+    cut = make_video.fit_narration(scenes, {}, 30, "Tamil")
+    assert len(cut) == 5 and cut[0]["text"] == "s0" and cut[-1]["text"] == "s8"
+
+
+def test_writer_hashtags_are_not_mixed_with_title_fragments():
+    import growth_optimizer
+    tags = growth_optimizer.clean_niche_hashtags(["#Aviation", "#AirplaneWindow", "#Engineering"],
+                                                 "Trou dans le hublot", "Trou dans le hublot", "fact", "", "fr")
+    assert tags == ["#Aviation", "#AirplaneWindow", "#Engineering"]

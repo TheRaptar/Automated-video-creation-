@@ -83,6 +83,7 @@ def test_model_cannot_override_the_narration_voice(monkeypatch):
             "scenes": [{"text": f"scene {i}"} for i in range(7)]}
     monkeypatch.setattr(make_video, "OFFLINE", False)
     monkeypatch.setattr(make_video, "REVIEW", False)
+    monkeypatch.setenv("CONTENT_MODE", "story")
     for generate in (make_video.generate_short, make_video.generate_story):
         monkeypatch.setattr(make_video, "llm_json", lambda *a, **k: {**data, "scenes": [dict(s) for s in data["scenes"]]})
         script = generate("x", [], {}, lang="ta")

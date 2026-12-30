@@ -1,0 +1,50 @@
+{
+  "session": "2026-12-30",
+  "decision": "2026-12-29",
+  "commit": "81e35b8dfc3a70c2c00657ddb63f2dca120779d1",
+  "sha256": "cdfbed52438d4c6b78528018c42342e2b5ac02fdb25f0fdfdf68f6302c8ead2b",
+  "prices": {
+    "AXISBANK": {
+      "open": 1399.0,
+      "close": 1395.5
+    },
+    "AZAD": {
+      "open": 2599.699951171875,
+      "close": 2538.5
+    },
+    "BBOX": {
+      "open": 988.0,
+      "close": 961.25
+    },
+    "INDIGO": {
+      "open": 5380.5,
+      "close": 5363.0
+    },
+    "LALPATHLAB": {
+      "open": 1942.4000244140625,
+      "close": 1964.5999755859375
+    },
+    "MAHABANK": {
+      "open": 86.30000305175781,
+      "close": 87.5
+    },
+    "MARUTI": {
+      "open": 12982.0,
+      "close": 12802.0
+    },
+    "NAUKRI": {
+      "open": 1136.0,
+      "close": 1136.5999755859375
+    },
+    "OBEROIRLTY": {
+      "open": 1701.5,
+      "close": 1692.5999755859375
+    },
+    "SHYAMMETL": {
+      "open": 1235.300048828125,
+      "close": 1254.300048828125
+    }
+  },
+  "blocked": [],
+  "nifty500_close": 23443.05
+}

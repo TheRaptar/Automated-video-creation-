@@ -1,6 +1,5 @@
 {
   "recent_categories": [
-    "Surprising animal behaviour",
     "Why everyday objects are designed the way they are",
     "Natural phenomena you can see and film",
     "Real places on Earth with unusual features",
@@ -9,11 +8,11 @@
     "Natural phenomena you can see and film",
     "Why everyday objects are designed the way they are",
     "Surprising animal behaviour",
-    "How common things are made"
+    "How common things are made",
+    "Natural phenomena you can see and film"
   ],
   "last_style": "fact",
   "uploads": [
-    "2026-12-22T20:48:06+00:00",
     "2026-12-22T23:30:18+00:00",
     "2026-12-23T01:58:40+00:00",
     "2026-12-23T07:02:31+00:00",
@@ -52,132 +51,131 @@
     "2026-12-30T02:23:11+00:00",
     "2026-12-30T12:12:32+00:00",
     "2026-12-30T15:53:04+00:00",
-    "2026-12-30T18:44:17+00:00"
+    "2026-12-30T18:44:17+00:00",
+    "2026-12-30T21:17:04+00:00"
   ],
   "trends": {
     "date": "2026-12-30",
-    "geo_key": "FR,US,IN",
+    "geo_key": "BR,US,IN",
     "ideas": [
       {
-        "topic": "The Volcanic Forge of Dreams",
-        "angle": "A village built near a restless volcano uses the rhythmic seismic vibrations to power their clockwork machines, but the tremors begin to hum a lost melody.",
-        "why_trending": "Piton de la Fournaise seismic activity",
+        "topic": "The Magnetic Anomaly Keeper",
+        "angle": "A lighthouse keeper in the South Atlantic discovers that the magnetic anomaly isn't a glitch, but a veil hiding a gateway to a lost aquatic civilization.",
+        "why_trending": "NASA South Atlantic Anomaly news",
+        "format": "long",
+        "style": "scifi",
+        "score": 9.0,
+        "used": false
+      },
+      {
+        "topic": "The Forest of Whispering Masks",
+        "angle": "When a village boy enters a restricted forest, he finds sentient masks that mimic the faces of those who haven't returned home, creating a psychological trap.",
+        "why_trending": "Horror/Werwulf viral trends",
+        "format": "short",
+        "style": "horror",
+        "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "The Celestial Architect's 3D Print",
+        "angle": "An apprentice deity tries to fix a broken mountain range using a cosmic 3D printer, but accidentally creates a creature that moves only in time-lapses.",
+        "why_trending": "Can AI 3D print a working key? / 3D Animation trends",
+        "format": "animated",
+        "style": "animated_myth",
+        "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "The Squirrel Who Built a Rocket",
+        "angle": "A backyard squirrel attempts to reclaim his stolen acorn stash by constructing a space-faring vessel from discarded tech.",
+        "why_trending": "PS5/Tech repair DIY videos",
+        "format": "animated",
+        "style": "animated_comedy",
+        "score": 7.0,
+        "used": false
+      },
+      {
+        "topic": "The Clockmaker of Midnight Street",
+        "angle": "In a city where time is literally stolen for the New Year, an elderly horologist builds a watch that ticks backwards to restore memories.",
+        "why_trending": "Malam tahun baru/New Year traffic patterns",
+        "format": "story",
+        "style": "fable",
+        "score": 9.0,
+        "used": false
+      },
+      {
+        "topic": "Wind-Riders of the Southern Storm",
+        "angle": "Tribal folklore reimagined: A group of spirit-warriors who harness the energy of cyclones to protect their village, only to find the storm is a giant, lonely spirit.",
+        "why_trending": "Defesa Civil/Ciclone warnings",
+        "format": "long",
+        "style": "animated_anime",
+        "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "The Language of the Shadows",
+        "angle": "A scientist studying how light behaves in a vacuum finds that shadows aren't absences, but silhouettes of beings living in 4D space.",
+        "why_trending": "How LLMs work / Visual science guides",
+        "format": "story",
+        "style": "thriller",
+        "score": 9.0,
+        "used": false
+      },
+      {
+        "topic": "The Stray Cat and the Cyber-Kitten",
+        "angle": "A grumpy street cat adopts a holographic kitten that accidentally causes digital objects to manifest in the real world.",
+        "why_trending": "Cat vs tech/Viral PC gaming trends",
+        "format": "animated",
+        "style": "animated_comedy",
+        "score": 7.0,
+        "used": false
+      },
+      {
+        "topic": "The Last Archivist of Myths",
+        "angle": "In a world that has forgotten its legends, an archivist finds a way to 'download' old stories into physical objects, breathing life back into forgotten gods.",
+        "why_trending": "Wikipedia history/archival interest",
         "format": "long",
         "style": "animated_myth",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Cobalt Clockmaker of the Archipelago",
-        "angle": "In a forgotten island, a hermit gathers rare minerals to build a device that can capture and store sunlight, unknowingly attracting the attention of sky-watchers.",
-        "why_trending": "Cuba's cobalt reserves",
-        "format": "long",
-        "style": "scifi",
+        "topic": "The Reflection in the Window",
+        "angle": "A teenager notices their reflection in the mirror is behaving with a two-second delay\u2014and then the reflection starts trying to swap places.",
+        "why_trending": "Horror/Suspense/Short-form creepypasta",
+        "format": "short",
+        "style": "horror",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The 11-Year-Old Chess Prodigy's Ghost",
-        "angle": "A young girl discovers that her world-class chess moves are being prompted by an antique board that displays the potential future positions of her opponents.",
-        "why_trending": "Bodhana Sivanandan World Blitz Chess success",
-        "format": "long",
-        "style": "thriller",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "The Squirrel Who Wanted to be a Racer",
-        "angle": "A hyper-active squirrel finds a discarded RC car frame and builds a high-speed racing machine to win the Forest Grand Prix.",
-        "why_trending": "Tech gaming/gadget repair trends",
-        "format": "animated",
-        "style": "animated_comedy",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "The Cloud that Knitted the Northern Lights",
-        "angle": "A whimsical cloud finds itself in a cold mountain pass and begins knitting colorful light patterns into the sky to keep the creatures below warm.",
-        "why_trending": "California heavy rain/snow/storm warnings",
+        "topic": "The Boy Who Painted Winds",
+        "angle": "A fable about a child who could see the temperature of the air as colors, helping his village survive an endless heatwave through harmony with the weather.",
+        "why_trending": "Heatwave/Climate warming trends",
         "format": "animated",
         "style": "fable",
         "score": 7.0,
         "used": false
       },
       {
-        "topic": "The Digital Archivist's Lost Memories",
-        "angle": "A glitchy sentient drone tasked with archiving data begins to manifest physical objects from the memories it was meant to delete.",
-        "why_trending": "Drone/surveillance news and tech security",
-        "format": "animated",
-        "style": "scifi",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "The Shadow Puppeteer of the Frozen Peaks",
-        "angle": "A lonely artist in a remote ski station realizes the shadows they cast on the snowy walls have a life of their own once the lights go out.",
-        "why_trending": "Avoriaz high-altitude ski congestion",
-        "format": "animated",
-        "style": "horror",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "The Nine-Tails and the Frozen Compass",
-        "angle": "A legendary fox spirit must navigate a modern cityscape using a compass that points toward 'lost hope' instead of North.",
-        "why_trending": "Anime fantasy/Nine-Tails trend",
+        "topic": "The Glitch in the Hero's Armor",
+        "angle": "A legendary warrior discovers their armor is a simulation, and every hit they take is just code rewriting their destiny.",
+        "why_trending": "PC/Gaming/Tech glitch videos",
         "format": "short",
         "style": "animated_anime",
         "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "The Midnight Mechanic of the Metro",
-        "angle": "A stray cat living in an underground station is actually the guardian of a portal, using its agility to stop unauthorized passengers from entering.",
-        "why_trending": "Viral train/commuter videos",
-        "format": "short",
-        "style": "animated_anime",
-        "score": 7.0,
-        "used": false
-      },
-      {
-        "topic": "The Weight of a Whisper",
-        "angle": "In a world where secrets have physical mass, a small town must learn to let go of their burdens to keep their village from sinking into the earth.",
-        "why_trending": "Mystery/Urban legend curiosity",
-        "format": "short",
-        "style": "fable",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "The Mirror that Forgot its Reflection",
-        "angle": "An antique mirror stops showing what is in front of it and starts showing the room as it looked one hundred years ago.",
-        "why_trending": "Historical curiosity/antique interest",
-        "format": "story",
-        "style": "horror",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "The Algorithm of Echoes",
-        "angle": "A coder discovers a hidden sound file in their smart device that plays conversations from the future, but only in reverse.",
-        "why_trending": "Tech predictions/hacker culture",
-        "format": "story",
-        "style": "thriller",
-        "score": 9.0,
         "used": false
       }
     ],
     "format_trends": [
-      "High-contrast visual pacing with 'cinematic loop' endings",
-      "ASMR-integrated storytelling where background audio cues dictate tension",
-      "First-person perspective shifts to pull the viewer into the immediate mystery",
-      "Micro-storytelling: 3-act structure compressed into 50-second shorts"
+      "ASMR-heavy pacing with high-frequency sound design (mechanical ticks/whirrs)",
+      "Vertical split-screen: narrative content vs satisfying 3D visual process",
+      "Rapid-fire emotional shift: starting comedic and ending on an existential cliffhanger"
     ],
     "title_patterns": [
-      "The [Object/Phenomenon] that [Impossible Action]",
-      "Why you should never [Warning/Mystery] at [Time/Place]",
-      "The [Role] who [Unbelievable Discovery]: A True Mystery",
-      "Inside the [Secret Place] no one is supposed to see"
+      "What they didn't tell you about [Trending Subject]",
+      "I tried [Action] and found something that shouldn't exist",
+      "The 1% of [Topic] that changed everything"
     ]
   },
   "videos": [
@@ -1527,10 +1525,24 @@
       "source": "category",
       "title": "Comment on fabrique les bouteilles en verre",
       "ts": "2026-12-30T18:44:17+00:00"
+    },
+    {
+      "id": "tm50CeDxpJc",
+      "fmt": "short",
+      "language": "pt",
+      "category": "Natural phenomena you can see and film",
+      "style": "fact",
+      "hook_type": "surprising_fact",
+      "series_name": "Mind-Blowing Reality",
+      "opening": "Vaga-lumes piscam para atrair parceiros.",
+      "duration_sec": 20.37,
+      "duration_bucket": "ultra_short_under_28",
+      "source": "category",
+      "title": "Por que os vaga-lumes piscam?",
+      "ts": "2026-12-30T21:17:04+00:00"
     }
   ],
   "ig_posts": [
-    "2026-12-23T15:47:28+00:00",
     "2026-12-23T18:11:37+00:00",
     "2026-12-23T20:38:40+00:00",
     "2026-12-23T23:28:27+00:00",
@@ -1569,9 +1581,10 @@
     "2026-12-30T02:24:29+00:00",
     "2026-12-30T12:14:08+00:00",
     "2026-12-30T15:53:51+00:00",
-    "2026-12-30T18:45:02+00:00"
+    "2026-12-30T18:45:02+00:00",
+    "2026-12-30T21:17:48+00:00"
   ],
-  "lang_index": 5,
+  "lang_index": 6,
   "weights": {
     "category": {
       "3D Cartoon Character Comedies & Adventures": 1.85,
@@ -1617,7 +1630,7 @@
       "ultra_short_under_28": 1.48
     }
   },
-  "last_lang_slot": "2026-12-30-s6",
+  "last_lang_slot": "2026-12-30-s7",
   "yt_metrics_synced_date": "2026-12-30",
   "last_hook_type": "surprising_fact",
   "playlists": {
@@ -1637,7 +1650,8 @@
     "Mind-Blowing Reality (Tamil)": "PLJEw98G50uAs",
     "Mind-Blowing Reality (Spanish)": "PLTZIC7gBUkwo",
     "Mind-Blowing Reality (English)": "PLLQA2JDR4EJc",
-    "Mind-Blowing Reality (Hindi)": "PLDIWceaHt2rA"
+    "Mind-Blowing Reality (Hindi)": "PLDIWceaHt2rA",
+    "Mind-Blowing Reality (Portuguese)": "PLCg8W_D5rVVA"
   },
   "ig_videos": [
     {
@@ -3373,6 +3387,21 @@
       "source": "category",
       "title": "Comment on fabrique les bouteilles en verre",
       "ts": "2026-12-30T18:45:02+00:00"
+    },
+    {
+      "media_id": "17940184779148014",
+      "permalink": "https://www.instagram.com/reel/DhlmSfwCQ9z/",
+      "language": "pt",
+      "category": "Natural phenomena you can see and film",
+      "style": "fact",
+      "hook_type": "surprising_fact",
+      "opening": "Vaga-lumes piscam para atrair parceiros.",
+      "series_name": "Mind-Blowing Reality",
+      "duration_sec": 20.37,
+      "duration_bucket": "ultra_short_under_28",
+      "source": "category",
+      "title": "Por que os vaga-lumes piscam?",
+      "ts": "2026-12-30T21:17:48+00:00"
     }
   ],
   "ig_metrics_synced_date": "2026-12-30",

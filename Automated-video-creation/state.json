@@ -1,6 +1,5 @@
 {
   "recent_categories": [
-    "Real places on Earth with unusual features",
     "Surprising animal behaviour",
     "Why everyday objects are designed the way they are",
     "Natural phenomena you can see and film",
@@ -9,11 +8,11 @@
     "How common things are made",
     "Natural phenomena you can see and film",
     "Why everyday objects are designed the way they are",
-    "Surprising animal behaviour"
+    "Surprising animal behaviour",
+    "How common things are made"
   ],
   "last_style": "fact",
   "uploads": [
-    "2026-12-22T18:10:50+00:00",
     "2026-12-22T20:48:06+00:00",
     "2026-12-22T23:30:18+00:00",
     "2026-12-23T01:58:40+00:00",
@@ -52,132 +51,133 @@
     "2026-12-29T12:58:55+00:00",
     "2026-12-30T02:23:11+00:00",
     "2026-12-30T12:12:32+00:00",
-    "2026-12-30T15:53:04+00:00"
+    "2026-12-30T15:53:04+00:00",
+    "2026-12-30T18:44:17+00:00"
   ],
   "trends": {
     "date": "2026-12-30",
-    "geo_key": "MX,ES,US",
+    "geo_key": "FR,US,IN",
     "ideas": [
       {
-        "topic": "The Sudden Stratospheric Warmth Guardian",
-        "angle": "A hidden mechanical entity within the clouds that accidentally disrupts winter by trying to 'heat' a frozen star.",
-        "why_trending": "calentamiento s\u00fabito estratosf\u00e9rico",
-        "format": "animated",
+        "topic": "The Volcanic Forge of Dreams",
+        "angle": "A village built near a restless volcano uses the rhythmic seismic vibrations to power their clockwork machines, but the tremors begin to hum a lost melody.",
+        "why_trending": "Piton de la Fournaise seismic activity",
+        "format": "long",
         "style": "animated_myth",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Calendar Glitch at the End of January",
-        "angle": "Students returning to class find that the school clock has been stuck on a Sunday for 100 years, repeating the same lesson forever.",
-        "why_trending": "regreso a clases 2027",
+        "topic": "The Cobalt Clockmaker of the Archipelago",
+        "angle": "In a forgotten island, a hermit gathers rare minerals to build a device that can capture and store sunlight, unknowingly attracting the attention of sky-watchers.",
+        "why_trending": "Cuba's cobalt reserves",
+        "format": "long",
+        "style": "scifi",
+        "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "The 11-Year-Old Chess Prodigy's Ghost",
+        "angle": "A young girl discovers that her world-class chess moves are being prompted by an antique board that displays the potential future positions of her opponents.",
+        "why_trending": "Bodhana Sivanandan World Blitz Chess success",
+        "format": "long",
+        "style": "thriller",
+        "score": 9.0,
+        "used": false
+      },
+      {
+        "topic": "The Squirrel Who Wanted to be a Racer",
+        "angle": "A hyper-active squirrel finds a discarded RC car frame and builds a high-speed racing machine to win the Forest Grand Prix.",
+        "why_trending": "Tech gaming/gadget repair trends",
         "format": "animated",
         "style": "animated_comedy",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Lighthouse that warns of 'Sky Storms'",
-        "angle": "A coastal village relies on a lighthouse that doesn't track ships, but rather shadows of clouds that move against the wind.",
-        "why_trending": "alerta meteorol\u00f3gica",
+        "topic": "The Cloud that Knitted the Northern Lights",
+        "angle": "A whimsical cloud finds itself in a cold mountain pass and begins knitting colorful light patterns into the sky to keep the creatures below warm.",
+        "why_trending": "California heavy rain/snow/storm warnings",
         "format": "animated",
-        "style": "animated_anime",
+        "style": "fable",
+        "score": 7.0,
+        "used": false
+      },
+      {
+        "topic": "The Digital Archivist's Lost Memories",
+        "angle": "A glitchy sentient drone tasked with archiving data begins to manifest physical objects from the memories it was meant to delete.",
+        "why_trending": "Drone/surveillance news and tech security",
+        "format": "animated",
+        "style": "scifi",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Shadow Actor's Final Curtain",
-        "angle": "In a theater of shadows, an actor discovers that their silhouette is the only thing keeping the building from dissolving into static.",
-        "why_trending": "gilda m\u00e9ndez actriz",
+        "topic": "The Shadow Puppeteer of the Frozen Peaks",
+        "angle": "A lonely artist in a remote ski station realizes the shadows they cast on the snowy walls have a life of their own once the lights go out.",
+        "why_trending": "Avoriaz high-altitude ski congestion",
         "format": "animated",
         "style": "horror",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Culinary Alchemist's Eternal Breakfast",
-        "angle": "A master chef in a kingdom of stone learns to brew 'liquid memories' from wild ingredients, but the recipe requires a pinch of starlight.",
-        "why_trending": "karlos argui\u00f1ano",
+        "topic": "The Nine-Tails and the Frozen Compass",
+        "angle": "A legendary fox spirit must navigate a modern cityscape using a compass that points toward 'lost hope' instead of North.",
+        "why_trending": "Anime fantasy/Nine-Tails trend",
         "format": "short",
-        "style": "fable",
+        "style": "animated_anime",
+        "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "The Midnight Mechanic of the Metro",
+        "angle": "A stray cat living in an underground station is actually the guardian of a portal, using its agility to stop unauthorized passengers from entering.",
+        "why_trending": "Viral train/commuter videos",
+        "format": "short",
+        "style": "animated_anime",
         "score": 7.0,
-        "used": true
-      },
-      {
-        "topic": "The Fencing Match Against the Fog",
-        "angle": "A fencer discovers that their opponent is a sentient gust of wind that challenges them to a duel every time the pressure drops.",
-        "why_trending": "fencing",
-        "format": "short",
-        "style": "thriller",
-        "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Lost Frequency of the Northern Lights",
-        "angle": "A radio operator picks up a signal from the ionosphere that sounds suspiciously like a lullaby from a civilization living in the aurora.",
-        "why_trending": "\u043f\u043e\u0433\u043e\u0434\u0430",
+        "topic": "The Weight of a Whisper",
+        "angle": "In a world where secrets have physical mass, a small town must learn to let go of their burdens to keep their village from sinking into the earth.",
+        "why_trending": "Mystery/Urban legend curiosity",
         "format": "short",
-        "style": "scifi",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "The Library of 17 Lost Chapters",
-        "angle": "A whimsical librarian realizes that every time a child is born in the valley, a new unwritten page appears in the village archive.",
-        "why_trending": "elizabeth siders",
-        "format": "story",
         "style": "fable",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Clockmaker of Impossible Time",
-        "angle": "An old watchmaker creates a clock that runs backwards, effectively trapping a town in a beautiful, endless 'yesterday'.",
-        "why_trending": "loter\u00eda del ni\u00f1o",
+        "topic": "The Mirror that Forgot its Reflection",
+        "angle": "An antique mirror stops showing what is in front of it and starts showing the room as it looked one hundred years ago.",
+        "why_trending": "Historical curiosity/antique interest",
         "format": "story",
-        "style": "animated_myth",
+        "style": "horror",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Architect of the Floating Fortresses",
-        "angle": "Engineers from a future era attempt to build a city on the ocean floor, but the sea starts mimicking their blueprints back at them.",
-        "why_trending": "hms glasgow",
-        "format": "long",
-        "style": "scifi",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "The Star-Chart of the Zodiac Keepers",
-        "angle": "Twelve guardians of the constellations debate whether to change the alignment of the stars, unaware they are being watched through a telescope.",
-        "why_trending": "signos zodiacales",
-        "format": "long",
-        "style": "animated_myth",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "The Glitch in the Simulation of Growth",
-        "angle": "A programmer finds an anomaly in a virtual pet game where the creatures start developing human-like social structures and complex politics.",
-        "why_trending": "rockstar games",
-        "format": "long",
+        "topic": "The Algorithm of Echoes",
+        "angle": "A coder discovers a hidden sound file in their smart device that plays conversations from the future, but only in reverse.",
+        "why_trending": "Tech predictions/hacker culture",
+        "format": "story",
         "style": "thriller",
-        "score": 10.0,
+        "score": 9.0,
         "used": false
       }
     ],
     "format_trends": [
-      "hyper-fast 0.5s visual hooks using high-contrast motion blurs",
-      "looping background audio featuring binaural weather elements",
-      "split-screen narrative reveals showing 'reality vs. simulation' states",
-      "minimalist 3D character design against hyper-realistic textured environments"
+      "High-contrast visual pacing with 'cinematic loop' endings",
+      "ASMR-integrated storytelling where background audio cues dictate tension",
+      "First-person perspective shifts to pull the viewer into the immediate mystery",
+      "Micro-storytelling: 3-act structure compressed into 50-second shorts"
     ],
     "title_patterns": [
-      "What the [Phenomenon] is trying to tell us...",
-      "Why you should NEVER look at [Object] during a storm",
-      "The 2027 secret they hid in the [Myth/Event]",
-      "I checked the [Tech/Science data] and it changed everything"
+      "The [Object/Phenomenon] that [Impossible Action]",
+      "Why you should never [Warning/Mystery] at [Time/Place]",
+      "The [Role] who [Unbelievable Discovery]: A True Mystery",
+      "Inside the [Secret Place] no one is supposed to see"
     ]
   },
   "videos": [
@@ -1512,10 +1512,24 @@
       "source": "trend",
       "title": "El escarabajo que navega por las estrellas",
       "ts": "2026-12-30T15:53:04+00:00"
+    },
+    {
+      "id": "JU_5qNSONqc",
+      "fmt": "short",
+      "language": "fr",
+      "category": "How common things are made",
+      "style": "fact",
+      "hook_type": "surprising_fact",
+      "series_name": "Mind-Blowing Reality",
+      "opening": "Une goutte de verre tombe dans l'\u00e9bauche.",
+      "duration_sec": 12.6,
+      "duration_bucket": "ultra_short_under_28",
+      "source": "category",
+      "title": "Comment on fabrique les bouteilles en verre",
+      "ts": "2026-12-30T18:44:17+00:00"
     }
   ],
   "ig_posts": [
-    "2026-12-23T11:48:06+00:00",
     "2026-12-23T15:47:28+00:00",
     "2026-12-23T18:11:37+00:00",
     "2026-12-23T20:38:40+00:00",
@@ -1554,9 +1568,10 @@
     "2026-12-29T23:54:00+00:00",
     "2026-12-30T02:24:29+00:00",
     "2026-12-30T12:14:08+00:00",
-    "2026-12-30T15:53:51+00:00"
+    "2026-12-30T15:53:51+00:00",
+    "2026-12-30T18:45:02+00:00"
   ],
-  "lang_index": 4,
+  "lang_index": 5,
   "weights": {
     "category": {
       "3D Cartoon Character Comedies & Adventures": 1.85,
@@ -1602,7 +1617,7 @@
       "ultra_short_under_28": 1.48
     }
   },
-  "last_lang_slot": "2026-12-30-s5",
+  "last_lang_slot": "2026-12-30-s6",
   "yt_metrics_synced_date": "2026-12-30",
   "last_hook_type": "surprising_fact",
   "playlists": {
@@ -3343,6 +3358,21 @@
       "source": "trend",
       "title": "El escarabajo que navega por las estrellas",
       "ts": "2026-12-30T15:53:51+00:00"
+    },
+    {
+      "media_id": "18434530705147319",
+      "permalink": "https://www.instagram.com/reel/DhlUzZstvsO/",
+      "language": "fr",
+      "category": "How common things are made",
+      "style": "fact",
+      "hook_type": "surprising_fact",
+      "opening": "Une goutte de verre tombe dans l'\u00e9bauche.",
+      "series_name": "Mind-Blowing Reality",
+      "duration_sec": 12.6,
+      "duration_bucket": "ultra_short_under_28",
+      "source": "category",
+      "title": "Comment on fabrique les bouteilles en verre",
+      "ts": "2026-12-30T18:45:02+00:00"
     }
   ],
   "ig_metrics_synced_date": "2026-12-30",

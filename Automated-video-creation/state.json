@@ -1,6 +1,5 @@
 {
   "recent_categories": [
-    "Natural phenomena you can see and film",
     "Real places on Earth with unusual features",
     "Surprising animal behaviour",
     "How common things are made",
@@ -9,11 +8,11 @@
     "Surprising animal behaviour",
     "How common things are made",
     "Natural phenomena you can see and film",
-    "Why everyday objects are designed the way they are"
+    "Why everyday objects are designed the way they are",
+    "Real places on Earth with unusual features"
   ],
   "last_style": "fact",
   "uploads": [
-    "2026-12-23T01:58:40+00:00",
     "2026-12-23T07:02:31+00:00",
     "2026-12-23T11:00:25+00:00",
     "2026-12-23T11:47:06+00:00",
@@ -52,132 +51,133 @@
     "2026-12-30T15:53:04+00:00",
     "2026-12-30T18:44:17+00:00",
     "2026-12-30T21:17:04+00:00",
-    "2026-12-31T00:01:34+00:00"
+    "2026-12-31T00:01:34+00:00",
+    "2026-12-31T02:17:28+00:00"
   ],
   "trends": {
-    "date": "2026-12-30",
-    "geo_key": "IN,US,GB",
+    "date": "2026-12-31",
+    "geo_key": "MX,ES,US",
     "ideas": [
       {
-        "topic": "The Winter School of Forgotten Spirits",
-        "angle": "When schools close for the winter freeze, the children of the forest attend classes taught by ancient spirits to learn the language of the wind.",
-        "why_trending": "Winter holidays and school closure trends in India",
-        "format": "animated",
+        "topic": "The Forge of the First Star",
+        "angle": "A celestial blacksmith uses the light of dying stars to craft the constellations, but realizes one star is hiding a secret geometry.",
+        "why_trending": "Nvidia stock outlook 2027 / Computational geometry trends",
+        "format": "long",
         "style": "animated_myth",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Clockwork Courier of the Financial District",
-        "angle": "In a city where time is traded as currency, a small mechanical bird struggles to deliver a package that could reset the world's clock.",
-        "why_trending": "Dow Jones and financial district building news",
-        "format": "long",
-        "style": "scifi",
+        "topic": "The Clockwork Forest of Lost Remotes",
+        "angle": "A squirrel-engineer builds a metropolis out of discarded household tech, proving that everything lost eventually finds a new function.",
+        "why_trending": "Never lose remote again trend",
+        "format": "animated",
+        "style": "animated_comedy",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Forest of the Glass Breath",
-        "angle": "An artisan attempts to capture the 'frozen breath' of the Northern winter in a glass sphere, only to find the sphere contains a tiny, shifting storm.",
-        "why_trending": "Cold wave and icy conditions weather reports",
+        "topic": "The Silhouette of the 2027 Storm",
+        "angle": "A young weather-witch discovers that the patterns in extreme weather are actually giant, ancient cosmic calligraphy being written on the planet.",
+        "why_trending": "Arizona new year storm warnings",
         "format": "short",
+        "style": "animated_anime",
+        "score": 9.0,
+        "used": false
+      },
+      {
+        "topic": "The Last Archivist of the Analog World",
+        "angle": "In a future where all human memories are digital, one librarian hides physical books in a bunker, fearing a 'digital rot' that deletes history.",
+        "why_trending": "NIST cryptographic algorithm transitions",
+        "format": "long",
+        "style": "scifi",
+        "score": 9.0,
+        "used": false
+      },
+      {
+        "topic": "The Memory-Eater's Bakery",
+        "angle": "A panaderia where the bread is made from forgotten dreams; if you eat a croissant, you remember a childhood memory you didn't know you lost.",
+        "why_trending": "La esperanza panaderia news",
+        "format": "story",
         "style": "fable",
+        "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "The USB-C Rabbit Hole",
+        "angle": "An explorer falls into a cave system that is physically shaped like a labyrinthine motherboard, where the 'cables' are actually glowing veins of a sleeping titan.",
+        "why_trending": "Down the USB-C rabbit hole (HN)",
+        "format": "animated",
+        "style": "scifi",
         "score": 7.0,
         "used": false
       },
       {
-        "topic": "The Shadow's Reflection",
-        "angle": "A person realizes their shadow is performing actions three seconds before they do, leading to a hunt for the origin of the temporal lag.",
-        "why_trending": "Temporal displacement and lag-related viral tech videos",
-        "format": "animated",
-        "style": "horror",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "The Weaver of the Nine Tails",
-        "angle": "A young girl discovers she is the descendant of a legendary fox spirit and must learn to weave reality itself to protect her village from a supernatural drought.",
-        "why_trending": "Nine-tailed fox folklore search interest",
-        "format": "long",
-        "style": "animated_anime",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "The Great Migration of the Cloud-Whales",
-        "angle": "The migration of massive, bioluminescent cloud-dwelling whales is interrupted when they mistake a city\u2019s skyline for a rocky coast.",
-        "why_trending": "Migration patterns and aviation-related news",
-        "format": "animated",
-        "style": "animated_comedy",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "The Algorithm's Garden",
-        "angle": "A data-scientist finds that the server room is growing an organic, bioluminescent garden that feeds on the heat of the cooling fans.",
-        "why_trending": "Tech discussions on AI architecture and server heat",
-        "format": "long",
-        "style": "scifi",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "The Door That Wasn't There",
-        "angle": "A home renovation goes wrong when a worker discovers a door that leads to an infinite, retro-futuristic hallway.",
-        "why_trending": "Hidden secrets/renovation mystery viral videos",
+        "topic": "The Shadow in the Server Room",
+        "angle": "A night-shift worker finds a terminal that predicts events exactly 24 hours before they happen, but the text is written in a language only their shadow can read.",
+        "why_trending": "How LLMs work / Artificial intelligence anxiety",
         "format": "short",
         "style": "horror",
+        "score": 9.0,
+        "used": false
+      },
+      {
+        "topic": "The Great Migration of the Data-Birds",
+        "angle": "Every winter, millions of tiny, origami-like birds made of shredded receipts migrate south to update the 'world's firmware' in a secret valley.",
+        "why_trending": "Most common passwords 2026",
+        "format": "animated",
+        "style": "fable",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Keeper of the Sun-Dial Gate",
-        "angle": "In a world without sunsets, the gatekeeper must manually turn the gear of the horizon every 100 years to prevent the earth from burning.",
-        "why_trending": "Geological/Environmental shift news",
-        "format": "animated",
+        "topic": "The Nutritious Mirage",
+        "angle": "A fantasy world discovers their 'golden harvest' is losing its magic, leading a hero to quest for the seeds of the First Earth.",
+        "why_trending": "Vegetables half as nutritious as 60 years ago",
+        "format": "story",
         "style": "animated_myth",
         "score": 7.0,
         "used": false
       },
       {
-        "topic": "The Robot Who Feared the Rain",
-        "angle": "A small, rust-prone domestic robot tries to convince its human owner to buy an umbrella for the entire neighborhood.",
-        "why_trending": "Viral 'cat vs tech' and 'human-machine interaction' content",
-        "format": "short",
-        "style": "animated_comedy",
-        "score": 7.0,
+        "topic": "The Glitch in the Hero's Shield",
+        "angle": "An ancient warrior realizes his enchanted shield is actually a piece of modern composite tech that doesn't belong in his timeline.",
+        "why_trending": "Avengers: Doomsday hype",
+        "format": "long",
+        "style": "thriller",
+        "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Memory Librarian",
-        "angle": "An elderly archivist in a post-digital world sorts physical 'memories' stored in crystal vials, only to find one that belongs to their future self.",
-        "why_trending": "Memory preservation and digital storage anxiety",
-        "format": "story",
-        "style": "thriller",
+        "topic": "The Wind-Up City",
+        "angle": "Comedy about a city that must be wound up by a giant key every morning; a prankster swaps the key with a giant lollipop.",
+        "why_trending": "Can AI 3D print a working key?",
+        "format": "animated",
+        "style": "animated_comedy",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Last Song of the Salt Flats",
-        "angle": "When the salt flats become perfectly reflective, they begin to project the dreams of anyone who walks across them.",
-        "why_trending": "Salar de Uyuni mirror effects and optical phenomena interest",
-        "format": "story",
-        "style": "animated_anime",
+        "topic": "The Echo of the Unwritten History",
+        "angle": "Archaeologists discover an underground vault where the walls replay conversations from 2,000 years ago as if they were live radio broadcasts.",
+        "why_trending": "NIST cryptographic / Ancient mystery search interest",
+        "format": "short",
+        "style": "mystery",
         "score": 8.0,
         "used": false
       }
     ],
     "format_trends": [
-      "High-speed rhythmic cuts syncing to atmospheric lo-fi beats",
-      "Hidden-in-plain-sight visual Easter eggs that reward frame-by-frame scrutiny",
-      "Narrative bait-and-switch where the first 5 seconds frame a common situation that shifts into the supernatural",
-      "Tactile, ASMR-inspired audio design for animated textures"
+      "Macro-cinematic transitions between 3D rendered macro-details and grand sweeping vistas",
+      "High-contrast color palettes (Cyber-Neon vs Earthy Mythological)",
+      "Pacing rhythmic editing synced to environmental soundscapes (clicking, buzzing, flowing water)",
+      "The 'Uncanny Loop' ending: short clips that loop back perfectly to the beginning to trigger algorithm favor"
     ],
     "title_patterns": [
-      "Why you should NEVER [Action] in [Location]",
-      "The secret of [Object/Place] that nobody told you",
-      "What the [Scientific Phenomenon] actually hides",
-      "3 things we learned from [Trend] that changed everything"
+      "The Mystery of the [Noun] That [Action Verb]",
+      "Why [Subject] is hiding the truth about [Topic]",
+      "The [Adjective] Secret hidden in [Location]",
+      "What they don't tell you about [Trending Concept]"
     ]
   },
   "videos": [
@@ -1286,7 +1286,9 @@
         "subs_gained": 0,
         "shares": 0,
         "updated": "2026-12-30"
-      }
+      },
+      "mature_views": 238,
+      "mature_reaction_rate": 0.021
     },
     {
       "id": "Yf8CmrHWCbE",
@@ -1577,10 +1579,24 @@
       "source": "category",
       "title": "Why Elevator Close Buttons Don't Work",
       "ts": "2026-12-31T00:01:34+00:00"
+    },
+    {
+      "id": "r7PeD-OfUkM",
+      "fmt": "short",
+      "language": "es",
+      "category": "Real places on Earth with unusual features",
+      "style": "fact",
+      "hook_type": "surprising_fact",
+      "series_name": "Mind-Blowing Reality",
+      "opening": "Un cr\u00e1ter en Turkmenist\u00e1n arde hace d\u00e9cadas.",
+      "duration_sec": 16.77,
+      "duration_bucket": "ultra_short_under_28",
+      "source": "category",
+      "title": "La puerta al infierno arde sin parar",
+      "ts": "2026-12-31T02:17:28+00:00"
     }
   ],
   "ig_posts": [
-    "2026-12-23T20:38:40+00:00",
     "2026-12-23T23:28:27+00:00",
     "2026-12-24T02:04:27+00:00",
     "2026-12-24T07:08:05+00:00",
@@ -1619,55 +1635,56 @@
     "2026-12-30T15:53:51+00:00",
     "2026-12-30T18:45:02+00:00",
     "2026-12-30T21:17:48+00:00",
-    "2026-12-31T00:02:39+00:00"
+    "2026-12-31T00:02:39+00:00",
+    "2026-12-31T02:18:18+00:00"
   ],
-  "lang_index": 1,
+  "lang_index": 4,
   "weights": {
     "category": {
-      "3D Cartoon Character Comedies & Adventures": 1.85,
-      "Ancient Myths, Legends & Epic Lore": 1.23,
-      "3D Animated Mythological & Cultural Epics": 1.04,
-      "Adult Psychological Thrillers & Sci-Fi": 1.79,
+      "3D Cartoon Character Comedies & Adventures": 1.8,
+      "Ancient Myths, Legends & Epic Lore": 1.19,
+      "3D Animated Mythological & Cultural Epics": 1.01,
+      "Adult Psychological Thrillers & Sci-Fi": 1.74,
       "Children's Whimsical Fables & Adventures": 0.6,
-      "Horror & Supernatural Thrillers": 1.67
+      "Horror & Supernatural Thrillers": 1.62
     },
     "style": {
-      "horror": 0.74,
-      "animated_comedy": 1.31,
-      "fitness_glamour": 0.68,
-      "animated_myth": 0.69,
-      "legend": 1.23,
-      "animated_anime": 1.39,
-      "thriller": 1.1,
+      "horror": 0.93,
+      "animated_comedy": 1.28,
+      "fitness_glamour": 0.66,
+      "animated_myth": 0.66,
+      "legend": 1.19,
+      "animated_anime": 1.29,
+      "thriller": 1.07,
       "fable": 0.6
     },
     "language": {
-      "hi": 0.6,
-      "fr": 1.73,
-      "es": 0.91,
+      "hi": 0.5,
+      "fr": 1.68,
+      "es": 1.04,
       "pt": 0.6,
-      "ja": 1.68,
-      "en": 0.6,
-      "ta": 1.1
+      "ja": 1.57,
+      "en": 0.5,
+      "ta": 1.06
     },
     "source": {
-      "category": 1.41,
-      "trend": 0.71
+      "category": 1.37,
+      "trend": 0.75
     },
     "hook_type": {
-      "relatable_dilemma": 1.36,
-      "what_if": 0.93,
-      "secret_reveal": 1.48,
+      "relatable_dilemma": 1.46,
+      "what_if": 0.91,
+      "secret_reveal": 1.43,
       "contradiction": 0.5,
       "countdown_twist": 0.5
     },
     "duration_bucket": {
       "short_46_75": 0.6,
-      "short_28_45": 1.5,
-      "ultra_short_under_28": 1.48
+      "short_28_45": 1.45,
+      "ultra_short_under_28": 1.66
     }
   },
-  "last_lang_slot": "2026-12-30-s7",
+  "last_lang_slot": "2026-12-31-s1",
   "yt_metrics_synced_date": "2026-12-31",
   "last_hook_type": "surprising_fact",
   "playlists": {
@@ -2930,7 +2947,9 @@
         "saves": 0,
         "updated": "2026-12-30"
       },
-      "engagement_score": 10.7086
+      "engagement_score": 10.7086,
+      "mature_views": 7,
+      "mature_reaction_rate": 0.1429
     },
     {
       "media_id": "18037016363683679",
@@ -3477,6 +3496,21 @@
       "source": "category",
       "title": "Why Elevator Close Buttons Don't Work",
       "ts": "2026-12-31T00:02:39+00:00"
+    },
+    {
+      "media_id": "18671436139018068",
+      "permalink": "https://www.instagram.com/reel/DhmIrWbhDzf/",
+      "language": "es",
+      "category": "Real places on Earth with unusual features",
+      "style": "fact",
+      "hook_type": "surprising_fact",
+      "opening": "Un cr\u00e1ter en Turkmenist\u00e1n arde hace d\u00e9cadas.",
+      "series_name": "Mind-Blowing Reality",
+      "duration_sec": 16.77,
+      "duration_bucket": "ultra_short_under_28",
+      "source": "category",
+      "title": "La puerta al infierno arde sin parar",
+      "ts": "2026-12-31T02:18:18+00:00"
     }
   ],
   "ig_metrics_synced_date": "2026-12-31",

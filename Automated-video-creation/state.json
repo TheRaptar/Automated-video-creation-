@@ -1,6 +1,5 @@
 {
   "recent_categories": [
-    "Surprising animal behaviour",
     "How common things are made",
     "Natural phenomena you can see and film",
     "Why everyday objects are designed the way they are",
@@ -9,7 +8,8 @@
     "Surprising animal behaviour",
     "Natural phenomena you can see and film",
     "Real places on Earth with unusual features",
-    "How common things are made"
+    "How common things are made",
+    "Why everyday objects are designed the way they are"
   ],
   "last_style": "fact",
   "uploads": [
@@ -1750,7 +1750,6 @@
     }
   ],
   "ig_posts": [
-    "2026-12-24T18:03:18+00:00",
     "2026-12-24T20:38:52+00:00",
     "2026-12-24T23:19:08+00:00",
     "2026-12-25T02:05:21+00:00",
@@ -1789,9 +1788,10 @@
     "2026-12-31T12:43:06+00:00",
     "2026-12-31T16:12:36+00:00",
     "2026-12-31T19:02:06+00:00",
-    "2026-12-31T21:22:16+00:00"
+    "2026-12-31T21:22:16+00:00",
+    "2026-12-31T23:53:18+00:00"
   ],
-  "lang_index": 2,
+  "lang_index": 3,
   "weights": {
     "category": {
       "3D Cartoon Character Comedies & Adventures": 1.62,
@@ -3858,6 +3858,21 @@
       "source": "trend",
       "title": "\u0bae\u0ba4\u0bc1 \u0baa\u0bbe\u0b9f\u0bcd\u0b9f\u0bbf\u0bb2\u0bcd\u0b95\u0bb3\u0bcd \u0b8e\u0baa\u0bcd\u0baa\u0b9f\u0bbf \u0b89\u0bb0\u0bc1\u0bb5\u0bbe\u0b95\u0bbf\u0ba9\u0bcd\u0bb1\u0ba9?",
       "ts": "2026-12-31T21:22:16+00:00"
+    },
+    {
+      "media_id": "18121113155327650",
+      "permalink": "https://www.instagram.com/reel/Dhoc4JtsstX/",
+      "language": "hi",
+      "category": "Why everyday objects are designed the way they are",
+      "style": "fact",
+      "hook_type": "surprising_fact",
+      "opening": "\u092e\u0947\u091c\u0930\u093f\u0902\u0917 \u091f\u0947\u092a \u0915\u093e \u0938\u093f\u0930\u093e \u091c\u093e\u0928\u092c\u0942\u091d\u0915\u0930 \u0922\u0940\u0932\u093e \u0939\u094b\u0924\u093e \u0939\u0948\u0964",
+      "series_name": "Mind-Blowing Reality",
+      "duration_sec": 17.43,
+      "duration_bucket": "ultra_short_under_28",
+      "source": "category",
+      "title": "\u092e\u0947\u091c\u0930\u093f\u0902\u0917 \u091f\u0947\u092a \u0915\u093e \u0906\u0917\u0947 \u0915\u093e \u0939\u093f\u0938\u094d\u0938\u093e \u0922\u0940\u0932\u093e \u0915\u094d\u092f\u094b\u0902 \u0939\u094b\u0924\u093e \u0939\u0948?",
+      "ts": "2026-12-31T23:53:18+00:00"
     }
   ],
   "ig_metrics_synced_date": "2026-12-31",

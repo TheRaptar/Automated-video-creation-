@@ -1,19 +1,18 @@
 {
   "recent_categories": [
+    "Surprising animal behaviour",
+    "How common things are made",
+    "Natural phenomena you can see and film",
+    "Why everyday objects are designed the way they are",
+    "Surprising animal behaviour",
+    "How common things are made",
+    "Natural phenomena you can see and film",
+    "Why everyday objects are designed the way they are",
     "Real places on Earth with unusual features",
-    "Surprising animal behaviour",
-    "How common things are made",
-    "Natural phenomena you can see and film",
-    "Why everyday objects are designed the way they are",
-    "Surprising animal behaviour",
-    "How common things are made",
-    "Natural phenomena you can see and film",
-    "Why everyday objects are designed the way they are",
-    "Real places on Earth with unusual features"
+    "How common things are made"
   ],
   "last_style": "fact",
   "uploads": [
-    "2026-12-23T07:02:31+00:00",
     "2026-12-23T11:00:25+00:00",
     "2026-12-23T11:47:06+00:00",
     "2026-12-23T15:46:29+00:00",
@@ -52,132 +51,133 @@
     "2026-12-30T18:44:17+00:00",
     "2026-12-30T21:17:04+00:00",
     "2026-12-31T00:01:34+00:00",
-    "2026-12-31T02:17:28+00:00"
+    "2026-12-31T02:17:28+00:00",
+    "2026-12-31T07:46:58+00:00"
   ],
   "trends": {
     "date": "2026-12-31",
-    "geo_key": "MX,ES,US",
+    "geo_key": "BR,US,IN",
     "ideas": [
       {
-        "topic": "The Forge of the First Star",
-        "angle": "A celestial blacksmith uses the light of dying stars to craft the constellations, but realizes one star is hiding a secret geometry.",
-        "why_trending": "Nvidia stock outlook 2027 / Computational geometry trends",
+        "topic": "The Frostbound Clocktower of the Mountain Gate",
+        "angle": "When an unprecedented polar storm freezes time at a mountain pass, an ancient guardian awakens to reset the celestial pendulum before the new year arrives.",
+        "why_trending": "Winter avalanche storm warnings in Lake Tahoe and New Year's Eve 2027 transition buzz.",
+        "format": "animated",
+        "style": "animated_myth",
+        "score": 9.4,
+        "used": false
+      },
+      {
+        "topic": "The Whispering Ice of the High Sierra",
+        "angle": "A secluded lodge caretaker discovers that the catastrophic blizzard raging outside isn't dropping snow, but frozen memory crystals that replay lost voices inside the walls.",
+        "why_trending": "Extreme blizzards, Lake Tahoe avalanche closures, and the mystery of isolated winter hotels.",
+        "format": "long",
+        "style": "horror",
+        "score": 9.1,
+        "used": false
+      },
+      {
+        "topic": "The Little Snow Leopard's Bell of Dawn",
+        "angle": "A clumsy baby leopard accidentally tangles a golden chime in an icy pine grove, discovering its sweet melody guides lost migratory birds safely home before the midnight freeze.",
+        "why_trending": "New Year greetings traditions combined with whimsical winter nature themes.",
+        "format": "animated",
+        "style": "fable",
+        "score": 8.9,
+        "used": false
+      },
+      {
+        "topic": "The Tracker's Invisible Companion",
+        "angle": "A solitary night commuter realizes an unregistered digital signal ping is pacing exactly three footsteps behind her in the silent subway concourse.",
+        "why_trending": "Viral short 'AirTag Following You? Do NOT Drive Home' and paranoia around proximity tracking.",
+        "format": "short",
+        "style": "thriller",
+        "score": 9.3,
+        "used": false
+      },
+      {
+        "topic": "The Midnight Forge of the Sky Blacksmith",
+        "angle": "In an ancient Vedic-inspired realm, a youthful apprentice must forge a cosmic ring from meteor iron to catch the falling embers of an expiring lunar cycle.",
+        "why_trending": "Epic lore interest, transition of calendar years, and interest in celestial mythologies.",
         "format": "long",
         "style": "animated_myth",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Clockwork Forest of Lost Remotes",
-        "angle": "A squirrel-engineer builds a metropolis out of discarded household tech, proving that everything lost eventually finds a new function.",
-        "why_trending": "Never lose remote again trend",
+        "topic": "The Raven and the Broken Sun Dial",
+        "angle": "An ambitious trickster bird tries to stall the setting sun by stealing gears from the grand town clock, causing humorous daylight loops across a whimsical countryside.",
+        "why_trending": "Trending animated fables and the rush to beat the final clock of the year.",
         "format": "animated",
         "style": "animated_comedy",
-        "score": 8.0,
+        "score": 8.8,
         "used": false
       },
       {
-        "topic": "The Silhouette of the 2027 Storm",
-        "angle": "A young weather-witch discovers that the patterns in extreme weather are actually giant, ancient cosmic calligraphy being written on the planet.",
-        "why_trending": "Arizona new year storm warnings",
+        "topic": "The Quantum Vault of Forgotten Passwords",
+        "angle": "A cryptographer working on legacy security discovers a locked digital archive from 2026 holding a consciousness that refuses to be deleted.",
+        "why_trending": "Tech discussions on Cryptographic Transitions and YouTube trending '2026 Most Common Passwords'.",
+        "format": "story",
+        "style": "scifi",
+        "score": 9.2,
+        "used": false
+      },
+      {
+        "topic": "The Nine-Tail Blade of the Snowy Pass",
+        "angle": "A wandering exiled samurai forms a pact with a spirit fox whose tails ignite celestial white fire against shadow beasts lurking in the winter blizzard.",
+        "why_trending": "Top trending Anime Folklore Shorts ('The Nine-Tails Heiress', 'L\u2019Guerrab vs Boujloud').",
         "format": "short",
         "style": "animated_anime",
-        "score": 9.0,
+        "score": 9.5,
         "used": false
       },
       {
-        "topic": "The Last Archivist of the Analog World",
-        "angle": "In a future where all human memories are digital, one librarian hides physical books in a bunker, fearing a 'digital rot' that deletes history.",
-        "why_trending": "NIST cryptographic algorithm transitions",
-        "format": "long",
-        "style": "scifi",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "The Memory-Eater's Bakery",
-        "angle": "A panaderia where the bread is made from forgotten dreams; if you eat a croissant, you remember a childhood memory you didn't know you lost.",
-        "why_trending": "La esperanza panaderia news",
-        "format": "story",
-        "style": "fable",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "The USB-C Rabbit Hole",
-        "angle": "An explorer falls into a cave system that is physically shaped like a labyrinthine motherboard, where the 'cables' are actually glowing veins of a sleeping titan.",
-        "why_trending": "Down the USB-C rabbit hole (HN)",
-        "format": "animated",
-        "style": "scifi",
-        "score": 7.0,
-        "used": false
-      },
-      {
-        "topic": "The Shadow in the Server Room",
-        "angle": "A night-shift worker finds a terminal that predicts events exactly 24 hours before they happen, but the text is written in a language only their shadow can read.",
-        "why_trending": "How LLMs work / Artificial intelligence anxiety",
+        "topic": "The Glass Terminal at the Edge of Ocean",
+        "angle": "A futuristic island resort operates entirely through transparent screens, until one screen reflects an empty skyline showing what the world will look like tomorrow.",
+        "why_trending": "YouTube fascination with 'Transparent Screen Into PC Case' and post-storm coastal isolation themes.",
         "format": "short",
-        "style": "horror",
-        "score": 9.0,
-        "used": false
+        "style": "scifi",
+        "score": 8.7,
+        "used": true
       },
       {
-        "topic": "The Great Migration of the Data-Birds",
-        "angle": "Every winter, millions of tiny, origami-like birds made of shredded receipts migrate south to update the 'world's firmware' in a secret valley.",
-        "why_trending": "Most common passwords 2026",
-        "format": "animated",
-        "style": "fable",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "The Nutritious Mirage",
-        "angle": "A fantasy world discovers their 'golden harvest' is losing its magic, leading a hero to quest for the seeds of the First Earth.",
-        "why_trending": "Vegetables half as nutritious as 60 years ago",
+        "topic": "The Sunken Bell of Dwarka's Tide",
+        "angle": "A deep-sea diver discovers a submerged temple whose harmonic chime rings whenever a major shift in the earth's tectonic plates begins.",
+        "why_trending": "Global curiosity around ancient coastal legends and oceanic mysteries.",
         "format": "story",
-        "style": "animated_myth",
-        "score": 7.0,
-        "used": false
-      },
-      {
-        "topic": "The Glitch in the Hero's Shield",
-        "angle": "An ancient warrior realizes his enchanted shield is actually a piece of modern composite tech that doesn't belong in his timeline.",
-        "why_trending": "Avengers: Doomsday hype",
-        "format": "long",
-        "style": "thriller",
+        "style": "legend",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Wind-Up City",
-        "angle": "Comedy about a city that must be wound up by a giant key every morning; a prankster swaps the key with a giant lollipop.",
-        "why_trending": "Can AI 3D print a working key?",
+        "topic": "The Cable That Tied Two Mountains",
+        "angle": "Two rival mountain goblins attempt to build an impossible suspension bridge between their snowy peaks, only to realize their cable anchors tap into a sleeping earth titan.",
+        "why_trending": "Viral 3D animation trend 'How Do You Tighten a Steel Cable When Both Ends Are Fixed?' and whimsical mountain adventures.",
         "format": "animated",
         "style": "animated_comedy",
-        "score": 8.0,
+        "score": 8.6,
         "used": false
       },
       {
-        "topic": "The Echo of the Unwritten History",
-        "angle": "Archaeologists discover an underground vault where the walls replay conversations from 2,000 years ago as if they were live radio broadcasts.",
-        "why_trending": "NIST cryptographic / Ancient mystery search interest",
-        "format": "short",
-        "style": "mystery",
-        "score": 8.0,
+        "topic": "The Mirror That Reflected No Horizon",
+        "angle": "A cartographer mapping an unexplored salt expanse in high winter uncovers an ancient obsidian mirror that deletes any star it reflects from the night sky.",
+        "why_trending": "Trending dark fantasy, Robert Eggers aesthetic curiosity, and atmospheric folklore tales.",
+        "format": "long",
+        "style": "horror",
+        "score": 9.4,
         "used": false
       }
     ],
     "format_trends": [
-      "Macro-cinematic transitions between 3D rendered macro-details and grand sweeping vistas",
-      "High-contrast color palettes (Cyber-Neon vs Earthy Mythological)",
-      "Pacing rhythmic editing synced to environmental soundscapes (clicking, buzzing, flowing water)",
-      "The 'Uncanny Loop' ending: short clips that loop back perfectly to the beginning to trigger algorithm favor"
+      "High-contrast anime silhouettes backlit by snowstorms and glowing embers",
+      "First-person HUD glitches combined with tactile sound design (creaking metal, digital pings)",
+      "3D cross-section micro-mechanics revealing inner mythical or mechanical gear shifts in the first 3 seconds",
+      "Time-freeze freeze-frame transitions at midnight or countdown thresholds"
     ],
     "title_patterns": [
-      "The Mystery of the [Noun] That [Action Verb]",
-      "Why [Subject] is hiding the truth about [Topic]",
-      "The [Adjective] Secret hidden in [Location]",
-      "What they don't tell you about [Trending Concept]"
+      "Why You Never [Action] When the Storm Hits [Place]",
+      "The 3D Mystery of [Impossible Architecture or Relic]",
+      "Do NOT Look at the [Ordinary Object] at Midnight",
+      "What Happened When the [Mythical Creature] Broke the [Forbidden Rule]"
     ]
   },
   "videos": [
@@ -1594,10 +1594,24 @@
       "source": "category",
       "title": "La puerta al infierno arde sin parar",
       "ts": "2026-12-31T02:17:28+00:00"
+    },
+    {
+      "id": "VPvWkuj6x3E",
+      "fmt": "short",
+      "language": "pt",
+      "category": "How common things are made",
+      "style": "fact",
+      "hook_type": "surprising_fact",
+      "series_name": "Mind-Blowing Reality",
+      "opening": "Vidro plano flutua sobre estanho l\u00edquido.",
+      "duration_sec": 17.3,
+      "duration_bucket": "ultra_short_under_28",
+      "source": "trend",
+      "title": "Como \u00e9 feito o vidro plano das janelas",
+      "ts": "2026-12-31T07:46:58+00:00"
     }
   ],
   "ig_posts": [
-    "2026-12-23T23:28:27+00:00",
     "2026-12-24T02:04:27+00:00",
     "2026-12-24T07:08:05+00:00",
     "2026-12-24T12:02:30+00:00",
@@ -1636,9 +1650,10 @@
     "2026-12-30T18:45:02+00:00",
     "2026-12-30T21:17:48+00:00",
     "2026-12-31T00:02:39+00:00",
-    "2026-12-31T02:18:18+00:00"
+    "2026-12-31T02:18:18+00:00",
+    "2026-12-31T07:47:44+00:00"
   ],
-  "lang_index": 4,
+  "lang_index": 6,
   "weights": {
     "category": {
       "3D Cartoon Character Comedies & Adventures": 1.8,
@@ -1684,7 +1699,7 @@
       "ultra_short_under_28": 1.66
     }
   },
-  "last_lang_slot": "2026-12-31-s1",
+  "last_lang_slot": "2026-12-31-s3",
   "yt_metrics_synced_date": "2026-12-31",
   "last_hook_type": "surprising_fact",
   "playlists": {
@@ -3511,6 +3526,21 @@
       "source": "category",
       "title": "La puerta al infierno arde sin parar",
       "ts": "2026-12-31T02:18:18+00:00"
+    },
+    {
+      "media_id": "18175514662483938",
+      "permalink": "https://www.instagram.com/reel/DhmuYD0Pm14/",
+      "language": "pt",
+      "category": "How common things are made",
+      "style": "fact",
+      "hook_type": "surprising_fact",
+      "opening": "Vidro plano flutua sobre estanho l\u00edquido.",
+      "series_name": "Mind-Blowing Reality",
+      "duration_sec": 17.3,
+      "duration_bucket": "ultra_short_under_28",
+      "source": "trend",
+      "title": "Como \u00e9 feito o vidro plano das janelas",
+      "ts": "2026-12-31T07:47:44+00:00"
     }
   ],
   "ig_metrics_synced_date": "2026-12-31",

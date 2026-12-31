@@ -1,6 +1,5 @@
 {
   "recent_categories": [
-    "Why everyday objects are designed the way they are",
     "Natural phenomena you can see and film",
     "Real places on Earth with unusual features",
     "Surprising animal behaviour",
@@ -9,11 +8,11 @@
     "Why everyday objects are designed the way they are",
     "Surprising animal behaviour",
     "How common things are made",
-    "Natural phenomena you can see and film"
+    "Natural phenomena you can see and film",
+    "Why everyday objects are designed the way they are"
   ],
   "last_style": "fact",
   "uploads": [
-    "2026-12-22T23:30:18+00:00",
     "2026-12-23T01:58:40+00:00",
     "2026-12-23T07:02:31+00:00",
     "2026-12-23T11:00:25+00:00",
@@ -52,130 +51,133 @@
     "2026-12-30T12:12:32+00:00",
     "2026-12-30T15:53:04+00:00",
     "2026-12-30T18:44:17+00:00",
-    "2026-12-30T21:17:04+00:00"
+    "2026-12-30T21:17:04+00:00",
+    "2026-12-31T00:01:34+00:00"
   ],
   "trends": {
     "date": "2026-12-30",
-    "geo_key": "BR,US,IN",
+    "geo_key": "IN,US,GB",
     "ideas": [
       {
-        "topic": "The Magnetic Anomaly Keeper",
-        "angle": "A lighthouse keeper in the South Atlantic discovers that the magnetic anomaly isn't a glitch, but a veil hiding a gateway to a lost aquatic civilization.",
-        "why_trending": "NASA South Atlantic Anomaly news",
+        "topic": "The Winter School of Forgotten Spirits",
+        "angle": "When schools close for the winter freeze, the children of the forest attend classes taught by ancient spirits to learn the language of the wind.",
+        "why_trending": "Winter holidays and school closure trends in India",
+        "format": "animated",
+        "style": "animated_myth",
+        "score": 9.0,
+        "used": false
+      },
+      {
+        "topic": "The Clockwork Courier of the Financial District",
+        "angle": "In a city where time is traded as currency, a small mechanical bird struggles to deliver a package that could reset the world's clock.",
+        "why_trending": "Dow Jones and financial district building news",
+        "format": "long",
+        "style": "scifi",
+        "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "The Forest of the Glass Breath",
+        "angle": "An artisan attempts to capture the 'frozen breath' of the Northern winter in a glass sphere, only to find the sphere contains a tiny, shifting storm.",
+        "why_trending": "Cold wave and icy conditions weather reports",
+        "format": "short",
+        "style": "fable",
+        "score": 7.0,
+        "used": false
+      },
+      {
+        "topic": "The Shadow's Reflection",
+        "angle": "A person realizes their shadow is performing actions three seconds before they do, leading to a hunt for the origin of the temporal lag.",
+        "why_trending": "Temporal displacement and lag-related viral tech videos",
+        "format": "animated",
+        "style": "horror",
+        "score": 9.0,
+        "used": false
+      },
+      {
+        "topic": "The Weaver of the Nine Tails",
+        "angle": "A young girl discovers she is the descendant of a legendary fox spirit and must learn to weave reality itself to protect her village from a supernatural drought.",
+        "why_trending": "Nine-tailed fox folklore search interest",
+        "format": "long",
+        "style": "animated_anime",
+        "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "The Great Migration of the Cloud-Whales",
+        "angle": "The migration of massive, bioluminescent cloud-dwelling whales is interrupted when they mistake a city\u2019s skyline for a rocky coast.",
+        "why_trending": "Migration patterns and aviation-related news",
+        "format": "animated",
+        "style": "animated_comedy",
+        "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "The Algorithm's Garden",
+        "angle": "A data-scientist finds that the server room is growing an organic, bioluminescent garden that feeds on the heat of the cooling fans.",
+        "why_trending": "Tech discussions on AI architecture and server heat",
         "format": "long",
         "style": "scifi",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Forest of Whispering Masks",
-        "angle": "When a village boy enters a restricted forest, he finds sentient masks that mimic the faces of those who haven't returned home, creating a psychological trap.",
-        "why_trending": "Horror/Werwulf viral trends",
+        "topic": "The Door That Wasn't There",
+        "angle": "A home renovation goes wrong when a worker discovers a door that leads to an infinite, retro-futuristic hallway.",
+        "why_trending": "Hidden secrets/renovation mystery viral videos",
         "format": "short",
         "style": "horror",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Celestial Architect's 3D Print",
-        "angle": "An apprentice deity tries to fix a broken mountain range using a cosmic 3D printer, but accidentally creates a creature that moves only in time-lapses.",
-        "why_trending": "Can AI 3D print a working key? / 3D Animation trends",
+        "topic": "The Keeper of the Sun-Dial Gate",
+        "angle": "In a world without sunsets, the gatekeeper must manually turn the gear of the horizon every 100 years to prevent the earth from burning.",
+        "why_trending": "Geological/Environmental shift news",
         "format": "animated",
         "style": "animated_myth",
-        "score": 8.0,
+        "score": 7.0,
         "used": false
       },
       {
-        "topic": "The Squirrel Who Built a Rocket",
-        "angle": "A backyard squirrel attempts to reclaim his stolen acorn stash by constructing a space-faring vessel from discarded tech.",
-        "why_trending": "PS5/Tech repair DIY videos",
-        "format": "animated",
+        "topic": "The Robot Who Feared the Rain",
+        "angle": "A small, rust-prone domestic robot tries to convince its human owner to buy an umbrella for the entire neighborhood.",
+        "why_trending": "Viral 'cat vs tech' and 'human-machine interaction' content",
+        "format": "short",
         "style": "animated_comedy",
         "score": 7.0,
         "used": false
       },
       {
-        "topic": "The Clockmaker of Midnight Street",
-        "angle": "In a city where time is literally stolen for the New Year, an elderly horologist builds a watch that ticks backwards to restore memories.",
-        "why_trending": "Malam tahun baru/New Year traffic patterns",
-        "format": "story",
-        "style": "fable",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "Wind-Riders of the Southern Storm",
-        "angle": "Tribal folklore reimagined: A group of spirit-warriors who harness the energy of cyclones to protect their village, only to find the storm is a giant, lonely spirit.",
-        "why_trending": "Defesa Civil/Ciclone warnings",
-        "format": "long",
-        "style": "animated_anime",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "The Language of the Shadows",
-        "angle": "A scientist studying how light behaves in a vacuum finds that shadows aren't absences, but silhouettes of beings living in 4D space.",
-        "why_trending": "How LLMs work / Visual science guides",
+        "topic": "The Memory Librarian",
+        "angle": "An elderly archivist in a post-digital world sorts physical 'memories' stored in crystal vials, only to find one that belongs to their future self.",
+        "why_trending": "Memory preservation and digital storage anxiety",
         "format": "story",
         "style": "thriller",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "The Stray Cat and the Cyber-Kitten",
-        "angle": "A grumpy street cat adopts a holographic kitten that accidentally causes digital objects to manifest in the real world.",
-        "why_trending": "Cat vs tech/Viral PC gaming trends",
-        "format": "animated",
-        "style": "animated_comedy",
-        "score": 7.0,
-        "used": false
-      },
-      {
-        "topic": "The Last Archivist of Myths",
-        "angle": "In a world that has forgotten its legends, an archivist finds a way to 'download' old stories into physical objects, breathing life back into forgotten gods.",
-        "why_trending": "Wikipedia history/archival interest",
-        "format": "long",
-        "style": "animated_myth",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "The Reflection in the Window",
-        "angle": "A teenager notices their reflection in the mirror is behaving with a two-second delay\u2014and then the reflection starts trying to swap places.",
-        "why_trending": "Horror/Suspense/Short-form creepypasta",
-        "format": "short",
-        "style": "horror",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Boy Who Painted Winds",
-        "angle": "A fable about a child who could see the temperature of the air as colors, helping his village survive an endless heatwave through harmony with the weather.",
-        "why_trending": "Heatwave/Climate warming trends",
-        "format": "animated",
-        "style": "fable",
-        "score": 7.0,
-        "used": false
-      },
-      {
-        "topic": "The Glitch in the Hero's Armor",
-        "angle": "A legendary warrior discovers their armor is a simulation, and every hit they take is just code rewriting their destiny.",
-        "why_trending": "PC/Gaming/Tech glitch videos",
-        "format": "short",
+        "topic": "The Last Song of the Salt Flats",
+        "angle": "When the salt flats become perfectly reflective, they begin to project the dreams of anyone who walks across them.",
+        "why_trending": "Salar de Uyuni mirror effects and optical phenomena interest",
+        "format": "story",
         "style": "animated_anime",
         "score": 8.0,
         "used": false
       }
     ],
     "format_trends": [
-      "ASMR-heavy pacing with high-frequency sound design (mechanical ticks/whirrs)",
-      "Vertical split-screen: narrative content vs satisfying 3D visual process",
-      "Rapid-fire emotional shift: starting comedic and ending on an existential cliffhanger"
+      "High-speed rhythmic cuts syncing to atmospheric lo-fi beats",
+      "Hidden-in-plain-sight visual Easter eggs that reward frame-by-frame scrutiny",
+      "Narrative bait-and-switch where the first 5 seconds frame a common situation that shifts into the supernatural",
+      "Tactile, ASMR-inspired audio design for animated textures"
     ],
     "title_patterns": [
-      "What they didn't tell you about [Trending Subject]",
-      "I tried [Action] and found something that shouldn't exist",
-      "The 1% of [Topic] that changed everything"
+      "Why you should NEVER [Action] in [Location]",
+      "The secret of [Object/Place] that nobody told you",
+      "What the [Scientific Phenomenon] actually hides",
+      "3 things we learned from [Trend] that changed everything"
     ]
   },
   "videos": [
@@ -190,7 +192,7 @@
       "views": 1312,
       "likes": 20,
       "comments": 0,
-      "engagement_score": 26.7807,
+      "engagement_score": 26.3351,
       "mature_views": 1312,
       "mature_reaction_rate": 0.0152,
       "analytics": {
@@ -227,7 +229,7 @@
       "views": 1,
       "likes": 0,
       "comments": 0,
-      "engagement_score": 0.0187,
+      "engagement_score": 0.0184,
       "mature_views": 1,
       "mature_reaction_rate": 0.0,
       "analytics": {
@@ -264,7 +266,7 @@
       "views": 11,
       "likes": 0,
       "comments": 0,
-      "engagement_score": 1.4782,
+      "engagement_score": 1.318,
       "mature_views": 6,
       "mature_reaction_rate": 0.0,
       "analytics": {
@@ -301,7 +303,7 @@
       "views": 132,
       "likes": 0,
       "comments": 0,
-      "engagement_score": 17.9866,
+      "engagement_score": 16.0126,
       "mature_views": 132,
       "mature_reaction_rate": 0.0,
       "analytics": {
@@ -343,7 +345,7 @@
       "views": 948,
       "likes": 6,
       "comments": 0,
-      "engagement_score": 136.1072,
+      "engagement_score": 120.9689,
       "mature_views": 948,
       "mature_reaction_rate": 0.0063,
       "analytics": {
@@ -385,7 +387,7 @@
       "views": 70,
       "likes": 0,
       "comments": 0,
-      "engagement_score": 9.8357,
+      "engagement_score": 8.7264,
       "mature_views": 69,
       "mature_reaction_rate": 0.0,
       "analytics": {
@@ -422,7 +424,7 @@
       "views": 4,
       "likes": 0,
       "comments": 0,
-      "engagement_score": 0.5703,
+      "engagement_score": 0.5051,
       "analytics": {
         "views": 4,
         "watch_minutes": 0,
@@ -459,7 +461,7 @@
       "views": 2,
       "likes": 0,
       "comments": 0,
-      "engagement_score": 0.294,
+      "engagement_score": 0.2595,
       "analytics": {
         "views": 2,
         "watch_minutes": 0,
@@ -496,7 +498,7 @@
       "views": 1,
       "likes": 0,
       "comments": 0,
-      "engagement_score": 0.1507,
+      "engagement_score": 0.1326,
       "analytics": {
         "views": 1,
         "watch_minutes": 0,
@@ -533,7 +535,7 @@
       "views": 66,
       "likes": 0,
       "comments": 0,
-      "engagement_score": 9.992,
+      "engagement_score": 8.7883,
       "analytics": {
         "views": 66,
         "watch_minutes": 2,
@@ -567,10 +569,10 @@
       "source": "category",
       "title": "\u0935\u0939 \u092a\u0915\u094d\u0937\u0940 \u091c\u094b \u0938\u0942\u0930\u091c \u0915\u094b \u0928\u093f\u0917\u0932 \u0917\u092f\u093e!",
       "ts": "2026-12-23T15:46:29+00:00",
-      "views": 12,
+      "views": 13,
       "likes": 0,
       "comments": 0,
-      "engagement_score": 1.8636,
+      "engagement_score": 1.7702,
       "analytics": {
         "views": 11,
         "watch_minutes": 3,
@@ -607,7 +609,7 @@
       "views": 795,
       "likes": 3,
       "comments": 0,
-      "engagement_score": 135.2555,
+      "engagement_score": 117.5608,
       "analytics": {
         "views": 793,
         "watch_minutes": 100,
@@ -649,7 +651,7 @@
       "views": 6,
       "likes": 0,
       "comments": 0,
-      "engagement_score": 1.0345,
+      "engagement_score": 0.8949,
       "mature_views": 6,
       "mature_reaction_rate": 0.0,
       "analytics": {
@@ -686,7 +688,7 @@
       "views": 71,
       "likes": 2,
       "comments": 0,
-      "engagement_score": 14.832,
+      "engagement_score": 12.7678,
       "analytics": {
         "views": 71,
         "watch_minutes": 4,
@@ -765,7 +767,7 @@
       "views": 58,
       "likes": 0,
       "comments": 0,
-      "engagement_score": 10.8506,
+      "engagement_score": 9.2799,
       "analytics": {
         "views": 58,
         "watch_minutes": 3,
@@ -833,10 +835,10 @@
       "source": "trend",
       "title": "Never use the Mirror Effect on your camera. \ud83d\udd6f\ufe0f",
       "ts": "2026-12-25T07:30:19+00:00",
-      "views": 13,
+      "views": 14,
       "likes": 0,
       "comments": 1,
-      "engagement_score": 6.4805,
+      "engagement_score": 5.6255,
       "analytics": {
         "views": 13,
         "watch_minutes": 0,
@@ -873,7 +875,7 @@
       "views": 9,
       "likes": 0,
       "comments": 1,
-      "engagement_score": 5.8667,
+      "engagement_score": 4.9029,
       "mature_views": 9,
       "mature_reaction_rate": 0.1111,
       "analytics": {
@@ -939,7 +941,7 @@
       "views": 90,
       "likes": 2,
       "comments": 1,
-      "engagement_score": 27.6133,
+      "engagement_score": 22.8552,
       "analytics": {
         "views": 90,
         "watch_minutes": 7,
@@ -981,7 +983,7 @@
       "views": 17,
       "likes": 0,
       "comments": 1,
-      "engagement_score": 8.7227,
+      "engagement_score": 7.1178,
       "analytics": {
         "views": 18,
         "watch_minutes": 0,
@@ -1019,7 +1021,7 @@
       "views": 35,
       "likes": 0,
       "comments": 1,
-      "engagement_score": 13.9373,
+      "engagement_score": 11.2587,
       "analytics": {
         "views": 36,
         "watch_minutes": 2,
@@ -1125,7 +1127,7 @@
       "views": 313,
       "likes": 4,
       "comments": 1,
-      "engagement_score": 104.9247,
+      "engagement_score": 82.7872,
       "analytics": {
         "views": 304,
         "watch_minutes": 13,
@@ -1185,7 +1187,7 @@
       "views": 352,
       "likes": 2,
       "comments": 1,
-      "engagement_score": 136.241,
+      "engagement_score": 103.0044,
       "analytics": {
         "views": 280,
         "watch_minutes": 39,
@@ -1245,7 +1247,7 @@
       "views": 54,
       "likes": 0,
       "comments": 1,
-      "engagement_score": 27.5195,
+      "engagement_score": 20.4484,
       "mature_views": 54,
       "mature_reaction_rate": 0.0185,
       "analytics": {
@@ -1275,7 +1277,7 @@
       "views": 238,
       "likes": 4,
       "comments": 1,
-      "engagement_score": 138.4639,
+      "engagement_score": 95.6639,
       "analytics": {
         "views": 188,
         "watch_minutes": 9,
@@ -1300,10 +1302,10 @@
       "source": "category",
       "title": "Le secret du verre souffl\u00e9",
       "ts": "2026-12-28T07:48:54+00:00",
-      "views": 824,
-      "likes": 3,
+      "views": 888,
+      "likes": 4,
       "comments": 1,
-      "engagement_score": 485.682,
+      "engagement_score": 347.6076,
       "analytics": {
         "views": 0,
         "watch_minutes": 0,
@@ -1328,10 +1330,10 @@
       "source": "category",
       "title": "\u0b85\u0ba3\u0bcd\u0b9f\u0bbe\u0bb0\u0bcd\u0b9f\u0bbf\u0b95\u0bbe\u0bb5\u0bbf\u0bb2\u0bcd \u0b8f\u0ba9\u0bcd \u0bb0\u0ba4\u0bcd\u0ba4\u0bae\u0bcd \u0bb5\u0bb4\u0bbf\u0b95\u0bbf\u0bb1\u0ba4\u0bc1?",
       "ts": "2026-12-28T13:46:43+00:00",
-      "views": 992,
+      "views": 1025,
       "likes": 6,
       "comments": 1,
-      "engagement_score": 687.1533
+      "engagement_score": 444.5915
     },
     {
       "id": "NJr-MC-osx0",
@@ -1347,10 +1349,10 @@
       "source": "category",
       "title": "Pourquoi les hublots d'avion ont un trou",
       "ts": "2026-12-28T18:42:18+00:00",
-      "views": 1429,
-      "likes": 6,
+      "views": 1467,
+      "likes": 7,
       "comments": 0,
-      "engagement_score": 1112.4138
+      "engagement_score": 679.2154
     },
     {
       "id": "4DJX5v84W-4",
@@ -1366,10 +1368,10 @@
       "source": "trend",
       "title": "\u0baa\u0b9a\u0bcd\u0b9a\u0bcb\u0ba8\u0bcd\u0ba4\u0bbf\u0baf\u0bbf\u0ba9\u0bcd \u0bb5\u0bbf\u0b9a\u0bbf\u0ba4\u0bcd\u0ba4\u0bbf\u0bb0 \u0ba8\u0b9f\u0bc8 \u0bb0\u0b95\u0b9a\u0bbf\u0baf\u0bae\u0bcd",
       "ts": "2026-12-28T21:45:59+00:00",
-      "views": 1390,
+      "views": 1452,
       "likes": 13,
       "comments": 1,
-      "engagement_score": 1249.3714
+      "engagement_score": 739.2116
     },
     {
       "id": "zTINhmIRnSk",
@@ -1385,10 +1387,10 @@
       "source": "category",
       "title": "C\u00f3mo un volc\u00e1n fabrica rayos sin tormenta",
       "ts": "2026-12-29T00:16:30+00:00",
-      "views": 78,
+      "views": 79,
       "likes": 1,
       "comments": 1,
-      "engagement_score": 94.0203
+      "engagement_score": 51.7693
     },
     {
       "id": "w6NHLy9KshQ",
@@ -1404,10 +1406,10 @@
       "source": "category",
       "title": "\u0b85\u0bb2\u0bc1\u0bae\u0bbf\u0ba9\u0bbf\u0baf\u0ba4\u0bcd \u0ba4\u0bbe\u0bb3\u0bbf\u0bb2\u0bcd \u0b92\u0bb0\u0bc1 \u0baa\u0b95\u0bcd\u0b95\u0bae\u0bcd \u0bae\u0b9f\u0bcd\u0b9f\u0bc1\u0bae\u0bcd \u0bae\u0bbf\u0ba9\u0bcd\u0ba9\u0bc1\u0bb5\u0ba4\u0bc1 \u0b8f\u0ba9\u0bcd?",
       "ts": "2026-12-29T02:10:29+00:00",
-      "views": 663,
+      "views": 855,
       "likes": 1,
       "comments": 1,
-      "engagement_score": 683.0944
+      "engagement_score": 460.1028
     },
     {
       "id": "k7UKdEltsCs",
@@ -1423,10 +1425,10 @@
       "source": "trend",
       "title": "\u0baa\u0bc2\u0bae\u0bbf\u0baf\u0bbf\u0ba9\u0bcd \u0bae\u0bbf\u0b95\u0baa\u0bcd\u0baa\u0bc6\u0bb0\u0bbf\u0baf \u0b95\u0ba3\u0bcd\u0ba3\u0bbe\u0b9f\u0bbf",
       "ts": "2026-12-29T04:06:53+00:00",
-      "views": 652,
-      "likes": 3,
+      "views": 806,
+      "likes": 4,
       "comments": 1,
-      "engagement_score": 743.8769
+      "engagement_score": 463.487
     },
     {
       "id": "U85cDl_Mwrg",
@@ -1442,10 +1444,10 @@
       "source": "trend",
       "title": "Sea otters hold hands while sleeping",
       "ts": "2026-12-29T07:58:53+00:00",
-      "views": 421,
-      "likes": 3,
+      "views": 880,
+      "likes": 12,
       "comments": 1,
-      "engagement_score": 598.3452
+      "engagement_score": 581.3612
     },
     {
       "id": "8ftCq_9u6HM",
@@ -1461,10 +1463,10 @@
       "source": "category",
       "title": "\u0938\u094b\u0921\u093e \u0915\u0948\u0928 \u0915\u093e \u090a\u092a\u0930\u0940 \u0939\u093f\u0938\u094d\u0938\u093e \u091b\u094b\u091f\u093e \u0915\u094d\u092f\u094b\u0902 \u0939\u094b\u0924\u093e \u0939\u0948?",
       "ts": "2026-12-29T12:58:55+00:00",
-      "views": 2,
+      "views": 1,
       "likes": 0,
       "comments": 1,
-      "engagement_score": 13.3233
+      "engagement_score": 2.534
     },
     {
       "id": "7v3sj78v8JY",
@@ -1479,7 +1481,11 @@
       "duration_bucket": "ultra_short_under_28",
       "source": "category",
       "title": "Le ballet spectaculaire des \u00e9tourneaux",
-      "ts": "2026-12-30T02:23:11+00:00"
+      "ts": "2026-12-30T02:23:11+00:00",
+      "views": 578,
+      "likes": 4,
+      "comments": 1,
+      "engagement_score": 687.6488
     },
     {
       "id": "uPn2WOiLCtM",
@@ -1494,7 +1500,11 @@
       "duration_bucket": "ultra_short_under_28",
       "source": "category",
       "title": "El secreto del n\u00famero 57 en Heinz",
-      "ts": "2026-12-30T12:12:32+00:00"
+      "ts": "2026-12-30T12:12:32+00:00",
+      "views": 154,
+      "likes": 0,
+      "comments": 1,
+      "engagement_score": 344.0
     },
     {
       "id": "y7UkbvYGnV8",
@@ -1509,7 +1519,11 @@
       "duration_bucket": "ultra_short_under_28",
       "source": "trend",
       "title": "El escarabajo que navega por las estrellas",
-      "ts": "2026-12-30T15:53:04+00:00"
+      "ts": "2026-12-30T15:53:04+00:00",
+      "views": 820,
+      "likes": 2,
+      "comments": 2,
+      "engagement_score": 1736.0
     },
     {
       "id": "JU_5qNSONqc",
@@ -1524,7 +1538,11 @@
       "duration_bucket": "ultra_short_under_28",
       "source": "category",
       "title": "Comment on fabrique les bouteilles en verre",
-      "ts": "2026-12-30T18:44:17+00:00"
+      "ts": "2026-12-30T18:44:17+00:00",
+      "views": 610,
+      "likes": 6,
+      "comments": 1,
+      "engagement_score": 1328.0
     },
     {
       "id": "tm50CeDxpJc",
@@ -1539,11 +1557,29 @@
       "duration_bucket": "ultra_short_under_28",
       "source": "category",
       "title": "Por que os vaga-lumes piscam?",
-      "ts": "2026-12-30T21:17:04+00:00"
+      "ts": "2026-12-30T21:17:04+00:00",
+      "views": 0,
+      "likes": 0,
+      "comments": 1,
+      "engagement_score": 0.0
+    },
+    {
+      "id": "FDhTTV9-y3M",
+      "fmt": "short",
+      "language": "en",
+      "category": "Why everyday objects are designed the way they are",
+      "style": "fact",
+      "hook_type": "surprising_fact",
+      "series_name": "Mind-Blowing Reality",
+      "opening": "Many door close buttons do not work.",
+      "duration_sec": 18.5,
+      "duration_bucket": "ultra_short_under_28",
+      "source": "category",
+      "title": "Why Elevator Close Buttons Don't Work",
+      "ts": "2026-12-31T00:01:34+00:00"
     }
   ],
   "ig_posts": [
-    "2026-12-23T18:11:37+00:00",
     "2026-12-23T20:38:40+00:00",
     "2026-12-23T23:28:27+00:00",
     "2026-12-24T02:04:27+00:00",
@@ -1582,9 +1618,10 @@
     "2026-12-30T12:14:08+00:00",
     "2026-12-30T15:53:51+00:00",
     "2026-12-30T18:45:02+00:00",
-    "2026-12-30T21:17:48+00:00"
+    "2026-12-30T21:17:48+00:00",
+    "2026-12-31T00:02:39+00:00"
   ],
-  "lang_index": 6,
+  "lang_index": 1,
   "weights": {
     "category": {
       "3D Cartoon Character Comedies & Adventures": 1.85,
@@ -1631,7 +1668,7 @@
     }
   },
   "last_lang_slot": "2026-12-30-s7",
-  "yt_metrics_synced_date": "2026-12-30",
+  "yt_metrics_synced_date": "2026-12-31",
   "last_hook_type": "surprising_fact",
   "playlists": {
     "Midnight Spine-Chillers (English)": "PLSnS9wh33yTo",
@@ -2638,7 +2675,7 @@
       "shares": 0,
       "saves": 0,
       "avg_watch_ms": 0,
-      "engagement_score": 9.123,
+      "engagement_score": 7.1598,
       "analytics": {
         "views": 0,
         "reach": 0,
@@ -2679,7 +2716,7 @@
       "shares": 0,
       "saves": 0,
       "avg_watch_ms": 0,
-      "engagement_score": 9.4746,
+      "engagement_score": 7.3746,
       "analytics": {
         "views": 0,
         "reach": 0,
@@ -2729,7 +2766,7 @@
         "saves": 0,
         "updated": "2026-12-30"
       },
-      "engagement_score": 10.0697,
+      "engagement_score": 7.7731,
       "mature_views": 1,
       "mature_reaction_rate": 1.0,
       "mature_analytics": {
@@ -2770,7 +2807,7 @@
         "saves": 0,
         "updated": "2026-12-30"
       },
-      "engagement_score": 51.5649,
+      "engagement_score": 39.0254,
       "mature_views": 114,
       "mature_reaction_rate": 0.0175,
       "mature_analytics": {
@@ -2811,7 +2848,7 @@
         "saves": 0,
         "updated": "2026-12-30"
       },
-      "engagement_score": 27.8966,
+      "engagement_score": 20.7889,
       "mature_views": 2,
       "mature_reaction_rate": 1.0,
       "mature_analytics": {
@@ -2852,7 +2889,7 @@
         "saves": 0,
         "updated": "2026-12-30"
       },
-      "engagement_score": 12.1168,
+      "engagement_score": 9.0136,
       "mature_views": 5,
       "mature_reaction_rate": 0.2,
       "mature_analytics": {
@@ -2893,7 +2930,7 @@
         "saves": 0,
         "updated": "2026-12-30"
       },
-      "engagement_score": 15.4778
+      "engagement_score": 10.7086
     },
     {
       "media_id": "18037016363683679",
@@ -2924,7 +2961,7 @@
         "saves": 0,
         "updated": "2026-12-30"
       },
-      "engagement_score": 76.1755
+      "engagement_score": 50.4985
     },
     {
       "media_id": "18113194316214904",
@@ -2955,7 +2992,7 @@
         "saves": 0,
         "updated": "2026-12-30"
       },
-      "engagement_score": 115.811
+      "engagement_score": 72.7756
     },
     {
       "media_id": "17969145312252097",
@@ -2977,7 +3014,7 @@
       "shares": 0,
       "saves": 0,
       "avg_watch_ms": 0,
-      "engagement_score": 22.7363,
+      "engagement_score": 13.5066,
       "analytics": {
         "views": 0,
         "reach": 0,
@@ -3008,7 +3045,7 @@
       "shares": 0,
       "saves": 0,
       "avg_watch_ms": 8460,
-      "engagement_score": 130.6441,
+      "engagement_score": 74.3725,
       "analytics": {
         "views": 112,
         "reach": 99,
@@ -3048,7 +3085,7 @@
         "saves": 0,
         "updated": "2026-12-30"
       },
-      "engagement_score": 29.0722
+      "engagement_score": 15.8933
     },
     {
       "media_id": "18003244170062268",
@@ -3079,7 +3116,7 @@
         "saves": 0,
         "updated": "2026-12-30"
       },
-      "engagement_score": 139.5724
+      "engagement_score": 73.6816
     },
     {
       "media_id": "17919343530592661",
@@ -3110,7 +3147,7 @@
         "saves": 0,
         "updated": "2026-12-30"
       },
-      "engagement_score": 150.4569
+      "engagement_score": 76.261
     },
     {
       "media_id": "18668987215024034",
@@ -3141,7 +3178,7 @@
         "saves": 0,
         "updated": "2026-12-30"
       },
-      "engagement_score": 239.2341
+      "engagement_score": 110.4904
     },
     {
       "media_id": "18153329482571878",
@@ -3172,7 +3209,7 @@
         "saves": 0,
         "updated": "2026-12-30"
       },
-      "engagement_score": 58.9301
+      "engagement_score": 43.1062
     },
     {
       "media_id": "18157038793546258",
@@ -3194,7 +3231,7 @@
       "shares": 0,
       "saves": 0,
       "avg_watch_ms": 2521,
-      "engagement_score": 62.3152,
+      "engagement_score": 23.4544,
       "analytics": {
         "views": 3,
         "reach": 3,
@@ -3219,13 +3256,13 @@
       "source": "category",
       "title": "Une flamme br\u00fble sous cette cascade",
       "ts": "2026-12-29T19:04:19+00:00",
-      "plays": 7,
+      "plays": 8,
       "likes": 0,
       "comments": 1,
       "shares": 0,
       "saves": 0,
-      "avg_watch_ms": 1968,
-      "engagement_score": 60.7425,
+      "avg_watch_ms": 2029,
+      "engagement_score": 25.4974,
       "analytics": {
         "views": 7,
         "reach": 4,
@@ -3250,13 +3287,13 @@
       "source": "trend",
       "title": "Pourquoi les corbeaux posent des noix sur la route",
       "ts": "2026-12-29T21:50:00+00:00",
-      "plays": 17,
+      "plays": 20,
       "likes": 0,
       "comments": 1,
       "shares": 0,
       "saves": 0,
-      "avg_watch_ms": 12994,
-      "engagement_score": 73.5683,
+      "avg_watch_ms": 10872,
+      "engagement_score": 37.0505,
       "analytics": {
         "views": 17,
         "reach": 12,
@@ -3287,7 +3324,7 @@
       "shares": 0,
       "saves": 0,
       "avg_watch_ms": 0,
-      "engagement_score": 60.0,
+      "engagement_score": 29.8429,
       "analytics": {
         "views": 0,
         "reach": 0,
@@ -3312,12 +3349,12 @@
       "source": "category",
       "title": "Le ballet spectaculaire des \u00e9tourneaux",
       "ts": "2026-12-30T02:24:29+00:00",
-      "plays": 0,
+      "plays": 5,
       "likes": 0,
       "comments": 1,
       "shares": 0,
       "saves": 0,
-      "avg_watch_ms": 0,
+      "avg_watch_ms": 6314,
       "analytics": {
         "views": 0,
         "reach": 0,
@@ -3326,7 +3363,8 @@
         "shares": 0,
         "saves": 0,
         "updated": "2026-12-30"
-      }
+      },
+      "engagement_score": 35.9338
     },
     {
       "media_id": "17928139452531651",
@@ -3342,12 +3380,12 @@
       "source": "category",
       "title": "El secreto del n\u00famero 57 en Heinz",
       "ts": "2026-12-30T12:14:08+00:00",
-      "plays": 58,
+      "plays": 111,
       "likes": 0,
       "comments": 1,
       "shares": 0,
       "saves": 0,
-      "avg_watch_ms": 5372,
+      "avg_watch_ms": 4424,
       "analytics": {
         "views": 58,
         "reach": 42,
@@ -3356,7 +3394,8 @@
         "shares": 0,
         "saves": 0,
         "updated": "2026-12-30"
-      }
+      },
+      "engagement_score": 276.5532
     },
     {
       "media_id": "17900520543654081",
@@ -3371,7 +3410,14 @@
       "duration_bucket": "ultra_short_under_28",
       "source": "trend",
       "title": "El escarabajo que navega por las estrellas",
-      "ts": "2026-12-30T15:53:51+00:00"
+      "ts": "2026-12-30T15:53:51+00:00",
+      "plays": 22,
+      "likes": 0,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0,
+      "avg_watch_ms": 4106,
+      "engagement_score": 78.5166
     },
     {
       "media_id": "18434530705147319",
@@ -3386,7 +3432,14 @@
       "duration_bucket": "ultra_short_under_28",
       "source": "category",
       "title": "Comment on fabrique les bouteilles en verre",
-      "ts": "2026-12-30T18:45:02+00:00"
+      "ts": "2026-12-30T18:45:02+00:00",
+      "plays": 37,
+      "likes": 0,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0,
+      "avg_watch_ms": 5022,
+      "engagement_score": 113.2907
     },
     {
       "media_id": "17940184779148014",
@@ -3401,10 +3454,32 @@
       "duration_bucket": "ultra_short_under_28",
       "source": "category",
       "title": "Por que os vaga-lumes piscam?",
-      "ts": "2026-12-30T21:17:48+00:00"
+      "ts": "2026-12-30T21:17:48+00:00",
+      "plays": 0,
+      "likes": 0,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0,
+      "avg_watch_ms": 0,
+      "engagement_score": 60.0
+    },
+    {
+      "media_id": "18093756902687527",
+      "permalink": "https://www.instagram.com/reel/Dhl5I_qhW8d/",
+      "language": "en",
+      "category": "Why everyday objects are designed the way they are",
+      "style": "fact",
+      "hook_type": "surprising_fact",
+      "opening": "Many door close buttons do not work.",
+      "series_name": "Mind-Blowing Reality",
+      "duration_sec": 18.5,
+      "duration_bucket": "ultra_short_under_28",
+      "source": "category",
+      "title": "Why Elevator Close Buttons Don't Work",
+      "ts": "2026-12-31T00:02:39+00:00"
     }
   ],
-  "ig_metrics_synced_date": "2026-12-30",
+  "ig_metrics_synced_date": "2026-12-31",
   "channel_history": {
     "2026-12-26": {
       "youtube_subscribers": 15,

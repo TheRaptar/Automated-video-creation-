@@ -1,6 +1,5 @@
 {
   "recent_categories": [
-    "Natural phenomena you can see and film",
     "Why everyday objects are designed the way they are",
     "Surprising animal behaviour",
     "How common things are made",
@@ -9,7 +8,8 @@
     "Real places on Earth with unusual features",
     "How common things are made",
     "Surprising animal behaviour",
-    "Natural phenomena you can see and film"
+    "Natural phenomena you can see and film",
+    "Real places on Earth with unusual features"
   ],
   "last_style": "fact",
   "uploads": [
@@ -56,130 +56,129 @@
   ],
   "trends": {
     "date": "2026-12-31",
-    "geo_key": "IN,US,GB",
+    "geo_key": "FR,US,IN",
     "ideas": [
       {
-        "topic": "The Mountain's Deep Breath",
-        "angle": "A village legend explains a massive avalanche as the Earth waking up from a 100-year nap, personified as a slumbering stone giant.",
-        "why_trending": "Indian Kashmir avalanche news / geological phenomena",
+        "topic": "The Celestial Serpent's Midnight Lantern",
+        "angle": "During the great cosmic midnight cycle, a river dragon accidentally drops the spark that ignites the New Year sun into an enchanted bamboo swamp, requiring a timid heron to fly it back through a maze of storm sprites.",
+        "why_trending": "Spike in New Year 2027 global countdown searches, midnight celebrations, and high engagement on ancient snake and mythological shorts.",
         "format": "animated",
         "style": "animated_myth",
-        "score": 9.0,
+        "score": 9.2,
         "used": false
       },
       {
-        "topic": "The Frog Who Stole the Radar",
-        "angle": "A small jungle frog mistakes a spinning radar dish for a giant lily pad, triggering a 'ghost' in the sky that confuses local aviators.",
-        "why_trending": "Radar systems / animal comedy",
-        "format": "short",
+        "topic": "Bumpy the Toad's Runaway Sparkler",
+        "angle": "A grumpy swamp toad mistakes an ancient glowing spore pod for a celebratory New Year firecracker, launching himself on an uncontrollable, physics-defying rocket ride across the jungle canopy.",
+        "why_trending": "Dominance of 3D slapstick animal comedies ('Frog vs Snake', 'Golu discovers glowing banana') and viral interest in New Year fireworks displays.",
+        "format": "animated",
         "style": "animated_comedy",
-        "score": 8.0,
+        "score": 8.9,
+        "used": false
+      },
+      {
+        "topic": "The Sky Weaver of the First Dawn",
+        "angle": "An apprentice celestial seamstress races against the 12th chime of midnight to repair a snag in the aurora borealis, realizing the golden threads are fueled by the unspoken hopes of sleeping mortals below.",
+        "why_trending": "Massive global search interest around the first sunrise of the new year, atmospheric skyscape aesthetic shorts, and drone light show trends.",
+        "format": "short",
+        "style": "animated_anime",
+        "score": 9.1,
         "used": true
       },
       {
-        "topic": "The Archive of Unsent Letters",
-        "angle": "A supernatural thriller about a post office that processes letters sent to people who no longer exist, discovered by an intern at an old bank.",
-        "why_trending": "J&K Bank / historical archives",
+        "topic": "The Frost Hedgehog's Warm Hearth",
+        "angle": "A tiny hedgehog born with spines of pure frost longs to celebrate winter with forest friends; when an atmospheric cold snap freezes the burrow entrance shut, his unique ice quills form a protective thermal dome.",
+        "why_trending": "Severe winter weather headlines ('major atmospheric river', record freezes) paired with high demand for wholesome holiday animal fables.",
+        "format": "animated",
+        "style": "fable",
+        "score": 8.8,
+        "used": false
+      },
+      {
+        "topic": "The Proximity Beacon in the Mirror",
+        "angle": "An urban commuter receives a persistent tracking alert on their phone at midnight stating an unknown beacon is 0 feet away, only to watch their own reflection in a subway window mouth the words 'Tracking Active'.",
+        "why_trending": "Viral YouTube Shorts on tracking device paranoia ('AirTag Following You? Do NOT Drive Home') and Hacker News discussions on pervasive device telemetry.",
+        "format": "short",
+        "style": "horror",
+        "score": 9.4,
+        "used": false
+      },
+      {
+        "topic": "The Master Key of Vault 300",
+        "angle": "When an autonomous underground fabricator synthesizes an intricate physical brass key from corrupted legacy code, archaeologists unlock a sealed chamber containing an immaculate, living simulation of an extinct forest.",
+        "why_trending": "Trending tech discussions on automated code execution, local model inference, and viral videos on 3D-printing functional mechanical keys.",
         "format": "long",
+        "style": "scifi",
+        "score": 9.3,
+        "used": false
+      },
+      {
+        "topic": "The 11:59 Loop on Ridge Road",
+        "angle": "A night-shift courier driving through an icy mountain pass on New Year's Eve discovers every automated electronic mile-marker displays their time of arrival as 11:59 PM, trapping them inside the final minute of the year.",
+        "why_trending": "New Year's Eve transition fever combined with psychological highway suspense trends and winter storm travel conditions.",
+        "format": "story",
         "style": "thriller",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Clockwork Forest",
-        "angle": "A fable about a world where the sun doesn't rise until a tiny bird finishes winding a giant key in the sky; when the key breaks, the birds of the world work together to replace it.",
-        "why_trending": "3D printing / mechanics / wonder",
-        "format": "story",
-        "style": "fable",
-        "score": 7.0,
-        "used": false
-      },
-      {
-        "topic": "The Paper Crane's Flight",
-        "angle": "An anime short about a spirit that takes the form of an origami crane to deliver 'lost' memories to their original owners before the end of the year.",
-        "why_trending": "New Year / emotional transition",
-        "format": "short",
-        "style": "animated_anime",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "The Digital Nomad's Mirror",
-        "angle": "A sci-fi thriller about a character who finds their reflection on a smart-screen moving two seconds behind, revealing a 'parallel' version of their own home.",
-        "why_trending": "Smartboard / screen tech / personal tech privacy",
-        "format": "long",
-        "style": "scifi",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "The Great Salt-Mine Escape",
-        "angle": "An animated comedy featuring a group of clumsy mice trying to smuggle a 'forbidden' grain of sugar out of a highly guarded kitchen, treating it like a heist movie.",
-        "why_trending": "Heist tropes / small scale humor",
+        "topic": "The Trial of the Sunken Chariot",
+        "angle": "A pearl diver pulled into the ocean abyss must prove his worth to an ancient sea titan by balancing a scale using only the weight of a selfless memory against a chest of sunken empire gold.",
+        "why_trending": "Surge in mythological deep-dive epics (Achilles warrior lore, ancient underwater fables) and classic moral testing parables.",
         "format": "animated",
-        "style": "animated_comedy",
-        "score": 7.0,
-        "used": false
-      },
-      {
-        "topic": "The Shadow in the Glacial Cracks",
-        "angle": "A horror story about a climber who discovers that the patterns in the ice are not random, but an ancient map of a city trapped beneath the frost.",
-        "why_trending": "Cold wave / persistent fog / geological mysteries",
-        "format": "story",
-        "style": "horror",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "The Cosmic Weaver's Mistake",
-        "angle": "A mythological epic revealing how a celestial weaver accidentally tangled the threads of time, causing the New Year to start twice in one city.",
-        "why_trending": "New Year timing / ancient myths",
-        "format": "long",
         "style": "animated_myth",
-        "score": 9.0,
+        "score": 8.7,
         "used": false
       },
       {
-        "topic": "The Secret Life of Batteries",
-        "angle": "A whimsical look at what remote controls do when they are 'lost' between sofa cushions, living in a miniature society fueled by stray AA batteries.",
-        "why_trending": "Lost remote searches",
-        "format": "animated",
-        "style": "animated_comedy",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "The Glitch in the Hero's Armor",
-        "angle": "A short about a legendary knight whose armor is actually a high-tech suit that keeps malfunctioning at the worst possible moments in battle.",
-        "why_trending": "Gaming tech / heroic fantasy",
+        "topic": "The Goblin Bridge Catastrophe",
+        "angle": "Two stubborn forest goblins attempt to tighten a luminescent cable across a roaring river gorge before the village midnight banquet, triggering a chain reaction of elastic ricochets and comic collapses.",
+        "why_trending": "Viral engineering shorts ('How do you tighten a steel cable when both ends are fixed?') transformed into character-driven slapstick comedy.",
         "format": "short",
-        "style": "animated_anime",
-        "score": 7.0,
+        "style": "animated_comedy",
+        "score": 8.9,
         "used": false
       },
       {
-        "topic": "The Library of Forbidden Whispers",
-        "angle": "A horror psychological thriller about a librarian who realizes that reading certain books aloud brings the characters into the physical room with you.",
-        "why_trending": "Literature / thriller miniseries trends",
-        "format": "animated",
+        "topic": "The Chrono-Tide of the Mirrored Skies",
+        "angle": "Once every grand cycle, an inverted atmospheric ocean sweeps over the desert peaks; a young skiff pilot must navigate the upside-down waterfalls to salvage a lost solar relic before the two skies drift apart forever.",
+        "why_trending": "Atmospheric sci-fi/fantasy boom reflected in Wikipedia trends (Dune 3, Irandu Vaanam) and breathtaking environmental animation aesthetics.",
+        "format": "long",
+        "style": "animated_anime",
+        "score": 9.5,
+        "used": false
+      },
+      {
+        "topic": "The Salt Warden of White Pass",
+        "angle": "A lone storm warden keeping an alpine boundary trench salted on the final night of the year discovers inverted quadruped tracks in the blizzard snow\u2014belonging to a predator that walks across the underbelly of storm clouds.",
+        "why_trending": "High Wikipedia interest in folkloric winter horrors (Werwulf, Robert Eggers atmospheric folklore) coupled with massive winter blizzard signals.",
+        "format": "story",
         "style": "horror",
-        "score": 9.0,
+        "score": 9.2,
+        "used": false
+      },
+      {
+        "topic": "The Bell of the First Hour",
+        "angle": "An artisan blacksmith treks to a subterranean volcano to cast the legendary bronze bell destined to strike the first chime of the new era, while spirit tricksters offer him perpetual youth if he leaves the bell uncast.",
+        "why_trending": "Year-end symbolic transitions, fascination with ancient forge craftsmanship, and high-engagement epic folkloric storytelling.",
+        "format": "long",
+        "style": "legend",
+        "score": 9.4,
         "used": false
       }
     ],
     "format_trends": [
-      "ASMR-infused animation",
-      "High-contrast color grading for nocturnal scenes",
-      "Pacing rhythmic editing (matching action to bass)",
-      "Micro-storytelling (story told in <45s)",
-      "Vertical immersive point-of-view (POV) perspective"
+      "Countdown clock ticking match-cut: pacing the sound design to an accelerating heartbeat or ticking clock right up to the 0:00 beat drop",
+      "Hyper-tactile mechanical transitions: hyper-detailed 3D macro shots of gears, keys, cable tensions, or ice cracking before zooming into wide narrative vistas",
+      "Dual-perspective split composition: framing the character and their unsettling digital or mirror reflection doing different actions in the same frame",
+      "Expressive squash-and-stretch kinetic comedy: rapid animal reactions with exaggerated pauses right before comedic kinetic failure"
     ],
     "title_patterns": [
-      "The Secret of [Noun] You Were Never Told",
-      "What Happened When I Tried [Action] (Wait for the End)",
-      "The 1 Thing You Should Never [Action] in [Location]",
-      "Why [Object] Actually [Surprising Behavior]",
-      "The Forgotten Truth About [Mythological Figure]"
+      "Why You Should NEVER [Action] at Exactly 11:59 PM...",
+      "The [Mythological Creature] That Stole [Abstract Concept]...",
+      "What Happens When an AI Generates a Key to an [Impossible Place]?",
+      "The 3D Animation That Broke the Laws of [Science/Physics]",
+      "He Followed the Tracking Signal... But It Was Coming From [Inside/Behind]!"
     ]
   },
   "videos": [
@@ -1417,7 +1416,9 @@
         "subs_gained": 2,
         "shares": 0,
         "updated": "2026-12-31"
-      }
+      },
+      "mature_views": 1467,
+      "mature_reaction_rate": 0.0048
     },
     {
       "id": "4DJX5v84W-4",
@@ -1750,7 +1751,6 @@
     }
   ],
   "ig_posts": [
-    "2026-12-24T12:02:30+00:00",
     "2026-12-24T15:36:48+00:00",
     "2026-12-24T18:03:18+00:00",
     "2026-12-24T20:38:52+00:00",
@@ -1789,57 +1789,58 @@
     "2026-12-31T02:18:18+00:00",
     "2026-12-31T07:47:44+00:00",
     "2026-12-31T12:43:06+00:00",
-    "2026-12-31T16:12:36+00:00"
+    "2026-12-31T16:12:36+00:00",
+    "2026-12-31T19:02:06+00:00"
   ],
-  "lang_index": 2,
+  "lang_index": 5,
   "weights": {
     "category": {
-      "3D Cartoon Character Comedies & Adventures": 1.58,
-      "Ancient Myths, Legends & Epic Lore": 1.04,
+      "3D Cartoon Character Comedies & Adventures": 1.62,
+      "Ancient Myths, Legends & Epic Lore": 1.08,
       "3D Animated Mythological & Cultural Epics": 0.83,
-      "Adult Psychological Thrillers & Sci-Fi": 1.8,
+      "Adult Psychological Thrillers & Sci-Fi": 1.68,
       "Children's Whimsical Fables & Adventures": 0.6,
-      "Horror & Supernatural Thrillers": 1.65
+      "Horror & Supernatural Thrillers": 1.73
     },
     "style": {
-      "fact": 1.73,
-      "horror": 0.97,
-      "animated_comedy": 1.14,
-      "fitness_glamour": 0.6,
+      "fact": 1.55,
+      "horror": 1.0,
+      "animated_comedy": 1.18,
+      "fitness_glamour": 0.61,
       "animated_myth": 0.6,
-      "legend": 1.04,
-      "animated_anime": 1.1,
-      "thriller": 1.07,
+      "legend": 1.08,
+      "animated_anime": 1.01,
+      "thriller": 0.97,
       "fable": 0.6
     },
     "language": {
       "hi": 0.5,
-      "fr": 1.72,
-      "es": 1.05,
+      "fr": 1.59,
+      "es": 1.09,
       "pt": 0.6,
-      "ja": 1.34,
+      "ja": 1.24,
       "en": 0.5,
-      "ta": 1.11
+      "ta": 1.12
     },
     "source": {
-      "category": 1.39,
-      "trend": 0.69
+      "category": 1.38,
+      "trend": 0.68
     },
     "hook_type": {
-      "relatable_dilemma": 1.54,
-      "what_if": 0.82,
-      "secret_reveal": 1.28,
+      "relatable_dilemma": 1.5,
+      "what_if": 0.81,
+      "secret_reveal": 1.29,
       "contradiction": 0.5,
       "countdown_twist": 0.5,
-      "surprising_fact": 2.16
+      "surprising_fact": 1.8
     },
     "duration_bucket": {
       "short_46_75": 0.5,
-      "short_28_45": 1.32,
-      "ultra_short_under_28": 1.99
+      "short_28_45": 1.29,
+      "ultra_short_under_28": 2.0
     }
   },
-  "last_lang_slot": "2026-12-31-s5",
+  "last_lang_slot": "2026-12-31-s6",
   "yt_metrics_synced_date": "2026-12-31",
   "last_hook_type": "surprising_fact",
   "playlists": {
@@ -3225,7 +3226,9 @@
         "shares": 0,
         "saves": 0,
         "updated": "2026-12-31"
-      }
+      },
+      "mature_views": 0,
+      "mature_reaction_rate": 0.0
     },
     {
       "media_id": "18107989634551873",
@@ -3826,6 +3829,21 @@
       "source": "trend",
       "title": "\u0b95\u0b9f\u0bb2\u0bc1\u0b95\u0bcd\u0b95\u0bc1 \u0b85\u0b9f\u0bbf\u0baf\u0bbf\u0bb2\u0bcd \u0b89\u0bb1\u0bc8\u0baf\u0bc1\u0bae\u0bcd \u0baa\u0bbf\u0bb0\u0bbf\u0ba9\u0bbf\u0b95\u0bb2\u0bcd \u0baa\u0ba9\u0bbf \u0bb5\u0bbf\u0bb0\u0bb2\u0bcd!",
       "ts": "2026-12-31T16:12:36+00:00"
+    },
+    {
+      "media_id": "18165186106521012",
+      "permalink": "https://www.instagram.com/reel/Dhn7kJftVVQ/",
+      "language": "fr",
+      "category": "Real places on Earth with unusual features",
+      "style": "fact",
+      "hook_type": "surprising_fact",
+      "opening": "En Indon\u00e9sie, des flammes bleues apparaissent.",
+      "series_name": "Mind-Blowing Reality",
+      "duration_sec": 13.17,
+      "duration_bucket": "ultra_short_under_28",
+      "source": "trend",
+      "title": "Pourquoi ce volcan crache des flammes bleues",
+      "ts": "2026-12-31T19:02:06+00:00"
     }
   ],
   "ig_metrics_synced_date": "2026-12-31",

@@ -1,6 +1,5 @@
 {
   "recent_categories": [
-    "Why everyday objects are designed the way they are",
     "Real places on Earth with unusual features",
     "How common things are made",
     "Surprising animal behaviour",
@@ -9,11 +8,11 @@
     "How common things are made",
     "Why everyday objects are designed the way they are",
     "Surprising animal behaviour",
-    "Natural phenomena you can see and film"
+    "Natural phenomena you can see and film",
+    "Real places on Earth with unusual features"
   ],
   "last_style": "fact",
   "uploads": [
-    "2026-12-24T07:07:08+00:00",
     "2026-12-24T12:00:27+00:00",
     "2026-12-24T15:35:07+00:00",
     "2026-12-24T18:01:28+00:00",
@@ -52,132 +51,131 @@
     "2026-12-31T12:42:30+00:00",
     "2026-12-31T16:11:16+00:00",
     "2027-01-01T02:24:16+00:00",
-    "2027-01-01T07:57:41+00:00"
+    "2027-01-01T07:57:41+00:00",
+    "2027-01-01T13:10:31+00:00"
   ],
   "trends": {
     "date": "2027-01-01",
-    "geo_key": "MX,ES,US",
+    "geo_key": "IN,US,GB",
     "ideas": [
       {
-        "topic": "The Serpent and the Cloud-Staircase",
-        "angle": "A curious snake tries to climb a staircase made of monsoon clouds, blending mythological whimsy with environmental wonder.",
-        "why_trending": "Snake/animal adventure comedy trends",
+        "topic": "The Forest Guardian's Secret Archive",
+        "angle": "A mythical tree spirits' ledger where every forgotten paper currency is transformed into ancient, glowing leaf-parchment certificates of memory.",
+        "why_trending": "rbi banknote security feature upgrades",
+        "format": "animated",
+        "style": "animated_myth",
+        "score": 9.0,
+        "used": false
+      },
+      {
+        "topic": "The Desert Chameleon Who Outsmarted the Mirage",
+        "angle": "A clever little desert frog and a colorful snake race to find a legendary water oasis that only appears when digital data streams flow through the sand.",
+        "why_trending": "abha vs al fateh",
         "format": "animated",
         "style": "animated_comedy",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "The Last Archivist of the Digital Void",
-        "angle": "In a world where data vanishes, one librarian guards the only physical book remaining, mirroring our anxiety over digital loss.",
-        "why_trending": "Digital storage/tech longevity interest",
-        "format": "long",
-        "style": "scifi",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Shadow that Stole the Echo",
-        "angle": "A sound-collector finds a shadow that refuses to cast a reflection, leading to an eerie forest encounter.",
-        "why_trending": "Horror/eerie urban legend fascination",
+        "topic": "The Glass Bridge Over the Infinite Cloud Sky",
+        "angle": "An atmospheric anime journey across a floating architectural marvel where travelers rest on cloud-woven seats suspended above a sea of stars.",
+        "why_trending": "\u0b95\u0bbf\u0bb3\u0bbe\u0bae\u0bcd\u0baa\u0bbe\u0b95\u0bcd\u0b95\u0bae\u0bcd",
+        "format": "animated",
+        "style": "animated_anime",
+        "score": 9.0,
+        "used": false
+      },
+      {
+        "topic": "The Clockmaker's Double-Vision Pocket Watch",
+        "angle": "A whimsical fable about a magical timepiece with two faces that shows yesterday's regrets and tomorrow's breakfast simultaneously.",
+        "why_trending": "\u0938\u094d\u092e\u093e\u0930\u094d\u091f\u092b\u093c\u094b\u0928",
+        "format": "animated",
+        "style": "fable",
+        "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "The Silent Vault Behind the Digital Screen",
+        "angle": "A mysterious financial labyrinth where a rogue AI archivist accidentally locks every digital account, forcing an ordinary clerk to unravel a code of whispers.",
+        "why_trending": "icici banking",
+        "format": "short",
+        "style": "thriller",
+        "score": 9.0,
+        "used": false
+      },
+      {
+        "topic": "The Echoing Footsteps in the Mountain Pass",
+        "angle": "A suspenseful folklore tale of a traveler who hears rhythmic footsteps tracking him through a snowy valley, only to find the sound belongs to his own future shadow.",
+        "why_trending": "car chase",
         "format": "short",
         "style": "horror",
-        "score": 9.0,
-        "used": true
-      },
-      {
-        "topic": "The Weaver of the Cosmic Canopy",
-        "angle": "A mythological spider spins the constellations to guide lost sailors, explaining the movement of stars.",
-        "why_trending": "Mythology/folklore interest",
-        "format": "animated",
-        "style": "animated_myth",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Boy Who Built a Transparent Sky",
-        "angle": "A child discovers a way to look through the Earth to the other side using reflection principles, turning school science into magic.",
-        "why_trending": "Tech DIY/transparent screen fascination",
+        "topic": "The Quantum Compass of the Deep Sea Explorer",
+        "angle": "A psychological sci-fi voyage into an autonomous submarine navigating uncharted oceanic trenches while its onboard neural network begins to dream of land.",
+        "why_trending": "nvidia stock outlook end 2027",
         "format": "short",
-        "style": "fable",
-        "score": 7.0,
-        "used": false
-      },
-      {
-        "topic": "The Midnight Market of Lost Keys",
-        "angle": "An ancient spirit trades lost keys for memories, but one customer brings a key that opens a door to the past.",
-        "why_trending": "3D printing keys/utility interest",
-        "format": "story",
-        "style": "fable",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "The Monsoon Messenger's Dilemma",
-        "angle": "A spirit of the rains must decide which village gets the harvest, testing moral judgment through mythological epic stakes.",
-        "why_trending": "Epic lore/mythological storytelling",
-        "format": "long",
-        "style": "animated_myth",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "Glass Flower of the Frozen Lake",
-        "angle": "An artist creates a sculpture that freezes time, only for it to crack when the first ray of spring light hits it.",
-        "why_trending": "Brinicle/Natural phenomena mystery",
-        "format": "short",
-        "style": "animated_anime",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "The Clockwork Heart of the City",
-        "angle": "Under the streets, a hidden machine keeps the city's lights on; a child accidentally breaks the rhythm.",
-        "why_trending": "City infrastructure/tech curiosity",
-        "format": "animated",
         "style": "scifi",
-        "score": 7.0,
+        "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Language of the Falling Leaves",
-        "angle": "A reclusive traveler learns that trees communicate through the wind, revealing an ancient secret of the forest.",
-        "why_trending": "Natural phenomena interest",
-        "format": "story",
-        "style": "animated_anime",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "The Duel of the Two-Way Hero",
-        "angle": "A warrior who fights with both hands representing two different gods struggles to balance their conflicting commands.",
-        "why_trending": "Two-way player/sports rivalry themes",
+        "topic": "The Celestial Weaver of the Golden Chariot",
+        "angle": "An epic long-form mythical journey of a celestial artisan tasked with forging the eternal wheels of the sun god's chariot from fallen meteorite iron.",
+        "why_trending": "the fantastic four: first steps",
         "format": "long",
         "style": "animated_myth",
+        "score": 10.0,
+        "used": false
+      },
+      {
+        "topic": "The Great Jungle River Expedition of the Lost Blueprint",
+        "angle": "A hilarious adventure comedy where a clumsy group of jungle animals try to decode an ancient mechanical map to find the legendary giant banana tree.",
+        "why_trending": "college gameday",
+        "format": "long",
+        "style": "animated_comedy",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Glitch in the Sunset",
-        "angle": "When the horizon flickers, a town realizes their reality is a programmed loop, leading to a desperate psychological escape.",
-        "why_trending": "Simulation theory/tech thriller",
-        "format": "animated",
-        "style": "thriller",
+        "topic": "The Chronicle of the Glass Tower Citadel",
+        "angle": "An expansive anime fantasy chronicle of an ancient sky academy where students learn to manipulate the weather by writing emotional poetry in the clouds.",
+        "why_trending": "university skilled worker visas uk",
+        "format": "long",
+        "style": "animated_anime",
+        "score": 9.0,
+        "used": false
+      },
+      {
+        "topic": "The Whispering Archive of Forgotten Laws",
+        "angle": "A deep-dive mystery narrative exploring a subterranean library where every unwritten rule and forgotten urban legend of ancient civilizations is cataloged by phantom scribes.",
+        "why_trending": "nancy mace",
+        "format": "story",
+        "style": "legend",
+        "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "The Symphony of the Neon Rain",
+        "angle": "An immersive adult sci-fi narrative set in a rain-drenched metropolis where acoustic surveillance networks record human memories, transforming grief into glowing neon starlight.",
+        "why_trending": "adenovirus",
+        "format": "story",
+        "style": "scifi",
         "score": 9.0,
         "used": false
       }
     ],
     "format_trends": [
-      "High-contrast 3D lighting for instant visual hook",
-      "Micro-storytelling: 3-second 'what if' opening scenes",
-      "Atmospheric soundscapes replacing narration for emotional impact",
-      "Loopable mystery reveals at the 15-second mark"
+      "dynamic split-screen framing that contrasts historical myth with futuristic interfaces",
+      "asmr tactile sound design highlighting mechanical clicks and rustling parchment",
+      "seamless loop transitions between macro close-ups and sweeping cinematic horizons"
     ],
     "title_patterns": [
-      "The Secret of [Object] That Everyone Ignored",
-      "Why [Subject] Isn't What You Think (Animated Truth)",
-      "What Happens When You [Action] In [Place]?",
-      "The Forbidden Legend of [Name]: A 3D Journey"
+      "What Happens When the Ancient Vaults Open at Midnight",
+      "The Secret Code Hidden Inside Every Forgotten Legend",
+      "Why This Impossible Mystery Was Left Unsolved for Centuries"
     ]
   },
   "videos": [
@@ -1535,7 +1533,9 @@
         "subs_gained": 0,
         "shares": 0,
         "updated": "2026-12-31"
-      }
+      },
+      "mature_views": 810,
+      "mature_reaction_rate": 0.0062
     },
     {
       "id": "U85cDl_Mwrg",
@@ -1563,7 +1563,9 @@
         "subs_gained": 0,
         "shares": 0,
         "updated": "2026-12-31"
-      }
+      },
+      "mature_views": 964,
+      "mature_reaction_rate": 0.0145
     },
     {
       "id": "8ftCq_9u6HM",
@@ -1582,7 +1584,9 @@
       "views": 1,
       "likes": 0,
       "comments": 1,
-      "engagement_score": 1.4488
+      "engagement_score": 1.4488,
+      "mature_views": 1,
+      "mature_reaction_rate": 1.0
     },
     {
       "id": "7v3sj78v8JY",
@@ -1803,10 +1807,24 @@
       "source": "trend",
       "title": "Por qu\u00e9 tu sombra se vuelve gigante en la niebla",
       "ts": "2027-01-01T07:57:41+00:00"
+    },
+    {
+      "id": "0__p0vx_SdY",
+      "fmt": "short",
+      "language": "ta",
+      "category": "Real places on Earth with unusual features",
+      "style": "fact",
+      "hook_type": "surprising_fact",
+      "series_name": "Mind-Blowing Reality",
+      "opening": "\u0b95\u0ba9\u0b9f\u0bbe \u0b8f\u0bb0\u0bbf \u0b95\u0bcb\u0b9f\u0bc8\u0baf\u0bbf\u0bb2\u0bcd \u0baa\u0bc1\u0bb3\u0bcd\u0bb3\u0bbf\u0baf\u0bbe\u0b95\u0bc1\u0bae\u0bcd.",
+      "duration_sec": 16.9,
+      "duration_bucket": "ultra_short_under_28",
+      "source": "category",
+      "title": "\u0b95\u0ba9\u0b9f\u0bbe\u0bb5\u0bbf\u0ba9\u0bcd \u0bb5\u0bbf\u0b9a\u0bbf\u0ba4\u0bcd\u0ba4\u0bbf\u0bb0\u0bae\u0bbe\u0ba9 \u0baa\u0bc1\u0bb3\u0bcd\u0bb3\u0bbf \u0b8f\u0bb0\u0bbf",
+      "ts": "2027-01-01T13:10:31+00:00"
     }
   ],
   "ig_posts": [
-    "2026-12-25T02:05:21+00:00",
     "2026-12-26T07:04:00+00:00",
     "2026-12-26T11:24:02+00:00",
     "2026-12-26T14:58:28+00:00",
@@ -1845,58 +1863,62 @@
     "2026-12-31T21:22:16+00:00",
     "2026-12-31T23:53:18+00:00",
     "2027-01-01T02:25:13+00:00",
-    "2027-01-01T07:58:28+00:00"
+    "2027-01-01T07:58:28+00:00",
+    "2027-01-01T13:11:16+00:00"
   ],
-  "lang_index": 4,
+  "lang_index": 2,
   "weights": {
     "category": {
-      "3D Cartoon Character Comedies & Adventures": 1.53,
-      "Ancient Myths, Legends & Epic Lore": 0.72,
-      "3D Animated Mythological & Cultural Epics": 0.69,
-      "Adult Psychological Thrillers & Sci-Fi": 1.48,
+      "3D Cartoon Character Comedies & Adventures": 1.44,
+      "Ancient Myths, Legends & Epic Lore": 0.64,
+      "3D Animated Mythological & Cultural Epics": 0.64,
+      "Adult Psychological Thrillers & Sci-Fi": 1.2,
       "Children's Whimsical Fables & Adventures": 0.6,
-      "Horror & Supernatural Thrillers": 1.77,
-      "How common things are made": 2.06
+      "Horror & Supernatural Thrillers": 1.73,
+      "How common things are made": 2.07,
+      "Real places on Earth with unusual features": 2.09,
+      "Why everyday objects are designed the way they are": 1.1,
+      "Surprising animal behaviour": 1.88
     },
     "style": {
       "fact": 1.68,
-      "horror": 1.01,
-      "animated_comedy": 1.11,
+      "horror": 1.0,
+      "animated_comedy": 0.99,
       "fitness_glamour": 0.6,
       "animated_myth": 0.5,
-      "legend": 0.72,
+      "legend": 0.64,
       "animated_anime": 0.9,
-      "thriller": 0.8,
+      "thriller": 0.65,
       "fable": 0.6
     },
     "language": {
       "hi": 0.5,
-      "fr": 1.41,
-      "es": 1.17,
+      "fr": 1.36,
+      "es": 1.13,
       "pt": 0.6,
       "ja": 1.11,
-      "en": 0.5,
-      "ta": 1.23
+      "en": 0.66,
+      "ta": 1.26
     },
     "source": {
-      "category": 1.35,
-      "trend": 0.69
+      "category": 1.28,
+      "trend": 0.76
     },
     "hook_type": {
-      "relatable_dilemma": 1.29,
-      "what_if": 0.69,
-      "secret_reveal": 1.23,
+      "relatable_dilemma": 1.24,
+      "what_if": 0.6,
+      "secret_reveal": 1.19,
       "contradiction": 0.5,
       "countdown_twist": 0.5,
-      "surprising_fact": 1.82
+      "surprising_fact": 1.77
     },
     "duration_bucket": {
       "short_46_75": 0.6,
-      "short_28_45": 1.24,
-      "ultra_short_under_28": 1.94
+      "short_28_45": 1.15,
+      "ultra_short_under_28": 1.82
     }
   },
-  "last_lang_slot": "2027-01-01-s3",
+  "last_lang_slot": "2027-01-01-s4",
   "yt_metrics_synced_date": "2027-01-01",
   "last_hook_type": "surprising_fact",
   "playlists": {
@@ -3414,7 +3436,9 @@
         "saves": 0,
         "updated": "2026-12-31"
       },
-      "engagement_score": 47.6298
+      "engagement_score": 47.6298,
+      "mature_views": 111,
+      "mature_reaction_rate": 0.009
     },
     {
       "media_id": "18668987215024034",
@@ -3445,7 +3469,9 @@
         "saves": 0,
         "updated": "2026-12-31"
       },
-      "engagement_score": 66.5934
+      "engagement_score": 66.5934,
+      "mature_views": 144,
+      "mature_reaction_rate": 0.0139
     },
     {
       "media_id": "18153329482571878",
@@ -3476,7 +3502,9 @@
         "saves": 0,
         "updated": "2026-12-31"
       },
-      "engagement_score": 24.59
+      "engagement_score": 24.59,
+      "mature_views": 40,
+      "mature_reaction_rate": 0.025
     },
     {
       "media_id": "18157038793546258",
@@ -3998,6 +4026,21 @@
       "source": "trend",
       "title": "Por qu\u00e9 tu sombra se vuelve gigante en la niebla",
       "ts": "2027-01-01T07:58:28+00:00"
+    },
+    {
+      "media_id": "18022179996003109",
+      "permalink": "https://www.instagram.com/reel/Dhp4Mu1q5kT/",
+      "language": "ta",
+      "category": "Real places on Earth with unusual features",
+      "style": "fact",
+      "hook_type": "surprising_fact",
+      "opening": "\u0b95\u0ba9\u0b9f\u0bbe \u0b8f\u0bb0\u0bbf \u0b95\u0bcb\u0b9f\u0bc8\u0baf\u0bbf\u0bb2\u0bcd \u0baa\u0bc1\u0bb3\u0bcd\u0bb3\u0bbf\u0baf\u0bbe\u0b95\u0bc1\u0bae\u0bcd.",
+      "series_name": "Mind-Blowing Reality",
+      "duration_sec": 16.9,
+      "duration_bucket": "ultra_short_under_28",
+      "source": "category",
+      "title": "\u0b95\u0ba9\u0b9f\u0bbe\u0bb5\u0bbf\u0ba9\u0bcd \u0bb5\u0bbf\u0b9a\u0bbf\u0ba4\u0bcd\u0ba4\u0bbf\u0bb0\u0bae\u0bbe\u0ba9 \u0baa\u0bc1\u0bb3\u0bcd\u0bb3\u0bbf \u0b8f\u0bb0\u0bbf",
+      "ts": "2027-01-01T13:11:16+00:00"
     }
   ],
   "ig_metrics_synced_date": "2027-01-01",

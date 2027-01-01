@@ -1,6 +1,5 @@
 {
   "recent_categories": [
-    "How common things are made",
     "Surprising animal behaviour",
     "Natural phenomena you can see and film",
     "Real places on Earth with unusual features",
@@ -9,11 +8,11 @@
     "Surprising animal behaviour",
     "Natural phenomena you can see and film",
     "Real places on Earth with unusual features",
-    "How common things are made"
+    "How common things are made",
+    "Surprising animal behaviour"
   ],
   "last_style": "fact",
   "uploads": [
-    "2026-12-24T15:35:07+00:00",
     "2026-12-24T18:01:28+00:00",
     "2026-12-25T02:03:50+00:00",
     "2026-12-25T07:30:19+00:00",
@@ -52,130 +51,134 @@
     "2027-01-01T02:24:16+00:00",
     "2027-01-01T07:57:41+00:00",
     "2027-01-01T13:10:31+00:00",
-    "2027-01-01T16:30:24+00:00"
+    "2027-01-01T16:30:24+00:00",
+    "2027-01-01T19:00:57+00:00"
   ],
   "trends": {
     "date": "2027-01-01",
-    "geo_key": "IN,US,GB",
+    "geo_key": "FR,US,IN",
     "ideas": [
       {
-        "topic": "The Forest Guardian's Secret Archive",
-        "angle": "A mythical tree spirits' ledger where every forgotten paper currency is transformed into ancient, glowing leaf-parchment certificates of memory.",
-        "why_trending": "rbi banknote security feature upgrades",
+        "topic": "The Bellmaker of the Frost Peaks",
+        "angle": "When a catastrophic Himalayan blizzard freezes time itself, an apprentice bellmaker must strike ancient bronze resonance bells to wake the dormant mountain spirit before eternal frost sets in.",
+        "why_trending": "Himalayan blizzard and Western Disturbance weather alerts driving search trends, paired with New Year bell-ringing ceremonies worldwide.",
         "format": "animated",
         "style": "animated_myth",
-        "score": 9.0,
+        "score": 9.4,
         "used": false
       },
       {
-        "topic": "The Desert Chameleon Who Outsmarted the Mirage",
-        "angle": "A clever little desert frog and a colorful snake race to find a legendary water oasis that only appears when digital data streams flow through the sand.",
-        "why_trending": "abha vs al fateh",
+        "topic": "The Beaver Engineer's Impossible Bridge",
+        "angle": "A perfectionist beaver tries to tighten a massive kinetic suspension vine anchored to two immovable stone gargoyles, sparking chaotic mechanical slapstick across the river valley.",
+        "why_trending": "Viral 3D engineering animations ('How Do You Tighten a Steel Cable When Both Ends Are Fixed?') generating millions of views.",
         "format": "animated",
         "style": "animated_comedy",
-        "score": 8.0,
+        "score": 8.8,
         "used": false
       },
       {
-        "topic": "The Glass Bridge Over the Infinite Cloud Sky",
-        "angle": "An atmospheric anime journey across a floating architectural marvel where travelers rest on cloud-woven seats suspended above a sea of stars.",
-        "why_trending": "\u0b95\u0bbf\u0bb3\u0bbe\u0bae\u0bcd\u0baa\u0bbe\u0b95\u0bcd\u0b95\u0bae\u0bcd",
-        "format": "animated",
-        "style": "animated_anime",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "The Clockmaker's Double-Vision Pocket Watch",
-        "angle": "A whimsical fable about a magical timepiece with two faces that shows yesterday's regrets and tomorrow's breakfast simultaneously.",
-        "why_trending": "\u0938\u094d\u092e\u093e\u0930\u094d\u091f\u092b\u093c\u094b\u0928",
-        "format": "animated",
-        "style": "fable",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "The Silent Vault Behind the Digital Screen",
-        "angle": "A mysterious financial labyrinth where a rogue AI archivist accidentally locks every digital account, forcing an ordinary clerk to unravel a code of whispers.",
-        "why_trending": "icici banking",
+        "topic": "The Mask Dancer of the Winter Solstice",
+        "angle": "During a sacred midnight carnival, a quiet village dancer puts on an ancient Kukeri spirit mask, discovering it grants sight into the spirit realm where winter phantoms steal townspeople's resolutions.",
+        "why_trending": "Spike in global folklore shorts featuring ritual masked dancers (Kukeri vs. Samodivi, Moroccan Boujloud) and New Year cleansing rituals.",
         "format": "short",
-        "style": "thriller",
-        "score": 9.0,
+        "style": "animated_anime",
+        "score": 9.1,
         "used": false
       },
       {
-        "topic": "The Echoing Footsteps in the Mountain Pass",
-        "angle": "A suspenseful folklore tale of a traveler who hears rhythmic footsteps tracking him through a snowy valley, only to find the sound belongs to his own future shadow.",
-        "why_trending": "car chase",
+        "topic": "The Clockwork Starling Who Swallowed the Midnight Grape",
+        "angle": "A tiny mechanical starling mistakes the magical twelfth grape of the New Year for a gear cog, causing the grand clock tower to tick backwards into lost centuries.",
+        "why_trending": "Massive New Year search volume around the 'Twelve Grapes' tradition and midnight countdown celebrations.",
+        "format": "story",
+        "style": "fable",
+        "score": 8.6,
+        "used": false
+      },
+      {
+        "topic": "The Phantom Beacon on Route 75",
+        "angle": "Stranded during a blinding snowstorm on an abandoned mountain highway, a driver's navigation system insists an unlisted tracker is traveling exactly five feet behind their rear bumper.",
+        "why_trending": "Trending viral warnings ('AirTag Following You? Do NOT Drive Home') combined with real-time news of severe snowstorms trapping motorists on the A75 highway.",
         "format": "short",
         "style": "horror",
-        "score": 8.0,
+        "score": 9.3,
         "used": false
       },
       {
-        "topic": "The Quantum Compass of the Deep Sea Explorer",
-        "angle": "A psychological sci-fi voyage into an autonomous submarine navigating uncharted oceanic trenches while its onboard neural network begins to dream of land.",
-        "why_trending": "nvidia stock outlook end 2027",
-        "format": "short",
+        "topic": "Public Domain 2027: The Century Archive",
+        "angle": "In a near future where human memories enter the public domain 100 years after death, an acoustic restorer discovers a classified memory file from 1927 containing a signal that predicts societal collapse.",
+        "why_trending": "Hacker News top discussions surrounding 'Public Domain Day 2027 in Literature' and rising debates on long-term data privacy.",
+        "format": "long",
         "style": "scifi",
-        "score": 9.0,
+        "score": 9.5,
         "used": false
       },
       {
-        "topic": "The Celestial Weaver of the Golden Chariot",
-        "angle": "An epic long-form mythical journey of a celestial artisan tasked with forging the eternal wheels of the sun god's chariot from fallen meteorite iron.",
-        "why_trending": "the fantastic four: first steps",
+        "topic": "The Star-Grazer of the Outer Drift",
+        "angle": "A lone interstellar shepherd and their biomechanical sky-whale navigate a cosmic sea of dormant comets, racing to reignite a dying constellation before cosmic predators awaken.",
+        "why_trending": "High interest in deep-space speculative survival (Project Hail Mary sequel updates) and atmospheric anime skyscape reels.",
+        "format": "animated",
+        "style": "animated_anime",
+        "score": 8.9,
+        "used": false
+      },
+      {
+        "topic": "The Backdoor on Port Zero",
+        "angle": "A software debugger notices their smart home hub has quietly spun up a hidden local subdomain that mirrors their exact apartment layout\u2014except the digital floor plan shows someone standing in the sealed attic.",
+        "why_trending": "Viral tech discussions on localhost auto-subdomains, smart-device vulnerability revelations, and 2026 common password leaks.",
+        "format": "story",
+        "style": "horror",
+        "score": 9.2,
+        "used": false
+      },
+      {
+        "topic": "The Rebirth of the Celestial Serpent",
+        "angle": "When the great solar serpent sheds its radiant skin at the close of an era, three elemental spirits must weave its molten scales into a new sun before darkness consumes the mortal realm.",
+        "why_trending": "New Year renewal myths, global astronomical interest, and high search volumes for mythic cinema epics.",
         "format": "long",
         "style": "animated_myth",
-        "score": 10.0,
+        "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Great Jungle River Expedition of the Lost Blueprint",
-        "angle": "A hilarious adventure comedy where a clumsy group of jungle animals try to decode an ancient mechanical map to find the legendary giant banana tree.",
-        "why_trending": "college gameday",
+        "topic": "Barnaby the Cloud-Rescue Badger",
+        "angle": "When tiny forest critters get trapped in an upside-down thundercloud, a fearless badger uses steam-powered propellers and sugar-spun nets to conduct a daring sky rescue.",
+        "why_trending": "Trending search interest in real-life civilian rescues (Nanterre fire rescue) combined with high demand for wholesome animated animal hero fables.",
+        "format": "short",
+        "style": "fable",
+        "score": 8.7,
+        "used": false
+      },
+      {
+        "topic": "The Generation Gap Protocol",
+        "angle": "Under a newly enforced generational law, citizens born after a specific date are forbidden from retaining emotional recall of past conflicts, creating an underground trade of synthetic nostalgia.",
+        "why_trending": "Headlines reporting generational bans taking legal effect globally in 2027 alongside dystopian social-order debates.",
         "format": "long",
+        "style": "thriller",
+        "score": 9.4,
+        "used": false
+      },
+      {
+        "topic": "Pip and the Key to Nowhere",
+        "angle": "An ambitious little raccoon locksmith accidentally 3D-prints a key that opens any flat surface\u2014leading him through refrigerator backs, billboard posters, and into an upside-down pantry dimension.",
+        "why_trending": "Viral curiosity videos testing 3D-printed working keys and transparent PC chassis optical illusions.",
+        "format": "animated",
         "style": "animated_comedy",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "The Chronicle of the Glass Tower Citadel",
-        "angle": "An expansive anime fantasy chronicle of an ancient sky academy where students learn to manipulate the weather by writing emotional poetry in the clouds.",
-        "why_trending": "university skilled worker visas uk",
-        "format": "long",
-        "style": "animated_anime",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "The Whispering Archive of Forgotten Laws",
-        "angle": "A deep-dive mystery narrative exploring a subterranean library where every unwritten rule and forgotten urban legend of ancient civilizations is cataloged by phantom scribes.",
-        "why_trending": "nancy mace",
-        "format": "story",
-        "style": "legend",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "The Symphony of the Neon Rain",
-        "angle": "An immersive adult sci-fi narrative set in a rain-drenched metropolis where acoustic surveillance networks record human memories, transforming grief into glowing neon starlight.",
-        "why_trending": "adenovirus",
-        "format": "story",
-        "style": "scifi",
-        "score": 9.0,
+        "score": 9.1,
         "used": false
       }
     ],
     "format_trends": [
-      "dynamic split-screen framing that contrasts historical myth with futuristic interfaces",
-      "asmr tactile sound design highlighting mechanical clicks and rustling parchment",
-      "seamless loop transitions between macro close-ups and sweeping cinematic horizons"
+      "Cross-section 3D mechanical breakdown hooks showing kinetic tension or internal moving parts within the first 3 seconds",
+      "Atmospheric folklore transformations where quiet cultural customs suddenly erupt into vibrant mythical anime clashes",
+      "First-person UI mockups (car navigation screens, local network terminal logs) transitioning seamlessly into live supernatural dread",
+      "High-contrast bioluminescent lighting against stark monochrome or snowy environments to maximize mobile screen contrast"
     ],
     "title_patterns": [
-      "What Happens When the Ancient Vaults Open at Midnight",
-      "The Secret Code Hidden Inside Every Forgotten Legend",
-      "Why This Impossible Mystery Was Left Unsolved for Centuries"
+      "The [Mythical Creature/Object] That Broke the [Law of Nature]",
+      "Why You Should Never [Everyday Action] at Exactly [Time/Place]",
+      "The [Hidden Mechanism/Room] Behind Your [Common Device]",
+      "What Really Happens When the [Festival/Countdown] Ends",
+      "The Forbidden File on [Technical Term/Port Number]"
     ]
   },
   "videos": [
@@ -1894,10 +1897,24 @@
       "source": "category",
       "title": "How Molten Glass Becomes Perfect Round Marbles",
       "ts": "2027-01-01T16:30:24+00:00"
+    },
+    {
+      "id": "JbJhEdQdhbI",
+      "fmt": "short",
+      "language": "fr",
+      "category": "Surprising animal behaviour",
+      "style": "fact",
+      "hook_type": "surprising_fact",
+      "series_name": "Mind-Blowing Reality",
+      "opening": "Ces loutres dorment patte dans la patte.",
+      "duration_sec": 10.6,
+      "duration_bucket": "ultra_short_under_28",
+      "source": "category",
+      "title": "Pourquoi les loutres de mer se tiennent la patte",
+      "ts": "2027-01-01T19:00:57+00:00"
     }
   ],
   "ig_posts": [
-    "2026-12-26T11:24:02+00:00",
     "2026-12-26T14:58:28+00:00",
     "2026-12-26T17:07:33+00:00",
     "2026-12-26T19:27:53+00:00",
@@ -1936,30 +1953,32 @@
     "2027-01-01T02:25:13+00:00",
     "2027-01-01T07:58:28+00:00",
     "2027-01-01T13:11:16+00:00",
-    "2027-01-01T16:31:11+00:00"
+    "2027-01-01T16:31:11+00:00",
+    "2027-01-01T19:01:46+00:00"
   ],
-  "lang_index": 1,
+  "lang_index": 5,
   "weights": {
     "category": {
-      "3D Cartoon Character Comedies & Adventures": 1.26,
+      "3D Cartoon Character Comedies & Adventures": 1.25,
       "Ancient Myths, Legends & Epic Lore": 0.6,
       "3D Animated Mythological & Cultural Epics": 0.6,
       "Adult Psychological Thrillers & Sci-Fi": 1.11,
       "Children's Whimsical Fables & Adventures": 0.6,
-      "Horror & Supernatural Thrillers": 1.52,
-      "How common things are made": 2.17,
+      "Horror & Supernatural Thrillers": 1.51,
+      "How common things are made": 2.16,
       "Real places on Earth with unusual features": 2.2,
       "Why everyday objects are designed the way they are": 1.26,
-      "Surprising animal behaviour": 2.2
+      "Surprising animal behaviour": 2.2,
+      "Natural phenomena you can see and film": 1.83
     },
     "style": {
-      "fact": 1.91,
-      "horror": 0.96,
+      "fact": 1.88,
+      "horror": 0.95,
       "animated_comedy": 0.87,
       "fitness_glamour": 0.6,
       "animated_myth": 0.5,
       "legend": 0.6,
-      "animated_anime": 0.85,
+      "animated_anime": 0.84,
       "thriller": 0.6,
       "fable": 0.6
     },
@@ -1968,8 +1987,8 @@
       "fr": 1.3,
       "es": 1.11,
       "pt": 0.6,
-      "ja": 1.05,
-      "en": 0.72,
+      "ja": 1.04,
+      "en": 0.79,
       "ta": 1.3
     },
     "source": {
@@ -1979,18 +1998,18 @@
     "hook_type": {
       "relatable_dilemma": 1.22,
       "what_if": 0.5,
-      "secret_reveal": 1.06,
+      "secret_reveal": 1.05,
       "contradiction": 0.5,
       "countdown_twist": 0.5,
-      "surprising_fact": 2.02
+      "surprising_fact": 1.98
     },
     "duration_bucket": {
       "short_46_75": 0.5,
-      "short_28_45": 1.07,
-      "ultra_short_under_28": 2.03
+      "short_28_45": 1.06,
+      "ultra_short_under_28": 1.98
     }
   },
-  "last_lang_slot": "2027-01-01-s5",
+  "last_lang_slot": "2027-01-01-s6",
   "yt_metrics_synced_date": "2027-01-01",
   "last_hook_type": "surprising_fact",
   "playlists": {
@@ -3663,7 +3682,9 @@
         "shares": 0,
         "saves": 0,
         "updated": "2027-01-01"
-      }
+      },
+      "mature_views": 3,
+      "mature_reaction_rate": 0.3333
     },
     {
       "media_id": "18031151669933889",
@@ -4265,6 +4286,21 @@
       "source": "category",
       "title": "How Molten Glass Becomes Perfect Round Marbles",
       "ts": "2027-01-01T16:31:11+00:00"
+    },
+    {
+      "media_id": "18104777657393992",
+      "permalink": "https://www.instagram.com/reel/DhqgTUxRpwW/",
+      "language": "fr",
+      "category": "Surprising animal behaviour",
+      "style": "fact",
+      "hook_type": "surprising_fact",
+      "opening": "Ces loutres dorment patte dans la patte.",
+      "series_name": "Mind-Blowing Reality",
+      "duration_sec": 10.6,
+      "duration_bucket": "ultra_short_under_28",
+      "source": "category",
+      "title": "Pourquoi les loutres de mer se tiennent la patte",
+      "ts": "2027-01-01T19:01:46+00:00"
     }
   ],
   "ig_metrics_synced_date": "2027-01-01",

@@ -1,6 +1,5 @@
 {
   "recent_categories": [
-    "Natural phenomena you can see and film",
     "Why everyday objects are designed the way they are",
     "Real places on Earth with unusual features",
     "How common things are made",
@@ -9,11 +8,11 @@
     "Real places on Earth with unusual features",
     "How common things are made",
     "Why everyday objects are designed the way they are",
-    "Surprising animal behaviour"
+    "Surprising animal behaviour",
+    "Natural phenomena you can see and film"
   ],
   "last_style": "fact",
   "uploads": [
-    "2026-12-24T02:03:06+00:00",
     "2026-12-24T07:07:08+00:00",
     "2026-12-24T12:00:27+00:00",
     "2026-12-24T15:35:07+00:00",
@@ -52,7 +51,8 @@
     "2026-12-31T07:46:58+00:00",
     "2026-12-31T12:42:30+00:00",
     "2026-12-31T16:11:16+00:00",
-    "2027-01-01T02:24:16+00:00"
+    "2027-01-01T02:24:16+00:00",
+    "2027-01-01T07:57:41+00:00"
   ],
   "trends": {
     "date": "2027-01-01",
@@ -83,7 +83,7 @@
         "format": "short",
         "style": "horror",
         "score": 9.0,
-        "used": false
+        "used": true
       },
       {
         "topic": "The Weaver of the Cosmic Canopy",
@@ -1788,10 +1788,24 @@
       "source": "category",
       "title": "Las nutrias se agarran al dormir",
       "ts": "2027-01-01T02:24:16+00:00"
+    },
+    {
+      "id": "uupOqQe7T7s",
+      "fmt": "short",
+      "language": "es",
+      "category": "Natural phenomena you can see and film",
+      "style": "fact",
+      "hook_type": "surprising_fact",
+      "series_name": "Mind-Blowing Reality",
+      "opening": "Un escalador ve su sombra sobre las nubes.",
+      "duration_sec": 13.4,
+      "duration_bucket": "ultra_short_under_28",
+      "source": "trend",
+      "title": "Por qu\u00e9 tu sombra se vuelve gigante en la niebla",
+      "ts": "2027-01-01T07:57:41+00:00"
     }
   ],
   "ig_posts": [
-    "2026-12-24T23:19:08+00:00",
     "2026-12-25T02:05:21+00:00",
     "2026-12-26T07:04:00+00:00",
     "2026-12-26T11:24:02+00:00",
@@ -1830,7 +1844,8 @@
     "2026-12-31T19:02:06+00:00",
     "2026-12-31T21:22:16+00:00",
     "2026-12-31T23:53:18+00:00",
-    "2027-01-01T02:25:13+00:00"
+    "2027-01-01T02:25:13+00:00",
+    "2027-01-01T07:58:28+00:00"
   ],
   "lang_index": 4,
   "weights": {
@@ -1881,7 +1896,7 @@
       "ultra_short_under_28": 1.94
     }
   },
-  "last_lang_slot": "2027-01-01-s1",
+  "last_lang_slot": "2027-01-01-s3",
   "yt_metrics_synced_date": "2027-01-01",
   "last_hook_type": "surprising_fact",
   "playlists": {
@@ -3968,6 +3983,21 @@
       "source": "category",
       "title": "Las nutrias se agarran al dormir",
       "ts": "2027-01-01T02:25:13+00:00"
+    },
+    {
+      "media_id": "18164801050510485",
+      "permalink": "https://www.instagram.com/reel/DhpUZVQyJi1/",
+      "language": "es",
+      "category": "Natural phenomena you can see and film",
+      "style": "fact",
+      "hook_type": "surprising_fact",
+      "opening": "Un escalador ve su sombra sobre las nubes.",
+      "series_name": "Mind-Blowing Reality",
+      "duration_sec": 13.4,
+      "duration_bucket": "ultra_short_under_28",
+      "source": "trend",
+      "title": "Por qu\u00e9 tu sombra se vuelve gigante en la niebla",
+      "ts": "2027-01-01T07:58:28+00:00"
     }
   ],
   "ig_metrics_synced_date": "2027-01-01",

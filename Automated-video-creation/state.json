@@ -1,6 +1,5 @@
 {
   "recent_categories": [
-    "How common things are made",
     "Why everyday objects are designed the way they are",
     "Surprising animal behaviour",
     "Natural phenomena you can see and film",
@@ -9,11 +8,11 @@
     "Surprising animal behaviour",
     "Natural phenomena you can see and film",
     "Why everyday objects are designed the way they are",
-    "Real places on Earth with unusual features"
+    "Real places on Earth with unusual features",
+    "How common things are made"
   ],
   "last_style": "fact",
   "uploads": [
-    "2026-12-25T07:30:19+00:00",
     "2026-12-25T11:51:27+00:00",
     "2026-12-25T15:39:42+00:00",
     "2026-12-25T18:00:52+00:00",
@@ -52,132 +51,135 @@
     "2027-01-01T16:30:24+00:00",
     "2027-01-01T19:00:57+00:00",
     "2027-01-02T00:02:36+00:00",
-    "2027-01-02T02:24:56+00:00"
+    "2027-01-02T02:24:56+00:00",
+    "2027-01-02T07:38:35+00:00"
   ],
   "trends": {
     "date": "2027-01-02",
-    "geo_key": "MX,ES,US",
+    "geo_key": "FR,US,IN",
     "ideas": [
       {
-        "topic": "The Keeper of the Silicon Archive",
-        "angle": "An ancient digital librarian living inside a discarded server rack tries to categorize the last 2026 data packets as a storm approaches.",
-        "why_trending": "European banks cyberattacks surge and online services shutdown news",
+        "topic": "The Keeper of the Infinite Ledger",
+        "angle": "A celestial librarian tasked with balancing the world's accounts realizes someone is 'spending' time from the future.",
+        "why_trending": "Financial stability trends (mortgage/energy/insurance searches)",
+        "format": "long",
+        "style": "animated_myth",
+        "score": 9.0,
+        "used": false
+      },
+      {
+        "topic": "The Frog Who Stole a Rocket Ship",
+        "angle": "A tiny amphibian mistakes a discarded military drone for a giant lily pad and accidentally initiates a neighborhood space mission.",
+        "why_trending": "Drone/military technology news and frog-themed 3D shorts",
         "format": "animated",
+        "style": "animated_comedy",
+        "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "The Lighthouse That Forgot How to Shine",
+        "angle": "A sentient lighthouse on a remote coast begins projecting memories of ghosts instead of warning light, leading ships into a dream realm.",
+        "why_trending": "Harry Potter filming location/lighthouse mystery",
+        "format": "story",
+        "style": "horror",
+        "score": 9.0,
+        "used": false
+      },
+      {
+        "topic": "Pulse of the Cobalt Forest",
+        "angle": "A futuristic wanderer discovers that the trees in a high-tech city are actually bio-organic servers storing human dreams.",
+        "why_trending": "New smartphone aesthetics and tech-wear aesthetics",
+        "format": "short",
+        "style": "scifi",
+        "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "The Weaver of the 2026 Threads",
+        "angle": "An elderly tailor repairs the fabric of reality, stitching together years, only to find a fraying seam in the year 2027.",
+        "why_trending": "New year/calendar transition period",
+        "format": "long",
+        "style": "fable",
+        "score": 7.0,
+        "used": false
+      },
+      {
+        "topic": "Ghost of the Analog Signal",
+        "angle": "An old radio enthusiast picks up a broadcast from a station that hasn't existed in 50 years, featuring a voice that knows their name.",
+        "why_trending": "Technical glitch/outage reports",
+        "format": "short",
+        "style": "horror",
+        "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "The Tournament of Forgotten Games",
+        "angle": "In a world where physical competition is replaced by AI, a group of rebels finds an ancient 'darts' set to settle a high-stakes dispute.",
+        "why_trending": "PDC Darts Championship popularity",
+        "format": "animated",
+        "style": "animated_anime",
+        "score": 9.0,
+        "used": false
+      },
+      {
+        "topic": "The Clockwork Storm",
+        "angle": "During a massive blizzard, a family discovers their house is actually a giant machine meant to keep the planet spinning.",
+        "why_trending": "Extreme weather reports (California storms)",
+        "format": "long",
         "style": "scifi",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Mountain's Mirror",
-        "angle": "A shepherd discovers that the mountain peak reflects not what is currently there, but what will happen in the village in 24 hours.",
-        "why_trending": "Deep snow/Kashmir avalanche site rescue efforts",
-        "format": "animated",
-        "style": "animated_myth",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "The Mechanical Squirrel's Harvest",
-        "angle": "A squirrel equipped with tiny high-tech sensors tries to organize a forest pantry, but finds a 'wrong' object (a discarded tech component).",
-        "why_trending": "Surprising animal behavior / Tech hardware fascination",
+        "topic": "The Cat Who Could Predict the Weather",
+        "angle": "A fluffy house cat gains the ability to change the forecast by kneading his paws, causing localized sunny spots during a major storm.",
+        "why_trending": "Meteo searches and animal comedy trends",
         "format": "animated",
         "style": "animated_comedy",
         "score": 7.0,
         "used": false
       },
       {
-        "topic": "The Ink of the Ancient Scribe",
-        "angle": "A magical inkpot that writes stories that manifest in real life, provided the author never stops moving.",
-        "why_trending": "Folklore short interest / Anime fantasy skyscapes",
-        "format": "animated",
-        "style": "animated_anime",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "The Sound of the Falling Bridge",
-        "angle": "A bridge that only makes music when vehicles cross at a specific frequency; a driver accidentally discovers a lost melody.",
-        "why_trending": "Viral tech/audio trends",
-        "format": "short",
+        "topic": "Echoes in the Steel Canyon",
+        "angle": "A survivor in a city of empty skyscrapers learns that the wind through the buildings is playing a recording of the last day of civilization.",
+        "why_trending": "Urban exploration and atmosphere-heavy shorts",
+        "format": "story",
         "style": "thriller",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Shadow in the Smart Glass",
-        "angle": "The tinting on a high-tech smart window begins to show a figure that isn't standing on the street outside.",
-        "why_trending": "Horror shorts trending / Smart home tech obsession",
+        "topic": "The Last Archivist of the Analog World",
+        "angle": "A robot wanders a post-digital desert searching for a physical book, believing it holds the cure to a global memory-wiping virus.",
+        "why_trending": "Avoid AI lock-in discussions/LLM trends",
         "format": "short",
-        "style": "horror",
+        "style": "animated_anime",
         "score": 9.0,
         "used": true
       },
       {
-        "topic": "The Compass that Points to Lost Time",
-        "angle": "A clockmaker crafts a compass that points not to North, but to the location where you left your most precious missing item.",
-        "why_trending": "Fable/Whimsical adventure interest",
-        "format": "short",
-        "style": "fable",
-        "score": 7.0,
-        "used": false
-      },
-      {
-        "topic": "The Weaver of the Storm",
-        "angle": "A mythic spider that lives in the clouds and spins the patterns for snowflakes; she grows weary of a modern, warm winter.",
-        "why_trending": "California storm/blizzard reports",
-        "format": "story",
+        "topic": "The Seven-Vehicle Mystery",
+        "angle": "A chaotic traffic pile-up becomes a portal when every vehicle involved begins to mirror the movements of constellations.",
+        "why_trending": "Traffic/accident news signals",
+        "format": "animated",
         "style": "animated_myth",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "The Last Signal from the Orbiting Colony",
-        "angle": "A transmission is received from an abandoned satellite that started playing a lullaby from a century ago.",
-        "why_trending": "Sci-fi/Psychological thrillers popularity",
-        "format": "story",
-        "style": "scifi",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "The City of Floating Lanterns",
-        "angle": "Deep dive into a forgotten legend where a city uses bioluminescent flora to navigate an eternal night.",
-        "why_trending": "Ancient legends/Epic lore interest",
-        "format": "long",
-        "style": "animated_anime",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "The Architect of Impossible Rooms",
-        "angle": "A mysterious artisan creates buildings where the interior is always larger than the exterior, guarding a secret vault.",
-        "why_trending": "Design/Architecture curiosity",
-        "format": "long",
-        "style": "thriller",
         "score": 7.0,
-        "used": false
-      },
-      {
-        "topic": "The Forest that Grew Overnight",
-        "angle": "A biological anomaly in an urban park causes trees to grow a century's worth of rings in a single night.",
-        "why_trending": "Nature/Science curiosity",
-        "format": "long",
-        "style": "fable",
-        "score": 8.0,
         "used": false
       }
     ],
     "format_trends": [
-      "ASMR-influenced visual pacing",
-      "High-contrast color palettes for mobile screens",
-      "Cliffhanger 'loop' storytelling",
-      "Deep-depth of field 3D environments"
+      "High-contrast color grading to signify digital vs analog worlds",
+      "Rapid-fire visual pacing with 1-second 'hook' reveals in the first 3 frames",
+      "Asymmetrical composition to build psychological tension",
+      "Integrating procedural 3D elements that mimic real-world physics",
+      "Emotional character close-ups juxtaposed with wide, desolate environmental shots"
     ],
     "title_patterns": [
-      "The secret of...",
-      "What happens when you [action]?",
-      "Why [object] is not what it seems",
-      "The [x] that changed everything"
+      "I was the only one who didn't [X] - Here is why.",
+      "The secret behind [Object/Phenomenon] they don't want you to know.",
+      "Why [Event] is actually a loop in disguise.",
+      "This [Object] changes everything about your perception of [Concept].",
+      "What happens when [Nature/Tech] breaks the rules?"
     ]
   },
   "videos": [
@@ -1664,7 +1666,9 @@
         "subs_gained": 0,
         "shares": 0,
         "updated": "2027-01-01"
-      }
+      },
+      "mature_views": 748,
+      "mature_reaction_rate": 0.0067
     },
     {
       "id": "uPn2WOiLCtM",
@@ -1961,10 +1965,24 @@
       "source": "trend",
       "title": "El misterio del fuego azul de Kawah Ijen",
       "ts": "2027-01-02T02:24:56+00:00"
+    },
+    {
+      "id": "9TcAIEtcpZs",
+      "fmt": "short",
+      "language": "fr",
+      "category": "How common things are made",
+      "style": "fact",
+      "hook_type": "surprising_fact",
+      "series_name": "Mind-Blowing Reality",
+      "opening": "Les Pringles ont une forme unique.",
+      "duration_sec": 11.43,
+      "duration_bucket": "ultra_short_under_28",
+      "source": "trend",
+      "title": "Le secret derri\u00e8re la forme parfaite des Pringles",
+      "ts": "2027-01-02T07:38:35+00:00"
     }
   ],
   "ig_posts": [
-    "2026-12-26T22:23:39+00:00",
     "2026-12-27T01:08:39+00:00",
     "2026-12-27T07:02:20+00:00",
     "2026-12-27T11:05:37+00:00",
@@ -2003,62 +2021,63 @@
     "2027-01-01T19:01:46+00:00",
     "2027-01-01T21:43:09+00:00",
     "2027-01-02T00:03:27+00:00",
-    "2027-01-02T02:25:44+00:00"
+    "2027-01-02T02:25:44+00:00",
+    "2027-01-02T07:39:18+00:00"
   ],
-  "lang_index": 4,
+  "lang_index": 5,
   "weights": {
     "category": {
-      "3D Cartoon Character Comedies & Adventures": 1.24,
+      "3D Cartoon Character Comedies & Adventures": 1.21,
       "Ancient Myths, Legends & Epic Lore": 0.6,
       "3D Animated Mythological & Cultural Epics": 0.6,
-      "Adult Psychological Thrillers & Sci-Fi": 1.09,
+      "Adult Psychological Thrillers & Sci-Fi": 1.06,
       "Children's Whimsical Fables & Adventures": 0.6,
-      "Horror & Supernatural Thrillers": 1.49,
-      "How common things are made": 1.7,
+      "Horror & Supernatural Thrillers": 1.46,
+      "How common things are made": 1.67,
       "Real places on Earth with unusual features": 2.2,
-      "Why everyday objects are designed the way they are": 1.24,
-      "Surprising animal behaviour": 2.13,
-      "Natural phenomena you can see and film": 1.81
+      "Why everyday objects are designed the way they are": 1.22,
+      "Surprising animal behaviour": 2.09,
+      "Natural phenomena you can see and film": 1.83
     },
     "style": {
-      "fact": 1.79,
-      "horror": 0.94,
-      "animated_comedy": 0.86,
+      "fact": 1.77,
+      "horror": 0.92,
+      "animated_comedy": 0.84,
       "fitness_glamour": 0.6,
       "animated_myth": 0.5,
       "legend": 0.6,
-      "animated_anime": 0.83,
+      "animated_anime": 0.81,
       "thriller": 0.6,
       "fable": 0.6
     },
     "language": {
       "hi": 0.5,
-      "fr": 1.3,
-      "es": 1.09,
+      "fr": 1.33,
+      "es": 1.07,
       "pt": 0.6,
-      "ja": 1.03,
-      "en": 0.78,
-      "ta": 1.28
+      "ja": 1.0,
+      "en": 0.76,
+      "ta": 1.25
     },
     "source": {
       "category": 1.24,
-      "trend": 0.79
+      "trend": 0.77
     },
     "hook_type": {
-      "relatable_dilemma": 1.2,
+      "relatable_dilemma": 1.17,
       "what_if": 0.5,
-      "secret_reveal": 1.04,
+      "secret_reveal": 1.02,
       "contradiction": 0.5,
       "countdown_twist": 0.5,
-      "surprising_fact": 1.87
+      "surprising_fact": 1.84
     },
     "duration_bucket": {
       "short_46_75": 0.5,
-      "short_28_45": 1.05,
-      "ultra_short_under_28": 1.87
+      "short_28_45": 1.02,
+      "ultra_short_under_28": 1.84
     }
   },
-  "last_lang_slot": "2027-01-02-s1",
+  "last_lang_slot": "2027-01-02-s3",
   "yt_metrics_synced_date": "2027-01-02",
   "last_hook_type": "surprising_fact",
   "playlists": {
@@ -3863,7 +3882,9 @@
         "saves": 0,
         "updated": "2027-01-01"
       },
-      "engagement_score": 10.969
+      "engagement_score": 10.969,
+      "mature_views": 7,
+      "mature_reaction_rate": 0.1429
     },
     {
       "media_id": "17928139452531651",
@@ -4425,6 +4446,21 @@
       "source": "trend",
       "title": "El misterio del fuego azul de Kawah Ijen",
       "ts": "2027-01-02T02:25:44+00:00"
+    },
+    {
+      "media_id": "18394880560231110",
+      "permalink": "https://www.instagram.com/reel/Dhr3AL1hLQC/",
+      "language": "fr",
+      "category": "How common things are made",
+      "style": "fact",
+      "hook_type": "surprising_fact",
+      "opening": "Les Pringles ont une forme unique.",
+      "series_name": "Mind-Blowing Reality",
+      "duration_sec": 11.43,
+      "duration_bucket": "ultra_short_under_28",
+      "source": "trend",
+      "title": "Le secret derri\u00e8re la forme parfaite des Pringles",
+      "ts": "2027-01-02T07:39:18+00:00"
     }
   ],
   "ig_metrics_synced_date": "2027-01-02",

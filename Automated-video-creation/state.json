@@ -1,6 +1,5 @@
 {
   "recent_categories": [
-    "Natural phenomena you can see and film",
     "Real places on Earth with unusual features",
     "How common things are made",
     "Surprising animal behaviour",
@@ -9,7 +8,8 @@
     "Real places on Earth with unusual features",
     "How common things are made",
     "Natural phenomena you can see and film",
-    "Why everyday objects are designed the way they are"
+    "Why everyday objects are designed the way they are",
+    "Surprising animal behaviour"
   ],
   "last_style": "fact",
   "uploads": [
@@ -56,128 +56,129 @@
   ],
   "trends": {
     "date": "2027-01-02",
-    "geo_key": "IN,US,GB",
+    "geo_key": "FR,US,IN",
     "ideas": [
       {
-        "topic": "The Loom of the Hidden Monsoon",
-        "angle": "A drought-stricken village discovers that their lack of rain is due to a celestial weaver who ran out of 'thread' made of prayers.",
-        "why_trending": "Karnataka drought reports mixed with mythological cultural storytelling",
+        "topic": "Sir Whiskers and the Vanishing Clicker",
+        "angle": "A pompous housecat and a clumsy robot vacuum declare war on a tiny sofa-cushion goblin who steals remote controls and loose coins to build an underground living-room fortress.",
+        "why_trending": "Inspired by viral YouTube tech-lifestyle clips ('Never loose remote again', 'setup so clean you'd never notice') and top 3D cartoon comedy shorts featuring mischievous pets.",
         "format": "animated",
-        "style": "animated_myth",
+        "style": "animated_comedy",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Mechanical Librarian of Delhi",
-        "angle": "A sentient subway station robot misplaces passengers' memories instead of their luggage during a technical glitch.",
-        "why_trending": "Delhi metro technical failures and transport disruptions",
+        "topic": "The Frost-Frog's Woollen Sweater",
+        "angle": "A tiny tropical tree frog accidentally stows away in a winter suitcase and must convince a grumpy Alpine marmot to help him knit a giant woollen coat before the first blizzard hits.",
+        "why_trending": "Blends the viral 'Funny Frog vs Red Snake' 3D cartoon animal comedy format with trending winter-survival humor and cozy New Year seasonal contrast.",
         "format": "animated",
         "style": "animated_comedy",
+        "score": 9.0,
+        "used": false
+      },
+      {
+        "topic": "The Celestial Astrolabe of Mount Meru",
+        "angle": "When cosmic balance falters between dawn and twilight, a young temple apprentice must realign three spinning celestial rings using patience and humility rather than brute warrior strength.",
+        "why_trending": "Connects 3D mythological epic lore and cosmic deity guardians ('Mortis Gods' & 'Ancient Warriors' trends) with timeless Ramayana-inspired moral parables.",
+        "format": "animated",
+        "style": "animated_myth",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Forest of Floating Anchors",
-        "angle": "A climber finds a mountain where gravity behaves like the ocean; ships sail through trees and explorers must navigate via nautical charts.",
-        "why_trending": "Climbing legends news and natural phenomenon curiosity",
+        "topic": "The Lantern Maker Under Two Skies",
+        "angle": "In a quiet mountain village, an elderly lantern-maker discovers that every paper lantern released on New Year's night stitches together a fractured seam between two parallel twilight skies.",
+        "why_trending": "Drawn from surging interest in poetic dual-sky titles ('Irandu Vaanam', 'Aakasamlo Oka Tara') and atmospheric New Year folklore aesthetics.",
         "format": "animated",
         "style": "animated_anime",
+        "score": 9.0,
+        "used": false
+      },
+      {
+        "topic": "The Wolf of the Midnight Bell",
+        "angle": "As snow falls on the final night of the year, a silver-furred guardian wolf visits a silent village clocktower to collect unspoken regrets and turn them into harmless drifting snowflakes.",
+        "why_trending": "Merges heightened search interest in 'Werwulf' folklore and 'Auld Lang Syne' New Year reflections into an emotional 60-second anime vignette.",
+        "format": "short",
+        "style": "animated_anime",
         "score": 8.0,
-        "used": false
+        "used": true
       },
       {
-        "topic": "The Town That Forgot How to Sleep",
-        "angle": "After a mysterious atmospheric event, a town's residents find they can only dream in black and white, leading to a hunt for the 'original colors'.",
-        "why_trending": "Snowfall and weather anomalies in Europe",
-        "format": "animated",
-        "style": "fable",
-        "score": 7.0,
-        "used": false
-      },
-      {
-        "topic": "The Sound of the Unspoken Promise",
-        "angle": "A horror story about a house that records every lie told within its walls, replaying them loudly once the sun sets.",
-        "why_trending": "High search volume for urban legend and creepy pasta shorts",
+        "topic": "The Mimic's Six-Digit Secret",
+        "angle": "An urban explorer restores a dead arcade cabinet only to realize the creature trapped inside learns human habits\u2014and unlocks doors by guessing the simplest six-digit codes people whisper to themselves.",
+        "why_trending": "Combines YouTube's viral '2026 Most Common Passwords' curiosity with 'The Mimic - Rage Chapter 2' supernatural horror momentum.",
         "format": "short",
         "style": "horror",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Last Signal from the Red Star",
-        "angle": "An isolated outpost receives a radio transmission that is actually a countdown to a stellar alignment that could change human perception forever.",
-        "why_trending": "High science fiction engagement and cosmic mystery interest",
+        "topic": "The Grandmaster's Unbreakable Thread",
+        "angle": "A humble bridge-builder challenges a trickster storm-spirit to a cosmic chess duel where every captured piece tightens an invisible steel cable holding a floating cliffside village aloft.",
+        "why_trending": "Transforms YouTube's viral 'How Do You Tighten a Steel Cable When Both Ends Are Fixed? #3danimation' physics puzzle and 'CHESS SPEEDRUN' hype into mythic legend.",
         "format": "short",
-        "style": "scifi",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "The Cartographer of Lost Shadows",
-        "angle": "A thriller about a man who realizes his shadow is moving seconds before he does, suggesting his physical form is a delay in reality.",
-        "why_trending": "AI and tech-lag, synchronization fascination",
-        "format": "short",
-        "style": "thriller",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "The Library of Unwritten Laws",
-        "angle": "A historical fantasy epic where a young protagonist enters a supernatural archives to rewrite a single line of a forgotten ancient decree.",
-        "why_trending": "Historical commission and governance search spikes",
-        "format": "story",
         "style": "legend",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Clockmaker Who Built Time in Reverse",
-        "angle": "A tragic yet beautiful story of a village that keeps their clock running backwards to avoid the date of an inevitable harvest festival.",
-        "why_trending": "Year-end fatigue and cycle of time reflections",
+        "topic": "The Cartridge of the Seventh Kingdom",
+        "angle": "Two siblings trade their chore coins for a battered retro game cartridge at a winter flea market, only to find its board-game rules gently reshaping their snowy backyard into a kingdom of friendly riddles.",
+        "why_trending": "Inspired by massive YouTube console/gaming nostalgia ('PS5 PRO', 'Just got an Xbox for Christmas') and Wikipedia's 'Jumanji: Open World' surge.",
         "format": "story",
-        "style": "mystery",
-        "score": 7.0,
-        "used": false
-      },
-      {
-        "topic": "The Copper Bird of the Himalayan Peaks",
-        "angle": "Deep-dive animation exploring a folklore tale about a mechanical bird that supposedly guards the world's most hidden geothermal heat source.",
-        "why_trending": "Himalayan geography and renewable energy search topics",
-        "format": "long",
-        "style": "animated_myth",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "The Kingdom of the Silent Currency",
-        "angle": "A whimsical epic about an underwater civilization where the only currency is kindness and physical weightless objects are traded as favors.",
-        "why_trending": "Economic news and labor strike discussions",
-        "format": "long",
         "style": "fable",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Ghost in the Global Grid",
-        "angle": "A dark, high-stakes thriller about an entity that emerged from the 'noise' of the 2026 internet data, now trying to learn human emotion.",
-        "why_trending": "Tech industry shifts and AI integration anxiety",
+        "topic": "The Ghost on Floor Zero",
+        "angle": "A night-shift courier installs an experimental indoor-navigation map on her phone and notices an unbuilt thirteenth hallway beneath her apartment\u2014and a stray tracking beacon walking steadily toward her stairwell.",
+        "why_trending": "Fuses Hacker News's trending 'Indoor maps' discussion with YouTube's viral suspense warning 'AirTag Following You? Do NOT Drive Home.'",
+        "format": "story",
+        "style": "horror",
+        "score": 9.0,
+        "used": false
+      },
+      {
+        "topic": "The Cipher Locksmith of Hollow Street",
+        "angle": "A forensic locksmith hired to audit an impenetrable civic vault discovers an algorithmically carved brass key that doesn't open metal doors\u2014it unlocks erased municipal histories.",
+        "why_trending": "Synthesizes viral curiosity around 'Can ai 3d print a working key?' with Hacker News anxiety over digital identity archives and security breaches.",
+        "format": "long",
+        "style": "thriller",
+        "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "The Glass Tower That Remembered",
+        "angle": "A lonely hardware tinkerer mounts a transparent display onto a decades-old humming workstation, only to watch a dormant local model begin rendering real-time memories of the building's former residents.",
+        "why_trending": "Draws directly from YouTube's 9M-view 'Transparent Screen Into Your PC Case' build and Hacker News's 'Old Dell Optiplex running 27B model' fascination.",
         "format": "long",
         "style": "scifi",
-        "score": 10.0,
+        "score": 9.0,
+        "used": false
+      },
+      {
+        "topic": "The Salt-Dune Sweepers of Titan",
+        "angle": "A two-person crew piloting silent dust-sweepers across hydrocarbon dunes intercepts a rhythmic sonar pulse from beneath the crust, forcing them to choose between their salvage quota and first contact.",
+        "why_trending": "Captures the atmospheric sci-fi momentum of 'Dune: Part Three' Wikipedia searches and YouTube's long-form 'RIDING THE MOON | Moon Sweepers' narrative appetite.",
+        "format": "long",
+        "style": "scifi",
+        "score": 8.0,
         "used": false
       }
     ],
     "format_trends": [
-      "High-speed 3D motion-tracking overlays",
-      "ASMR-influenced audio soundscapes in horror clips",
-      "Narrative-driven shorts that start *in media res* at 0.5s",
-      "Vibrant, low-poly aesthetics with realistic lighting shaders"
+      "3D physics-puzzle cold opens (showing an impossible mechanical tension or visual paradox in the first 3 seconds before revealing the story)",
+      "Silent visual comedy loops with exaggerated squash-and-stretch animal expressions for universal non-verbal retention",
+      "Split-reality 'transparent screen' or AR-overlay transitions where mundane tech hardware reveals a hidden fantasy or sci-fi layer",
+      "Atmospheric dual-sky and snow-lit anime establishers paired with single-instrument New Year chimes to anchor 60-second emotional twists"
     ],
     "title_patterns": [
-      "The Secret of [Object] They Didn't Want You to Know",
-      "What Happens If You [Action] For 100 Days?",
-      "The [Adjective] Phenomenon That Defies Science",
-      "Why [Group/Thing] Is Actually A Hidden [Concept]"
+      "I Tried [Ordinary Action] Until [Impossible Twist]... (#3danimation)",
+      "Do NOT [Everyday Habit] When You See [Eerie Signal]...",
+      "The [Ancient Object] That Held [Cosmic/Hidden Secret] | Epic Lore",
+      "[Tiny Character] vs [Absurd Giant Problem] \ud83d\ude02 Unexpected Adventure #Shorts",
+      "Why Floor Zero Doesn't Exist on Any Map (Animated Mystery)"
     ]
   },
   "videos": [
@@ -1810,7 +1811,9 @@
         "subs_gained": 1,
         "shares": 0,
         "updated": "2027-01-02"
-      }
+      },
+      "mature_views": 981,
+      "mature_reaction_rate": 0.0051
     },
     {
       "id": "JU_5qNSONqc",
@@ -2162,7 +2165,6 @@
     }
   ],
   "ig_posts": [
-    "2026-12-27T11:05:37+00:00",
     "2026-12-27T11:31:55+00:00",
     "2026-12-28T01:47:50+00:00",
     "2026-12-28T07:49:41+00:00",
@@ -2201,62 +2203,63 @@
     "2027-01-02T02:25:44+00:00",
     "2027-01-02T07:39:18+00:00",
     "2027-01-02T11:47:11+00:00",
-    "2027-01-02T15:15:55+00:00"
+    "2027-01-02T15:15:55+00:00",
+    "2027-01-02T17:37:56+00:00"
   ],
-  "lang_index": 1,
+  "lang_index": 5,
   "weights": {
     "category": {
-      "3D Cartoon Character Comedies & Adventures": 1.02,
+      "3D Cartoon Character Comedies & Adventures": 1.01,
       "Ancient Myths, Legends & Epic Lore": 0.6,
       "3D Animated Mythological & Cultural Epics": 0.6,
-      "Adult Psychological Thrillers & Sci-Fi": 1.0,
+      "Adult Psychological Thrillers & Sci-Fi": 0.98,
       "Children's Whimsical Fables & Adventures": 0.6,
-      "Horror & Supernatural Thrillers": 1.07,
-      "How common things are made": 1.49,
+      "Horror & Supernatural Thrillers": 1.06,
+      "How common things are made": 1.48,
       "Real places on Earth with unusual features": 2.2,
-      "Why everyday objects are designed the way they are": 1.55,
+      "Why everyday objects are designed the way they are": 1.52,
       "Surprising animal behaviour": 2.2,
-      "Natural phenomena you can see and film": 2.03
+      "Natural phenomena you can see and film": 1.99
     },
     "style": {
-      "fact": 1.97,
-      "horror": 0.72,
-      "animated_comedy": 0.72,
+      "fact": 1.93,
+      "horror": 0.71,
+      "animated_comedy": 0.71,
       "fitness_glamour": 0.6,
       "animated_myth": 0.5,
       "legend": 0.6,
-      "animated_anime": 0.62,
+      "animated_anime": 0.61,
       "thriller": 0.6,
       "fable": 0.6
     },
     "language": {
       "hi": 0.5,
-      "fr": 1.43,
-      "es": 0.99,
+      "fr": 1.41,
+      "es": 1.04,
       "pt": 0.6,
-      "ja": 0.76,
-      "en": 0.89,
-      "ta": 1.24
+      "ja": 0.75,
+      "en": 0.88,
+      "ta": 1.23
     },
     "source": {
-      "category": 1.23,
-      "trend": 0.77
+      "category": 1.21,
+      "trend": 0.8
     },
     "hook_type": {
-      "relatable_dilemma": 1.01,
+      "relatable_dilemma": 0.99,
       "what_if": 0.5,
-      "secret_reveal": 0.81,
+      "secret_reveal": 0.8,
       "contradiction": 0.5,
       "countdown_twist": 0.5,
-      "surprising_fact": 2.05
+      "surprising_fact": 2.0
     },
     "duration_bucket": {
       "short_46_75": 0.5,
-      "short_28_45": 0.88,
-      "ultra_short_under_28": 2.0
+      "short_28_45": 0.87,
+      "ultra_short_under_28": 1.95
     }
   },
-  "last_lang_slot": "2027-01-02-s5",
+  "last_lang_slot": "2027-01-02-s6",
   "yt_metrics_synced_date": "2027-01-02",
   "last_hook_type": "surprising_fact",
   "playlists": {
@@ -4175,7 +4178,9 @@
         "shares": 0,
         "saves": 0,
         "updated": "2027-01-02"
-      }
+      },
+      "mature_views": 90,
+      "mature_reaction_rate": 0.0111
     },
     {
       "media_id": "18434530705147319",
@@ -4807,6 +4812,21 @@
       "source": "category",
       "title": "Why Airplane Windows Have A Tiny Hole",
       "ts": "2027-01-02T15:15:55+00:00"
+    },
+    {
+      "media_id": "18125722490070931",
+      "permalink": "https://www.instagram.com/reel/Dhs7gySqTqU/",
+      "language": "fr",
+      "category": "Surprising animal behaviour",
+      "style": "fact",
+      "hook_type": "surprising_fact",
+      "opening": "Les loutres se tiennent parfois par-la-patte.",
+      "series_name": "Mind-Blowing Reality",
+      "duration_sec": 11.03,
+      "duration_bucket": "ultra_short_under_28",
+      "source": "trend",
+      "title": "Pourquoi les loutres de mer se tiennent la main ?",
+      "ts": "2027-01-02T17:37:56+00:00"
     }
   ],
   "ig_metrics_synced_date": "2027-01-02",

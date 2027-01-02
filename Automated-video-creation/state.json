@@ -1,6 +1,5 @@
 {
   "recent_categories": [
-    "Real places on Earth with unusual features",
     "How common things are made",
     "Why everyday objects are designed the way they are",
     "Surprising animal behaviour",
@@ -9,11 +8,11 @@
     "How common things are made",
     "Surprising animal behaviour",
     "Natural phenomena you can see and film",
-    "Why everyday objects are designed the way they are"
+    "Why everyday objects are designed the way they are",
+    "Real places on Earth with unusual features"
   ],
   "last_style": "fact",
   "uploads": [
-    "2026-12-25T02:03:50+00:00",
     "2026-12-25T07:30:19+00:00",
     "2026-12-25T11:51:27+00:00",
     "2026-12-25T15:39:42+00:00",
@@ -52,132 +51,133 @@
     "2027-01-01T13:10:31+00:00",
     "2027-01-01T16:30:24+00:00",
     "2027-01-01T19:00:57+00:00",
-    "2027-01-02T00:02:36+00:00"
+    "2027-01-02T00:02:36+00:00",
+    "2027-01-02T02:24:56+00:00"
   ],
   "trends": {
-    "date": "2027-01-01",
-    "geo_key": "IN,US,GB",
+    "date": "2027-01-02",
+    "geo_key": "MX,ES,US",
     "ideas": [
       {
-        "topic": "The Frog Who Stole the Underworld's Remote Control",
-        "angle": "A mischievous desert frog accidentally swallows a glowing cosmic clicker that pauses, fast-forwards, and mutes a grumpy red snake\u2014until the guardian of the underworld shows up demanding his remote back before the New Year countdown.",
-        "why_trending": "Inspired by top 3D cartoon frog-and-snake underworld comedy Shorts and YouTube trending 'Never loose remote again'.",
+        "topic": "The Keeper of the Silicon Archive",
+        "angle": "An ancient digital librarian living inside a discarded server rack tries to categorize the last 2026 data packets as a storm approaches.",
+        "why_trending": "European banks cyberattacks surge and online services shutdown news",
         "format": "animated",
-        "style": "animated_comedy",
+        "style": "scifi",
         "score": 9.0,
         "used": false
       },
       {
-        "topic": "The Bowstring of Endless Tension",
-        "angle": "When a celestial suspension bridge between two rival mountain kingdoms begins to sag under the weight of pride, a humble weaver uses the physics of a turnbuckle\u2014pulling two opposing cables inward at once\u2014to prove that strength is born from balanced tension.",
-        "why_trending": "Inspired by YouTube trending 3D animation 'How Do You Tighten a Steel Cable When Both Ends Are Fixed?' and mythic Odyssey buzz.",
+        "topic": "The Mountain's Mirror",
+        "angle": "A shepherd discovers that the mountain peak reflects not what is currently there, but what will happen in the village in 24 hours.",
+        "why_trending": "Deep snow/Kashmir avalanche site rescue efforts",
         "format": "animated",
         "style": "animated_myth",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Girl Who Ate Thirteen Grapes at Midnight",
-        "angle": "Under a snow-lit anime sky where townsfolk eat twelve grapes at the stroke of midnight for twelve lucky months, a lonely baker accidentally swallows a glowing thirteenth grape\u2014unlocking a secret thirteenth month hidden between December and January where forgotten promises wait.",
-        "why_trending": "Inspired by Wikipedia's top-viewed 'Twelve Grapes' and 'New Year's Eve' / 'Auld Lang Syne' seasonal cultural spikes.",
+        "topic": "The Mechanical Squirrel's Harvest",
+        "angle": "A squirrel equipped with tiny high-tech sensors tries to organize a forest pantry, but finds a 'wrong' object (a discarded tech component).",
+        "why_trending": "Surprising animal behavior / Tech hardware fascination",
+        "format": "animated",
+        "style": "animated_comedy",
+        "score": 7.0,
+        "used": false
+      },
+      {
+        "topic": "The Ink of the Ancient Scribe",
+        "angle": "A magical inkpot that writes stories that manifest in real life, provided the author never stops moving.",
+        "why_trending": "Folklore short interest / Anime fantasy skyscapes",
         "format": "animated",
         "style": "animated_anime",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "The Fox Who Painted With Cobalt Dew",
-        "angle": "A shy forest fox discovers drops of shimmering cobalt-violet dew that make every brushstroke invisible in daylight and radiant under starlight, learning that quiet acts of kindness shine brightest when nobody is looking.",
-        "why_trending": "Inspired by viral 'Cobalt Violet' tech aesthetics and transparent-screen visual reveals on YouTube.",
-        "format": "animated",
-        "style": "fable",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Tracker That Only Pings Inside Your House",
-        "angle": "A late-night driver gets an alert that an unknown tracker is following them, but when they open the map, the dot isn't on their car\u2014it is pacing slowly from room to room inside their locked apartment and already knows their six-digit door code.",
-        "why_trending": "Inspired by YouTube trending 'AirTag Following You? Do NOT Drive Home.' and '2026 Most Common Passwords'.",
+        "topic": "The Sound of the Falling Bridge",
+        "angle": "A bridge that only makes music when vehicles cross at a specific frequency; a driver accidentally discovers a lost melody.",
+        "why_trending": "Viral tech/audio trends",
         "format": "short",
-        "style": "horror",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "The Blind Spot in the Laser Rain",
-        "angle": "In a near-future metropolis where autonomous vehicles fire invisible LiDAR beams that permanently burn out every camera sensor pointed at them, a forensic archivist realizes the laser sweeps aren't mapping traffic\u2014they are selectively blinding witnesses to one disappearing skyscraper.",
-        "why_trending": "Inspired by YouTube trending 'Why do cars break cameras?' (5.7M views on LiDAR sensor damage).",
-        "format": "short",
-        "style": "scifi",
-        "score": 8.0,
-        "used": false
-      },
-      {
-        "topic": "The Squirrel Who Duplicated the Jungle King's Vault Key",
-        "angle": "A clever jungle squirrel carves a lookalike wooden key to sneak into the monkey king's giant glowing fruit vault, only to trigger a chaotic chain reaction of spring-loaded banana traps across the canopy.",
-        "why_trending": "Inspired by YouTube trending 'Can ai 3d print a working key?' combined with viral 'giant glowing banana' 3D animal Shorts.",
-        "format": "short",
-        "style": "animated_comedy",
-        "score": 8.0,
-        "used": true
-      },
-      {
-        "topic": "Subdomain Zero: The Out-of-Order Diary",
-        "angle": "While debugging a local network, a programmer stumbles upon an unindexed subdomain hosting her own diary entries from the coming year\u2014executing major life choices out of chronological order unless she breaks the dependency loop before midnight.",
-        "why_trending": "Inspired by Hacker News top discussions 'localhost has automatic subdomains' and 'OoOpsie \u2013 Out-of-order pipeline simulator'.",
-        "format": "story",
         "style": "thriller",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The House That Sealed Out the Winter Wind",
-        "angle": "During the fiercest frost in a century, a caretaker seals every draft and keyhole in an ancient stone manor with heat-trapping silver foil\u2014only to hear rhythmic scratching inside the floorboards as something older realizes the house is now completely airtight.",
-        "why_trending": "Inspired by UK winter heating seal trends alongside gothic winter folklore hype around 'Werwulf'.",
+        "topic": "The Shadow in the Smart Glass",
+        "angle": "The tinting on a high-tech smart window begins to show a figure that isn't standing on the street outside.",
+        "why_trending": "Horror shorts trending / Smart home tech obsession",
+        "format": "short",
+        "style": "horror",
+        "score": 9.0,
+        "used": true
+      },
+      {
+        "topic": "The Compass that Points to Lost Time",
+        "angle": "A clockmaker crafts a compass that points not to North, but to the location where you left your most precious missing item.",
+        "why_trending": "Fable/Whimsical adventure interest",
+        "format": "short",
+        "style": "fable",
+        "score": 7.0,
+        "used": false
+      },
+      {
+        "topic": "The Weaver of the Storm",
+        "angle": "A mythic spider that lives in the clouds and spins the patterns for snowflakes; she grows weary of a modern, warm winter.",
+        "why_trending": "California storm/blizzard reports",
         "format": "story",
-        "style": "mystery",
+        "style": "animated_myth",
         "score": 8.0,
         "used": false
       },
       {
-        "topic": "The Ten-Year Voyage of the Iron-Tethered Island",
-        "angle": "A 6-minute mythological epic following a disgraced navigator tasked with anchoring a drifting volcanic island before it crushes a coastal realm, weaving ancient sea lore, impossible tension knots, and a sacrifice about what truly binds a civilization together.",
-        "why_trending": "Inspired by massive search buzz for 'The Odyssey', 'King', and 3D engineering tension animations.",
-        "format": "long",
-        "style": "animated_myth",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "The Silver-Eyed Hound of the Moorland Causeway",
-        "angle": "A 7-minute folklore deep-dive set on a fog-drenched stone causeway in the northern moors, uncovering the centuries-old legend of a silent wolf-like guardian that escorts lost winter travelers home\u2014and the unspoken toll it claims at the final gate.",
-        "why_trending": "Inspired by Wikipedia top-viewed 'Werwulf' folklore interest and seasonal winter mystery storytelling.",
-        "format": "long",
-        "style": "legend",
-        "score": 9.0,
-        "used": false
-      },
-      {
-        "topic": "The Lattice-Makers of the Hollow Star",
-        "angle": "A 6-minute dark sci-fi epic where orbital engineers project massive 3D light-meshes to sculpt a habitable shell around a dying dwarf star, only to discover their geometric lattice matches the blueprint of a dormant cosmic organism waking up from the inside.",
-        "why_trending": "Inspired by Hacker News 'TRELLIS.3' 3D mesh generation combined with Wikipedia spikes for 'Dune: Part Three' and 'Ahsoka Season 2'.",
-        "format": "long",
+        "topic": "The Last Signal from the Orbiting Colony",
+        "angle": "A transmission is received from an abandoned satellite that started playing a lullaby from a century ago.",
+        "why_trending": "Sci-fi/Psychological thrillers popularity",
+        "format": "story",
         "style": "scifi",
         "score": 9.0,
+        "used": false
+      },
+      {
+        "topic": "The City of Floating Lanterns",
+        "angle": "Deep dive into a forgotten legend where a city uses bioluminescent flora to navigate an eternal night.",
+        "why_trending": "Ancient legends/Epic lore interest",
+        "format": "long",
+        "style": "animated_anime",
+        "score": 8.0,
+        "used": false
+      },
+      {
+        "topic": "The Architect of Impossible Rooms",
+        "angle": "A mysterious artisan creates buildings where the interior is always larger than the exterior, guarding a secret vault.",
+        "why_trending": "Design/Architecture curiosity",
+        "format": "long",
+        "style": "thriller",
+        "score": 7.0,
+        "used": false
+      },
+      {
+        "topic": "The Forest that Grew Overnight",
+        "angle": "A biological anomaly in an urban park causes trees to grow a century's worth of rings in a single night.",
+        "why_trending": "Nature/Science curiosity",
+        "format": "long",
+        "style": "fable",
+        "score": 8.0,
         "used": false
       }
     ],
     "format_trends": [
-      "Sub-60-second 3D physics-puzzle and tech-glitch hooks translated into slapstick or suspense cold opens",
-      "High-contrast glowing focal props (cosmic remotes, cobalt ink, neon fruits) inside vibrant 3D jungle/desert environments for instant mobile thumb-stop",
-      "Real-world hardware phenomena (LiDAR beams, tracker pings, cable tension) repurposed as uncanny sci-fi or horror plot mechanics",
-      "Atmospheric seasonal folklore (midnight countdown rituals, winter frost isolation) driving 5-7 minute bingeable lore epics"
+      "ASMR-influenced visual pacing",
+      "High-contrast color palettes for mobile screens",
+      "Cliffhanger 'loop' storytelling",
+      "Deep-depth of field 3D environments"
     ],
     "title_patterns": [
-      "The [Animal/Role] Who [Impossible or Mischievous Action] + Emoji Escalation",
-      "Do NOT [Everyday Action] If [Creepy Tech/Supernatural Anomaly] Happens",
-      "Why [Familiar Object/Phenomenon] Secretly [Hidden Sci-Fi/Mythic Twist]",
-      "The [Number]th [Cultural Tradition/Ritual] That Nobody Talks About"
+      "The secret of...",
+      "What happens when you [action]?",
+      "Why [object] is not what it seems",
+      "The [x] that changed everything"
     ]
   },
   "videos": [
@@ -1946,10 +1946,24 @@
       "source": "trend",
       "title": "Why Padlocks Have a Tiny Hole at the Bottom",
       "ts": "2027-01-02T00:02:36+00:00"
+    },
+    {
+      "id": "Oh55E3VBd3g",
+      "fmt": "short",
+      "language": "es",
+      "category": "Real places on Earth with unusual features",
+      "style": "fact",
+      "hook_type": "surprising_fact",
+      "series_name": "Mind-Blowing Reality",
+      "opening": "Este volc\u00e1n indonesio muestra llamas azules nocturnas.",
+      "duration_sec": 14.77,
+      "duration_bucket": "ultra_short_under_28",
+      "source": "trend",
+      "title": "El misterio del fuego azul de Kawah Ijen",
+      "ts": "2027-01-02T02:24:56+00:00"
     }
   ],
   "ig_posts": [
-    "2026-12-26T19:27:53+00:00",
     "2026-12-26T22:23:39+00:00",
     "2026-12-27T01:08:39+00:00",
     "2026-12-27T07:02:20+00:00",
@@ -1988,9 +2002,10 @@
     "2027-01-01T16:31:11+00:00",
     "2027-01-01T19:01:46+00:00",
     "2027-01-01T21:43:09+00:00",
-    "2027-01-02T00:03:27+00:00"
+    "2027-01-02T00:03:27+00:00",
+    "2027-01-02T02:25:44+00:00"
   ],
-  "lang_index": 1,
+  "lang_index": 4,
   "weights": {
     "category": {
       "3D Cartoon Character Comedies & Adventures": 1.24,
@@ -2043,7 +2058,7 @@
       "ultra_short_under_28": 1.87
     }
   },
-  "last_lang_slot": "2027-01-01-s7",
+  "last_lang_slot": "2027-01-02-s1",
   "yt_metrics_synced_date": "2027-01-02",
   "last_hook_type": "surprising_fact",
   "playlists": {
@@ -4395,6 +4410,21 @@
       "source": "trend",
       "title": "Why Padlocks Have a Tiny Hole at the Bottom",
       "ts": "2027-01-02T00:03:27+00:00"
+    },
+    {
+      "media_id": "18126673106121809",
+      "permalink": "https://www.instagram.com/reel/DhrTHVeixOb/",
+      "language": "es",
+      "category": "Real places on Earth with unusual features",
+      "style": "fact",
+      "hook_type": "surprising_fact",
+      "opening": "Este volc\u00e1n indonesio muestra llamas azules nocturnas.",
+      "series_name": "Mind-Blowing Reality",
+      "duration_sec": 14.77,
+      "duration_bucket": "ultra_short_under_28",
+      "source": "trend",
+      "title": "El misterio del fuego azul de Kawah Ijen",
+      "ts": "2027-01-02T02:25:44+00:00"
     }
   ],
   "ig_metrics_synced_date": "2027-01-02",
